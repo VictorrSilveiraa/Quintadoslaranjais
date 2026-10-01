@@ -1,0 +1,300 @@
+{
+  "exterior": [
+    {
+      "src": "assets/chale-tangerina/exterior/01.webp",
+      "alt": "Vista panorâmica da fachada e do jardim do Chalé Tangerina",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "src": "assets/chale-tangerina/exterior/02.webp",
+      "alt": "Fachada frontal do Chalé Tangerina vista entre as plantas",
+      "width": 1920,
+      "height": 1282
+    },
+    {
+      "src": "assets/chale-tangerina/exterior/03.webp",
+      "alt": "Fachada ampla do Chalé Tangerina entre árvores, flores e gramado",
+      "width": 1469,
+      "height": 2200
+    },
+    {
+      "src": "assets/chale-tangerina/exterior/04.webp",
+      "alt": "Placa de madeira com o nome Tangerina na entrada do chalé",
+      "width": 1920,
+      "height": 1282
+    },
+    {
+      "src": "assets/chale-tangerina/exterior/05.webp",
+      "alt": "Fachada do chalé vista de lado com telhado e parede de pedra",
+      "width": 1920,
+      "height": 1282
+    },
+    {
+      "src": "assets/chale-tangerina/exterior/06.webp",
+      "alt": "Fachada e gramado do Chalé Tangerina sob as árvores",
+      "width": 1920,
+      "height": 1282
+    },
+    {
+      "src": "assets/chale-tangerina/exterior/07.webp",
+      "alt": "Rede na varanda diante do jardim",
+      "width": 1469,
+      "height": 2200
+    },
+    {
+      "src": "assets/chale-tangerina/exterior/08.webp",
+      "alt": "Rede e assentos na varanda com vista para o verde",
+      "width": 1469,
+      "height": 2200
+    },
+    {
+      "src": "assets/chale-tangerina/exterior/09.webp",
+      "alt": "Caminho do jardim ao lado do Chalé Tangerina",
+      "width": 1920,
+      "height": 1282
+    },
+    {
+      "src": "assets/chale-tangerina/exterior/10.webp",
+      "alt": "Caminho cercado de flores e plantas junto ao chalé",
+      "width": 1469,
+      "height": 2200
+    },
+    {
+      "src": "assets/chale-tangerina/exterior/11.webp",
+      "alt": "Varanda e fachada do chalé entre flores",
+      "width": 1469,
+      "height": 2200
+    },
+    {
+      "src": "assets/chale-tangerina/exterior/12.webp",
+      "alt": "Fechadura e porta de madeira do chalé",
+      "width": 1469,
+      "height": 2200
+    },
+    {
+      "src": "assets/chale-tangerina/exterior/13.webp",
+      "alt": "Outra vista frontal do Chalé Tangerina e seu jardim",
+      "width": 1469,
+      "height": 2200
+    },
+    {
+      "src": "assets/chale-tangerina/exterior/14.webp",
+      "alt": "Detalhes decorativos na varanda do chalé",
+      "width": 1469,
+      "height": 2200
+    },
+    {
+      "src": "assets/chale-tangerina/exterior/15.webp",
+      "alt": "Parede lateral do Chalé Tangerina entre plantas",
+      "width": 1469,
+      "height": 2200
+    },
+    {
+      "src": "assets/chale-tangerina/exterior/16.webp",
+      "alt": "Porta do chalé iluminada à noite",
+      "width": 1469,
+      "height": 2200
+    }
+  ],
+  "quarto": [
+    {
+      "src": "assets/chale-tangerina/quarto/01.webp",
+      "alt": "Vista ampla das camas e do mezanino no quarto",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "src": "assets/chale-tangerina/quarto/02.webp",
+      "alt": "Quarto com cama principal e acesso ao mezanino do Chalé Tangerina",
+      "width": 1920,
+      "height": 1282
+    },
+    {
+      "src": "assets/chale-tangerina/quarto/03.webp",
+      "alt": "Colchão no mezanino sob o teto inclinado",
+      "width": 1650,
+      "height": 2200
+    },
+    {
+      "src": "assets/chale-tangerina/quarto/04.webp",
+      "alt": "Outra vista do quarto com cama, escada e mezanino",
+      "width": 1920,
+      "height": 1282
+    },
+    {
+      "src": "assets/chale-tangerina/quarto/05.webp",
+      "alt": "Cama principal arrumada diante da parede decorada",
+      "width": 1920,
+      "height": 1282
+    },
+    {
+      "src": "assets/chale-tangerina/quarto/06.webp",
+      "alt": "Cama de solteiro e escada para o mezanino",
+      "width": 1920,
+      "height": 1282
+    },
+    {
+      "src": "assets/chale-tangerina/quarto/07.webp",
+      "alt": "Arranjo de flores sobre o móvel do quarto",
+      "width": 1469,
+      "height": 2200
+    },
+    {
+      "src": "assets/chale-tangerina/quarto/08.webp",
+      "alt": "Quarto visto da cama principal em direção ao mezanino",
+      "width": 1920,
+      "height": 1282
+    },
+    {
+      "src": "assets/chale-tangerina/quarto/09.webp",
+      "alt": "Outra vista do colchão no mezanino",
+      "width": 1650,
+      "height": 2200
+    },
+    {
+      "src": "assets/chale-tangerina/quarto/10.webp",
+      "alt": "Televisão e decoração sobre o móvel do quarto",
+      "width": 1920,
+      "height": 1282
+    },
+    {
+      "src": "assets/chale-tangerina/quarto/11.webp",
+      "alt": "Toalhas e cabides em um canto do quarto",
+      "width": 1469,
+      "height": 2200
+    },
+    {
+      "src": "assets/chale-tangerina/quarto/12.webp",
+      "alt": "Passagem interna e decoração do chalé",
+      "width": 1469,
+      "height": 2200
+    }
+  ],
+  "quintal": [
+    {
+      "src": "assets/chale-tangerina/quintal/01.webp",
+      "alt": "Vista ampla da jacuzzi e do jardim do Chalé Tangerina",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "src": "assets/chale-tangerina/quintal/02.webp",
+      "alt": "Jacuzzi rústica com flores e cadeiras de descanso no quintal",
+      "width": 1920,
+      "height": 1282
+    },
+    {
+      "src": "assets/chale-tangerina/quintal/03.webp",
+      "alt": "Jacuzzi rústica decorada com pétalas de flores",
+      "width": 1920,
+      "height": 1282
+    },
+    {
+      "src": "assets/chale-tangerina/quintal/04.webp",
+      "alt": "Cadeiras de descanso e roupões entre as plantas do quintal",
+      "width": 1920,
+      "height": 1282
+    },
+    {
+      "src": "assets/chale-tangerina/quintal/05.webp",
+      "alt": "Jacuzzi externa e cadeiras em meio ao jardim",
+      "width": 1920,
+      "height": 1282
+    },
+    {
+      "src": "assets/chale-tangerina/quintal/06.webp",
+      "alt": "Bebida e flores preparadas junto à jacuzzi externa",
+      "width": 1650,
+      "height": 2200
+    }
+  ],
+  "cozinha": [
+    {
+      "src": "assets/chale-tangerina/cozinha/01.webp",
+      "alt": "Vista completa da cozinha com bancada, pia e refrigerador",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "src": "assets/chale-tangerina/cozinha/02.webp",
+      "alt": "Dormitório e área gourmet integrados no Chalé Tangerina",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "src": "assets/chale-tangerina/cozinha/03.webp",
+      "alt": "Bancada da cozinha com liquidificador, cafeteira e utensílios",
+      "width": 1920,
+      "height": 1282
+    },
+    {
+      "src": "assets/chale-tangerina/cozinha/04.webp",
+      "alt": "Interior do refrigerador abastecido para a estadia",
+      "width": 1469,
+      "height": 2200
+    }
+  ],
+  "banheiro": [
+    {
+      "src": "assets/chale-tangerina/banheiro/01.webp",
+      "alt": "Vista ampla do banheiro completo do Chalé Tangerina",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "src": "assets/chale-tangerina/banheiro/02.webp",
+      "alt": "Vista vertical do banheiro com pia e vaso sanitário",
+      "width": 1025,
+      "height": 1535
+    },
+    {
+      "src": "assets/chale-tangerina/banheiro/03.webp",
+      "alt": "Vista da pia e do vaso sanitário no banheiro",
+      "width": 1650,
+      "height": 2200
+    },
+    {
+      "src": "assets/chale-tangerina/banheiro/04.webp",
+      "alt": "Bancada com cesto e itens de higiene no banheiro",
+      "width": 1440,
+      "height": 961
+    },
+    {
+      "src": "assets/chale-tangerina/banheiro/05.webp",
+      "alt": "Área do chuveiro com revestimento rústico",
+      "width": 1650,
+      "height": 2200
+    },
+    {
+      "src": "assets/chale-tangerina/banheiro/06.webp",
+      "alt": "Vaso sanitário e detalhes do banheiro em luz quente",
+      "width": 1469,
+      "height": 2200
+    },
+    {
+      "src": "assets/chale-tangerina/banheiro/07.webp",
+      "alt": "Detalhe dos revestimentos e do chuveiro",
+      "width": 1469,
+      "height": 2200
+    },
+    {
+      "src": "assets/chale-tangerina/banheiro/08.webp",
+      "alt": "Janela de madeira e parede do banheiro",
+      "width": 1920,
+      "height": 1282
+    },
+    {
+      "src": "assets/chale-tangerina/banheiro/09.webp",
+      "alt": "Porta de madeira do banheiro",
+      "width": 1650,
+      "height": 2200
+    },
+    {
+      "src": "assets/chale-tangerina/banheiro/10.webp",
+      "alt": "Peças decorativas sobre a prateleira do banheiro",
+      "width": 1650,
+      "height": 2200
+    }
+  ]
+}

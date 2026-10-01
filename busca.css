@@ -1,0 +1,90 @@
+.search-page { background: #faf9f6; }
+.search-page main { padding-top: 98px; }
+.search-page .site-header { z-index: 25; background: #faf9f6; border-bottom: 1px solid #e2e5dd; }
+.search-controls { position: sticky; z-index: 20; top: 98px; padding: 20px max(24px, calc((100vw - 1240px) / 2)); background: #faf9f6; border-bottom: 1px solid #e2e5dd; }
+.search-page .booking-bar { position: relative; inset: auto; width: 100%; grid-template-columns: minmax(160px, 1fr) minmax(160px, 1fr) minmax(200px, 1.3fr) auto; min-height: 86px; padding: 14px 18px; border: 1px solid #d9dfd5; border-radius: 12px; background: #fff; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.search-page .booking-field { padding-left: 20px; }
+.search-page .booking-field:first-child { padding-left: 0; }
+.search-page .booking-field:first-child::before { display: none; }
+.search-page .button-search { min-height: 50px; border-radius: 4px; margin-left: 10px; letter-spacing: 0; text-transform: none; }
+.search-page .booking-message { position: static; grid-column: 1 / -1; max-width: none; }
+.search-page .booking-message:empty { display: none; }
+.search-page .booking-message:not(:empty) { margin-top: 12px; padding: 12px 0 0; border-top: 1px solid #e2e5dd; border-radius: 0; background: transparent; box-shadow: none; color: #864529; }
+.search-results { width: min(1240px, calc(100% - 48px)); margin: 0 auto; padding: 50px 0 88px; min-height: 60vh; }
+.search-intro { margin-bottom: 34px; }
+.search-back { display: inline-block; margin-bottom: 22px; color: var(--color-muted); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+.search-intro h1 { max-width: 950px; margin: 0; color: var(--color-forest); font: 500 clamp(32px, 3.2vw, 48px)/1.14 var(--font-display); letter-spacing: -.025em; text-wrap: balance; scroll-margin-top: 290px; }
+.search-intro p { margin: 18px 0 0; color: var(--color-muted); font-size: 15px; line-height: 1.7; }
+.search-chalet { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 30px; padding: 28px 0; border-bottom: 1px solid #dce1d7; }
+.search-chalet--featured { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 44px; padding: 0 0 42px; }
+.search-chalet-visual { position: relative; min-width: 0; }
+.search-chalet-visual > img { display: block; width: 100%; height: 100%; min-height: 205px; max-height: 280px; object-fit: cover; border-radius: 12px; }
+.search-chalet--featured .search-chalet-visual > img { min-height: 440px; max-height: none; }
+.search-favorite { position: absolute; top: 16px; left: 16px; display: flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 20px; background: #fff; color: #222; font-size: 12px; font-weight: 600; }
+.search-favorite img { width: 24px; height: 24px; object-fit: contain; }
+.search-chalet-content { align-self: center; min-width: 0; }
+.search-chalet-content h2, .search-chalet-content h3 { margin: 0; color: var(--color-forest); font: 500 30px/1.15 var(--font-display); letter-spacing: -.02em; }
+.search-chalet--featured .search-chalet-content h2 { font-size: clamp(32px, 3vw, 42px); }
+.search-rating { display: flex; align-items: center; gap: 7px; margin: 12px 0 0; font-size: 13px; color: var(--color-ink); }
+.search-rating svg { width: 15px; height: 15px; fill: var(--color-earth); }
+.search-description { max-width: 60ch; margin: 22px 0; color: var(--color-muted); font-size: 15px; line-height: 1.7; }
+.search-amenities { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 24px 0; padding: 22px 0; border-top: 1px solid #e2e5dd; border-bottom: 1px solid #e2e5dd; list-style: none; }
+.search-amenities li { display: flex; align-items: center; flex-direction: column; gap: 10px; color: var(--color-forest); font-size: 12px; line-height: 1.4; text-align: center; }
+.search-amenities svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.search-amenities .solid-icon { fill: currentColor; stroke: none; }
+.search-fit { display: inline-block; margin: 18px 0 0; padding: 9px 12px; border-radius: 4px; color: #244738; background: #e9eee4; font-size: 13px; line-height: 1.5; font-weight: 600; }
+.search-chalet--featured .search-fit { margin-top: 0; }
+.search-group-details { margin: 9px 0 0; color: var(--color-muted); font-size: 13px; }
+.search-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.search-reserve, .search-details { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; border: 1px solid var(--color-forest); border-radius: 0; font: 600 14px/1.4 var(--font-body); cursor: pointer; }
+.search-reserve { color: #fff; background: var(--color-forest); }
+.search-reserve:hover { background: #18392b; }
+.search-details { color: var(--color-forest); background: transparent; }
+.search-details:hover { background: #edf0e8; }
+.search-confirmation { margin: 12px 0 0; color: var(--color-muted); font-size: 12px; line-height: 1.5; }
+.search-other { margin-top: 46px; }
+.search-other > h2 { margin: 0 0 6px; color: var(--color-forest); font: 500 28px/1.25 var(--font-display); }
+.search-conflict { max-width: 60ch; margin: 16px 0 0; color: #75482f; font-size: 14px; line-height: 1.65; }
+.search-empty { padding: 24px; border: 1px solid #dce1d7; color: var(--color-muted); line-height: 1.7; }
+.search-footer { display: flex; justify-content: space-between; gap: 24px; padding: 34px max(24px, calc((100vw - 1240px) / 2)); border-top: 1px solid #dce1d7; color: var(--color-muted); font-size: 13px; }
+.search-footer a { color: var(--color-forest); }
+.chalet-modal-book:disabled { opacity: .55; cursor: not-allowed; }
+@media (max-width: 1100px) {
+  .search-chalet--featured { gap: 28px; }
+  .search-page .booking-bar { grid-template-columns: 1fr 1fr 1.2fr auto; }
+  .search-page .booking-field { padding-left: 14px; gap: 8px; }
+}
+@media (max-width: 900px) {
+  .search-page main { padding-top: 84px; }
+  .search-controls { position: relative; top: auto; padding: 20px 24px; }
+  .search-page .booking-bar { grid-template-columns: 1fr 1fr; gap: 18px 0; }
+  .search-page .booking-field--guests { padding-left: 0; }
+  .search-page .booking-field--guests::before { display: none; }
+  .search-page .button-search { justify-self: end; }
+  .search-intro h1 { scroll-margin-top: 110px; }
+  .search-chalet--featured { grid-template-columns: minmax(0, 1fr); }
+  .search-chalet--featured .search-chalet-visual > img { min-height: 0; height: auto; aspect-ratio: 16 / 10; }
+}
+@media (max-width: 600px) {
+  .search-controls { padding: 18px 16px; }
+  .search-page .booking-bar { padding: 16px; gap: 16px 0; }
+  .search-page .booking-field { min-height: 52px; }
+  .search-page .booking-field-icon { display: none; }
+  .search-page .booking-field { grid-template-columns: minmax(0, 1fr); }
+  .search-page .booking-field--guests, .search-page .booking-bar.has-pet-details .booking-field--guests { grid-column: 1 / -1; padding: 14px 0 0; border-top: 1px solid #e2e5dd; }
+  .search-page .button-search, .search-page .booking-bar.has-pet-details .button-search { grid-column: 1 / -1; width: 100%; min-height: 48px; margin: 0; }
+  .search-page .date-trigger, .search-page .guest-trigger { padding-right: 4px; min-height: 28px; }
+  .search-results { width: calc(100% - 32px); padding-top: 30px; padding-bottom: 54px; }
+  .search-intro { margin-bottom: 26px; }
+  .search-intro h1 { font-size: 34px; }
+  .search-intro p { font-size: 14px; }
+  .search-chalet { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .search-chalet-visual > img { height: auto; min-height: 0; max-height: none; aspect-ratio: 16 / 10; }
+  .search-chalet--featured { padding-bottom: 32px; }
+  .search-chalet--featured .search-chalet-content h2 { font-size: 34px; }
+  .search-amenities { gap: 10px; }
+  .search-amenities li { font-size: 11px; }
+  .search-actions { gap: 10px; }
+  .search-reserve, .search-details { flex: 1 1 auto; padding: 12px 14px; }
+  .search-footer { flex-direction: column; padding: 26px 16px; gap: 12px; }
+}

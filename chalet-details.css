@@ -1,0 +1,162 @@
+body.has-chalet-modal { overflow: hidden; }
+.chalet-modal-backdrop { position: fixed; z-index: 70; inset: 0; display: grid; place-items: center; padding: 24px; background: rgba(14,25,20,.72); }
+.chalet-modal-backdrop[hidden], .chalet-modal [hidden] { display: none !important; }
+.chalet-modal { position: relative; width: min(1320px, 100%); max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain; border-radius: 18px; background: var(--color-white); box-shadow: 0 30px 90px rgba(8,19,13,.32); scrollbar-color: #b6bdb3 transparent; }
+.chalet-modal-close { position: sticky; z-index: 8; top: 16px; left: calc(100% - 58px); display: grid; place-items: center; width: 42px; height: 42px; margin: 16px 16px -58px auto; padding: 0; border: 1px solid rgba(36,71,56,.14); border-radius: 50%; background: #faf9f6; color: var(--color-forest); cursor: pointer; }
+.chalet-modal-close:hover { background: white; }
+.chalet-modal-close svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.chalet-modal-top { display: grid; grid-template-columns: minmax(0, 1.58fr) minmax(360px, 1fr); align-items: start; }
+.chalet-modal-left, .chalet-modal-right { min-width: 0; }
+.chalet-gallery-stage { position: relative; aspect-ratio: 1.78; overflow: hidden; background: #dce4d8; }
+.chalet-gallery-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+.chalet-gallery-count { position: absolute; top: 22px; left: 22px; padding: 7px 15px; border-radius: 22px; background: rgba(20,35,27,.65); color: white; font-size: var(--type-caption); font-weight: 700; backdrop-filter: blur(8px); }
+.chalet-gallery-nav { position: absolute; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; transform: translateY(-50%); border: 0; border-radius: 50%; background: rgba(255,255,255,.94); color: var(--color-forest); box-shadow: 0 4px 18px rgba(15,30,20,.16); cursor: pointer; }
+.chalet-gallery-prev { left: 22px; }
+.chalet-gallery-next { right: 22px; }
+.chalet-gallery-nav:hover { background: white; }
+.chalet-gallery-nav:disabled { opacity: .45; cursor: default; }
+.chalet-gallery-nav svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.chalet-modal-amenities { margin: 14px 18px 0; padding: 22px 25px 25px; border-radius: 13px; background: rgba(255,255,255,.7); }
+.chalet-modal-amenities h3 { margin: 0 0 20px; color: var(--color-forest); font: 500 var(--type-card-title)/1.2 var(--font-display); }
+.chalet-amenities-list { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px 18px; margin: 0; padding: 0; list-style: none; }
+.chalet-amenities-list li { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--color-ink); font-size: var(--type-caption); line-height: 1.4; }
+.chalet-amenities-list svg { flex: 0 0 21px; width: 21px; height: 21px; fill: none; stroke: var(--color-forest); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.chalet-amenities-list svg[data-icon="paw"], .chalet-amenities-list svg[data-icon="parking"], .chalet-amenities-list svg[data-icon="snow"], .chalet-amenities-list svg[data-icon="fire"] { flex-basis: 24px; width: 24px; height: 24px; color: var(--color-forest); fill: currentColor; stroke: none; }
+.chalet-modal-right { padding: 39px 31px 24px; }
+.chalet-modal-kicker { margin: 0 0 8px; color: var(--color-earth-contrast); font-size: var(--type-label); font-weight: 700; letter-spacing: .18em; }
+.chalet-modal-right h2 { margin: 0; color: var(--color-forest); font: 500 var(--type-modal-title)/1.12 var(--font-display); letter-spacing: -.03em; }
+.chalet-modal-meta { display: flex; align-items: center; gap: 10px; margin-top: 14px; color: var(--color-forest); font-size: var(--type-control); }
+.chalet-modal-meta svg { width: 19px; height: 19px; fill: none; stroke: var(--color-earth-contrast); stroke-width: 1.7; }
+.chalet-modal-description { margin: 25px 0 0; color: var(--color-muted); font-size: var(--type-body); line-height: 1.68; }
+.chalet-modal-facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 21px; padding: 23px 0 22px; border-top: 1px solid #d8dfd7; }
+.chalet-modal-fact { display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; }
+.chalet-modal-fact svg { flex: 0 0 28px; width: 28px; height: 28px; margin-bottom: 6px; fill: none; stroke: var(--color-earth-contrast); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.chalet-modal-fact strong { display: flex; align-items: center; justify-content: center; min-height: 34px; width: 100%; color: var(--color-forest); font-size: var(--type-control-small); line-height: 1.35; }
+.chalet-modal-fact span { display: block; width: 100%; margin-top: 2px; color: var(--color-muted); font-size: var(--type-label); line-height: 1.4; }
+.chalet-modal-availability { margin-top: 12px; padding: 22px; border: 1px solid #e2e5df; border-radius: 0; background: var(--color-white); box-shadow: 0 8px 24px rgba(18,35,25,.1); }
+.chalet-modal-availability h3 { margin: 0; color: var(--color-forest); font: 600 var(--type-subheading)/1.2 Arial, sans-serif; }
+.chalet-modal-availability > p { margin: 6px 0 16px; color: var(--color-muted); font-size: var(--type-body-small); line-height: 1.5; }
+.chalet-modal-date-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.chalet-modal-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 9px 11px; border: 1px solid #dce2da; border-radius: 0; background: white; }
+.chalet-modal-field span { color: var(--color-muted); font-size: var(--type-label); }
+.chalet-modal-field input, .chalet-modal-field select { width: 100%; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; color: var(--color-forest); font: 600 var(--type-control-small)/1.4 var(--font-body); }
+.chalet-modal-date-trigger { width: 100%; padding: 0; border: 0; background: transparent; color: var(--color-forest); text-align: left; font: 600 var(--type-control-small)/1.4 var(--font-body); cursor: pointer; }
+.chalet-modal-date-trigger[aria-expanded="true"] { color: var(--color-earth-contrast); }
+.chalet-modal-field:focus-within { outline: 2px solid var(--color-earth); outline-offset: 2px; }
+.chalet-modal-calendar, .chalet-modal-guest-menu { position: fixed; z-index: 20; overflow-y: auto; border: 1px solid rgba(36,71,56,.12); border-radius: 0; background: #fff; box-shadow: 0 24px 64px rgba(12,30,20,.25); }
+.chalet-modal-calendar[hidden], .chalet-modal-guest-menu[hidden] { display: none !important; }
+.chalet-modal-calendar { width: min(660px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); padding: 20px 22px 16px; color: var(--color-ink); }
+.chalet-modal-calendar-top { display: grid; grid-template-columns: minmax(0,1fr) minmax(286px,1.1fr); align-items: start; gap: 14px; }
+.chalet-modal-calendar-title { display: block; color: var(--color-forest); font-size: var(--type-subheading); line-height: 1.2; }
+.chalet-modal-calendar-summary { margin: 7px 0 0; color: var(--color-muted); font-size: var(--type-body-small); line-height: 1.4; }
+.chalet-modal-calendar-selections { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
+.chalet-modal-calendar-selection { position: relative; min-width: 0; border: 1px solid #bac3ba; border-radius: 0; }
+.chalet-modal-calendar-selection.is-active { border: 2px solid var(--color-forest); }
+.chalet-modal-calendar-select { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; min-height: 52px; padding: 8px 27px 8px 11px; border: 0; background: transparent; color: var(--color-ink); text-align: left; cursor: pointer; }
+.chalet-modal-calendar-select small { color: var(--color-forest); font-size: var(--type-label); font-weight: 800; letter-spacing: .06em; }
+.chalet-modal-calendar-select strong { overflow: hidden; width: 100%; color: var(--color-ink); font-size: var(--type-control-small); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.chalet-modal-calendar-selection:not(.has-date) .chalet-modal-calendar-select strong { color: #8b948e; }
+.chalet-modal-calendar-remove { position: absolute; top: 15px; right: 8px; display: grid; place-items: center; width: 23px; height: 23px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--color-forest); font-size: 18px; cursor: pointer; }
+.chalet-modal-calendar-remove[hidden] { display: none; }
+.chalet-modal-calendar-remove:hover { background: #edf2ec; }
+.chalet-modal-calendar-navigation { display: flex; justify-content: space-between; margin: 17px 0 -25px; }
+.chalet-modal-calendar-navigation button { z-index: 1; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: white; color: var(--color-forest); cursor: pointer; }
+.chalet-modal-calendar-navigation button:hover:not(:disabled) { background: #edf2ec; }
+.chalet-modal-calendar-navigation button:disabled { opacity: .28; cursor: default; }
+.chalet-modal-calendar-navigation svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.chalet-modal-calendar-months { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.chalet-modal-calendar-month-panel { min-width: 0; }
+.chalet-modal-calendar-month { display: block; margin-bottom: 10px; color: var(--color-forest); text-align: center; font-size: var(--type-control); font-weight: 700; text-transform: capitalize; }
+.chalet-modal-calendar-weekdays, .chalet-modal-calendar-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); }
+.chalet-modal-calendar-weekdays span { padding: 6px 0 8px; color: var(--color-muted); text-align: center; font-size: var(--type-label); font-weight: 700; }
+.chalet-modal-calendar-days > button, .chalet-modal-calendar-days > span { display: grid; place-items: center; aspect-ratio: 1; min-width: 0; padding: 0; border: 0; background: transparent; color: var(--color-ink); font-size: var(--type-control-small); }
+.chalet-modal-calendar-days button { position: relative; cursor: pointer; }
+.chalet-modal-calendar-days button:hover:not(:disabled) .chalet-modal-day-number { background: #eceeeb; }
+.chalet-modal-calendar-days button.is-in-range { background: #f1f1f0; }
+.chalet-modal-calendar-days button.is-in-range:hover { background: #e9e9e7; }
+.chalet-modal-calendar-days button.is-range-start.has-range { background: linear-gradient(90deg, transparent 50%, #f1f1f0 50%); }
+.chalet-modal-calendar-days button.is-range-end.has-range { background: linear-gradient(90deg, #f1f1f0 50%, transparent 50%); }
+.chalet-modal-calendar-days .chalet-modal-day-number { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; }
+.chalet-modal-calendar-days button.is-selected { z-index: 1; font-weight: 700; }
+.chalet-modal-calendar-days button.is-selected .chalet-modal-day-number { background: #252927; color: white; }
+.chalet-modal-calendar-days button.is-selected:hover .chalet-modal-day-number { background: #38413b; }
+.chalet-modal-calendar-days button.is-range-start.has-range:hover::after, .chalet-modal-calendar-days button.is-range-start.has-range:focus-visible::after { content: "Dia de check-in"; position: absolute; z-index: 3; bottom: calc(100% + 6px); left: 50%; width: max-content; padding: 5px 8px; transform: translateX(-50%); border: 1px solid #e4e5e3; background: white; color: var(--color-ink); box-shadow: 0 2px 8px rgba(0,0,0,.1); font-size: var(--type-caption); font-weight: 400; }
+.chalet-modal-calendar-days button:disabled { color: #aeb9af; text-decoration: line-through; cursor: default; }
+.chalet-modal-calendar-days button.is-selected:disabled { text-decoration: none; opacity: 1; }
+.chalet-modal-calendar-footer { display: flex; align-items: center; justify-content: flex-end; gap: 15px; margin-top: 9px; padding-top: 5px; }
+.chalet-modal-calendar-clear { padding: 7px 3px; border: 0; background: transparent; color: var(--color-forest); font-size: var(--type-control-small); font-weight: 700; text-decoration: underline; cursor: pointer; }
+.chalet-modal-calendar-clear:disabled { opacity: .4; cursor: default; }
+.chalet-modal-calendar-close { min-width: 72px; min-height: 32px; padding: 6px 12px; border: 0; border-radius: 0; background: var(--color-forest); color: white; font-size: var(--type-control-small); font-weight: 700; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .chalet-modal-calendar, .chalet-modal-guest-menu { animation: chalet-popover-in .2s cubic-bezier(.16,1,.3,1) both; }
+  .chalet-modal-calendar.is-sliding .chalet-modal-calendar-months { animation: chalet-calendar-slide .32s cubic-bezier(.16,1,.3,1) both; }
+}
+@keyframes chalet-popover-in { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes chalet-calendar-slide { from { opacity: .55; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
+.chalet-modal-guest-picker { margin-top: 10px; }
+.chalet-modal-guest-trigger { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; min-height: 55px; padding: 9px 40px 9px 11px; border: 1px solid #dce2da; border-radius: 0; background: white; color: var(--color-forest); text-align: left; cursor: pointer; }
+.chalet-modal-guest-trigger > span { color: var(--color-muted); font-size: var(--type-label); }
+.chalet-modal-guest-trigger > strong { font-size: var(--type-control-small); line-height: 1.4; }
+.chalet-modal-guest-trigger svg { position: absolute; top: 21px; right: 13px; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.chalet-modal-guest-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+.chalet-modal-guest-menu { width: min(360px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); padding: 14px 19px; }
+.chalet-modal-guest-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #e8eae5; }
+.chalet-modal-guest-row:last-child { border-bottom: 0; }
+.chalet-modal-guest-row > div:first-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.chalet-modal-guest-row strong { color: var(--color-forest); font-size: var(--type-control); }
+.chalet-modal-guest-row span { color: var(--color-muted); font-size: var(--type-caption); line-height: 1.35; }
+.chalet-modal-guest-stepper { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.chalet-modal-guest-stepper button { display: grid; place-items: center; width: 27px; height: 27px; padding: 0; border: 1px solid #cfdbd1; border-radius: 50%; background: #f8faf7; color: var(--color-forest); cursor: pointer; }
+.chalet-modal-guest-stepper button:hover:not(:disabled) { background: #e9f0e8; }
+.chalet-modal-guest-stepper button:disabled { opacity: .35; cursor: default; }
+.chalet-modal-guest-stepper output { min-width: 12px; color: var(--color-forest); text-align: center; font-size: var(--type-control-small); }
+.chalet-modal-guest-limit { margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid #e8eae5; color: var(--color-muted); font-size: var(--type-caption); line-height: 1.5; }
+.chalet-modal-guests-done { display: block; min-height: 36px; margin: 14px 0 2px auto; padding: 7px 16px; border: 0; border-radius: 0; background: var(--color-forest); color: white; font-size: var(--type-control-small); font-weight: 700; cursor: pointer; }
+.chalet-modal-book { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 49px; margin-top: 14px; border: 0; border-radius: 0; background: var(--color-forest); color: white; font-size: var(--type-control); font-weight: 700; cursor: pointer; }
+.chalet-modal-book:hover { background: var(--color-forest-hover); }
+.chalet-modal-book img { display: block; flex: 0 0 24px; width: 24px; height: 24px; }
+.chalet-modal-book svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.chalet-modal-availability .chalet-modal-form-message { margin: 10px 0 0; text-align: center; font-size: var(--type-caption); }
+.chalet-modal-form-message.is-error { color: #9c452e; font-weight: 700; }
+.chalet-modal-story { margin: 28px 26px 32px; padding: 26px 30px; border-top: 1px solid #d8dfd7; }
+.chalet-modal-story h3 { margin: 0 0 12px; color: var(--color-forest); font: 500 var(--type-card-title)/1.2 var(--font-display); }
+.chalet-modal-story > p, .chalet-modal-story details p { max-width: 88ch; color: var(--color-muted); font-size: var(--type-body-small); line-height: 1.7; }
+.chalet-modal-story details { padding: 13px 0; border-bottom: 1px solid #dce2da; }
+.chalet-modal-story summary { color: var(--color-forest); font-size: var(--type-control); font-weight: 700; cursor: pointer; }
+.chalet-modal-story details p:last-child { margin-bottom: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .chalet-modal-backdrop { animation: chalet-backdrop-in .28s ease-out both; }
+  .chalet-modal { animation: chalet-modal-in .38s cubic-bezier(.16,1,.3,1) both; }
+}
+@keyframes chalet-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes chalet-modal-in { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 960px) {
+  .chalet-modal { width: min(760px,100%); }
+  .chalet-modal-top { grid-template-columns: 1fr; }
+  .chalet-modal-right { padding: 28px 28px 0; }
+  .chalet-modal-amenities { margin-inline: 18px; }
+}
+@media (max-width: 700px) {
+  .chalet-modal-calendar { width: 100% !important; max-height: 100dvh; min-height: 100dvh; top: 0 !important; left: 0 !important; padding: 24px 18px; border-radius: 0; }
+  .chalet-modal-calendar-top { grid-template-columns: 1fr; gap: 17px; }
+  .chalet-modal-calendar-months { grid-template-columns: 1fr; }
+  .chalet-modal-calendar-month-panel:nth-child(2) { display: none; }
+  .chalet-modal-calendar-navigation { margin-top: 18px; }
+  .chalet-modal-calendar-footer { position: sticky; bottom: -24px; padding: 12px 0 18px; background: white; }
+  .chalet-modal-guest-menu { width: 100% !important; max-height: 75dvh; bottom: 0 !important; top: auto !important; left: 0 !important; border-radius: 0; }
+}
+@media (max-width: 600px) {
+  .chalet-modal-backdrop { padding: 0; }
+  .chalet-modal { width: 100%; max-height: 100dvh; min-height: 100dvh; border-radius: 0; }
+  .chalet-modal-close { top: 12px; margin: 12px 12px -54px auto; }
+  .chalet-gallery-stage { aspect-ratio: 4 / 3; }
+  .chalet-gallery-prev { left: 12px; }
+  .chalet-gallery-next { right: 12px; }
+  .chalet-modal-amenities { margin: 12px; padding: 19px; }
+  .chalet-amenities-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px 10px; }
+  .chalet-modal-right { padding: 27px 20px 0; }
+    .chalet-modal-facts { gap: 5px; }
+  .chalet-modal-availability { padding: 16px; }
+  .chalet-modal-story { margin: 24px 12px; padding: 24px 10px; }
+}
+.chalet-modal-book:disabled { opacity: .55; cursor: not-allowed; }

@@ -1,0 +1,391 @@
+(() => {
+  const catalog = typeof module !== 'undefined' && module.exports ? require('./chalet-data.js') : window.ChaletCatalog;
+  const { chaletData: data, paths, validateReservationDates, buildReservationUrl, stayNights } = catalog;
+  function compactMonthGrid(days) {
+    let end = days.length;
+    while (end > 7 && days.slice(end - 7, end).every((day) => !day.inMonth)) end -= 7;
+    return days.slice(0, end);
+  }
+  function eventCameFrom(event, region, related = []) {
+    // O calendário substitui o botão do dia durante o clique; o caminho do evento preserva sua origem.
+    const path = typeof event.composedPath === 'function' ? event.composedPath() : [event.target];
+    return path.includes(region) || related.some((element) => path.includes(element));
+  }
+  if (typeof module !== 'undefined' && module.exports) module.exports = { chaletData: data, validateReservationDates, buildReservationUrl, stayNights, compactMonthGrid, eventCameFrom };
+  if (typeof document === 'undefined') return;
+  const backdrop = document.querySelector('.chalet-modal-backdrop');
+  if (!backdrop) return;
+  const modal = backdrop.querySelector('.chalet-modal');
+  const $ = (selector) => backdrop.querySelector(selector);
+  const closeButton = $('.chalet-modal-close');
+  const amenities = $('.chalet-amenities-list'), facts = $('.chalet-modal-facts');
+  const story = $('.chalet-modal-story');
+  const form = $('.chalet-modal-availability');
+  const checkin = form.elements.checkin, checkout = form.elements.checkout;
+  const dateTriggers = Array.from(backdrop.querySelectorAll('.chalet-modal-date-trigger'));
+  const calendar = $('.chalet-modal-calendar');
+  const calendarMonths = Array.from(calendar.querySelectorAll('.chalet-modal-calendar-month'));
+  const calendarGrids = Array.from(calendar.querySelectorAll('.chalet-modal-calendar-days'));
+  const calendarSelections = Array.from(calendar.querySelectorAll('.chalet-modal-calendar-selection'));
+  const calendarSelectButtons = Array.from(calendar.querySelectorAll('.chalet-modal-calendar-select'));
+  const calendarRemoveButtons = Array.from(calendar.querySelectorAll('.chalet-modal-calendar-remove'));
+  const calendarSummary = calendar.querySelector('.chalet-modal-calendar-summary');
+  const calendarClear = calendar.querySelector('.chalet-modal-calendar-clear');
+  const calendarClose = calendar.querySelector('.chalet-modal-calendar-close');
+  const calendarPrev = $('.chalet-modal-calendar-prev'), calendarNext = $('.chalet-modal-calendar-next');
+  const guestTrigger = $('.chalet-modal-guest-trigger'), guestMenu = $('.chalet-modal-guest-menu');
+  const guestDone = $('.chalet-modal-guests-done');
+  const guestLimit = $('.chalet-modal-guest-limit');
+  const message = $('.chalet-modal-form-message'), defaultMessage = message.textContent;
+  let active, opener, guestCounts = { adults: 1, children: 0, babies: 0, pets: 0 };
+  let calendarField = null, displayedMonth = new Date(), popupPositionFrame = 0;
+  const fullDate = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const monthName = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' });
+  const shortFullDate = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short', year: 'numeric' });
+  backdrop.append(calendar, guestMenu);
+  function icon(name) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', ['paw', 'parking', 'snow', 'fire'].includes(name) ? '0 0 32 32' : '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('role', 'presentation');
+    svg.setAttribute('focusable', 'false');
+    svg.dataset.icon = name;
+    svg.innerHTML = paths[name];
+    return svg;
+  }
+  function render() {
+    $('#chalet-modal-title').textContent = active.name;
+    $('#chalet-modal-description').textContent = active.description;
+    $('.chalet-modal-capacity').textContent = `Até ${active.capacity} pessoas`;
+    guestLimit.textContent = `Este espaço acomoda no máximo ${active.capacity} hóspedes, não incluindo bebês. Se você for levar mais de dois animais de estimação, avise ao anfitrião.`;
+    facts.replaceChildren();
+    active.facts.forEach(([glyph, title, detail]) => {
+      const item = document.createElement('div'), heading = document.createElement('strong'), description = document.createElement('span');
+      item.className = 'chalet-modal-fact'; heading.textContent = title; description.textContent = detail;
+      item.append(icon(glyph), heading, description); facts.append(item);
+    });
+    amenities.replaceChildren();
+    active.amenities.forEach(([glyph, label]) => {
+      const item = document.createElement('li'), text = document.createElement('span');
+      text.textContent = label; item.append(icon(glyph), text); amenities.append(item);
+    });
+    form.hidden = !active.airbnb;
+    story.hidden = !active.story;
+    story.replaceChildren();
+    if (active.story) {
+      const heading = document.createElement('h3'), intro = document.createElement('p');
+      heading.textContent = 'Sobre este espaço';
+      intro.textContent = active.story.intro;
+      story.append(heading, intro);
+      active.story.sections.forEach(({ title, paragraphs }) => {
+        const section = document.createElement('details'), summary = document.createElement('summary');
+        summary.textContent = title;
+        section.append(summary);
+        paragraphs.forEach((copy) => {
+          const paragraph = document.createElement('p');
+          paragraph.textContent = copy;
+          section.append(paragraph);
+        });
+        story.append(section);
+      });
+    }
+  }
+  function renderGuests() {
+    guestTrigger.querySelector('strong').textContent = BookingGuests.summarize(guestCounts).text;
+    guestLimit.hidden = !active.petCapacity || guestCounts.pets < active.petCapacity;
+    guestMenu.querySelectorAll('.chalet-modal-guest-row').forEach((row) => {
+      const type = row.dataset.type;
+      row.querySelector('output').textContent = String(guestCounts[type]);
+      row.querySelector('[data-step="-1"]').disabled = guestCounts[type] <= BookingGuests.limits[type];
+      row.querySelector('[data-step="1"]').disabled = type === 'adults' || type === 'children'
+        ? guestCounts.adults + guestCounts.children >= active.capacity
+        : guestCounts[type] >= (type === 'pets' ? active.petCapacity ?? BookingGuests.maximum : BookingGuests.maximum);
+    });
+    updateCompatibility();
+    schedulePopupPosition();
+  }
+  function updateCompatibility() {
+    const conflict = BookingSearch.reason(active, guestCounts);
+    form.querySelector('.chalet-modal-book').disabled = Boolean(conflict);
+    message.textContent = conflict || defaultMessage;
+    message.classList.toggle('is-error', Boolean(conflict));
+  }
+  function syncOverlayAccessibility() {
+    const popupOpen = !calendar.hidden || !guestMenu.hidden;
+    modal.inert = popupOpen;
+    if (popupOpen) modal.setAttribute('aria-hidden', 'true');
+    else modal.removeAttribute('aria-hidden');
+  }
+  function closeGuestMenu(restoreFocus = false) {
+    guestMenu.hidden = true;
+    guestTrigger.setAttribute('aria-expanded', 'false');
+    syncOverlayAccessibility();
+    if (restoreFocus) guestTrigger.focus({ preventScroll: true });
+  }
+  function refreshDateLabels() {
+    dateTriggers.forEach((trigger) => {
+      const value = form.elements[trigger.dataset.field].value;
+      trigger.textContent = value ? BookingDates.shortDate(value) : 'Selecionar data';
+    });
+  }
+  function minimumCalendarDate() {
+    const today = BookingDates.toISO(new Date());
+    return calendarField === 'checkout' && checkin.value ? BookingDates.addDays(checkin.value, 1) : today;
+  }
+  function positionPopup(panel, trigger, align) {
+    if (window.innerWidth <= 700) return;
+    const rect = trigger.getBoundingClientRect();
+    const width = panel.offsetWidth, height = panel.offsetHeight;
+    const left = Math.max(14, Math.min((align === 'calendar' ? form.getBoundingClientRect().right : rect.right) - width, window.innerWidth - width - 14));
+    const preferredTop = align === 'calendar' ? rect.top - 25 : rect.bottom + 8;
+    const top = Math.max(14, Math.min(preferredTop, window.innerHeight - height - 14));
+    panel.style.left = `${left}px`;
+    panel.style.top = `${top}px`;
+  }
+  function renderCalendar() {
+    const today = BookingDates.toISO(new Date()), minimum = minimumCalendarDate();
+    const previousMonthEnd = BookingDates.toISO(new Date(displayedMonth.getFullYear(), displayedMonth.getMonth(), 0));
+    calendarPrev.disabled = previousMonthEnd < today;
+    calendarMonths.forEach((heading, index) => {
+      const month = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + index, 1);
+      heading.textContent = monthName.format(month);
+      const grid = calendarGrids[index];
+      grid.replaceChildren();
+      compactMonthGrid(BookingDates.monthGrid(month.getFullYear(), month.getMonth())).forEach((day) => {
+        if (!day.inMonth) {
+          const blank = document.createElement('span');
+          blank.setAttribute('aria-hidden', 'true');
+          grid.append(blank);
+          return;
+        }
+        const button = document.createElement('button');
+        const number = document.createElement('span');
+        button.type = 'button';
+        number.className = 'chalet-modal-day-number';
+        number.textContent = String(day.day);
+        button.append(number);
+        button.setAttribute('aria-label', fullDate.format(BookingDates.fromISO(day.iso)));
+        button.dataset.date = day.iso;
+        button.disabled = day.iso < minimum;
+        if (day.iso === checkin.value || day.iso === checkout.value) {
+          button.classList.add('is-selected');
+          if (day.iso === checkin.value) button.classList.add('is-range-start');
+          if (day.iso === checkout.value) button.classList.add('is-range-end');
+          if (checkin.value && checkout.value) button.classList.add('has-range');
+          button.setAttribute('aria-pressed', 'true');
+        } else if (checkin.value && checkout.value && day.iso > checkin.value && day.iso < checkout.value) {
+          button.classList.add('is-in-range');
+        }
+        button.addEventListener('click', () => selectDate(day.iso));
+        grid.append(button);
+      });
+    });
+    const nights = stayNights(checkin.value, checkout.value);
+    calendar.querySelector('.chalet-modal-calendar-title').textContent = nights
+      ? `${nights} ${nights === 1 ? 'noite' : 'noites'}`
+      : checkin.value ? 'Selecione o check-out' : 'Selecionar datas';
+    calendarSummary.textContent = nights
+      ? `${shortFullDate.format(BookingDates.fromISO(checkin.value))} – ${shortFullDate.format(BookingDates.fromISO(checkout.value))}`
+      : checkin.value ? 'Escolha a data de saída da sua estadia.' : 'Adicione suas datas de viagem para ver os preços exatos.';
+    calendarSelections.forEach((selection) => {
+      const field = selection.dataset.field, value = form.elements[field].value;
+      selection.classList.toggle('is-active', field === calendarField);
+      selection.classList.toggle('has-date', Boolean(value));
+      selection.querySelector('.chalet-modal-calendar-select strong').textContent = value
+        ? `${value.slice(8,10)}/${value.slice(5,7)}/${value.slice(0,4)}` : 'Adicionar data';
+      selection.querySelector('.chalet-modal-calendar-remove').hidden = !value;
+    });
+    calendarClear.disabled = !checkin.value && !checkout.value;
+  }
+  function closeCalendar(restoreFocus = false) {
+    const field = calendarField;
+    calendar.hidden = true;
+    calendarField = null;
+    dateTriggers.forEach((trigger) => trigger.setAttribute('aria-expanded', 'false'));
+    syncOverlayAccessibility();
+    if (restoreFocus) dateTriggers.find((trigger) => trigger.dataset.field === field)?.focus({ preventScroll: true });
+  }
+  function openCalendar(field, animate = false, keepMonth = false) {
+    closeGuestMenu();
+    if (field === 'checkout' && !checkin.value) field = 'checkin';
+    calendarField = field;
+    if (!keepMonth) {
+      const today = BookingDates.toISO(new Date());
+      const starting = form.elements[field].value || checkin.value || today;
+      const date = BookingDates.fromISO(starting >= today ? starting : today);
+      displayedMonth = new Date(date.getFullYear(), date.getMonth(), 1);
+    }
+    calendar.hidden = false;
+    dateTriggers.forEach((trigger) => trigger.setAttribute('aria-expanded', String(trigger.dataset.field === field)));
+    renderCalendar();
+    positionPopup(calendar, dateTriggers.find((trigger) => trigger.dataset.field === field), 'calendar');
+    syncOverlayAccessibility();
+    calendar.classList.remove('is-sliding');
+    if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      void calendar.offsetWidth;
+      calendar.classList.add('is-sliding');
+    }
+    calendarSelectButtons.find((button) => button.dataset.field === field).focus({ preventScroll: true });
+  }
+  function selectDate(iso) {
+    if (calendarField === 'checkin') {
+      checkin.value = iso;
+      checkout.value = '';
+      const selected = BookingDates.fromISO(iso);
+      displayedMonth = new Date(selected.getFullYear(), selected.getMonth(), 1);
+      refreshDateLabels();
+      openCalendar('checkout', true, true);
+    } else {
+      checkout.value = iso;
+      refreshDateLabels();
+      renderCalendar();
+      closeCalendar(true);
+    }
+    updateCompatibility();
+  }
+  function syncBooking(state = window.BookingBar.getState()) {
+    const today = BookingDates.toISO(new Date());
+    const arrival = state.checkin || '', departure = state.checkout || '';
+    checkin.value = arrival >= today ? arrival : '';
+    const earliestCheckout = checkin.value ? BookingDates.addDays(checkin.value, 1) : BookingDates.addDays(today, 1);
+    checkout.value = BookingDates.isCheckoutValid(checkin.value, departure) && departure >= earliestCheckout ? departure : '';
+    guestCounts = { adults: state.adults, children: state.children, babies: state.babies, pets: state.pets };
+    renderGuests(); closeGuestMenu();
+    refreshDateLabels(); closeCalendar();
+    updateCompatibility();
+  }
+  function open(key, button, state) {
+    active = data[key]; if (!active) return;
+    window.BookingBar.close();
+    opener = button; render(); syncBooking(state);
+    window.ChaletGallery.mount(key, active.name);
+    backdrop.hidden = false; document.body.classList.add('has-chalet-modal');
+    document.querySelector('main').inert = true; document.querySelector('.site-header').inert = true;
+    document.querySelector('.search-footer')?.setAttribute('inert', '');
+    modal.scrollTop = 0; closeButton.focus({ preventScroll: true });
+  }
+  function close() {
+    if (backdrop.hidden) return;
+    backdrop.hidden = true; document.body.classList.remove('has-chalet-modal');
+    document.querySelector('main').inert = false; document.querySelector('.site-header').inert = false;
+    document.querySelector('.search-footer')?.removeAttribute('inert');
+    closeGuestMenu(); closeCalendar(); active = null; opener?.focus({ preventScroll: true });
+  }
+  window.ChaletDetails = { open, close };
+  document.querySelectorAll('.chalet-details-button').forEach((button) => button.addEventListener('click', () => open(button.dataset.chalet, button)));
+  document.querySelectorAll('.chalets-grid .chalet-card').forEach((card) => {
+    const button = card.querySelector('.chalet-details-button');
+    if (!button) return;
+    card.addEventListener('click', (event) => {
+      // Native controls keep their own action and keyboard behavior.
+      if (event.target.closest('button, a, input, select, textarea')) return;
+      if (window.getSelection()?.toString()) return;
+      open(button.dataset.chalet, button);
+    });
+  });
+  closeButton.addEventListener('click', close);
+  backdrop.addEventListener('click', (event) => {
+    if (event.target === backdrop) {
+      if (!calendar.hidden) closeCalendar();
+      else if (!guestMenu.hidden) closeGuestMenu();
+      else close();
+      return;
+    }
+    if (!guestMenu.hidden && !eventCameFrom(event, guestMenu, [guestTrigger])) closeGuestMenu();
+    if (!calendar.hidden && !eventCameFrom(event, calendar, dateTriggers)) closeCalendar();
+  });
+  function schedulePopupPosition() {
+    if (popupPositionFrame || (calendar.hidden && guestMenu.hidden)) return;
+    popupPositionFrame = requestAnimationFrame(() => {
+      popupPositionFrame = 0;
+      if (backdrop.hidden) return;
+      if (!calendar.hidden) positionPopup(calendar, dateTriggers.find((trigger) => trigger.dataset.field === calendarField), 'calendar');
+      if (!guestMenu.hidden) positionPopup(guestMenu, guestTrigger, 'guests');
+    });
+  }
+  modal.addEventListener('scroll', schedulePopupPosition, { passive: true });
+  window.addEventListener('resize', schedulePopupPosition);
+  dateTriggers.forEach((trigger) => trigger.addEventListener('click', () => {
+    if (!calendar.hidden && calendarField === trigger.dataset.field) closeCalendar(true);
+    else openCalendar(trigger.dataset.field);
+  }));
+  calendarSelectButtons.forEach((button) => button.addEventListener('click', () => openCalendar(button.dataset.field, false, true)));
+  calendarRemoveButtons.forEach((button) => button.addEventListener('click', () => {
+    if (button.dataset.field === 'checkin') { checkin.value = ''; checkout.value = ''; calendarField = 'checkin'; }
+    else { checkout.value = ''; calendarField = 'checkout'; }
+    refreshDateLabels(); openCalendar(calendarField, false, true);
+  }));
+  calendarClear.addEventListener('click', () => {
+    checkin.value = ''; checkout.value = ''; calendarField = 'checkin';
+    refreshDateLabels(); openCalendar('checkin', false, true);
+  });
+  calendarClose.addEventListener('click', () => closeCalendar(true));
+  calendarPrev.addEventListener('click', () => {
+    displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() - 1, 1);
+    renderCalendar();
+  });
+  calendarNext.addEventListener('click', () => {
+    displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + 1, 1);
+    renderCalendar();
+  });
+  guestTrigger.addEventListener('click', () => {
+    closeCalendar();
+    guestMenu.hidden = !guestMenu.hidden;
+    guestTrigger.setAttribute('aria-expanded', String(!guestMenu.hidden));
+    if (!guestMenu.hidden) {
+      positionPopup(guestMenu, guestTrigger, 'guests');
+      syncOverlayAccessibility();
+      guestMenu.querySelector('button:not([disabled])')?.focus({ preventScroll: true });
+    } else syncOverlayAccessibility();
+  });
+  guestDone.addEventListener('click', () => closeGuestMenu(true));
+  guestMenu.addEventListener('click', (event) => {
+    const stepper = event.target.closest('button[data-step]');
+    if (!stepper) return;
+    const type = stepper.closest('[data-type]').dataset.type;
+    const step = Number(stepper.dataset.step);
+    if (step > 0 && (type === 'adults' || type === 'children') && guestCounts.adults + guestCounts.children >= active.capacity) return;
+    if (step > 0 && type === 'pets' && guestCounts.pets >= (active.petCapacity ?? BookingGuests.maximum)) return;
+    guestCounts = BookingGuests.changeCount(guestCounts, type, step);
+    renderGuests();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.defaultPrevented) return;
+    if (backdrop.hidden) return;
+    if (window.ChaletGallery.isOverlayOpen()) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      if (!guestMenu.hidden) closeGuestMenu(true);
+      else if (!calendar.hidden) closeCalendar(true);
+      else close();
+      return;
+    }
+    if (event.key === 'Tab') {
+      const focusRoot = !calendar.hidden ? calendar : !guestMenu.hidden ? guestMenu : modal;
+      const focusable = Array.from(focusRoot.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), summary, a[href]')).filter((element) => !element.closest('[hidden]'));
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      else if (!focusRoot.contains(document.activeElement)) { event.preventDefault(); first?.focus(); }
+      return;
+    }
+    if (!calendar.hidden || !guestMenu.hidden) return;
+  });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault(); if (!active?.airbnb) return;
+    if (BookingSearch.reason(active, guestCounts)) { updateCompatibility(); return; }
+    const today = BookingDates.toISO(new Date());
+    const error = validateReservationDates(checkin.value, checkout.value, today);
+    if (error) {
+      message.textContent = error; message.classList.add('is-error');
+      dateTriggers[checkin.value && checkin.value >= today ? 1 : 0].focus();
+      return;
+    }
+    const url = buildReservationUrl(active.airbnb, checkin.value, checkout.value, guestCounts);
+    message.textContent = `Abrindo o anúncio do ${active.name} no Airbnb…`;
+    message.classList.remove('is-error');
+    const reservation = window.open(url, '_blank');
+    if (reservation) reservation.opener = null;
+    else window.location.assign(url);
+  });
+})();
