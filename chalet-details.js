@@ -11,7 +11,13 @@
     const path = typeof event.composedPath === 'function' ? event.composedPath() : [event.target];
     return path.includes(region) || related.some((element) => path.includes(element));
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = { chaletData: data, validateReservationDates, buildReservationUrl, stayNights, compactMonthGrid, eventCameFrom };
+  function modalBookingState(state) {
+    return {
+      checkin: '', checkout: '', adults: 1, children: 0, babies: 0, pets: 0,
+      ...(state && typeof state === 'object' ? state : {})
+    };
+  }
+  if (typeof module !== 'undefined' && module.exports) module.exports = { chaletData: data, validateReservationDates, buildReservationUrl, stayNights, compactMonthGrid, eventCameFrom, modalBookingState };
   if (typeof document === 'undefined') return;
   const backdrop = document.querySelector('.chalet-modal-backdrop');
   if (!backdrop) return;
@@ -39,6 +45,7 @@
   const message = $('.chalet-modal-form-message'), defaultMessage = message.textContent;
   let active, opener, guestCounts = { adults: 1, children: 0, babies: 0, pets: 0 };
   let calendarField = null, displayedMonth = new Date(), popupPositionFrame = 0;
+  let previewCheckout = '', hoveredCheckout = '', focusedCheckout = '', previewInput = 'pointer';
   const fullDate = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
   const monthName = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' });
   const shortFullDate = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -142,6 +149,42 @@
     panel.style.left = `${left}px`;
     panel.style.top = `${top}px`;
   }
+  function paintRangeVisuals() {
+    const isPreviewing = calendarField === 'checkout' && checkin.value && !checkout.value && previewCheckout > checkin.value;
+    calendar.querySelectorAll('.chalet-modal-calendar-days button[data-date]').forEach((button) => {
+      const iso = button.dataset.date;
+      const state = BookingDates.rangeState(iso, checkin.value, checkout.value, isPreviewing ? previewCheckout : '', button.dataset.calendarMonth);
+      button.classList.toggle('is-selected', state.selected);
+      button.classList.toggle('is-range-start', state.rangeStart);
+      button.classList.toggle('is-range-end', state.rangeEnd);
+      button.classList.toggle('is-in-range', state.inRange);
+      button.classList.toggle('is-in-band', state.inBand);
+      button.classList.toggle('is-segment-start', state.segmentStart);
+      button.classList.toggle('is-segment-end', state.segmentEnd);
+      button.classList.toggle('has-bridge-before', state.bridgeBefore > 0);
+      button.classList.toggle('has-bridge-after', state.bridgeAfter > 0);
+      button.classList.toggle('has-range', state.hasRange);
+      button.classList.toggle('is-preview-range', Boolean(isPreviewing && iso >= checkin.value && iso <= previewCheckout));
+      button.classList.toggle('is-preview-end', Boolean(isPreviewing && iso === previewCheckout));
+      if (state.bridgeBefore) button.style.setProperty('--bridge-before-width', `${state.bridgeBefore * 100}%`);
+      else button.style.removeProperty('--bridge-before-width');
+      if (state.bridgeAfter) button.style.setProperty('--bridge-after-width', `${state.bridgeAfter * 100}%`);
+      else button.style.removeProperty('--bridge-after-width');
+      if (iso === checkin.value || iso === checkout.value) button.setAttribute('aria-pressed', 'true');
+      else button.removeAttribute('aria-pressed');
+      const suffix = iso === checkin.value ? ', check-in' : iso === checkout.value ? ', check-out' : state.preview && state.rangeEnd ? ', possível check-out' : '';
+      button.setAttribute('aria-label', `${button.dataset.label}${suffix}`);
+    });
+  }
+  function updatePreviewCheckout() {
+    const next = BookingDates.previewEnd(calendarField, checkout.value, hoveredCheckout, focusedCheckout, previewInput);
+    if (next === previewCheckout) return;
+    previewCheckout = next;
+    paintRangeVisuals();
+  }
+  function clearPreviewCheckout() {
+    previewCheckout = ''; hoveredCheckout = ''; focusedCheckout = ''; previewInput = 'pointer';
+  }
   function renderCalendar() {
     const today = BookingDates.toISO(new Date()), minimum = minimumCalendarDate();
     const previousMonthEnd = BookingDates.toISO(new Date(displayedMonth.getFullYear(), displayedMonth.getMonth(), 0));
@@ -164,22 +207,16 @@
         number.className = 'chalet-modal-day-number';
         number.textContent = String(day.day);
         button.append(number);
-        button.setAttribute('aria-label', fullDate.format(BookingDates.fromISO(day.iso)));
+        button.dataset.label = fullDate.format(BookingDates.fromISO(day.iso));
+        button.setAttribute('aria-label', button.dataset.label);
         button.dataset.date = day.iso;
+        button.dataset.calendarMonth = BookingDates.toISO(month);
         button.disabled = day.iso < minimum;
-        if (day.iso === checkin.value || day.iso === checkout.value) {
-          button.classList.add('is-selected');
-          if (day.iso === checkin.value) button.classList.add('is-range-start');
-          if (day.iso === checkout.value) button.classList.add('is-range-end');
-          if (checkin.value && checkout.value) button.classList.add('has-range');
-          button.setAttribute('aria-pressed', 'true');
-        } else if (checkin.value && checkout.value && day.iso > checkin.value && day.iso < checkout.value) {
-          button.classList.add('is-in-range');
-        }
         button.addEventListener('click', () => selectDate(day.iso));
         grid.append(button);
       });
     });
+    paintRangeVisuals();
     const nights = stayNights(checkin.value, checkout.value);
     calendar.querySelector('.chalet-modal-calendar-title').textContent = nights
       ? `${nights} ${nights === 1 ? 'noite' : 'noites'}`
@@ -201,6 +238,7 @@
     const field = calendarField;
     calendar.hidden = true;
     calendarField = null;
+    clearPreviewCheckout();
     dateTriggers.forEach((trigger) => trigger.setAttribute('aria-expanded', 'false'));
     syncOverlayAccessibility();
     if (restoreFocus) dateTriggers.find((trigger) => trigger.dataset.field === field)?.focus({ preventScroll: true });
@@ -209,6 +247,7 @@
     closeGuestMenu();
     if (field === 'checkout' && !checkin.value) field = 'checkin';
     calendarField = field;
+    clearPreviewCheckout();
     if (!keepMonth) {
       const today = BookingDates.toISO(new Date());
       const starting = form.elements[field].value || checkin.value || today;
@@ -243,7 +282,8 @@
     }
     updateCompatibility();
   }
-  function syncBooking(state = window.BookingBar.getState()) {
+  function syncBooking(state) {
+    state = modalBookingState(state);
     const today = BookingDates.toISO(new Date());
     const arrival = state.checkin || '', departure = state.checkout || '';
     checkin.value = arrival >= today ? arrival : '';
@@ -321,12 +361,53 @@
   });
   calendarClose.addEventListener('click', () => closeCalendar(true));
   calendarPrev.addEventListener('click', () => {
-    displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() - 1, 1);
+    displayedMonth = BookingDates.shiftMonth(displayedMonth, -1);
     renderCalendar();
   });
   calendarNext.addEventListener('click', () => {
-    displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + 1, 1);
+    displayedMonth = BookingDates.shiftMonth(displayedMonth, 1);
     renderCalendar();
+  });
+  calendar.addEventListener('pointerover', (event) => {
+    const day = event.target.closest('.chalet-modal-calendar-days button:not(:disabled)');
+    previewInput = 'pointer';
+    hoveredCheckout = day && calendarField === 'checkout' && checkin.value && !checkout.value && day.dataset.date > checkin.value ? day.dataset.date : '';
+    updatePreviewCheckout();
+  });
+  calendar.addEventListener('pointerleave', () => {
+    hoveredCheckout = '';
+    updatePreviewCheckout();
+  });
+  calendar.addEventListener('focusin', (event) => {
+    const day = event.target.closest('.chalet-modal-calendar-days button:not(:disabled)');
+    focusedCheckout = day && calendarField === 'checkout' && checkin.value && !checkout.value && day.dataset.date > checkin.value ? day.dataset.date : '';
+    updatePreviewCheckout();
+  });
+  calendar.addEventListener('focusout', () => queueMicrotask(() => {
+    if (!calendar.querySelector('.chalet-modal-calendar-days button:focus')) {
+      focusedCheckout = '';
+      updatePreviewCheckout();
+    }
+  }));
+  calendar.addEventListener('keydown', (event) => {
+    const day = event.target.closest('.chalet-modal-calendar-days button');
+    const steps = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+    if (event.key === 'Tab' || event.key in steps) {
+      previewInput = 'keyboard';
+      hoveredCheckout = '';
+      updatePreviewCheckout();
+    }
+    if (!day || !(event.key in steps)) return;
+    event.preventDefault();
+    let target = BookingDates.addDays(day.dataset.date, steps[event.key]);
+    const minimum = minimumCalendarDate();
+    if (target < minimum) target = minimum;
+    if (!calendar.querySelector(`[data-date="${target}"]`)) {
+      const date = BookingDates.fromISO(target);
+      displayedMonth = new Date(date.getFullYear(), date.getMonth(), 1);
+    }
+    renderCalendar();
+    (calendar.querySelector(`[data-date="${target}"]:not(:disabled)`) || calendar.querySelector('.chalet-modal-calendar-days button:not(:disabled)'))?.focus({ preventScroll: true });
   });
   guestTrigger.addEventListener('click', () => {
     closeCalendar();

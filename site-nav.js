@@ -2,6 +2,7 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const siteNav = document.querySelector('.site-nav');
 const siteHeader = document.querySelector('.site-header');
+const curtainSection = document.body.classList.contains('home-page') ? document.querySelector('.highlights') : null;
 const navLinks = Array.from(siteNav.querySelectorAll('a.nav-link'));
 const sectionNavLinks = navLinks.map((link) => ({
   link,
@@ -10,7 +11,8 @@ const sectionNavLinks = navLinks.map((link) => ({
 let activeNavLink = null;
 
 const updateHeaderOnScroll = () => {
-  siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+  const heroIsCovered = curtainSection ? curtainSection.getBoundingClientRect().top <= siteHeader.offsetHeight : window.scrollY > 24;
+  siteHeader.classList.toggle('is-scrolled', heroIsCovered);
 };
 
 const updateActiveNav = () => {

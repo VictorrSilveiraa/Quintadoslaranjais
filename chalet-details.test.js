@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { chaletData, validateReservationDates, buildReservationUrl, stayNights, compactMonthGrid, eventCameFrom } = require('./chalet-details.js');
+const { chaletData, validateReservationDates, buildReservationUrl, stayNights, compactMonthGrid, eventCameFrom, modalBookingState } = require('./chalet-details.js');
 const BookingDates = require('./booking-dates.js');
 
 test('Tangerina compartilha capacidade, comodidades e espaço com Laranja Lima, com localização própria', () => {
@@ -65,4 +65,16 @@ test('um clique em dia redesenhado continua sendo reconhecido como clique no cal
   assert.equal(eventCameFrom(click, calendar, [trigger]), true);
   assert.equal(eventCameFrom(click, trigger), false);
   assert.equal(eventCameFrom({ target: trigger, composedPath: () => [trigger, backdrop] }, calendar, [trigger]), true);
+});
+
+test('detalhes abertos diretamente começam sem datas e resultados preservam a busca explícita', () => {
+  assert.deepEqual(modalBookingState(), {
+    checkin: '', checkout: '', adults: 1, children: 0, babies: 0, pets: 0
+  });
+
+  const search = {
+    checkin: '2026-10-08', checkout: '2026-10-12', adults: 2, children: 1, babies: 1, pets: 1
+  };
+  assert.deepEqual(modalBookingState(search), search);
+  assert.notEqual(modalBookingState(search), search);
 });

@@ -8,12 +8,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261001-light-booking-base" />
-    <link rel="stylesheet" href="chalet-details.css" />
+    <link rel="stylesheet" href="styles.css?v=20261002-booking-morph-3" />
+    <link rel="stylesheet" href="chalet-details.css?v=20261001-airbnb-range" />
     <link rel="stylesheet" href="chalet-gallery.css?v=20260930-mobile-sticky-description" />
     <title>Quinta dos Laranjais — Descanse em meio à natureza</title>
   </head>
-  <body>
+  <body class="home-page">
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="#inicio" aria-label="Quinta dos Laranjais, início">
@@ -40,6 +40,7 @@
 
     <main>
       <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <span class="hero-curtain-shade" aria-hidden="true"></span>
         <div class="hero-content">
           <p class="eyebrow reveal">Pousada &amp; hospedagem rural</p>
           <h1 class="reveal" id="hero-title">Descanse em meio à <em>natureza</em></h1>
@@ -49,44 +50,37 @@
           </div>
         </div>
 
+        <span class="booking-dock-sentinel" aria-hidden="true"></span>
         <div data-booking-form></div>
       </section>
 
       <section class="highlights" aria-labelledby="highlights-title">
+        <div class="booking-dock" data-booking-dock aria-hidden="true"></div>
         <h2 class="sr-only" id="highlights-title">Destaques da estadia</h2>
         <ul class="highlights-list">
           <li class="highlight" data-reveal>
-            <svg class="highlight-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-              <path d="m20 4.5 4.7 9.5 10.5 1.5-7.6 7.4 1.8 10.5L20 28.5l-9.4 4.9 1.8-10.5-7.6-7.4L15.3 14 20 4.5Z" />
-            </svg>
+            <img class="highlight-icon" src="assets/highlights/nota-airbnb.png" alt="" width="192" height="192" decoding="async" />
             <div><h3>Nota 5,0 no Airbnb</h3><p>Mais de 300 avaliações</p></div>
           </li>
           <li class="highlight" data-reveal>
-            <svg class="highlight-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-              <circle cx="20" cy="15" r="9.5" />
-              <circle cx="20" cy="15" r="5.5" />
-              <path d="m13.2 22.2-2.6 13 9.4-5 9.4 5-2.6-13" />
-            </svg>
+            <img class="highlight-icon" src="assets/highlights/superhost.png" alt="" width="192" height="192" decoding="async" />
             <div><h3>Superhost</h3><p>Hospitalidade reconhecida</p></div>
           </li>
           <li class="highlight" data-reveal>
-            <svg class="highlight-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-              <path d="M7 15h22v11a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8V15Z" />
-              <path d="M29 18h3a4 4 0 0 1 0 8h-3M9 34h25M13 5c-2 2.2 2 3.4 0 5.7M20 5c-2 2.2 2 3.4 0 5.7M27 5c-2 2.2 2 3.4 0 5.7" />
-            </svg>
+            <img class="highlight-icon" src="assets/highlights/cafe-da-manha.png" alt="" width="192" height="192" decoding="async" />
             <div><h3>Café da manhã incluso</h3><p>Produtos regionais</p></div>
           </li>
           <li class="highlight" data-reveal>
-            <svg class="highlight-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-              <path d="M20 35c-7.5 0-12-5.2-12-11.4 0-5 2.8-9 7.2-12.6-.6 4.2.5 6.5 2.9 7.2C19 12.8 21.4 9 25 5c0 6 2.1 9.6 5.2 13.2 1.2 1.4 1.8 3.2 1.8 5.4C32 30 27.3 35 20 35Z" />
-              <path d="M20 35c-3.4 0-5.6-2.5-5.6-5.5 0-2.8 1.6-5 4-6.7-.1 2.5.8 3.6 2 4.1.6-2.2 1.7-4 3.5-5.5 0 2.7 1.2 4.1 2.7 5.9.8.9 1.2 2 1.2 3.2 0 3-2.5 5.5-5.8 5.5Z" />
-            </svg>
+            <img class="highlight-icon" src="assets/highlights/fogueira.png" alt="" width="192" height="192" decoding="async" />
             <div><h3>Fogueira cortesia</h3><p>Noites ainda mais especiais</p></div>
           </li>
         </ul>
       </section>
 
       <section class="about-quinta" id="sobre" aria-labelledby="sobre-title">
+        <picture class="about-quinta-background" aria-hidden="true">
+          <img src="assets/about/about-watercolor-1672.webp?v=20261001-botanical" srcset="assets/about/about-watercolor-640.webp?v=20261001-botanical 640w, assets/about/about-watercolor-960.webp?v=20261001-botanical 960w, assets/about/about-watercolor-1672.webp?v=20261001-botanical 1672w" sizes="100vw" alt="" width="1672" height="716" loading="lazy" decoding="async" />
+        </picture>
         <div class="about-quinta-inner">
           <figure class="about-quinta-visual" data-reveal>
             <figcaption>Sítio Tabatinga <span aria-hidden="true">·</span> Viçosa do Ceará</figcaption>
@@ -115,13 +109,13 @@
         </svg>
         <div class="chalets-inner">
           <div class="chalets-heading" data-reveal>
-            <h2 id="chalets-title">Nossos chalés</h2>
+            <h2 id="chalets-title">Nossos <strong><em>chalés</em></strong></h2>
           </div>
           <div class="chalets-grid">
             <article class="chalet-card" aria-labelledby="chalet-lima-title" data-chalet-arrival>
               <div class="chalet-card-media"><img src="assets/laranja-lima/exterior/01.webp" alt="Chalé Laranja Lima com varanda, redes e jardim" width="1672" height="941" loading="lazy" decoding="async" /></div>
               <div class="chalet-card-body">
-                <h3 id="chalet-lima-title">Laranja Lima</h3>
+                <h3 id="chalet-lima-title">Laranja <strong><em>Lima</em></strong></h3>
                 <p>Um chalé para família e amigos, com área gourmet, varanda e vista para as montanhas.</p>
                 <ul class="chalet-features" aria-label="Características do Laranja Lima">
                   <li><svg class="chalet-icon" aria-hidden="true"><use href="#icon-guest" /></svg>Até 5 hóspedes</li>
@@ -135,7 +129,7 @@
             <article class="chalet-card" aria-labelledby="chalet-terra-title" data-chalet-arrival>
               <div class="chalet-card-media"><img src="assets/laranja-da-terra/quintal/chale-fogueira-noite.webp" alt="Chalé Laranja da Terra iluminado à noite sob o céu estrelado" width="1672" height="941" loading="lazy" decoding="async" /><span class="chalet-guest-favorite"><img src="assets/guest-favorite-trophy.png" alt="" width="24" height="24" decoding="async" /> Preferido dos hóspedes</span></div>
               <div class="chalet-card-body">
-                <h3 id="chalet-terra-title">Laranja da Terra</h3>
+                <h3 id="chalet-terra-title">Laranja <strong><em>da Terra</em></strong></h3>
                 <p>Ideal para quem busca tranquilidade e uma vista deslumbrante para a natureza.</p>
                 <ul class="chalet-features" aria-label="Características do Laranja da Terra">
                   <li><svg class="chalet-icon" aria-hidden="true"><use href="#icon-guest" /></svg>Até 3 hóspedes</li>
@@ -149,7 +143,7 @@
             <article class="chalet-card" aria-labelledby="chalet-tangerina-title" data-chalet-arrival>
               <div class="chalet-card-media"><img src="assets/chale-tangerina/exterior/01.webp" alt="Chalé Tangerina cercado de vegetação e jardim ensolarado" width="1672" height="941" loading="lazy" decoding="async" /></div>
               <div class="chalet-card-body">
-                <h3 id="chalet-tangerina-title">Chalé Tangerina</h3>
+                <h3 id="chalet-tangerina-title">Chalé <strong><em>Tangerina</em></strong></h3>
                 <p>Um chalé para família e amigos, com área gourmet, varanda e vista para as montanhas.</p>
                 <ul class="chalet-features" aria-label="Características do Chalé Tangerina">
                   <li><svg class="chalet-icon" aria-hidden="true"><use href="#icon-guest" /></svg>Até 5 hóspedes</li>
@@ -199,16 +193,18 @@
       </section>
     </main>
 
-    <script src="booking-shell.js?v=1"></script>
-    <script src="booking-dates.js"></script>
+    <script src="booking-shell.js?v=20261001-persistent-booking-2"></script>
+    <script src="booking-dates.js?v=20261001-airbnb-range"></script>
     <script src="booking-guests.js"></script>
     <script src="chalet-data.js?v=1"></script>
     <script src="booking-search.js?v=1"></script>
-    <script src="site-nav.js?v=1"></script>
-    <script src="booking-controller.js?v=1"></script>
-    <script src="script.js?v=20260930-search"></script>
+    <script src="site-nav.js?v=20261001-hero-boundary"></script>
+    <script src="booking-controller.js?v=20261001-persistent-booking"></script>
+    <script src="booking-morph.js?v=20261002-booking-morph"></script>
+    <script src="chalet-arrival.js?v=20261002-viewport-fix"></script>
+    <script src="script.js?v=20261002-chalet-arrival-fix"></script>
     <script src="chalet-gallery-data.js?v=20260930-tangerina-photos"></script>
-    <script src="chalet-details.js?v=20260930-search"></script>
+    <script src="chalet-details.js?v=20261001-booking-isolation"></script>
     <script src="chalet-gallery.js?v=20260929-scroll-audit"></script>
   </body>
 </html>
