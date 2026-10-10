@@ -2,11 +2,13 @@
 const form = document.querySelector('.booking-bar');
 if (!form) return;
 const checkin = form.elements.checkin, checkout = form.elements.checkout;
+const submitButton = form.querySelector('.button-search');
 const message = form.querySelector('.booking-message');
 const triggers = { checkin: form.querySelector('[data-date-field="checkin"]'), checkout: form.querySelector('[data-date-field="checkout"]') };
 const calendar = document.querySelector('#booking-calendar');
-const calendarMonths = [...calendar.querySelectorAll('.chalet-modal-calendar-month')];
-const calendarGrids = [...calendar.querySelectorAll('.chalet-modal-calendar-days')];
+const calendarMonthsContainer = calendar.querySelector('.chalet-modal-calendar-months');
+const calendarScroll = calendar.querySelector('.booking-calendar-scroll');
+const calendarLoadMore = calendar.querySelector('.booking-calendar-load-more');
 const calendarSelections = [...calendar.querySelectorAll('.chalet-modal-calendar-selection')];
 const calendarSelectButtons = [...calendar.querySelectorAll('.chalet-modal-calendar-select')];
 const calendarSummary = calendar.querySelector('.chalet-modal-calendar-summary');
@@ -15,10 +17,6 @@ const previousMonthButton = calendar.querySelector('[data-month-step="-1"]');
 const guestTrigger = form.querySelector('.guest-trigger');
 const guestMenu = document.querySelector('#booking-guests-menu');
 const guestRows = [...guestMenu.querySelectorAll('.chalet-modal-guest-row')];
-const bookingDock = document.querySelector('[data-booking-dock]');
-const mobileDockToggle = form.querySelector('.booking-dock-mobile-toggle');
-const mobileDockDates = form.querySelector('.booking-dock-mobile-dates');
-const mobileDockGuests = form.querySelector('.booking-dock-mobile-guests');
 const serviceBackdrop = document.querySelector('.service-modal-backdrop');
 const serviceClose = serviceBackdrop.querySelector('.service-modal-close');
 let serviceOpener = guestMenu.querySelector('.service-animal-link');
@@ -27,11 +25,16 @@ const fullDate = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numer
 const monthName = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' });
 let activeField = null;
 let displayedMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+let mobileRenderedMonths = BookingMobile.initialMonths;
 let guests = { adults: 1, children: 0, babies: 0, pets: 0 };
 let inertState = [];
 let previewCheckout = '', hoveredCheckout = '', focusedCheckout = '', previewInput = 'pointer';
+let bookingSubmitOverride = null;
 
 const monthStart = (date) => new Date(date.getFullYear(), date.getMonth(), 1);
+const isMobilePicker = () => window.matchMedia('(max-width: 700px)').matches;
+const calendarMonthHeadings = () => [...calendar.querySelectorAll('.chalet-modal-calendar-month')];
+const calendarGrids = () => [...calendar.querySelectorAll('.chalet-modal-calendar-days')];
 const compactMonthGrid = (days) => {
   let end = days.length;
   while (end > 7 && days.slice(end - 7, end).every((day) => !day.inMonth)) end -= 7;
@@ -39,30 +42,14 @@ const compactMonthGrid = (days) => {
 };
 const stayNights = (start, end) => start && end ? Math.max(0, Math.round((BookingDates.fromISO(end) - BookingDates.fromISO(start)) / 86400000)) : 0;
 const minimumDate = () => activeField === 'checkout' ? (checkin.value ? BookingDates.addDays(checkin.value, 1) : BookingDates.addDays(localToday, 1)) : localToday;
-
-function updateMobileDockSummary() {
-  if (!mobileDockToggle) return;
-  const summary = BookingGuests.summarize(guests);
-  const dates = checkin.value && checkout.value
-    ? `${BookingDates.shortDate(checkin.value)} — ${BookingDates.shortDate(checkout.value)}`
-    : checkin.value ? `${BookingDates.shortDate(checkin.value)} · adicione o check-out` : 'Escolha as datas';
-  mobileDockDates.textContent = dates;
-  mobileDockGuests.textContent = summary.text;
-  mobileDockToggle.setAttribute('aria-label', `${dates}. ${summary.text}. Abrir opções da reserva`);
+function updateBookingReadiness() {
+  const ready = BookingSearch.isRealDate(checkin.value)
+    && BookingSearch.isRealDate(checkout.value)
+    && checkout.value > checkin.value;
+  form.classList.toggle('is-ready', ready);
+  submitButton.disabled = !ready;
+  submitButton.setAttribute('aria-disabled', String(!ready));
 }
-
-function setMobileDockExpanded(expanded, returnFocus = false) {
-  if (!bookingDock || !mobileDockToggle) return;
-  bookingDock.classList.toggle('is-mobile-expanded', expanded);
-  mobileDockToggle.setAttribute('aria-expanded', String(expanded));
-  if (expanded) triggers.checkin.focus({ preventScroll: true });
-  else if (returnFocus) mobileDockToggle.focus({ preventScroll: true });
-}
-
-if (mobileDockToggle) mobileDockToggle.addEventListener('click', () => {
-  if (!bookingDock) return;
-  setMobileDockExpanded(!bookingDock.classList.contains('is-mobile-expanded'));
-});
 
 function resetDate(field) {
   form.elements[field].value = '';
@@ -70,7 +57,7 @@ function resetDate(field) {
   trigger.querySelector('.date-value').textContent = 'Selecionar a data';
   trigger.setAttribute('aria-label', `Selecionar data de ${field === 'checkin' ? 'check-in' : 'check-out'}`);
   trigger.classList.remove('has-value');
-  updateMobileDockSummary();
+  updateBookingReadiness();
 }
 function setDate(field, value) {
   form.elements[field].value = value;
@@ -78,7 +65,7 @@ function setDate(field, value) {
   trigger.querySelector('.date-value').textContent = label;
   trigger.setAttribute('aria-label', `${field === 'checkin' ? 'Check-in' : 'Check-out'}: ${label}`);
   trigger.classList.add('has-value');
-  updateMobileDockSummary();
+  updateBookingReadiness();
 }
 function positionPopover(popover, anchor, width) {
   if (window.innerWidth <= 700) {
@@ -105,7 +92,7 @@ function positionCalendar() {
 function positionGuests() { if (!guestMenu.hidden) positionPopover(guestMenu, guestTrigger.closest('.booking-field'), 360); }
 function finishPopoverOpening(event) {
   const popover = event.currentTarget;
-  if (event.target !== popover || !event.animationName.startsWith('booking-popover-drawer')) return;
+  if (event.target !== popover || (!event.animationName.startsWith('booking-popover-drawer') && event.animationName !== 'booking-sheet-enter')) return;
   popover.classList.remove('is-opening');
   popover.removeEventListener('animationend', finishPopoverOpening);
 }
@@ -119,6 +106,31 @@ function animatePopoverOpening(popover) {
   void popover.offsetWidth;
   popover.classList.add('is-opening');
   popover.addEventListener('animationend', finishPopoverOpening);
+}
+function resetSheetTransform(sheet) {
+  sheet.classList.remove('is-dragging', 'is-dismissing', 'is-closing');
+  sheet.style.removeProperty('--booking-sheet-drag-y');
+}
+function animateSheetClosing(sheet, complete) {
+  if (!isMobilePicker() || window.matchMedia('(prefers-reduced-motion: reduce)').matches || sheet.classList.contains('is-dismissing')) {
+    complete();
+    return;
+  }
+  if (sheet.classList.contains('is-closing')) return;
+  sheet.classList.add('is-closing');
+  sheet.style.setProperty('--booking-sheet-drag-y', '100dvh');
+  let completed = false;
+  const finish = () => {
+    if (completed) return;
+    completed = true;
+    sheet.removeEventListener('transitionend', onTransitionEnd);
+    complete();
+  };
+  const onTransitionEnd = (event) => {
+    if (event.target === sheet && event.propertyName === 'transform') finish();
+  };
+  sheet.addEventListener('transitionend', onTransitionEnd);
+  window.setTimeout(finish, 280);
 }
 function setBookingModal(activeDialog) {
   inertState.forEach(({ element, inert }) => { element.inert = inert; });
@@ -204,24 +216,55 @@ function renderMonth(grid, heading, offset) {
   });
   grid.replaceChildren(fragment);
 }
+function createMonthPanel() {
+  const panel = document.createElement('div');
+  panel.className = 'chalet-modal-calendar-month-panel';
+  panel.innerHTML = '<strong class="chalet-modal-calendar-month"></strong><div class="chalet-modal-calendar-weekdays" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="chalet-modal-calendar-days" role="group"></div>';
+  return panel;
+}
+function ensureMonthPanels(count) {
+  while (calendarMonthsContainer.children.length < count) calendarMonthsContainer.append(createMonthPanel());
+  while (calendarMonthsContainer.children.length > count) calendarMonthsContainer.lastElementChild.remove();
+}
+function renderMobileCalendar() {
+  ensureMonthPanels(mobileRenderedMonths);
+  const headings = calendarMonthHeadings();
+  calendarGrids().forEach((grid, index) => {
+    renderMonth(grid, headings[index], index);
+    grid.setAttribute('aria-label', monthName.format(new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + index, 1)));
+  });
+  calendarLoadMore.hidden = mobileRenderedMonths >= BookingMobile.maximumMonths;
+}
 function renderCalendar() {
-  previousMonthButton.disabled = displayedMonth <= monthStart(BookingDates.fromISO(minimumDate()));
   updateCalendarHeader();
-  calendarGrids.forEach((grid, index) => renderMonth(grid, calendarMonths[index], index));
+  if (isMobilePicker()) renderMobileCalendar();
+  else {
+    ensureMonthPanels(2);
+    previousMonthButton.disabled = displayedMonth <= monthStart(BookingDates.fromISO(minimumDate()));
+    const headings = calendarMonthHeadings();
+    calendarGrids().forEach((grid, index) => renderMonth(grid, headings[index], index));
+    calendarLoadMore.hidden = true;
+  }
   paintRangeVisuals();
   positionCalendar();
 }
-function closeCalendar(returnFocus = false) {
+function closeCalendar(returnFocus = false, immediate = false) {
   if (!activeField) return;
+  if (!immediate) return animateSheetClosing(calendar, () => closeCalendar(returnFocus, true));
   const trigger = triggers[activeField];
   Object.values(triggers).forEach((item) => item.setAttribute('aria-expanded', 'false'));
   resetPopoverOpening(calendar);
+  resetSheetTransform(calendar);
   calendar.hidden = true; activeField = null; clearPreviewCheckout();
   setBookingModal(null);
   if (guestMenu.hidden) document.body.classList.remove('has-booking-popover');
   if (returnFocus) trigger.focus({ preventScroll: true });
 }
 function focusDate(value) {
+  if (isMobilePicker() && !calendar.querySelector(`[data-date="${value}"]`)) {
+    mobileRenderedMonths = Math.max(mobileRenderedMonths, BookingMobile.monthsNeeded(displayedMonth, BookingDates.fromISO(value)));
+    renderCalendar();
+  }
   (calendar.querySelector(`[data-date="${value}"]:not(:disabled)`) || calendar.querySelector('.chalet-modal-calendar-days button:not(:disabled)'))?.focus({ preventScroll: true });
 }
 function activateField(field, focus = false, keepMonth = false) {
@@ -229,20 +272,31 @@ function activateField(field, focus = false, keepMonth = false) {
   activeField = field; clearPreviewCheckout();
   Object.entries(triggers).forEach(([name, trigger]) => trigger.setAttribute('aria-expanded', String(name === field)));
   const value = form.elements[field].value || checkin.value || minimumDate();
-  if (!keepMonth) displayedMonth = monthStart(BookingDates.fromISO(value));
+  if (!keepMonth) {
+    displayedMonth = monthStart(BookingDates.fromISO(value));
+    mobileRenderedMonths = Math.max(
+      BookingMobile.initialMonths,
+      BookingMobile.monthsNeeded(displayedMonth, checkout.value ? BookingDates.fromISO(checkout.value) : displayedMonth),
+    );
+  }
   renderCalendar();
+  if (!keepMonth && isMobilePicker() && calendarScroll) calendarScroll.scrollTop = 0;
   if (focus) focusDate(value);
 }
 function openCalendar(field) {
-  closeGuestMenu();
+  closeGuestMenu(false, true);
   if (!calendar.hidden && activeField === field) return closeCalendar(true);
-  calendar.hidden = false; document.body.classList.add('has-booking-popover'); setBookingModal(calendar); activateField(field, true); animatePopoverOpening(calendar);
+  resetSheetTransform(calendar); calendar.hidden = false; document.body.classList.add('has-booking-popover'); setBookingModal(calendar); activateField(field, !isMobilePicker());
+  if (isMobilePicker()) calendar.focus({ preventScroll: true });
+  animatePopoverOpening(calendar);
 }
 Object.entries(triggers).forEach(([field, trigger]) => trigger.addEventListener('click', () => openCalendar(field)));
 
-function closeGuestMenu(returnFocus = false) {
+function closeGuestMenu(returnFocus = false, immediate = false) {
   if (guestMenu.hidden) return;
+  if (!immediate) return animateSheetClosing(guestMenu, () => closeGuestMenu(returnFocus, true));
   resetPopoverOpening(guestMenu);
+  resetSheetTransform(guestMenu);
   guestMenu.hidden = true; guestTrigger.setAttribute('aria-expanded', 'false');
   setBookingModal(null);
   if (calendar.hidden) document.body.classList.remove('has-booking-popover');
@@ -263,12 +317,11 @@ function renderGuestCounts() {
     row.querySelector('[data-step="-1"]').disabled = count <= BookingGuests.limits[type];
     row.querySelector('[data-step="1"]').disabled = count >= BookingGuests.maximum;
   });
-  updateMobileDockSummary();
   positionGuests();
 }
 function openGuestMenu() {
   if (!guestMenu.hidden) return closeGuestMenu(true);
-  closeCalendar(); guestMenu.hidden = false; document.body.classList.add('has-booking-popover'); setBookingModal(guestMenu); guestTrigger.setAttribute('aria-expanded', 'true'); positionGuests(); animatePopoverOpening(guestMenu); guestMenu.focus({ preventScroll: true });
+  closeCalendar(false, true); resetSheetTransform(guestMenu); guestMenu.hidden = false; document.body.classList.add('has-booking-popover'); setBookingModal(guestMenu); guestTrigger.setAttribute('aria-expanded', 'true'); positionGuests(); animatePopoverOpening(guestMenu); guestMenu.focus({ preventScroll: true });
 }
 guestTrigger.addEventListener('click', openGuestMenu);
 guestMenu.addEventListener('click', (event) => {
@@ -280,6 +333,56 @@ guestMenu.addEventListener('click', (event) => {
   guests = BookingGuests.changeCount(guests, type, Number(button.dataset.step));
   message.textContent = ''; renderGuestCounts();
 });
+
+function setupSheetGesture(sheet, close) {
+  const handle = sheet.querySelector('.booking-sheet-handle');
+  if (!handle) return;
+  let gesture = null;
+  const finish = (event) => {
+    if (!gesture || event.pointerId !== gesture.pointerId) return;
+    const distance = Math.max(0, event.clientY - gesture.startY);
+    const elapsed = Math.max(1, performance.now() - gesture.startedAt);
+    const shouldDismiss = BookingMobile.shouldDismissDrag({ distance, velocity: distance / elapsed, height: sheet.getBoundingClientRect().height });
+    gesture = null;
+    sheet.classList.remove('is-dragging');
+    if (!shouldDismiss) {
+      sheet.style.setProperty('--booking-sheet-drag-y', '0px');
+      return;
+    }
+    sheet.classList.add('is-dismissing');
+    sheet.style.setProperty('--booking-sheet-drag-y', '100dvh');
+    let completed = false;
+    const complete = () => {
+      if (completed) return;
+      completed = true;
+      sheet.removeEventListener('transitionend', onTransitionEnd);
+      close(true);
+    };
+    const onTransitionEnd = (transitionEvent) => {
+      if (transitionEvent.target === sheet && transitionEvent.propertyName === 'transform') complete();
+    };
+    sheet.addEventListener('transitionend', onTransitionEnd);
+    window.setTimeout(complete, 280);
+  };
+  handle.addEventListener('pointerdown', (event) => {
+    if (!isMobilePicker() || event.button !== 0) return;
+    gesture = { pointerId: event.pointerId, startY: event.clientY, startedAt: performance.now() };
+    handle.setPointerCapture?.(event.pointerId);
+    sheet.classList.add('is-dragging');
+    sheet.style.setProperty('--booking-sheet-drag-y', '0px');
+    event.preventDefault();
+  });
+  handle.addEventListener('pointermove', (event) => {
+    if (!gesture || event.pointerId !== gesture.pointerId) return;
+    sheet.style.setProperty('--booking-sheet-drag-y', `${Math.max(0, event.clientY - gesture.startY)}px`);
+    event.preventDefault();
+  });
+  handle.addEventListener('pointerup', finish);
+  handle.addEventListener('pointercancel', finish);
+}
+
+setupSheetGesture(calendar, closeCalendar);
+setupSheetGesture(guestMenu, closeGuestMenu);
 
 function openServiceModal(opener = guestMenu.querySelector('.service-animal-link')) {
   serviceOpener = opener; serviceBackdrop.hidden = false; setBookingModal(serviceBackdrop); document.body.classList.add('has-service-modal');
@@ -298,6 +401,7 @@ document.addEventListener('click', (event) => { const link = event.target.closes
 serviceClose.addEventListener('click', closeServiceModal);
 serviceBackdrop.addEventListener('click', (event) => { if (event.target === serviceBackdrop) closeServiceModal(); });
 renderGuestCounts();
+updateBookingReadiness();
 
 calendar.addEventListener('pointerdown', (event) => {
   if (event.target.closest('[data-month-step]')) event.preventDefault();
@@ -306,6 +410,14 @@ calendar.addEventListener('pointerdown', (event) => {
 calendar.addEventListener('click', (event) => {
   if (event.target.closest('.chalet-modal-calendar-close')) return closeCalendar(true);
   if (event.target.closest('.chalet-modal-calendar-clear')) { resetDate('checkin'); resetDate('checkout'); message.textContent = ''; return activateField('checkin'); }
+  if (event.target.closest('.booking-calendar-load-more')) {
+    const previousScrollTop = calendarScroll.scrollTop;
+    mobileRenderedMonths = BookingMobile.nextMonthCount(mobileRenderedMonths);
+    renderCalendar();
+    calendarScroll.scrollTop = previousScrollTop;
+    calendarLoadMore.focus({ preventScroll: true });
+    return;
+  }
   const remove = event.target.closest('.chalet-modal-calendar-remove');
   if (remove) { resetDate(remove.dataset.field); if (remove.dataset.field === 'checkin') resetDate('checkout'); return activateField(remove.dataset.field); }
   const selection = event.target.closest('.chalet-modal-calendar-select');
@@ -355,7 +467,10 @@ calendar.addEventListener('keydown', (event) => {
   }
   if (!day || !(event.key in steps)) return;
   event.preventDefault(); let target = BookingDates.addDays(day.dataset.date, steps[event.key]); if (target < minimumDate()) target = minimumDate();
-  if (!calendar.querySelector(`[data-date="${target}"]`)) displayedMonth = monthStart(BookingDates.fromISO(target));
+  if (!calendar.querySelector(`[data-date="${target}"]`)) {
+    if (isMobilePicker()) mobileRenderedMonths = Math.max(mobileRenderedMonths, BookingMobile.monthsNeeded(displayedMonth, BookingDates.fromISO(target)));
+    else displayedMonth = monthStart(BookingDates.fromISO(target));
+  }
   renderCalendar(); focusDate(target);
 });
 
@@ -372,34 +487,51 @@ document.addEventListener('keydown', (event) => {
   }
   if (event.key === 'Escape' && !calendar.hidden) { closeCalendar(true); return; }
   if (event.key === 'Escape' && !guestMenu.hidden) { closeGuestMenu(true); return; }
-  if (event.key === 'Escape' && bookingDock?.classList.contains('is-mobile-expanded')) setMobileDockExpanded(false, true);
 });
 document.addEventListener('pointerdown', (event) => {
   if (!serviceBackdrop.hidden) return;
   if (!calendar.hidden && !calendar.contains(event.target) && !Object.values(triggers).some((trigger) => trigger.contains(event.target))) closeCalendar();
   if (!guestMenu.hidden && !guestMenu.contains(event.target) && !guestTrigger.contains(event.target)) closeGuestMenu();
 });
-window.addEventListener('resize', () => { positionCalendar(); positionGuests(); });
-window.addEventListener('scroll', () => { closeCalendar(); closeGuestMenu(); }, { passive: true });
+window.addEventListener('resize', () => { if (!calendar.hidden) renderCalendar(); else positionCalendar(); positionGuests(); });
+window.addEventListener('scroll', () => { closeCalendar(false, true); closeGuestMenu(false, true); }, { passive: true });
 document.addEventListener('booking:dockchange', () => {
-  closeCalendar();
-  closeGuestMenu();
-  setMobileDockExpanded(false);
+  closeCalendar(false, true);
+  closeGuestMenu(false, true);
+});
+document.addEventListener('booking:mobilepanelchange', (event) => {
+  if (event.detail?.open) return;
+  closeCalendar(false, true);
+  closeGuestMenu(false, true);
 });
 
 function getState() { return { checkin: checkin.value, checkout: checkout.value, ...guests }; }
 function setState(state) {
-  closeCalendar(); closeGuestMenu();
+  closeCalendar(false, true); closeGuestMenu(false, true);
   guests = Object.fromEntries(Object.entries(BookingGuests.limits).map(([key, minimum]) => [key, Number.isInteger(state[key]) && state[key] >= minimum && state[key] <= BookingGuests.maximum ? state[key] : minimum]));
   ['checkin', 'checkout'].forEach((field) => { resetDate(field); if (BookingSearch.isRealDate(state[field])) setDate(field, state[field]); });
   renderGuestCounts();
 }
-window.BookingBar = { getState, setState, close: () => { closeCalendar(); closeGuestMenu(); closeServiceModal(); } };
+window.BookingBar = {
+  getState, setState,
+  setSubmitOverride: (handler) => { bookingSubmitOverride = typeof handler === 'function' ? handler : null; },
+  clearSubmitOverride: () => { bookingSubmitOverride = null; },
+  close: () => { closeCalendar(); closeGuestMenu(); closeServiceModal(); }
+};
 form.addEventListener('submit', (event) => {
   event.preventDefault(); const state = getState(), error = BookingSearch.validate(state, localToday); message.textContent = error;
   if (error) return openCalendar(!BookingSearch.isRealDate(state.checkin) || state.checkin < localToday ? 'checkin' : 'checkout');
   closeCalendar(); closeGuestMenu();
+  if (bookingSubmitOverride) {
+    const result = bookingSubmitOverride(state);
+    if (result?.error) message.textContent = result.error;
+    return;
+  }
   if (document.body.classList.contains('search-page')) document.dispatchEvent(new CustomEvent('booking:submit', { detail: state }));
-  else location.assign(`busca.html?${BookingSearch.serialize(state)}`);
+  else {
+    const searchPage = window.QuintaSiteConfig?.pages?.search || 'busca.html';
+    const url = `${searchPage}?${BookingSearch.serialize(state)}`;
+    window.SearchLoading ? SearchLoading.navigate(url) : location.assign(url);
+  }
 });
 })();

@@ -1,19 +1,51 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
+const SiteConfig = require('./site-config.js');
 
 const root = __dirname;
-const port = 8765;
+const port = SiteConfig.local.port;
 const files = new Set([
+  'site-config.js',
   'index.html',
   'experiencias.html',
   'busca.html',
+  'contato.html',
+  'contato.css',
   'busca.css',
   'busca.js',
+  'search-loading.css',
+  'search-loading.js',
+  'assets/search-loading.css',
+  'assets/search-loading.js',
+  'assets/reviews.css',
+  'assets/reviews-data.js',
+  'assets/reviews-carousel-model.js',
+  'assets/reviews-carousel.js',
+  'assets/airbnb-logo.svg',
+  'assets/footer/footer.css',
+  'assets/footer/footer.js',
+  'assets/vendor/quinta-map-5.24.0.css',
+  'assets/vendor/quinta-map-5.24.0.js',
+  'location.css',
+  'location-config.js',
+  'location-route-model.js',
+  'location.js',
+  'faq.css',
+  'faq-model.js',
+  'faq.js',
+  'img/localizacao-chale.webp',
   'booking-shell.js',
+  'booking-mobile-model.js',
+  'booking-mobile-experience.js',
   'booking-controller.js',
+  'booking-morph.js',
   'booking-search.js',
+  'search-results-model.js',
   'chalet-data.js',
+  'chalet-arrival.js',
+  'anchor-navigation.js',
+  'section-navigation.js',
   'site-nav.js',
   'styles.css',
   'experiencias-page.css',
@@ -39,7 +71,7 @@ const types = {
   '.svg': 'image/svg+xml',
 };
 
-http.createServer((request, response) => {
+function handleRequest(request, response) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     response.writeHead(405, { Allow: 'GET, HEAD' }).end();
     return;
@@ -47,7 +79,7 @@ http.createServer((request, response) => {
 
   let requested;
   try {
-    requested = decodeURIComponent(new URL(request.url, 'http://localhost').pathname).replace(/^\/+/, '') || 'index.html';
+    requested = decodeURIComponent(new URL(request.url, SiteConfig.local.origin).pathname).replace(/^\/+/, '') || SiteConfig.pages.home;
   } catch {
     response.writeHead(400).end();
     return;
@@ -55,7 +87,8 @@ http.createServer((request, response) => {
 
   const filePath = path.resolve(root, requested);
   const relative = path.relative(root, filePath);
-  const allowed = files.has(relative) || (relative.startsWith(`assets${path.sep}`) && types[path.extname(relative).toLowerCase()]);
+  const portableRelative = relative.split(path.sep).join('/');
+  const allowed = files.has(relative) || files.has(portableRelative) || (relative.startsWith(`assets${path.sep}`) && types[path.extname(relative).toLowerCase()]);
   if (!allowed || relative.startsWith('..') || path.isAbsolute(relative)) {
     response.writeHead(404).end();
     return;
@@ -75,6 +108,20 @@ http.createServer((request, response) => {
     if (request.method === 'HEAD') response.end();
     else fs.createReadStream(filePath).pipe(response);
   });
-}).listen(port, '0.0.0.0', () => {
-  console.log(`Site disponível na porta ${port}`);
-});
+}
+
+function createSiteServer() {
+  return http.createServer(handleRequest);
+}
+
+function getStartupMessage() {
+  return `Site disponível em ${SiteConfig.local.origin}/`;
+}
+
+if (require.main === module) {
+  createSiteServer().listen(port, '0.0.0.0', () => {
+    console.log(getStartupMessage());
+  });
+}
+
+module.exports = Object.freeze({ createSiteServer, getStartupMessage });

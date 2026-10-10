@@ -7,15 +7,25 @@
     <meta name="description" content="Chalés aconchegantes e contato com a natureza para uma estadia inesquecível." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261002-booking-morph-3" />
-    <link rel="stylesheet" href="chalet-details.css?v=20261001-airbnb-range" />
-    <link rel="stylesheet" href="chalet-gallery.css?v=20260930-mobile-sticky-description" />
-    <link rel="stylesheet" href="busca.css?v=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=20261010-mobile-menu-fab-layer" />
+    <link rel="stylesheet" href="chalet-details.css?v=20261009-mobile-cta-square-v5" />
+    <link rel="stylesheet" href="chalet-gallery.css?v=20261009-mobile-gallery-track-v4" />
+    <link rel="stylesheet" href="busca.css?v=20261009-mobile-actions" />
+    <link rel="stylesheet" href="assets/search-loading.css?v=20261006-editorial-weight" />
     <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="assets/footer/footer.css?v=20261008-mobile-accordions" />
     <title>Encontre seu chalé — Quinta dos Laranjais</title>
   </head>
-  <body class="search-page">
+  <body class="search-page is-search-loading">
+    <div class="search-loading" data-search-loading role="status" aria-live="polite" aria-atomic="true">
+      <div class="search-loading-inner">
+        <img class="search-loading-artwork" src="assets/search-loading-botanical.png" alt="" width="1254" height="1254" />
+        <p class="search-loading-copy">Preparando as melhores opções para você</p>
+        <p class="search-loading-detail">Só um instante</p>
+        <span class="search-loading-progress" aria-hidden="true"></span>
+      </div>
+    </div>
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="index.html#inicio" aria-label="Quinta dos Laranjais, início">
@@ -23,12 +33,22 @@
         </a>
 
         <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
-          <a class="nav-link" href="index.html#inicio">Início</a>
-          <a class="nav-link is-active" aria-current="page" href="index.html#acomodacoes">Acomodações</a>
-          <a class="nav-link" href="experiencias.html">Experiências</a>
-          <a class="nav-link" href="experiencias.html#gastronomia">Gastronomia</a>
-          <span class="nav-link nav-link--future" aria-disabled="true">Galeria</span>
-          <span class="nav-link nav-link--future" aria-disabled="true">Contato</span>
+          <p class="site-nav-place">Sítio Tabatinga · Viçosa do Ceará</p>
+          <div class="site-nav-links">
+            <a class="nav-link" href="index.html#inicio">Início</a>
+            <a class="nav-link is-active" aria-current="page" href="index.html#acomodacoes">Acomodações</a>
+            <a class="nav-link" href="experiencias.html">Experiências</a>
+            <a class="nav-link" href="experiencias.html#gastronomia">Gastronomia</a>
+            <a class="nav-link" href="contato.html">Contato</a>
+          </div>
+          <div class="site-nav-footer">
+            <a class="site-nav-book" href="index.html#reservas">Reservar</a>
+            <div class="site-nav-contact">
+              <a href="tel:+5588999279960">+55 (88) 99927-9960</a>
+              <span>Atendimento diário · 8h às 22h</span>
+              <a href="https://www.instagram.com/quintadoslaranjaischales" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+          </div>
         </nav>
 
         <div class="header-actions">
@@ -43,21 +63,120 @@
     <main>
       <section class="search-controls" aria-label="Atualizar sua pesquisa"><div data-booking-form></div></section>
       <section class="search-results" aria-labelledby="search-title">
-        <div class="search-intro"><a class="search-back" href="index.html#acomodacoes">Voltar aos chalés</a><h1 id="search-title" tabindex="-1">Encontre o seu lugar na Quinta.</h1><p id="search-summary" role="status" aria-live="polite">Escolha suas datas e quem vem com você para conhecer as opções.</p></div>
+        <div class="search-intro"><h1 id="search-title" tabindex="-1">Encontre o seu lugar na Quinta.</h1><p id="search-summary" role="status" aria-live="polite">Escolha suas datas e quem vem com você para conhecer as opções.</p></div>
         <div id="search-matches"></div>
       </section>
     </main>
-    <footer class="search-footer"><a href="index.html">Quinta dos Laranjais</a><span>Natureza, aconchego e tempo para ficar.</span></footer>
-    <script src="booking-shell.js?v=20261001-persistent-booking-2"></script>
+    <footer class="site-footer" id="rodape" aria-labelledby="site-footer-title" data-site-footer>
+      <img class="site-footer-backdrop" src="assets/footer/moldura-botanica-chale.png" alt="" width="1674" height="937" loading="lazy" decoding="async" />
+      <div class="site-footer-inner">
+        <div class="site-footer-lead" data-reveal data-reveal-repeat>
+          <div class="site-footer-lead-copy">
+            <img class="site-footer-logo" src="assets/logo-quinta-dos-laranjais.png" alt="Quinta dos Laranjais" width="2172" height="724" loading="lazy" decoding="async" />
+            <h2 id="site-footer-title">Entre laranjeiras, o tempo aprende a desacelerar.</h2>
+            <p>Um refúgio na serra para descansar com privacidade, natureza e o cuidado de uma hospedagem feita sem pressa.</p>
+          </div>
+          <a class="site-footer-cta" href="index.html#reservas">
+            <span>Reservar no Airbnb</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+          </a>
+        </div>
+
+        <div class="site-footer-grid" data-reveal data-reveal-repeat>
+          <nav class="site-footer-column" aria-label="Navegação do rodapé">
+            <h3>Navegação</h3>
+            <ul>
+              <li><a class="site-footer-link" href="index.html#inicio">Início</a></li>
+              <li><a class="site-footer-link" href="index.html#acomodacoes">Chalés</a></li>
+              <li><a class="site-footer-link" href="experiencias.html">Experiências</a></li>
+              <li><a class="site-footer-link" href="index.html#avaliacoes">Avaliações</a></li>
+              <li><a class="site-footer-link" href="index.html#localizacao">Localização</a></li>
+              <li><a class="site-footer-link" href="index.html#faq">Perguntas frequentes</a></li>
+              <li><a class="site-footer-link" href="contato.html">Contato</a></li>
+            </ul>
+          </nav>
+
+          <nav class="site-footer-column" aria-label="Chalés">
+            <h3>Chalés</h3>
+            <ul>
+              <li><a class="site-footer-link" href="index.html#acomodacoes">Laranja Lima</a></li>
+              <li><a class="site-footer-link" href="index.html#acomodacoes">Chalé Tangerina</a></li>
+              <li><a class="site-footer-link" href="index.html#acomodacoes">Laranja da Terra</a></li>
+            </ul>
+          </nav>
+
+          <nav class="site-footer-column site-footer-column--experiences" aria-label="Experiências">
+            <h3>Experiências</h3>
+            <ul>
+              <li><a class="site-footer-link" href="experiencias.html#cafe-da-manha">Café da manhã</a></li>
+              <li><a class="site-footer-link" href="experiencias.html#fogueira">Fogueira ao ar livre</a></li>
+              <li><a class="site-footer-link" href="experiencias.html#jacuzzi-rustica">Jacuzzi rústica</a></li>
+              <li><a class="site-footer-link" href="experiencias.html#gastronomia">Restaurante Flor de Laranjeira</a></li>
+              <li><a class="site-footer-link" href="experiencias.html#parque-ubajara">Parque Nacional de Ubajara</a></li>
+            </ul>
+          </nav>
+
+          <section class="site-footer-column site-footer-contact" aria-labelledby="site-footer-contact-title">
+            <h3 id="site-footer-contact-title">Contato e localização</h3>
+            <address>
+              <span>Sítio Tabatinga · Viçosa do Ceará</span>
+              <a class="site-footer-link" href="https://wa.me/5588999279960?text=Ol%C3%A1%2C%20Kaique!%20Vi%20o%20site%20da%20Quinta%20dos%20Laranjais%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20chal%C3%A9s." target="_blank" rel="noopener noreferrer">+55 (88) 99927-9960</a>
+              <a class="site-footer-link site-footer-placeholder" href="mailto:SEU_EMAIL@DOMINIO.COM" data-footer-placeholder="email" aria-disabled="true">SEU_EMAIL@DOMINIO.COM</a>
+              <span>Atendimento diário · 8h às 22h</span>
+            </address>
+            <a class="site-footer-route" href="index.html#localizacao">
+              <span>Como chegar</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+            </a>
+          </section>
+        </div>
+
+        <div class="site-footer-meta" data-reveal data-reveal-repeat>
+          <div class="site-footer-stay">
+            <span><small>Check-in</small>14:00 às 17:00</span>
+            <span><small>Check-out</small>Antes das 11:00</span>
+          </div>
+          <nav class="site-footer-social" aria-label="Redes sociais">
+            <a href="https://www.instagram.com/quintadoslaranjaischales" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></svg>
+            </a>
+            <a href="https://wa.me/5588999279960?text=Ol%C3%A1%2C%20Kaique!%20Vi%20o%20site%20da%20Quinta%20dos%20Laranjais%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20chal%C3%A9s." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4A8 8 0 1 1 20 11.6Z" /><path d="M9 8.5c.4 2.7 1.8 4.1 4.5 4.5l1-1.2c.2-.2.5-.3.8-.1l2 1c.3.1.4.4.3.7-.4 1.3-1.5 2.1-2.9 2.1-3.7-.2-6-2.5-6.2-6.2 0-1.4.8-2.5 2.1-2.9.3-.1.6 0 .7.3l1 2c.2.3.1.6-.1.8L11 10.5" /></svg>
+            </a>
+            <a href="https://www.airbnb.com.br/users/SEU_PERFIL" data-footer-placeholder="airbnb" aria-disabled="true" aria-label="Airbnb — link a configurar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c-1.2 0-2 1-2.8 2.6L5.4 15c-.7 1.5-.3 3.2 1 4 1.5.9 3.3 0 5.6-2.5 2.3 2.5 4.1 3.4 5.6 2.5 1.3-.8 1.7-2.5 1-4l-3.8-7.9C14 5.5 13.2 4.5 12 4.5Z" /><path d="M12 10.5c-1.5 2.7-2.5 4.3-3.4 5.2M12 10.5c1.5 2.7 2.5 4.3 3.4 5.2" /></svg>
+            </a>
+          </nav>
+        </div>
+
+        <div class="site-footer-bottom">
+          <p>© <span data-footer-year>2026</span> Quinta dos Laranjais</p>
+          <nav aria-label="Informações legais">
+            <a class="site-footer-link site-footer-placeholder" href="#" data-footer-placeholder="privacy" aria-disabled="true">Política de privacidade</a>
+            <a class="site-footer-link site-footer-placeholder" href="#" data-footer-placeholder="terms" aria-disabled="true">Termos de uso</a>
+          </nav>
+          <a class="site-footer-top" href="#search-title">
+            <span>Voltar ao topo</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M7 10l5-5 5 5" /></svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+    <script src="site-config.js?v=20261007-local-origin"></script>
+    <script src="booking-shell.js?v=20261009-mobile-gallery-track-v1"></script>
     <script src="booking-dates.js?v=20261001-airbnb-range"></script>
     <script src="booking-guests.js"></script>
+    <script src="booking-mobile-model.js?v=20261008-mobile-sheets-2"></script>
     <script src="chalet-data.js?v=1"></script>
     <script src="booking-search.js?v=1"></script>
-    <script src="site-nav.js?v=20261001-hero-boundary"></script>
-    <script src="booking-controller.js?v=20261001-persistent-booking"></script>
+    <script src="search-results-model.js?v=20261002-amenities-8"></script>
+    <script src="site-nav.js?v=20261010-mobile-navigation-motion"></script>
+    <script src="assets/search-loading.js?v=20261003-luxury-loading"></script>
+    <script src="booking-controller.js?v=20261009-chalet-shared-booking"></script>
     <script src="chalet-gallery-data.js?v=20260930-tangerina-photos"></script>
-    <script src="chalet-details.js?v=20261001-booking-isolation"></script>
-    <script src="chalet-gallery.js?v=20260929-scroll-audit"></script>
-    <script src="busca.js?v=1"></script>
+    <script src="chalet-details.js?v=20261009-mobile-detail-header-v2"></script>
+    <script src="chalet-gallery.js?v=20261009-mobile-gallery-track-v4"></script>
+    <script src="busca.js?v=20261009-search-loading-fix"></script>
+    <script src="assets/footer/footer.js?v=20261008-mobile-accordions"></script>
   </body>
 </html>

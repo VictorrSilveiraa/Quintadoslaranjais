@@ -1,6 +1,8 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { chaletData, validateReservationDates, buildReservationUrl, stayNights, compactMonthGrid, eventCameFrom, modalBookingState } = require('./chalet-details.js');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chaletData, validateReservationDates, buildReservationUrl, stayNights, compactMonthGrid, eventCameFrom, modalBookingState, factArtworkFor } = require('./chalet-details.js');
 const BookingDates = require('./booking-dates.js');
 
 test('Tangerina compartilha capacidade, comodidades e espaço com Laranja Lima, com localização própria', () => {
@@ -77,4 +79,139 @@ test('detalhes abertos diretamente começam sem datas e resultados preservam a b
   };
   assert.deepEqual(modalBookingState(search), search);
   assert.notEqual(modalBookingState(search), search);
+});
+
+test('os destaques dos três chalés usam as aquarelas correspondentes', () => {
+  const expected = {
+    guest: 'assets/chalet-details/guests-watercolor.png',
+    bed: 'assets/chalet-details/bed-watercolor.png',
+    mountain: 'assets/chalet-details/mountains-watercolor.png',
+    leaf: 'assets/chalet-details/leaf-watercolor.png'
+  };
+
+  for (const [glyph, source] of Object.entries(expected)) {
+    assert.equal(factArtworkFor(glyph), source);
+    assert.equal(fs.existsSync(path.join(__dirname, source)), true, `${source} deve existir`);
+  }
+
+  assert.deepEqual(chaletData.lima.facts.map(([glyph]) => factArtworkFor(glyph)), [expected.guest, expected.bed, expected.mountain]);
+  assert.deepEqual(chaletData.terra.facts.map(([glyph]) => factArtworkFor(glyph)), [expected.guest, expected.bed, expected.leaf]);
+  assert.deepEqual(chaletData.tangerina.facts.map(([glyph]) => factArtworkFor(glyph)), [expected.guest, expected.bed, expected.mountain]);
+});
+
+test('a faixa de destaques dimensiona e alinha as aquarelas de forma responsiva', () => {
+  const script = fs.readFileSync(path.join(__dirname, 'chalet-details.js'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, 'chalet-details.css'), 'utf8');
+
+  assert.match(script, /className = 'chalet-modal-fact-artwork'/);
+  assert.match(script, /image\.alt = ''/);
+  assert.match(script, /image\.setAttribute\('aria-hidden', 'true'\)/);
+  assert.match(css, /\.chalet-modal-fact-artwork\s*\{[^}]*object-fit:\s*contain/s);
+  assert.match(css, /@media\s*\(max-width:\s*700px\)[\s\S]*\.chalet-modal-fact-artwork/);
+});
+
+test('mantém o resumo de hóspedes do modal em peso regular', () => {
+  const css = fs.readFileSync(path.join(__dirname, 'chalet-details.css'), 'utf8');
+  assert.match(css, /\.chalet-modal-guest-trigger > strong\s*\{[^}]*font-weight:\s*400/);
+});
+
+test('a composição mobile dos detalhes prioriza galeria, ficha editorial e ação flutuante sem afetar o desktop', () => {
+  const shell = fs.readFileSync(path.join(__dirname, 'booking-shell.js'), 'utf8');
+  const details = fs.readFileSync(path.join(__dirname, 'chalet-details.js'), 'utf8');
+  const detailsCss = fs.readFileSync(path.join(__dirname, 'chalet-details.css'), 'utf8');
+  const gallery = fs.readFileSync(path.join(__dirname, 'chalet-gallery.js'), 'utf8');
+  const galleryCss = fs.readFileSync(path.join(__dirname, 'chalet-gallery.css'), 'utf8');
+
+  assert.ok(shell.includes('chalet-gallery-count gal-mobile-counter'));
+  assert.ok(shell.includes('chalet-modal-mobile-availability'));
+  assert.ok(gallery.includes("mainCount.addEventListener('click', () => openTour(null, mainCount))"));
+  assert.ok(details.includes("mobileAvailability.addEventListener('click'"));
+  assert.ok(details.includes("openCalendar('checkin', true)"));
+  assert.ok(details.includes('[...dateTriggers, mobileAvailability]'));
+  assert.ok(detailsCss.includes('.chalet-modal-top, .chalet-modal-left, .chalet-modal-right { display: contents; }'));
+  assert.ok(detailsCss.includes('position: fixed;'));
+  assert.ok(detailsCss.includes('.chalet-modal-availability { display: none; }'));
+  assert.match(detailsCss, /\.chalet-modal-mobile-availability\s*\{[^}]*border-radius:\s*0;/);
+  assert.ok(galleryCss.includes('.gal-mobile-counter {'));
+  assert.ok(galleryCss.includes('.gal-view-all { display: none; }'));
+});
+
+test('o CTA móvel do detalhe é uma camada irmã do modal rolável', () => {
+  const shell = fs.readFileSync('./booking-shell.js', 'utf8');
+  const detailsCss = fs.readFileSync('./chalet-details.css', 'utf8');
+
+  assert.ok(shell.includes('</section>\\n      <button class=\\"chalet-modal-mobile-availability\\"'));
+  assert.ok(detailsCss.includes('.chalet-modal.has-chalet-picker + .chalet-modal-mobile-availability,'));
+});
+
+test('o cabeçalho móvel dos detalhes agrupa nome e avaliação, e move ambientes após a descrição', () => {
+  const shell = fs.readFileSync('./booking-shell.js', 'utf8');
+  const details = fs.readFileSync('./chalet-details.js', 'utf8');
+  const detailsCss = fs.readFileSync('./chalet-details.css', 'utf8');
+  const galleryCss = fs.readFileSync('./chalet-gallery.css', 'utf8');
+
+  assert.ok(shell.includes('chalet-modal-title-row'));
+  assert.ok(shell.includes('chalet-modal-review-count'));
+  assert.match(details, /chalet-modal-review-count.*active\.reviews/);
+  assert.match(detailsCss, /\.chalet-modal-title-row\s*\{ order: 2;/);
+  assert.match(detailsCss, /\.gal-room-grid\s*\{[\s\S]*?order: 4;/);
+  assert.match(galleryCss, /\.chalet-modal \.gal-room-grid\s*\{[\s\S]*?height: auto !important;/);
+});
+
+test('a galeria móvel usa fotografia de 350px e preserva a transição arredondada', () => {
+  const detailsCss = fs.readFileSync('./chalet-details.css', 'utf8');
+  const galleryCss = fs.readFileSync('./chalet-gallery.css', 'utf8');
+
+  assert.match(detailsCss, /\.chalet-gallery-stage\s*\{[\s\S]*?height:\s*350px;[\s\S]*?aspect-ratio:\s*auto;/);
+  assert.match(detailsCss, /\.chalet-modal::before\s*\{[\s\S]*?border-radius:\s*24px 24px 0 0;/);
+  assert.match(detailsCss, /\.chalet-modal::before\s*\{[\s\S]*?top:\s*326px;/);
+  assert.match(galleryCss, /\.gal-mobile-counter\s*\{[\s\S]*?min-width:\s*0;[\s\S]*?font:\s*600 11px\/1/);
+  assert.match(galleryCss, /\.chalet-gallery-nav,[\s\S]*?\.chalet-modal-close\s*\{[\s\S]*?width:\s*40px;[\s\S]*?height:\s*40px;/);
+});
+
+test('o cabeçalho móvel restaura o rótulo do chalé e a foto principal responde ao gesto horizontal', () => {
+  const detailsCss = fs.readFileSync('./chalet-details.css', 'utf8');
+  const galleryCss = fs.readFileSync('./chalet-gallery.css', 'utf8');
+  const gallery = fs.readFileSync('./chalet-gallery.js', 'utf8');
+
+  assert.match(detailsCss, /\.chalet-modal-kicker\s*\{[\s\S]*?display:\s*block;[\s\S]*?order:\s*2;/);
+  assert.match(detailsCss, /\.chalet-modal-meta\s*\{[\s\S]*?border-radius:\s*2px;[\s\S]*?box-shadow:\s*none;/);
+  assert.match(galleryCss, /\.gal-main-open\s*\{[^}]*touch-action:\s*pan-y pinch-zoom;/);
+  assert.match(gallery, /mainOpen\.addEventListener\('pointerdown'/);
+  assert.match(gallery, /mainOpen\.addEventListener\('pointerup'/);
+  assert.match(gallery, /function renderMainDrag\(state\)/);
+});
+test('a galeria móvel pré-carrega as fotos vizinhas e conclui a troca após o gesto', () => {
+  const gallery = fs.readFileSync('./chalet-gallery.js', 'utf8');
+
+  assert.match(gallery, /function prefetchMainNeighbors\(index = mainIndex\)/);
+  assert.match(gallery, /mainOpen\.addEventListener\('pointermove'/);
+  assert.match(gallery, /function settleMainDrag\(state, drag, commit\)/);
+  assert.match(gallery, /requestAnimationFrame/);
+});
+
+test('a foto móvel usa uma trilha contínua de três quadros e só recicla após a transição', () => {
+  const galleryCss = fs.readFileSync('./chalet-gallery.css', 'utf8');
+  const gallery = fs.readFileSync('./chalet-gallery.js', 'utf8');
+
+  assert.match(gallery, /mainTrack\.append\(mainPreview, mainImage, mainNextImage\)/);
+  assert.match(galleryCss, /\.chalet-gallery-track\s*\{[\s\S]*?display:\s*flex;[\s\S]*?width:\s*300%;/);
+  assert.match(galleryCss, /\.gal-main-open\.is-dragging\s+\.chalet-gallery-track\s*\{[\s\S]*?transition:\s*none;/);
+  assert.match(gallery, /navigation\.mainGalleryDragState\(dx, mainOpen\.clientWidth\)/);
+  assert.match(gallery, /navigation\.mainGalleryShouldCommitGesture\(drag\.currentX, mainOpen\.clientWidth, state\.velocityX\)/);
+  assert.match(gallery, /requestAnimationFrame\(applyTarget\)/);
+  assert.match(galleryCss, /\.gal-main-open:hover img\s*\{\s*transform:\s*none;/);
+  assert.match(gallery, /mainTrack\.addEventListener\('transitionend', complete\)/);
+  assert.match(gallery, /function renderMainSlides\(\)/);
+  assert.match(gallery, /image\.decode\?\.\(\)\.catch/);
+  assert.match(gallery, /\[-4, -3, -2, -1, 1, 2, 3, 4\]/);
+});
+
+test('no desktop a trilha mantém somente a foto atual visível ao abrir os detalhes', () => {
+  const galleryCss = fs.readFileSync('./chalet-gallery.css', 'utf8');
+
+  assert.match(
+    galleryCss,
+    /\.gal-main-open \.chalet-gallery-slide--previous,\s*\.gal-main-open \.chalet-gallery-slide--next\s*\{\s*display:\s*none;/
+  );
 });

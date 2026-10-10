@@ -5,12 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#ffffff" />
     <meta name="description" content="Chalés aconchegantes e contato com a natureza para uma estadia inesquecível." />
+    <link rel="icon" href="favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261002-booking-morph-3" />
-    <link rel="stylesheet" href="chalet-details.css?v=20261001-airbnb-range" />
-    <link rel="stylesheet" href="chalet-gallery.css?v=20260930-mobile-sticky-description" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=20261010-mobile-hero-simplified" />
+    <link rel="stylesheet" href="chalet-details.css?v=20261009-mobile-cta-square-v5" />
+    <link rel="stylesheet" href="chalet-gallery.css?v=20261009-mobile-gallery-gesture-v6" />
+    <link rel="stylesheet" href="assets/search-loading.css?v=20261006-editorial-weight" />
+    <link rel="stylesheet" href="assets/reviews.css?v=20261008-reviews-mobile-carousel" />
+    <link rel="stylesheet" href="assets/vendor/quinta-map-5.24.0.css?v=5.24.0" />
+    <link rel="stylesheet" href="location.css?v=20261009-mobile-fullscreen-controls" />
+    <link rel="stylesheet" href="faq.css?v=20261008-faq-mobile-type" />
+    <link rel="stylesheet" href="assets/footer/footer.css?v=20261008-mobile-accordions" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "A acomodação serve café da manhã?", "acceptedAnswer": { "@type": "Answer", "text": "Sim! Na Quinta dos Laranjais o café da manhã faz parte da experiência. Ele é preparado com carinho, com opções para começar o dia sem pressa, cercado de natureza e com o silêncio do sítio ao fundo. É o momento ideal para tomar um café quentinho, aproveitar o ar fresco da manhã e se preparar para o que o dia reserva." } },
+          { "@type": "Question", "name": "Tem estacionamento?", "acceptedAnswer": { "@type": "Answer", "text": "Sim, temos estacionamento no local, gratuito e para uso exclusivo dos hóspedes. Você chega, estaciona com tranquilidade e deixa o carro seguro durante toda a estadia. Como a Quinta fica a cerca de 4 km do centro de Viçosa do Ceará, ter o carro à mão facilita os passeios e a ida a restaurantes e atrações da região." } },
+          { "@type": "Question", "name": "Quais são os horários de check-in e check-out?", "acceptedAnswer": { "@type": "Answer", "text": "O check-in acontece das 14:00 às 17:00, e o check-out deve ser feito antes das 11:00. Se você prevê chegar fora dessa janela, é só nos avisar com antecedência pelo WhatsApp que a gente combina a melhor forma de te receber." } },
+          { "@type": "Question", "name": "Como faço para reservar um chalé?", "acceptedAnswer": { "@type": "Answer", "text": "A reserva é feita pelo Airbnb. Basta escolher as datas e a quantidade de hóspedes na busca do site, e você é levado direto ao anúncio com tudo já preenchido. Se preferir tirar dúvidas antes, nosso atendimento pelo WhatsApp ajuda a escolher o chalé ideal para o seu grupo." } },
+          { "@type": "Question", "name": "Onde fica a Quinta dos Laranjais e como chegar?", "acceptedAnswer": { "@type": "Answer", "text": "Estamos no Sítio Tabatinga, a 4 km do centro de Viçosa do Ceará, uma região cercada de natureza e perto de atrações como o Parque Nacional de Ubajara. Na seção de localização do site você encontra o mapa com os botões Como chegar e Abrir no Waze." } },
+          { "@type": "Question", "name": "O que cada chalé oferece?", "acceptedAnswer": { "@type": "Answer", "text": "Cada chalé tem sua própria jacuzzi rústica no quintal, com jardim ao redor, e uma fogueira ao ar livre na frente, oferecida como cortesia. São espaços privativos, pensados para você relaxar, curtir a noite embaixo do céu e se desconectar de verdade. Os detalhes e as fotos de cada chalé estão na seção Nossos chalés." } },
+          { "@type": "Question", "name": "Como posso tirar outras dúvidas antes de reservar?", "acceptedAnswer": { "@type": "Answer", "text": "Fale com a gente pelo WhatsApp, todos os dias, das 8h às 22h. Costumamos responder em até 1 hora e ajudamos com datas, escolha do chalé e experiências." } }
+        ]
+      }
+    </script>
     <title>Quinta dos Laranjais — Descanse em meio à natureza</title>
   </head>
   <body class="home-page">
@@ -21,12 +43,22 @@
         </a>
 
         <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
-          <a class="nav-link is-active" href="#inicio" aria-current="location">Início</a>
-          <a class="nav-link" href="#acomodacoes">Acomodações</a>
-          <a class="nav-link" href="experiencias.html">Experiências</a>
-          <a class="nav-link" href="experiencias.html#gastronomia">Gastronomia</a>
-          <span class="nav-link nav-link--future" aria-disabled="true">Galeria</span>
-          <span class="nav-link nav-link--future" aria-disabled="true">Contato</span>
+          <p class="site-nav-place">Sítio Tabatinga · Viçosa do Ceará</p>
+          <div class="site-nav-links">
+            <a class="nav-link is-active" href="#inicio" aria-current="location">Início</a>
+            <a class="nav-link" href="#acomodacoes">Acomodações</a>
+            <a class="nav-link" href="experiencias.html">Experiências</a>
+            <a class="nav-link" href="experiencias.html#gastronomia">Gastronomia</a>
+            <a class="nav-link" href="contato.html">Contato</a>
+          </div>
+          <div class="site-nav-footer">
+            <a class="site-nav-book" href="#reservas">Reservar</a>
+            <div class="site-nav-contact">
+              <a href="tel:+5588999279960">+55 (88) 99927-9960</a>
+              <span>Atendimento diário · 8h às 22h</span>
+              <a href="https://www.instagram.com/quintadoslaranjaischales" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+          </div>
         </nav>
 
         <div class="header-actions">
@@ -42,9 +74,10 @@
       <section class="hero" id="inicio" aria-labelledby="hero-title">
         <span class="hero-curtain-shade" aria-hidden="true"></span>
         <div class="hero-content">
-          <p class="eyebrow reveal">Pousada &amp; hospedagem rural</p>
-          <h1 class="reveal" id="hero-title">Descanse em meio à <em>natureza</em></h1>
-          <p class="hero-description reveal">Chalés aconchegantes, silêncio, rede e contato com a natureza para uma experiência inesquecível.</p>
+          <p class="eyebrow reveal"><span class="hero-eyebrow-desktop">Viçosa do Ceará · Sítio Tabatinga</span><span class="hero-eyebrow-mobile">Pousada &amp; hospedagem rural</span></p>
+          <h1 class="reveal" id="hero-title"><span class="hero-title-line">Descanse em meio</span> <span class="hero-title-line">à <em>natureza</em></span></h1>
+          <p class="hero-description hero-description--desktop reveal">Três chalés entre jardins, café da manhã incluso e noites ao redor da fogueira.</p>
+          <p class="hero-description hero-description--mobile reveal">Chalés aconchegantes, silêncio, rede e contato com a natureza para uma experiência inesquecível.</p>
           <div class="hero-actions reveal">
             <a class="button button-hero" href="#acomodacoes">Ver acomodações</a>
           </div>
@@ -83,8 +116,8 @@
         </picture>
         <div class="about-quinta-inner">
           <figure class="about-quinta-visual" data-reveal>
-            <figcaption>Sítio Tabatinga <span aria-hidden="true">·</span> Viçosa do Ceará</figcaption>
-            <img src="assets/quinta-jardim.png" alt="Jardim e chalé rústico da Quinta dos Laranjais cercados de vegetação" width="1440" height="961" loading="lazy" decoding="async" />
+            <figcaption>Viçosa do Ceará</figcaption>
+            <img src="assets/about/refugio-tropical-cabana-rustica.webp?v=20261008-cabana" alt="Chalé rústico da Quinta dos Laranjais entre jardim e redes" width="1448" height="1086" loading="lazy" decoding="async" />
             <dl class="about-quinta-facts">
               <div><dt>3</dt><dd>chalés</dd></div>
               <div><dt>4 km</dt><dd>do centro</dd></div>
@@ -122,7 +155,7 @@
                   <li><svg class="chalet-icon" aria-hidden="true"><use href="#icon-bed" /></svg>Camas e rede</li>
                   <li><svg class="chalet-icon" aria-hidden="true"><use href="#icon-wifi" /></svg>Wi-Fi</li>
                 </ul>
-                <div class="chalet-card-footer"><div class="chalet-rating" aria-label="Nota 5,0; 128 avaliações"><svg aria-hidden="true"><use href="#icon-star" /></svg><strong>5,0</strong><span>(128 avaliações)</span></div><button class="chalet-details-button" type="button" data-chalet="lima" aria-haspopup="dialog" aria-controls="chalet-details-modal">Ver detalhes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div>
+                <div class="chalet-card-footer"><div class="chalet-rating" aria-label="Nota 5,0; 128 avaliações"><svg aria-hidden="true"><use href="#icon-star" /></svg><strong>5,0</strong><span>(128 avaliações)</span></div><button class="chalet-details-button" type="button" data-chalet="lima" aria-haspopup="dialog" aria-controls="chalet-details-modal">Ver detalhes</button></div>
               </div>
             </article>
 
@@ -136,7 +169,7 @@
                   <li><svg class="chalet-icon" aria-hidden="true"><use href="#icon-bed" /></svg>Cama queen</li>
                   <li><svg class="chalet-icon" aria-hidden="true"><use href="#icon-wifi" /></svg>Wi-Fi</li>
                 </ul>
-                <div class="chalet-card-footer"><div class="chalet-rating" aria-label="Nota 5,0; 96 avaliações"><svg aria-hidden="true"><use href="#icon-star" /></svg><strong>5,0</strong><span>(96 avaliações)</span></div><button class="chalet-details-button" type="button" data-chalet="terra" aria-haspopup="dialog" aria-controls="chalet-details-modal">Ver detalhes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div>
+                <div class="chalet-card-footer"><div class="chalet-rating" aria-label="Nota 5,0; 96 avaliações"><svg aria-hidden="true"><use href="#icon-star" /></svg><strong>5,0</strong><span>(96 avaliações)</span></div><button class="chalet-details-button" type="button" data-chalet="terra" aria-haspopup="dialog" aria-controls="chalet-details-modal">Ver detalhes</button></div>
               </div>
             </article>
 
@@ -150,7 +183,7 @@
                   <li><svg class="chalet-icon" aria-hidden="true"><use href="#icon-bed" /></svg>Camas e rede</li>
                   <li><svg class="chalet-icon" aria-hidden="true"><use href="#icon-wifi" /></svg>Wi-Fi</li>
                 </ul>
-                <div class="chalet-card-footer"><div class="chalet-rating" aria-label="Nota 5,0; 112 avaliações"><svg aria-hidden="true"><use href="#icon-star" /></svg><strong>5,0</strong><span>(112 avaliações)</span></div><button class="chalet-details-button" type="button" data-chalet="tangerina" aria-haspopup="dialog" aria-controls="chalet-details-modal">Ver detalhes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div>
+                <div class="chalet-card-footer"><div class="chalet-rating" aria-label="Nota 5,0; 112 avaliações"><svg aria-hidden="true"><use href="#icon-star" /></svg><strong>5,0</strong><span>(112 avaliações)</span></div><button class="chalet-details-button" type="button" data-chalet="tangerina" aria-haspopup="dialog" aria-controls="chalet-details-modal">Ver detalhes</button></div>
               </div>
             </article>
           </div>
@@ -159,9 +192,10 @@
 
       <section class="experiences" id="experiencias" aria-labelledby="experiences-title">
         <img class="experiences-background" src="assets/experiencias/jardim-spa-principal.webp" alt="" width="1916" height="821" loading="lazy" decoding="async" aria-hidden="true" />
+        <img class="experiences-background experiences-background--mobile" src="assets/experiencias/jacuzzi-rustica-mobile-central.webp?v=20261008-mobile-central" alt="" width="1254" height="1254" loading="lazy" decoding="async" aria-hidden="true" />
         <div class="experiences-layout">
           <div class="experiences-intro" data-reveal data-reveal-repeat style="--reveal-delay: 80ms">
-            <h2 id="experiences-title">Experiências que fazem o tempo desacelerar.</h2>
+            <h2 id="experiences-title"><span>Experiências que</span> <span>fazem o tempo</span> <span>desacelerar.</span></h2>
             <p>Entre o verde, sabores servidos com cuidado e noites ao redor do fogo, cada momento convida você a viver a Quinta com calma.</p>
           </div>
 
@@ -186,25 +220,396 @@
             </div>
 
             <div class="experiences-panel-footer">
-              <a class="experiences-button" href="experiencias.html">Ver todas as experiências <span aria-hidden="true">→</span></a>
+              <a class="experiences-button" href="experiencias.html">Ver todas as experiências</a>
             </div>
           </article>
         </div>
       </section>
+
+      <section class="rv-reviews" id="avaliacoes" aria-labelledby="rv-reviews-title" data-reviews-carousel>
+        <div class="rv-heading">
+          <h2 class="rv-title" id="rv-reviews-title">
+            <span class="rv-title-line"><span>Mais de</span><strong class="rv-count-number" data-rv-count-value>300</strong><span>avaliações</span></span>
+            <span class="rv-title-line"><span>no</span><span class="rv-airbnb-word">Airbnb</span><span>de</span><em class="rv-guests-emphasis">nossos hóspedes</em></span>
+          </h2>
+          <p class="rv-rating" aria-label="Avaliação média de 4,98 em 5,0">
+            <span><strong data-rv-score>4,98</strong> / <span data-rv-max-score>5,0</span></span>
+            <span class="rv-stars" aria-hidden="true">
+              <svg><use href="#icon-star" /></svg>
+              <svg><use href="#icon-star" /></svg>
+              <svg><use href="#icon-star" /></svg>
+              <svg><use href="#icon-star" /></svg>
+              <svg><use href="#icon-star" /></svg>
+            </span>
+          </p>
+        </div>
+
+        <div class="rv-stage" data-rv-stage aria-label="Avaliações de hóspedes" aria-roledescription="carrossel"></div>
+
+        <div class="rv-nav" aria-label="Controles das avaliações">
+          <button class="rv-nav-button" type="button" data-rv-previous aria-label="Avaliação anterior">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+          </button>
+          <span class="rv-progress" aria-hidden="true"><span class="rv-progress-thumb" data-rv-progress></span></span>
+          <button class="rv-nav-button" type="button" data-rv-next aria-label="Próxima avaliação">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          </button>
+        </div>
+
+        <div class="rv-all-reviews-wrap">
+          <button class="rv-all-reviews" type="button" data-rv-all>
+            Ver todas no <strong>Airbnb</strong>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="loc-section" id="localizacao" aria-labelledby="loc-title" data-location-section>
+        <div class="location-transition-art" aria-hidden="true">
+          <img src="assets/about/location-citrus-watercolor.png" alt="" width="1280" height="1280" loading="lazy" decoding="async" />
+        </div>
+        <div class="loc-inner">
+          <div class="loc-layout">
+            <div class="loc-content" data-reveal data-reveal-repeat>
+              <p class="loc-eyebrow">LOCALIZAÇÃO</p>
+              <h2 class="loc-title" id="loc-title">Onde você vai ficar</h2>
+              <p class="loc-description">Na serra de Viçosa do Ceará, a Quinta é um refúgio tranquilo entre natureza, história, cultura e gastronomia.</p>
+              <p class="loc-address">
+                <svg class="loc-address-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <span>Sítio Tabatinga · a 4&nbsp;km do centro de Viçosa do Ceará</span>
+              </p>
+
+              <ul class="loc-facts" aria-label="Informações da localização">
+                <li class="loc-fact loc-fact--weather" data-loc-temperature hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14.8V5a2 2 0 1 1 4 0v9.8a4.5 4.5 0 1 1-4 0Z"/><path d="M12 17v-6"/></svg>
+                  <span data-loc-temperature-value></span>
+                </li>
+                <li class="loc-fact loc-fact--center">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21h14M7 21V10h10v11M10 21v-5h4v5M8 10l4-4 4 4M12 6V3M10.5 4.5h3"/></svg>
+                  A poucos minutos do centro histórico
+                </li>
+                <li class="loc-fact loc-fact--park">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.5 26a1.5 1.5 0 0 0-.14 3H26v2h-9.5a3.5 3.5 0 0 1-.2-7H28a1 1 0 0 0 1-1c0-.48-.4-.93-.89-1H8v3H6v-3H2v-2h4v-8.26c-.9.74-2.03 1.2-3.28 1.26H2v-2h.5A3.5 3.5 0 0 0 6 7.7v-.96c-.9.74-2.03 1.2-3.28 1.26H2V6h.5A3.5 3.5 0 0 0 6 2.7V2h2v.5A3.5 3.5 0 0 0 11.3 6h.7v2h-.5A5.48 5.48 0 0 1 8 6.74v.76a3.5 3.5 0 0 0 3.3 3.5h.7v2h-.5A5.48 5.48 0 0 1 8 11.74V20h1.46L20.5 3.38a3 3 0 0 1 4.86-.2l.14.2 5.33 8.07-1.66 1.1-1.7-2.55H24.5l-2.7 3.6a1 1 0 0 1-1.51.1l-.09-.1-2.17-2.9-6.17 9.3H28a3 3 0 0 1 .18 6H28zm5.73-21.61-.07.1-2.96 4.45 1.8 2.4 2.2-2.94a1 1 0 0 1 .68-.4H26.16l-2.33-3.52a1 1 0 0 0-1.6-.1z"/></svg>
+                  Parque Nacional de Ubajara · 1&nbsp;h de carro
+                </li>
+                <li class="loc-fact loc-fact--car">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0zM7 18a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm20.7-5 .41 1.12A4.97 4.97 0 0 1 30 18v9a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-2H8v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9c0-1.57.75-2.96 1.89-3.88L4.3 13H2v-2h3v.15L6.82 6.3A2 2 0 0 1 8.69 5h14.62c.83 0 1.58.52 1.87 1.3L27 11.15V11h3v2h-2.3zM6 25H4v2h2v-2zm22 0h-2v2h2v-2zm0-2v-5a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v5h24zm-3-10h.56L23.3 7H8.69l-2.25 6H25zm-15 7h12v-2H10v2z"/></svg>
+                  Fácil acesso de carro
+                </li>
+              </ul>
+
+              <div class="loc-actions">
+                <button class="loc-button loc-button--primary" type="button" data-loc-directions-open aria-haspopup="dialog" aria-controls="loc-directions-modal">
+                  Como chegar
+                </button>
+              </div>
+            </div>
+
+            <div class="loc-map-shell" data-loc-map-shell aria-label="Mapa da Quinta dos Laranjais">
+              <div class="loc-map" data-loc-map></div>
+              <section class="loc-route-planner" data-loc-route-planner hidden aria-label="Planejador de rota">
+                <div class="loc-route-search">
+                  <div class="loc-route-field">
+                    <svg class="loc-route-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+                    <input type="search" data-loc-origin-input autocomplete="off" placeholder="De onde você vem?" role="combobox" aria-label="De onde você vem?" aria-autocomplete="list" aria-expanded="false" aria-controls="loc-route-suggestions" aria-activedescendant="" />
+                    <span class="loc-route-spinner" data-loc-route-spinner hidden aria-hidden="true"></span>
+                  </div>
+                  <div class="loc-route-panel" data-loc-route-panel hidden>
+                    <ul class="loc-route-suggestions" id="loc-route-suggestions" data-loc-suggestions role="listbox" hidden></ul>
+                    <p class="loc-route-status" data-loc-route-status role="status" aria-live="polite"></p>
+                    <a class="loc-geoapify-credit" href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer">Powered by Geoapify</a>
+                  </div>
+                </div>
+              </section>
+              <article class="loc-route-summary" data-loc-route-summary hidden aria-label="Resumo da rota">
+                <div class="loc-route-summary-copy">
+                  <span>Saindo de</span>
+                  <strong data-loc-route-origin></strong>
+                </div>
+                <dl>
+                  <div><dt>Distância</dt><dd data-loc-route-distance></dd></div>
+                  <div><dt>Tempo estimado</dt><dd data-loc-route-duration></dd></div>
+                </dl>
+                <button type="button" data-loc-clear-route>Limpar rota</button>
+              </article>
+              <div class="loc-map-loading" data-loc-loading role="status">
+                <span class="loc-map-loading-mark" aria-hidden="true"></span>
+                <span>Preparando o mapa</span>
+              </div>
+              <article class="loc-fallback" data-loc-fallback hidden>
+                <img src="img/localizacao-chale.webp" loading="lazy" alt="Chalé da Quinta dos Laranjais ao pôr do sol" width="800" height="450" decoding="async" />
+                <div class="loc-fallback-body">
+                  <p class="loc-fallback-label">LOCALIZAÇÃO</p>
+                  <h3>Quinta dos Laranjais</h3>
+                  <p>Viçosa do Ceará, Ceará</p>
+                  <div class="loc-fallback-actions">
+                    <button type="button" data-loc-directions-open aria-haspopup="dialog" aria-controls="loc-directions-modal">Como chegar</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="faq-section" id="faq" aria-labelledby="faq-title" data-faq-section>
+        <div class="faq-inner">
+          <header class="faq-heading">
+            <div class="faq-heading-title">
+              <p class="faq-eyebrow"><span class="faq-title-reveal">TEM ALGUMA DÚVIDA?</span></p>
+              <h2 id="faq-title"><span class="faq-title-reveal">nós temos a resposta</span></h2>
+            </div>
+            <p class="faq-heading-note">Reunimos respostas para tudo o que você pode estar se perguntando</p>
+          </header>
+
+          <div class="faq-layout">
+            <div class="faq-visual-column">
+              <div class="faq-carousel" data-faq-carousel aria-label="Fotos dos chalés da Quinta dos Laranjais">
+                <div class="faq-carousel-track" data-faq-track>
+                  <figure class="faq-slide is-active" data-faq-slide>
+                    <img src="assets/faq/faq-chale-01.png" alt="Chalé rústico com varanda, rede, jardim e fogueira ao entardecer" width="1672" height="941" loading="lazy" decoding="async" />
+                  </figure>
+                  <figure class="faq-slide" data-faq-slide>
+                    <img src="assets/faq/faq-chale-02.png" alt="Chalé rústico cercado por jardim florido, rede e fogueira" width="1672" height="941" loading="lazy" decoding="async" />
+                  </figure>
+                  <figure class="faq-slide" data-faq-slide>
+                    <img src="assets/faq/faq-chale-03.png" alt="Chalé com redes, jardim ensolarado e vegetação tropical" width="1672" height="941" loading="lazy" decoding="async" />
+                  </figure>
+                </div>
+                <div class="faq-carousel-indicator" aria-hidden="true" data-faq-indicator>
+                  <span class="is-active"></span><span></span><span></span>
+                </div>
+              </div>
+              <p class="faq-quote">« Aqui, o tempo desacelera. Só falta você chegar. »</p>
+            </div>
+
+            <div class="faq-list" aria-label="Perguntas frequentes">
+              <article class="faq-item" data-faq-item style="--faq-delay: 0ms">
+                <h3><button class="faq-trigger" id="faq-question-1" type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-answer-1"><span>A acomodação serve café da manhã?</span><span class="faq-trigger-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 9l5-5 5 5"/></svg></span></button></h3>
+                <div class="faq-answer" id="faq-answer-1" data-faq-answer role="region" aria-labelledby="faq-question-1"><div><p>Sim! Na Quinta dos Laranjais o café da manhã faz parte da experiência. Ele é preparado com carinho, com opções para começar o dia sem pressa, cercado de natureza e com o silêncio do sítio ao fundo. É o momento ideal para tomar um café quentinho, aproveitar o ar fresco da manhã e se preparar para o que o dia reserva.</p></div></div>
+              </article>
+              <article class="faq-item" data-faq-item style="--faq-delay: 100ms">
+                <h3><button class="faq-trigger" id="faq-question-2" type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-answer-2"><span>Tem estacionamento?</span><span class="faq-trigger-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 9l5-5 5 5"/></svg></span></button></h3>
+                <div class="faq-answer" id="faq-answer-2" data-faq-answer role="region" aria-labelledby="faq-question-2"><div><p>Sim, temos estacionamento no local, gratuito e para uso exclusivo dos hóspedes. Você chega, estaciona com tranquilidade e deixa o carro seguro durante toda a estadia. Como a Quinta fica a cerca de 4 km do centro de Viçosa do Ceará, ter o carro à mão facilita os passeios e a ida a restaurantes e atrações da região.</p></div></div>
+              </article>
+              <article class="faq-item" data-faq-item style="--faq-delay: 200ms">
+                <h3><button class="faq-trigger" id="faq-question-3" type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-answer-3"><span>Quais são os horários de check-in e check-out?</span><span class="faq-trigger-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 9l5-5 5 5"/></svg></span></button></h3>
+                <div class="faq-answer" id="faq-answer-3" data-faq-answer role="region" aria-labelledby="faq-question-3"><div><p>O check-in acontece das 14:00 às 17:00, e o check-out deve ser feito antes das 11:00. Se você prevê chegar fora dessa janela, é só nos avisar com antecedência pelo WhatsApp que a gente combina a melhor forma de te receber.</p></div></div>
+              </article>
+              <article class="faq-item" data-faq-item style="--faq-delay: 300ms">
+                <h3><button class="faq-trigger" id="faq-question-4" type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-answer-4"><span>Como faço para reservar um chalé?</span><span class="faq-trigger-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 9l5-5 5 5"/></svg></span></button></h3>
+                <div class="faq-answer" id="faq-answer-4" data-faq-answer role="region" aria-labelledby="faq-question-4"><div><p>A reserva é feita pelo Airbnb. Basta escolher as datas e a quantidade de hóspedes na busca do site, e você é levado direto ao anúncio com tudo já preenchido. Se preferir tirar dúvidas antes, nosso atendimento pelo WhatsApp ajuda a escolher o chalé ideal para o seu grupo.</p></div></div>
+              </article>
+              <article class="faq-item" data-faq-item style="--faq-delay: 400ms">
+                <h3><button class="faq-trigger" id="faq-question-5" type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-answer-5"><span>Onde fica a Quinta dos Laranjais e como chegar?</span><span class="faq-trigger-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 9l5-5 5 5"/></svg></span></button></h3>
+                <div class="faq-answer" id="faq-answer-5" data-faq-answer role="region" aria-labelledby="faq-question-5"><div><p>Estamos no Sítio Tabatinga, a 4 km do centro de Viçosa do Ceará, uma região cercada de natureza e perto de atrações como o Parque Nacional de Ubajara. Na seção de localização do site você encontra o mapa com os botões &quot;Como chegar&quot; e &quot;Abrir no Waze&quot;.</p></div></div>
+              </article>
+              <article class="faq-item" data-faq-item style="--faq-delay: 500ms">
+                <h3><button class="faq-trigger" id="faq-question-6" type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-answer-6"><span>O que cada chalé oferece?</span><span class="faq-trigger-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 9l5-5 5 5"/></svg></span></button></h3>
+                <div class="faq-answer" id="faq-answer-6" data-faq-answer role="region" aria-labelledby="faq-question-6"><div><p>Cada chalé tem sua própria jacuzzi rústica no quintal, com jardim ao redor, e uma fogueira ao ar livre na frente, oferecida como cortesia. São espaços privativos, pensados para você relaxar, curtir a noite embaixo do céu e se desconectar de verdade. Os detalhes e as fotos de cada chalé estão na seção &quot;Nossos chalés&quot;.</p></div></div>
+              </article>
+              <article class="faq-item" data-faq-item style="--faq-delay: 600ms">
+                <h3><button class="faq-trigger" id="faq-question-7" type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-answer-7"><span>Como posso tirar outras dúvidas antes de reservar?</span><span class="faq-trigger-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 9l5-5 5 5"/></svg></span></button></h3>
+                <div class="faq-answer" id="faq-answer-7" data-faq-answer role="region" aria-labelledby="faq-question-7"><div><p>Fale com a gente pelo <a href="https://wa.me/5588999279960?text=Ol%C3%A1%2C%20Kaique!%20Vi%20o%20site%20da%20Quinta%20dos%20Laranjais%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20chal%C3%A9s." target="_blank" rel="noopener noreferrer">WhatsApp</a>, todos os dias, das 8h às 22h. Costumamos responder em até 1 hora e ajudamos com datas, escolha do chalé e experiências.</p></div></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
 
-    <script src="booking-shell.js?v=20261001-persistent-booking-2"></script>
+    <footer class="site-footer" id="rodape" aria-labelledby="site-footer-title" data-site-footer>
+      <img class="site-footer-backdrop" src="assets/footer/moldura-botanica-chale.png" alt="" width="1674" height="937" loading="lazy" decoding="async" />
+      <div class="site-footer-inner">
+        <div class="site-footer-lead" data-reveal data-reveal-repeat>
+          <div class="site-footer-lead-copy">
+            <img class="site-footer-logo" src="assets/logo-quinta-dos-laranjais.png" alt="Quinta dos Laranjais" width="2172" height="724" loading="lazy" decoding="async" />
+            <h2 id="site-footer-title">Entre laranjeiras, o tempo aprende a desacelerar.</h2>
+            <p>Um refúgio na serra para descansar com privacidade, natureza e o cuidado de uma hospedagem feita sem pressa.</p>
+          </div>
+          <a class="site-footer-cta" href="#reservas">
+            <span>Reservar no Airbnb</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+          </a>
+        </div>
+
+        <div class="site-footer-grid" data-reveal data-reveal-repeat>
+          <nav class="site-footer-column" aria-label="Navegação do rodapé">
+            <h3>Navegação</h3>
+            <ul>
+              <li><a class="site-footer-link" href="#inicio">Início</a></li>
+              <li><a class="site-footer-link" href="#acomodacoes">Chalés</a></li>
+              <li><a class="site-footer-link" href="experiencias.html">Experiências</a></li>
+              <li><a class="site-footer-link" href="#avaliacoes">Avaliações</a></li>
+              <li><a class="site-footer-link" href="#localizacao">Localização</a></li>
+              <li><a class="site-footer-link" href="#faq">Perguntas frequentes</a></li>
+              <li><a class="site-footer-link" href="contato.html">Contato</a></li>
+            </ul>
+          </nav>
+
+          <nav class="site-footer-column" aria-label="Chalés">
+            <h3>Chalés</h3>
+            <ul>
+              <li><button class="site-footer-link chalet-details-button" type="button" data-chalet="lima" aria-haspopup="dialog" aria-controls="chalet-details-modal">Laranja Lima</button></li>
+              <li><button class="site-footer-link chalet-details-button" type="button" data-chalet="tangerina" aria-haspopup="dialog" aria-controls="chalet-details-modal">Chalé Tangerina</button></li>
+              <li><button class="site-footer-link chalet-details-button" type="button" data-chalet="terra" aria-haspopup="dialog" aria-controls="chalet-details-modal">Laranja da Terra</button></li>
+            </ul>
+          </nav>
+
+          <nav class="site-footer-column site-footer-column--experiences" aria-label="Experiências">
+            <h3>Experiências</h3>
+            <ul>
+              <li><a class="site-footer-link" href="experiencias.html#cafe-da-manha">Café da manhã</a></li>
+              <li><a class="site-footer-link" href="experiencias.html#fogueira">Fogueira ao ar livre</a></li>
+              <li><a class="site-footer-link" href="experiencias.html#jacuzzi-rustica">Jacuzzi rústica</a></li>
+              <li><a class="site-footer-link" href="experiencias.html#gastronomia">Restaurante Flor de Laranjeira</a></li>
+              <li><a class="site-footer-link" href="experiencias.html#parque-ubajara">Parque Nacional de Ubajara</a></li>
+            </ul>
+          </nav>
+
+          <section class="site-footer-column site-footer-contact" aria-labelledby="site-footer-contact-title">
+            <h3 id="site-footer-contact-title">Contato e localização</h3>
+            <address>
+              <span>Sítio Tabatinga · Viçosa do Ceará</span>
+              <a class="site-footer-link" href="https://wa.me/5588999279960?text=Ol%C3%A1%2C%20Kaique!%20Vi%20o%20site%20da%20Quinta%20dos%20Laranjais%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20chal%C3%A9s." target="_blank" rel="noopener noreferrer">+55 (88) 99927-9960</a>
+              <a class="site-footer-link site-footer-placeholder" href="mailto:SEU_EMAIL@DOMINIO.COM" data-footer-placeholder="email" aria-disabled="true">SEU_EMAIL@DOMINIO.COM</a>
+              <span>Atendimento diário · 8h às 22h</span>
+            </address>
+            <button class="site-footer-route" type="button" data-loc-directions-open aria-haspopup="dialog" aria-controls="loc-directions-modal">
+              <span>Como chegar</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+            </button>
+          </section>
+        </div>
+
+        <div class="site-footer-meta" data-reveal data-reveal-repeat>
+          <div class="site-footer-stay">
+            <span><small>Check-in</small>14:00 às 17:00</span>
+            <span><small>Check-out</small>Antes das 11:00</span>
+          </div>
+          <nav class="site-footer-social" aria-label="Redes sociais">
+            <a href="https://www.instagram.com/quintadoslaranjaischales" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></svg>
+            </a>
+            <a href="https://wa.me/5588999279960?text=Ol%C3%A1%2C%20Kaique!%20Vi%20o%20site%20da%20Quinta%20dos%20Laranjais%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20chal%C3%A9s." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4A8 8 0 1 1 20 11.6Z" /><path d="M9 8.5c.4 2.7 1.8 4.1 4.5 4.5l1-1.2c.2-.2.5-.3.8-.1l2 1c.3.1.4.4.3.7-.4 1.3-1.5 2.1-2.9 2.1-3.7-.2-6-2.5-6.2-6.2 0-1.4.8-2.5 2.1-2.9.3-.1.6 0 .7.3l1 2c.2.3.1.6-.1.8L11 10.5" /></svg>
+            </a>
+            <a href="https://www.airbnb.com.br/users/SEU_PERFIL" data-footer-placeholder="airbnb" aria-disabled="true" aria-label="Airbnb — link a configurar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c-1.2 0-2 1-2.8 2.6L5.4 15c-.7 1.5-.3 3.2 1 4 1.5.9 3.3 0 5.6-2.5 2.3 2.5 4.1 3.4 5.6 2.5 1.3-.8 1.7-2.5 1-4l-3.8-7.9C14 5.5 13.2 4.5 12 4.5Z" /><path d="M12 10.5c-1.5 2.7-2.5 4.3-3.4 5.2M12 10.5c1.5 2.7 2.5 4.3 3.4 5.2" /></svg>
+            </a>
+          </nav>
+        </div>
+
+        <div class="site-footer-bottom">
+          <p>© <span data-footer-year>2026</span> Quinta dos Laranjais</p>
+          <nav aria-label="Informações legais">
+            <a class="site-footer-link site-footer-placeholder" href="#" data-footer-placeholder="privacy" aria-disabled="true">Política de privacidade</a>
+            <a class="site-footer-link site-footer-placeholder" href="#" data-footer-placeholder="terms" aria-disabled="true">Termos de uso</a>
+          </nav>
+          <a class="site-footer-top" href="#inicio">
+            <span>Voltar ao topo</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M7 10l5-5 5 5" /></svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="loc-directions-modal" id="loc-directions-modal" data-loc-directions-modal hidden role="dialog" aria-modal="true" aria-labelledby="loc-directions-title">
+      <div class="loc-directions-dialog">
+        <button class="loc-directions-close" type="button" data-loc-directions-close aria-label="Fechar opções de rota">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+        <h2 id="loc-directions-title">Como você prefere chegar?</h2>
+        <p class="loc-directions-intro">Escolha o aplicativo para abrir o trajeto até a Quinta dos Laranjais.</p>
+        <div class="loc-directions-options">
+          <a data-loc-google-route href="https://www.google.com/maps/dir/?api=1&amp;destination=-3.602882262809031,-41.07245478836064" target="_blank" rel="noopener noreferrer">
+            <span><strong>Google Maps</strong><small>Abrir rota no Google Maps</small></span><span aria-hidden="true">↗</span>
+          </a>
+          <a href="https://waze.com/ul?ll=-3.602882262809031,-41.07245478836064&amp;navigate=yes" target="_blank" rel="noopener noreferrer">
+            <span><strong>Waze</strong><small>Abrir navegação no Waze</small></span><span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="rv-modal" data-rv-listings-modal hidden role="dialog" aria-modal="true" aria-labelledby="rv-listings-title">
+      <div class="rv-dialog rv-listings-dialog">
+        <button class="rv-modal-close" type="button" data-rv-close aria-label="Fechar opções do Airbnb">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+        <h2 class="rv-dialog-title" id="rv-listings-title">Ver avaliações no Airbnb</h2>
+        <p class="rv-dialog-intro">Escolha o chalé para abrir as avaliações dele.</p>
+        <div class="rv-listings" data-rv-listings></div>
+      </div>
+    </div>
+
+    <div class="rv-modal" data-rv-review-modal hidden role="dialog" aria-modal="true" aria-labelledby="rv-review-name">
+      <article class="rv-dialog rv-review-dialog">
+        <button class="rv-modal-close" type="button" data-rv-close aria-label="Fechar avaliação">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+        <span class="rv-review-quote" aria-hidden="true">“</span>
+        <div class="rv-review-stars" data-rv-review-stars aria-hidden="true"></div>
+        <p class="rv-review-text" data-rv-review-text></p>
+        <div class="rv-review-author">
+          <span class="rv-avatar" data-rv-review-avatar aria-hidden="true"></span>
+          <div>
+            <strong id="rv-review-name" data-rv-review-name></strong>
+            <small data-rv-review-chalet></small>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <button class="booking-mobile-fab" type="button" aria-label="Abrir opções de reserva" aria-controls="booking-mobile-panel" aria-expanded="false" aria-hidden="true" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"></rect><path d="M7.5 3.5v4M16.5 3.5v4M3.5 10h17"></path></svg>
+      <span>Reservar</span>
+    </button>
+    <div class="booking-mobile-backdrop" hidden>
+      <section class="booking-mobile-panel" id="booking-mobile-panel" role="dialog" aria-modal="true" aria-labelledby="booking-mobile-panel-title" tabindex="-1">
+        <span class="booking-mobile-panel-handle" aria-hidden="true"></span>
+        <header class="booking-mobile-panel-header">
+          <div>
+            <p>PLANEJE SUA ESTADIA</p>
+            <h2 id="booking-mobile-panel-title">Quando você quer desacelerar?</h2>
+          </div>
+          <button class="booking-mobile-panel-close" type="button" aria-label="Fechar painel de reserva">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"></path></svg>
+          </button>
+        </header>
+        <div class="booking-mobile-panel-slot" data-booking-mobile-panel-slot></div>
+      </section>
+    </div>
+
+    <script src="site-config.js?v=20261007-local-origin"></script>
+    <script src="booking-shell.js?v=20261009-mobile-gallery-track-v1"></script>
     <script src="booking-dates.js?v=20261001-airbnb-range"></script>
     <script src="booking-guests.js"></script>
+    <script src="booking-mobile-model.js?v=20261008-mobile-panel"></script>
     <script src="chalet-data.js?v=1"></script>
     <script src="booking-search.js?v=1"></script>
-    <script src="site-nav.js?v=20261001-hero-boundary"></script>
-    <script src="booking-controller.js?v=20261001-persistent-booking"></script>
+    <script src="anchor-navigation.js?v=20261002-stable-anchor-2"></script>
+    <script src="site-nav.js?v=20261010-mobile-navigation-motion"></script>
+    <script src="assets/search-loading.js?v=20261003-luxury-loading"></script>
+    <script src="booking-controller.js?v=20261009-chalet-shared-booking"></script>
     <script src="booking-morph.js?v=20261002-booking-morph"></script>
+    <script src="booking-mobile-experience.js?v=20261009-chalet-shared-booking-v2"></script>
     <script src="chalet-arrival.js?v=20261002-viewport-fix"></script>
-    <script src="script.js?v=20261002-chalet-arrival-fix"></script>
+    <script src="assets/reviews-data.js?v=20261003-official-links"></script>
+    <script src="assets/reviews-carousel-model.js?v=20261008-reviews-mobile-carousel"></script>
+    <script src="assets/reviews-carousel.js?v=20261008-reviews-mobile-carousel"></script>
+    <script src="assets/vendor/quinta-map-5.24.0.js?v=5.24.0"></script>
+    <script src="location-config.js?v=20261007-local-origin"></script>
+    <script src="location-route-model.js?v=20261005-route-clearance"></script>
+    <script src="location.js?v=20261009-mobile-fullscreen-controls"></script>
+    <script src="faq-model.js?v=20261006-faq-3"></script>
+    <script src="faq.js?v=20261007-faq-replay"></script>
+    <script src="assets/footer/footer.js?v=20261008-mobile-accordions"></script>
+    <script src="script.js?v=20261008-mobile-panel"></script>
     <script src="chalet-gallery-data.js?v=20260930-tangerina-photos"></script>
-    <script src="chalet-details.js?v=20261001-booking-isolation"></script>
-    <script src="chalet-gallery.js?v=20260929-scroll-audit"></script>
+    <script src="chalet-details.js?v=20261009-mobile-detail-header-v2"></script>
+    <script src="chalet-gallery.js?v=20261009-mobile-gallery-gesture-v6"></script>
   </body>
 </html>

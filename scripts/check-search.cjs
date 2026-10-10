@@ -1,7 +1,8 @@
 /* Run with PLAYWRIGHT_MODULE pointing to an installed Playwright package. */
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const assert = require('node:assert/strict');
-const base = process.env.SITE_URL || 'http://localhost:8765';
+const SiteConfig = require('../site-config.js');
+const base = process.env.SITE_URL || SiteConfig.local.origin;
 const state = { checkin: '2030-12-30', checkout: '2031-01-02', adults: 2, children: 1, babies: 1, pets: 2 };
 const query = 'check_in=2030-12-30&check_out=2031-01-02&adults=4&children=0&infants=1&pets=2';
 (async () => {

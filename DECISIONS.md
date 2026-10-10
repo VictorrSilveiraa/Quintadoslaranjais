@@ -1,0 +1,209 @@
+# DECISIONS.md — Quinta dos Laranjais
+
+Este arquivo registra decisões que não são óbvias apenas olhando um componente isolado. Foi reconstruído a partir do estado atual do repositório e do contexto de desenvolvimento disponível no handoff.
+
+## D001 — O site permanece leve e sem framework no estado atual
+
+**Status:** vigente.
+
+O snapshot atual é HTML/CSS/JavaScript vanilla, multipágina e sem etapa de build. Embora existam referências históricas a React/Vite em fases de ideação, elas **não descrevem a implementação atual**.
+
+Consequência: não migrar para React/Vite/Next apenas por organização interna. Uma migração seria um projeto separado e precisa de autorização explícita.
+
+## D002 — Airbnb é o sistema final de reserva
+
+**Status:** vigente.
+
+O site serve como camada de apresentação, busca e recomendação. A reserva final, disponibilidade final, preço e pagamento permanecem no Airbnb.
+
+Consequência: os CTAs devem abrir o anúncio correto e carregar parâmetros de datas/hóspedes quando possível.
+
+## D003 — A busca atual filtra por compatibilidade, não por ocupação real
+
+**Status:** vigente, com integração futura prevista.
+
+Sem feeds iCal, o site consegue validar datas e capacidade, mas não sabe quais noites já estão reservadas.
+
+Consequência: evitar prometer disponibilidade real. Manter aviso de que disponibilidade e valores são confirmados no Airbnb.
+
+## D004 — Disponibilidade futura deve vir de iCal/ICS, não de scraping
+
+**Status:** planejado.
+
+A arquitetura prevista usa um calendário `.ics` por chalé. O anfitrião ainda precisa fornecer os links.
+
+Consequência: quando os links chegarem, criar camada de disponibilidade sem substituir a lógica de capacidade nem o redirecionamento ao Airbnb.
+
+## D005 — A barra de reserva é um componente compartilhado
+
+**Status:** vigente.
+
+`booking-shell.js` injeta o mesmo formulário/overlays em múltiplas páginas. `booking-controller.js` gerencia o estado da barra. Na home, `booking-morph.js`/`script.js` transformam visualmente a mesma barra durante o scroll.
+
+Consequência: não criar um segundo formulário independente para o dock/mobile, evitando estados divergentes.
+
+## D006 — A transformação da barra durante o scroll é parte da experiência
+
+**Status:** vigente.
+
+A barra nasce na hero, acompanha a transição e encaixa na folha de destaques. No mobile existe resumo compacto/expansível.
+
+Há vários testes dedicados à geometria, ao handoff e ao movimento reduzido.
+
+Consequência: alterações de layout na hero/highlights/header podem quebrar a matemática de `booking-morph.js` e `anchor-navigation.js`; testar em conjunto.
+
+## D007 — Modal de chalé e galeria são camadas diferentes
+
+**Status:** vigente.
+
+O modal é a visão rápida e de decisão. A galeria aprofundada é uma segunda camada por ambientes, com mosaico/lightbox.
+
+Consequência: não transformar o modal em uma galeria infinita nem remover a hierarquia de exploração sem pedido explícito.
+
+## D008 — Fotografias são organizadas por ambiente e por chalé
+
+**Status:** vigente.
+
+`chalet-gallery-data.js` é a fonte de ordem dos ambientes e fotos. Os ambientes compartilhados são claramente nomeados como compartilhados.
+
+Consequência: manter a distinção entre áreas privativas e compartilhadas e preservar a ordem editorial do conjunto.
+
+## D009 — Avaliações gerais devem ser intercaladas por chalé
+
+**Status:** vigente.
+
+A sequência escolhida alterna depoimentos do Laranja da Terra e Laranja Lima para evitar blocos repetitivos e dar equilíbrio à seção geral.
+
+Consequência: preservar a ordem salvo decisão editorial posterior. Em contexto específico de um chalé, filtrar pelo chalé em vez de misturar avaliações.
+
+## D010 — Texto das avaliações não deve ser “melhorado”
+
+**Status:** vigente.
+
+Os depoimentos são conteúdo de hóspedes. Pode haver truncamento visual + “Ler mais”, mas não reescrita estilística do testemunho.
+
+Consequência: alterações devem preservar autoria, chalé e texto-fonte.
+
+## D011 — Identidade visual segue hotel boutique/editorial em tons quentes
+
+**Status:** vigente.
+
+A partir de 2026-10-06, a direção visual usa marrom `#4D3528`, marrom escuro `#2E160F`, terracota `#A64C30`, texto secundário `#6C6260`, papel `#F9F8F6` e borda `#E5E2DC`. Títulos usam Cormorant; corpo e controles usam Montserrat. O papel é o fundo padrão de páginas e seções; branco permanece reservado a cards, campos, modais e controles que precisam se separar desse plano. A mudança mantém o logotipo, a fotografia natural, o conteúdo e os fluxos próprios da Quinta. Os botões de ação têm cantos retos; campos e painéis conservam a geometria necessária ao uso. Os antigos nomes de tokens permanecem como aliases durante a migração.
+
+Consequência: evitar cards excessivamente arredondados, gradientes neon, cores saturadas, componentes “dashboard”, ícones genéricos pesados ou visual de marketplace.
+
+Hierarquia tipográfica: Cormorant 200 conduz títulos editoriais sobre superfícies do site; títulos de header e títulos sobre fotografia preservam o peso aprovado para manter contraste e leitura. Como o catálogo web de Cormorant começa em 300, essa é a face mais leve efetivamente servida para a regra CSS 200. Montserrat 400 serve à leitura e 500 a rótulos, navegação e ações. Reservar 600–700 para números, notas e estados selecionados que precisam de destaque. Espaçamento entre letras e cor, além do tamanho, devem distinguir os textos pequenos sem depender de negrito constante.
+
+Refinamento aprovado em 2026-10-06: títulos de seção, títulos de avaliações, nomes dos chalés, títulos de busca e títulos de diálogos em superfícies claras usam Cormorant 200, sem negrito e sem itálico por padrão. Títulos no header e sobre fotografias conservam o peso atual. CTAs marrons usam Montserrat 500, 12px, caixa alta, tracking amplo e cantos retos. Botões claros sobre fotografias mantêm seu tratamento próprio. `DESIGN.md` passa a ser a referência normativa para os detalhes visuais e deve ser lido antes de novas interfaces.
+
+## D012 — Mobile recebe comportamento próprio
+
+**Status:** vigente.
+
+Calendário, barra de reserva, galeria, header, carrossel e mapa possuem lógica/estilos mobile próprios.
+
+Consequência: toda mudança deve ser verificada em telas pequenas e com toque; não assumir que media query de largura resolve tudo.
+
+## D013 — Acessibilidade é parte da implementação, não um extra
+
+**Status:** vigente.
+
+Focus trap, Escape, devolução de foco, `aria-expanded`, `aria-live`, teclado de calendário e `prefers-reduced-motion` aparecem em múltiplos módulos e testes.
+
+Consequência: preservar essas garantias ao editar componentes interativos.
+
+## D014 — O mapa interno não usa Google Maps como renderizador
+
+**Status:** vigente.
+
+A seção evoluiu para MapLibre GL + OpenFreeMap Liberty, recolorido/ajustado para combinar com a marca. Google Maps e Waze são usados como destinos de rota externa.
+
+Consequência: não trocar o mapa por um iframe Google sem solicitação. O objetivo é manter controle estético do mapa interno.
+
+## D015 — O mapa deve parecer parte da identidade da Quinta
+
+**Status:** vigente.
+
+A preferência explícita é evitar o visual padrão/cru do OpenStreetMap. O mapa deve ser limpo, editorial, sofisticado e coerente com verde/creme/terracota.
+
+Consequência: qualquer troca de tiles/style deve ser avaliada visualmente, não só tecnicamente.
+
+## D016 — Localização inclui rota de origem e temperatura atual
+
+**Status:** vigente.
+
+Geoapify alimenta autocomplete/rota e Open-Meteo alimenta a temperatura. Se clima falhar, a tag deve ser ocultada sem quebrar a seção.
+
+Consequência: integrações externas devem degradar de forma graciosa.
+
+## D017 — MapLibre tem fallback local
+
+**Status:** vigente.
+
+`location.js` tenta assets externos e possui arquivos locais em `assets/vendor/quinta-map-5.24.0.*`.
+
+Consequência: não remover o fallback local sem entender o comportamento offline/indisponibilidade do CDN.
+
+## D018 — Dados atuais do catálogo prevalecem sobre rascunhos antigos
+
+**Status:** vigente.
+
+Capacidades atuais no código: Lima 5, Terra 3, Tangerina 5; pets 2 em todos. Houve rascunhos históricos com números diferentes.
+
+Consequência: não “corrigir” para valores antigos automaticamente. Confirmar dados reais antes de mudar.
+
+## D019 — Números de reviews ainda não são fonte confiável única
+
+**Status:** pendente de validação.
+
+Há divergência: seção de destaque fala em mais de 300 avaliações/5,0; `reviews-data.js` marca resumo como provisório e usa mais de 200/4,98.
+
+Consequência: não propagar nenhum desses números para novas seções até validar os números oficiais.
+
+## D020 — Working tree atual é mais importante que os dois commits existentes
+
+**Status:** crítico para o handoff.
+
+O último commit é de 2026-10-02, mas há uma grande quantidade de trabalho posterior sem commit no ZIP de 2026-10-05.
+
+Consequência: nunca executar limpeza/reset automática ao assumir o projeto. Primeiro preservar e revisar o estado atual.
+
+## D021 — Duplicatas de reviews/search loading são temporariamente toleradas
+
+**Status:** dívida técnica consciente.
+
+Há cópias idênticas na raiz e em `assets/`. A home carrega as versões de `assets/`, mas testes/referências podem tocar as versões da raiz.
+
+Consequência: manter sincronização até uma consolidação explícita e testada.
+
+## D022 — Placeholders de galeria existem como mecanismo de desenvolvimento
+
+**Status:** vigente tecnicamente, aparentemente não necessário para os ambientes atuais.
+
+`DEV_PLACEHOLDERS = true` permite criar placeholders quando um ambiente não tem fotos. No snapshot atual, os ambientes cadastrados dos três chalés têm fotos.
+
+Consequência: antes de produção, avaliar se deve ser `false` para impedir qualquer placeholder editorial de aparecer caso dados mudem.
+
+## D023 — Página de experiências é uma página editorial própria
+
+**Status:** vigente.
+
+`experiencias.html` não é apenas uma âncora da home. Ela possui sequência narrativa, gastronomia, jacuzzi, Ubajara, CTA e footer.
+
+Consequência: mudanças na navegação precisam preservar links `experiencias.html` e `experiencias.html#gastronomia`.
+
+## D024 — A transição de loading da busca é deliberada
+
+**Status:** vigente.
+
+A busca usa arte botânica e uma transição curta para evitar sensação de salto seco entre páginas/estado.
+
+Consequência: não remover como “latência artificial” sem solicitação; há testes para duração, redução de movimento e momento correto de exibição.
+
+## D025 — O ambiente local canônico é localhost na porta 8765
+
+**Status:** vigente.
+
+`http://localhost:8765` é a única origem local oficial. `site-config.js` centraliza a origem, as páginas e os domínios externos; os links internos continuam relativos para permanecerem portáveis. A chave pública do Geoapify deve aceitar essa origem no painel do provedor.
+
+Consequência: não usar outra porta, `127.0.0.1` ou `file://` para validar APIs. Novas páginas e novos domínios externos devem entrar no catálogo central e passar por `site-links.test.js`.

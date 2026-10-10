@@ -4,9 +4,9 @@
 }
 
 .experiences-page .site-header {
-  border-bottom: 1px solid rgba(36, 71, 56, .08);
-  background: rgba(250, 249, 246, .94);
-  box-shadow: 0 8px 24px rgba(23, 49, 43, .06);
+  border-bottom: 1px solid rgba(77,53,40, .16);
+  background: rgba(249,248,246, .94);
+  box-shadow: 0 8px 24px rgba(77,53,40, .06);
 }
 
 .experiences-page .site-header .header-inner { padding-top: 0; }
@@ -35,7 +35,7 @@
   min-height: 85svh;
   margin-top: 98px;
   padding: clamp(72px, 8vw, 120px) var(--space-page);
-  background: #183025;
+  background: var(--color-primary-dark);
 }
 
 .experience-page-hero-image {
@@ -65,21 +65,26 @@
 .experience-page-kicker,
 .experience-story-kicker {
   margin: 0 0 20px;
-  color: #8b4f32;
+  color: var(--color-accent);
   font-size: var(--type-label);
-  font-weight: 700;
-  letter-spacing: .2em;
+  font-weight: 500;
+  letter-spacing: .3em;
   text-transform: uppercase;
 }
 
 .experience-page-hero h1 {
-  max-width: 14ch;
+  max-width: 20ch;
   margin-inline: auto;
   color: #fff;
-  font-size: clamp(2.75rem, 5.6vw, 5rem);
-  line-height: 1.08;
-  letter-spacing: -.03em;
+  font-size: clamp(3.25rem, 6vw, 5.75rem);
+  line-height: 1.05;
+  letter-spacing: .005em;
   text-wrap: balance;
+}
+
+.experience-page-hero h1 > span {
+  display: block;
+  white-space: nowrap;
 }
 
 .experience-page-hero .experience-page-kicker { color: #f4ede1; margin-bottom: 24px; }
@@ -101,7 +106,7 @@
   border-bottom: 1px solid currentColor;
   color: #fff;
   font-size: var(--type-control);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .experience-page-scroll svg,
@@ -133,7 +138,7 @@
 
 .experience-page-sequence {
   padding: clamp(88px, 10vw, 160px) var(--space-page);
-  background: #faf9f6;
+  background: var(--color-surface);
 }
 
 .experience-story {
@@ -149,7 +154,7 @@
   scroll-margin-top: 100px;
 }
 
-.experience-story + .experience-story { border-top: 1px solid rgba(36, 71, 56, .13); }
+.experience-story + .experience-story { border-top: 1px solid rgba(77,53,40, .13); }
 
 .experience-story--reverse { grid-template-columns: minmax(340px, .82fr) minmax(0, 1.18fr); }
 .experience-story--reverse .experience-story-gallery { grid-column: 2; grid-row: 1; }
@@ -166,29 +171,30 @@
 .experience-story-gallery .experience-story-main { grid-row: 1 / -1; }
 
 .experience-story-copy { max-width: 500px; }
-.experience-story-number { display: block; margin-bottom: 50px; color: rgba(36, 71, 56, .42); font: 500 1rem/1 var(--font-display); letter-spacing: .13em; }
+.experience-mobile-subtitle { display: none; }
+.experience-story-number { display: block; margin-bottom: 50px; color: rgba(77,53,40, .42); font: 500 1rem/1 var(--font-display); letter-spacing: .13em; }
 
 .experience-story h2 {
-  max-width: 11ch;
+  max-width: 100%;
   margin: 0;
   color: var(--color-forest);
-  font: 500 clamp(2.9rem, 4.4vw, 5.1rem)/1.03 var(--font-display);
+  font: var(--font-weight-editorial) clamp(2.5rem, 3.3vw, 3rem)/1.08 var(--font-display);
   letter-spacing: -.045em;
   text-wrap: balance;
 }
 
 .experience-story-copy > p:not(.experience-story-kicker):not(.experience-story-note) {
-  margin: 28px 0 0;
-  color: var(--color-ink);
-  font-size: var(--type-body-large);
-  line-height: 1.75;
+  margin: 20px 0 0;
+  color: #6c6260;
+  font-size: 16px;
+  line-height: 1.7;
 }
 
 .experience-story-note {
   max-width: 46ch;
   margin: 22px 0 0;
   padding-top: 22px;
-  border-top: 1px solid rgba(36, 71, 56, .18);
+  border-top: 1px solid rgba(77,53,40, .18);
   color: var(--color-muted);
   font-size: var(--type-body-small);
   line-height: 1.7;
@@ -204,7 +210,7 @@
   margin: clamp(60px, 7vw, 100px) 0 clamp(60px, 7vw, 100px) -50vw;
   padding: clamp(64px, 7vw, 100px) 0 clamp(64px, 7vw, 100px) max(var(--space-page), calc((100vw - 1280px) / 2));
   border-top: 0;
-  background: #faf9f6;
+  background: var(--color-surface);
   color: var(--color-ink);
 }
 
@@ -213,10 +219,10 @@
 .fire-story-photo { margin: 0; min-width: 0; aspect-ratio: 1672 / 941; background: #101812; }
 .fire-story-photo img { display: block; width: 100%; height: auto; }
 .fire-story-content { min-width: 0; }
-.experience-story--cinematic h2 { max-width: none; color: var(--color-forest); font-size: clamp(2.125rem, 3.5vw, 3.5rem); line-height: 1.12; letter-spacing: -.025em; }
+.experience-story--cinematic h2 { max-width: none; color: var(--color-forest); font-size: clamp(2.5rem, 3.3vw, 3rem); line-height: 1.08; letter-spacing: -.025em; }
 .fire-story-content h2 span { display: block; white-space: nowrap; }
 .fire-story-text { margin-top: 28px; }
-.fire-story-text p { margin: 0; color: var(--color-ink); font-size: var(--type-body-large); line-height: 1.8; }
+.fire-story-text p { margin: 0; color: #6c6260; font-size: 16px; line-height: 1.7; }
 .fire-story-text .fire-story-closing { margin-top: 28px; color: var(--color-forest); font: 400 italic clamp(1.4rem, 2vw, 1.75rem)/1.5 var(--font-display); }
 
 .experience-story--destination { padding-bottom: 48px; }
@@ -230,7 +236,7 @@
   gap: 60px;
   min-height: 480px;
   padding: clamp(88px, 10vw, 150px) max(var(--space-page), calc((100vw - 1280px) / 2));
-  background: #17231d;
+  background: var(--color-primary-dark);
 }
 
 .experience-page-cta-image { position: absolute; z-index: -2; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
@@ -255,8 +261,10 @@
   border: 1px solid rgba(255, 255, 255, .8);
   background: rgba(15, 30, 23, .55);
   color: #fff;
-  font-size: var(--type-control);
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
 }
 
 .experience-page-cta-link:hover svg { transform: translateX(5px); }
@@ -270,14 +278,14 @@
   gap: 30px;
   min-height: 150px;
   padding: 30px var(--space-page);
-  background: #faf9f6;
+  background: var(--color-surface);
   color: var(--color-muted);
   font-size: var(--type-caption);
 }
 
 .experience-page-footer .brand { width: 190px; }
 .experience-page-footer p { margin: 0; }
-.experience-page-footer > a:last-child { justify-self: end; color: var(--color-forest); font-weight: 700; }
+.experience-page-footer > a:last-child { justify-self: end; color: var(--color-forest); font-weight: 500; }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .experience-story-gallery img { transition: transform .9s cubic-bezier(.16, 1, .3, 1), filter .5s ease; }
@@ -359,12 +367,12 @@
 
 @media (max-width: 600px) {
   .experience-page-hero { padding: 72px 24px; }
-  .experience-page-hero h1 { font-size: clamp(2.75rem, 11.7vw, 4rem); }
+  .experience-page-hero h1 { max-width: 100%; font-size: clamp(2.2rem, 10.5vw, 4rem); }
   .experience-page-hero-copy > p:not(.experience-page-kicker) { margin-top: 24px; line-height: 1.65; }
   .experience-page-sequence { padding: 54px 20px 80px; }
   .experience-story { gap: 34px; padding: 68px 0; }
   .experience-story-gallery { grid-template-columns: 1.28fr .72fr; gap: 7px; height: 118vw; max-height: 560px; }
-  .experience-story h2 { font-size: clamp(2.6rem, 12vw, 3.8rem); }
+  .experience-story h2 { font-size: clamp(2.3rem, 10vw, 3rem); }
   .experience-story-copy > p:not(.experience-story-kicker):not(.experience-story-note) { margin-top: 22px; line-height: 1.65; }
   .experience-story--cinematic {
     width: 100vw;
@@ -372,7 +380,7 @@
     margin-bottom: 44px;
     padding: 72px 20px;
   }
-  .fire-story-text p { font-size: 1rem; line-height: 1.75; }
+  .fire-story-text p { font-size: 16px; line-height: 1.7; }
   .experience-story--cinematic h2 { font-size: clamp(1.75rem, 8.6vw, 2.75rem); }
   .experience-page-cta { min-height: 440px; padding: 80px 20px; }
   .experience-page-cta h2 { font-size: clamp(2.8rem, 13vw, 4rem); }
@@ -394,10 +402,10 @@
 .breakfast-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .breakfast-details figure { aspect-ratio: 3 / 4; }
 .breakfast-gallery figure img { height: 100%; object-fit: cover; }
-.experience-story--breakfast h2 { max-width: 13ch; font-size: clamp(2.5rem, 4.1vw, 3.75rem); line-height: 1.1; letter-spacing: -.025em; }
-.breakfast-text > p { margin: 28px 0 0; color: var(--color-ink); font-size: var(--type-body-large); line-height: 1.8; }
+.experience-story--breakfast h2 { max-width: 100%; font-size: clamp(2.5rem, 3.3vw, 3rem); line-height: 1.08; letter-spacing: -.025em; }
+.breakfast-text > p { margin: 20px 0 0; color: #6c6260; font-size: 16px; line-height: 1.7; }
 .breakfast-text .breakfast-closing { margin-top: 32px; color: var(--color-forest); font: 400 italic clamp(1.4rem, 2vw, 1.75rem)/1.5 var(--font-display); }
-.breakfast-text .breakfast-included { margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(36, 71, 56, .18); color: var(--color-muted); font-size: var(--type-body-small); }
+.breakfast-text .breakfast-included { margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(77,53,40, .18); color: var(--color-muted); font-size: var(--type-body-small); }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .breakfast-gallery img { transition: transform .8s cubic-bezier(.16, 1, .3, 1); }
@@ -407,7 +415,7 @@
 @media (max-width: 900px) {
   .experience-story--breakfast { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .breakfast-gallery, .breakfast-copy { display: contents; }
-  .experience-story--breakfast h2 { order: 1; max-width: 18ch; }
+  .experience-story--breakfast h2 { order: 1; max-width: 100%; }
   .breakfast-main { order: 2; }
   .breakfast-text { order: 3; max-width: 650px; }
   .breakfast-text > p:first-child { margin-top: 0; }
@@ -417,9 +425,9 @@
 
 @media (max-width: 600px) {
   .experience-story--breakfast { gap: 26px; }
-  .experience-story--breakfast h2 { font-size: clamp(2.5rem, 10.5vw, 3.25rem); }
+  .experience-story--breakfast h2 { font-size: clamp(2.3rem, 10vw, 3rem); }
   .breakfast-details { gap: 10px; }
-  .breakfast-text > p { font-size: 1rem; line-height: 1.75; }
+  .breakfast-text > p { font-size: 16px; line-height: 1.7; }
 }
 
 .experience-story--restaurant { grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr); gap: clamp(48px, 6vw, 88px); }
@@ -430,11 +438,11 @@
 .restaurant-logo { position: absolute; top: 20px; left: 20px; display: block; width: clamp(104px, 11vw, 150px); height: auto; pointer-events: none; }
 .restaurant-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .restaurant-details figure { aspect-ratio: 1; }
-.experience-story--restaurant h2 { max-width: 12ch; font-size: clamp(2.5rem, 4.1vw, 3.75rem); line-height: 1.1; letter-spacing: -.025em; }
-.restaurant-text p { margin: 28px 0 0; color: var(--color-ink); font-size: var(--type-body-large); line-height: 1.8; }
+.experience-story--restaurant h2 { max-width: 100%; font-size: clamp(2.5rem, 3.3vw, 3rem); line-height: 1.08; letter-spacing: -.025em; }
+.restaurant-text p { margin: 20px 0 0; color: #6c6260; font-size: 16px; line-height: 1.7; }
 .restaurant-reservation { margin-top: 32px; }
 .restaurant-reservation p { margin: 0 0 16px; color: var(--color-muted); font-size: 1rem; }
-.restaurant-reservation-link { display: inline-flex; align-items: center; justify-content: center; gap: 20px; min-height: 52px; max-width: 100%; padding: 14px 22px; background: var(--color-forest); color: #fff; font-size: var(--type-control); font-weight: 700; transition: background .2s ease; }
+.restaurant-reservation-link { display: inline-flex; align-items: center; justify-content: center; gap: 0; min-height: 52px; max-width: 100%; padding: 14px 22px; border-radius: 0; background: var(--color-forest); color: #fff; font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; transition: background .2s ease; }
 .restaurant-reservation-link:hover { background: var(--color-forest-hover); }
 .restaurant-reservation-link svg { flex: 0 0 20px; width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -456,15 +464,15 @@
 
 @media (max-width: 600px) {
   .experience-story--restaurant { gap: 26px; }
-  .experience-story--restaurant h2 { font-size: clamp(2.5rem, 10.5vw, 3.25rem); }
+  .experience-story--restaurant h2 { font-size: clamp(2.3rem, 10vw, 3rem); }
   .restaurant-details { gap: 10px; }
   .restaurant-logo { top: 12px; left: 12px; width: 104px; }
-  .restaurant-text p { font-size: 1rem; line-height: 1.75; }
+  .restaurant-text p { font-size: 16px; line-height: 1.7; }
 }
 
 .experience-story--jacuzzi { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(48px, 6vw, 88px); }
-.experience-story--jacuzzi h2 { max-width: 13ch; font-size: clamp(2.5rem, 4.1vw, 3.75rem); line-height: 1.1; letter-spacing: -.025em; }
-.jacuzzi-text p { margin: 28px 0 0; color: var(--color-ink); font-size: var(--type-body-large); line-height: 1.8; }
+.experience-story--jacuzzi h2 { max-width: 100%; font-size: clamp(2.5rem, 3.3vw, 3rem); line-height: 1.08; letter-spacing: -.025em; }
+.jacuzzi-text p { margin: 20px 0 0; color: #6c6260; font-size: 16px; line-height: 1.7; }
 .jacuzzi-text .jacuzzi-closing { margin-top: 30px; color: var(--color-forest); font: 400 italic clamp(1.4rem, 2vw, 1.75rem)/1.5 var(--font-display); }
 .jacuzzi-main, .jacuzzi-detail { min-width: 0; margin: 0; overflow: hidden; background: #e2e8d9; }
 .jacuzzi-main { aspect-ratio: 2 / 3; }
@@ -479,7 +487,7 @@
 @media (max-width: 900px) {
   .experience-story--jacuzzi { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .jacuzzi-copy { display: contents; }
-  .experience-story--jacuzzi h2 { order: 1; max-width: 18ch; }
+  .experience-story--jacuzzi h2 { order: 1; max-width: 100%; }
   .jacuzzi-main { order: 2; }
   .jacuzzi-text { order: 3; max-width: 650px; }
   .jacuzzi-text p:first-child { margin-top: 0; }
@@ -488,17 +496,17 @@
 
 @media (max-width: 600px) {
   .experience-story--jacuzzi { gap: 26px; }
-  .experience-story--jacuzzi h2 { font-size: clamp(2.5rem, 10.5vw, 3.25rem); }
+  .experience-story--jacuzzi h2 { font-size: clamp(2.3rem, 10vw, 3rem); }
   .jacuzzi-text p { font-size: 1rem; line-height: 1.75; }
 }
 
 .experience-story--destination { display: block; padding-bottom: 48px; }
 .destination-gallery, .destination-text { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 48px); }
 .destination-heading { margin-bottom: 44px; }
-.experience-story--destination h2 { max-width: none; font-size: 60px; white-space: nowrap; line-height: 1.06; letter-spacing: -.03em; }
+.experience-story--destination h2 { max-width: none; font-size: 48px; white-space: nowrap; line-height: 1.08; letter-spacing: -.03em; }
 .destination-proximity { display: flex; align-items: flex-start; gap: 16px; padding-bottom: 6px; }
 .destination-proximity svg { flex: 0 0 28px; width: 28px; height: 28px; fill: var(--color-forest); }
-.destination-proximity p { margin: 0; font-size: var(--type-body); font-weight: 600; color: var(--color-forest); }
+.destination-proximity p { margin: 0; font-size: var(--type-body); font-weight: 500; color: var(--color-forest); }
 .destination-proximity span { display: block; margin-top: 4px; font-size: var(--type-body-small); color: var(--color-muted); line-height: 1.6; }
 .destination-gallery { align-items: start; }
 .destination-aside { min-width: 0; }
@@ -508,7 +516,7 @@
 .destination-landscape { aspect-ratio: 3 / 2; }
 .destination-gallery .destination-cave { aspect-ratio: 1; width: 100%; }
 .destination-text { margin-top: 56px; }
-.destination-text p { max-width: 65ch; margin: 0; font-size: var(--type-body-large); line-height: 1.8; color: var(--color-ink); }
+.destination-text p { max-width: 65ch; margin: 0; font-size: 16px; line-height: 1.7; color: #6c6260; }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .destination-gallery img { transition: transform .8s cubic-bezier(.16, 1, .3, 1); }
@@ -524,9 +532,230 @@
 }
 
 @media (max-width: 600px) {
-  .experience-story--destination h2 { font-size: clamp(2.5rem, 11vw, 3.5rem); }
+  .experience-story--destination h2 { font-size: clamp(2.3rem, 10vw, 3rem); }
   .destination-proximity { gap: 12px; }
-  .destination-text p { font-size: 1rem; line-height: 1.75; }
+  .destination-text p { font-size: 16px; line-height: 1.7; }
+}
+
+/* Módulo editorial unificado — somente mobile. */
+@media (max-width: 600px) {
+  .experience-page-sequence { padding: 0 20px 64px; }
+
+  .experience-story,
+  .experience-story--cinematic {
+    position: static;
+    left: auto;
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 64px 0;
+    gap: 0;
+    background: transparent;
+  }
+
+  .experience-story:first-child { padding-top: 64px; }
+  .experience-story + .experience-story { border-top: 1px solid rgba(77, 53, 40, .14); }
+
+  .experience-story h2,
+  .experience-story--cinematic h2,
+  .experience-story--destination h2 {
+    max-width: 100%;
+    margin: 0;
+    font-size: clamp(30px, 8.2vw, 32px);
+    line-height: 1.15;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+
+  .fire-story-content h2 span { display: inline; white-space: normal; }
+
+  .experience-mobile-subtitle {
+    display: block;
+    margin: 8px 0 12px;
+    color: var(--color-text-muted);
+    font: 400 15px/1.55 var(--font-body);
+  }
+
+  .breakfast-gallery,
+  .breakfast-copy,
+  .breakfast-text,
+  .fire-story-inner,
+  .fire-story-content,
+  .fire-story-text,
+  .restaurant-gallery,
+  .restaurant-copy,
+  .restaurant-text,
+  .jacuzzi-copy,
+  .jacuzzi-text,
+  .destination-heading,
+  .destination-gallery,
+  .destination-aside,
+  .destination-text { display: contents; }
+
+  .experience-story .breakfast-main,
+  .experience-story .fire-story-photo,
+  .experience-story .restaurant-main,
+  .experience-story .jacuzzi-main,
+  .experience-story .destination-landscape {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    margin: 0 0 20px;
+    overflow: hidden;
+    border-radius: 0;
+  }
+
+  .experience-story .breakfast-main,
+  .experience-story .fire-story-photo,
+  .experience-story .restaurant-main,
+  .experience-story .jacuzzi-main { margin-top: 20px; }
+
+  .breakfast-main img,
+  .fire-story-photo img,
+  .restaurant-main .restaurant-photo,
+  .jacuzzi-main img,
+  .destination-landscape img,
+  .destination-cave img,
+  .jacuzzi-detail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .breakfast-main img { object-position: center 48%; }
+  .fire-story-photo img { object-position: center; }
+  .restaurant-main .restaurant-photo { object-position: center 54%; }
+  .jacuzzi-main img { object-position: center 56%; }
+  .destination-landscape img { object-position: center; }
+
+  .breakfast-details,
+  .restaurant-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .breakfast-details figure,
+  .restaurant-details figure {
+    aspect-ratio: 1;
+    border-radius: 0;
+  }
+
+  .breakfast-details img,
+  .restaurant-details img { object-fit: cover; }
+
+  .breakfast-text > p,
+  .fire-story-text p,
+  .restaurant-text > p,
+  .jacuzzi-text p,
+  .destination-text p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font: 400 16px/1.65 var(--font-body);
+  }
+
+  .restaurant-text > p + p { margin-top: 16px; }
+
+  .breakfast-text .breakfast-closing,
+  .fire-story-text .fire-story-closing,
+  .jacuzzi-text .jacuzzi-closing {
+    margin: 16px 0 0;
+    color: var(--color-forest);
+    font: 400 italic 18px/1.4 var(--font-display);
+  }
+
+  .breakfast-included { display: none; }
+  .restaurant-reservation { margin-top: 24px; }
+
+  .restaurant-reservation p {
+    margin: 0 0 16px;
+    color: var(--color-text-muted);
+    font: 400 16px/1.55 var(--font-body);
+  }
+
+  .restaurant-reservation-link,
+  .experience-page-cta-link {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 20px;
+  }
+
+  .jacuzzi-detail {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    margin: 24px 0 0;
+    border-radius: 0;
+  }
+
+  .destination-proximity {
+    display: flex;
+    align-items: flex-start;
+    justify-self: start;
+    gap: 12px;
+    width: auto;
+    min-height: 0;
+    margin: 0 0 20px;
+    padding: 0 0 6px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .destination-proximity svg { flex-basis: 28px; width: 28px; height: 28px; }
+  .destination-proximity p { font-size: var(--type-body); line-height: 1.4; }
+  .destination-proximity span { display: none; }
+
+  .destination-cave {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    margin: 20px 0;
+    overflow: hidden;
+    border-radius: 0;
+  }
+
+  .experience-story--destination {
+    margin-right: 0;
+    margin-left: 0;
+    padding-right: 0;
+    padding-left: 0;
+    background: transparent;
+  }
+
+  .experience-story--breakfast h2 { order: 1; }
+  .experience-story--breakfast .breakfast-main { order: 2; }
+  .experience-story--breakfast .breakfast-text > p:first-child { order: 3; }
+  .experience-story--breakfast .breakfast-closing { order: 4; }
+  .experience-story--breakfast .breakfast-details { order: 5; }
+
+  .experience-story--cinematic h2 { order: 1; }
+  .experience-story--cinematic .fire-story-photo { order: 2; }
+  .experience-story--cinematic .fire-story-text > p:first-child { order: 3; }
+  .experience-story--cinematic .fire-story-closing { order: 4; }
+
+  .experience-story--restaurant h2 { order: 1; }
+  .experience-story--restaurant .restaurant-main { order: 2; }
+  .experience-story--restaurant .restaurant-text > p:nth-child(1) { order: 3; }
+  .experience-story--restaurant .restaurant-text > p:nth-child(2) { order: 4; }
+  .experience-story--restaurant .restaurant-details { order: 5; }
+  .experience-story--restaurant .restaurant-reservation { order: 6; }
+
+  .experience-story--jacuzzi h2 { order: 1; }
+  .experience-story--jacuzzi .jacuzzi-main { order: 2; }
+  .experience-story--jacuzzi .jacuzzi-text > p:first-child { order: 3; }
+  .experience-story--jacuzzi .jacuzzi-closing { order: 4; }
+  .experience-story--jacuzzi .jacuzzi-detail { order: 5; }
+
+  .experience-story--destination h2 { order: 1; }
+  .experience-story--destination .experience-mobile-subtitle { order: 2; }
+  .experience-story--destination .destination-proximity { order: 3; }
+  .experience-story--destination .destination-landscape { order: 4; }
+  .experience-story--destination .destination-text > p:first-child { order: 5; }
+  .experience-story--destination .destination-cave { order: 6; }
+  .experience-story--destination .destination-text > p:last-child { order: 7; }
+
+  .experience-page-cta { padding-right: 20px; padding-left: 20px; }
+  .experience-page-cta-link { background: transparent; }
 }
 
 @media (prefers-reduced-motion: reduce) {

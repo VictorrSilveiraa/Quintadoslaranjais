@@ -6,6 +6,7 @@ const html = fs.readFileSync('./index.html', 'utf8');
 const shell = fs.readFileSync('./booking-shell.js', 'utf8');
 const controller = fs.readFileSync('./booking-controller.js', 'utf8');
 const script = fs.readFileSync('./script.js', 'utf8');
+const mobileExperience = fs.readFileSync('./booking-mobile-experience.js', 'utf8');
 const css = fs.readFileSync('./styles.css', 'utf8');
 
 test('a folha de destaques possui encaixe antes das tags e marcador na posição original', () => {
@@ -13,14 +14,24 @@ test('a folha de destaques possui encaixe antes das tags e marcador na posição
   assert.match(html, /<span class="booking-dock-sentinel" aria-hidden="true"><\/span>[\s\S]*?<div data-booking-form><\/div>/);
 });
 
-test('o mesmo formulário oferece um resumo móvel sem duplicar estado ou ids', () => {
+test('o mesmo formulário atende hero, dock desktop e painel mobile sem duplicar estado ou ids', () => {
   assert.equal((shell.match(/<form class=\\"booking-bar\\"/g) || []).length, 1);
-  assert.match(shell, /booking-dock-mobile-toggle/);
-  assert.match(shell, /booking-dock-mobile-dates/);
-  assert.match(shell, /booking-dock-mobile-guests/);
+  assert.doesNotMatch(shell, /booking-dock-mobile-toggle|booking-dock-mobile-summary/);
+  assert.match(mobileExperience, /panelSlot\.append\(bookingForm\)/);
+  assert.match(mobileExperience, /bookingHome\.append\(bookingForm\)/);
   assert.match(shell, /slot\.replaceChildren\(template\.content\)/);
   assert.doesNotMatch(shell, /slot\.replaceWith\(template\.content\)/);
   assert.doesNotMatch(shell, /booking-bar-clone|booking-form-clone/);
+});
+
+test('a ação de busca só habilita com o intervalo de datas válido e preenche a coluna direita', () => {
+  assert.match(controller, /const submitButton = form\.querySelector\('\.button-search'\)/);
+  assert.match(controller, /submitButton\.disabled = !ready/);
+  assert.match(controller, /submitButton\.setAttribute\('aria-disabled', String\(!ready\)\)/);
+  assert.match(css, /\.hero \.booking-bar\s*\{[\s\S]*?background:\s*var\(--color-white\)/);
+  assert.match(css, /@media \(min-width: 601px\)[\s\S]*?\.booking-bar \.button-search\s*\{[\s\S]*?position:\s*relative;[\s\S]*?z-index:\s*1;[\s\S]*?align-self:\s*stretch;[\s\S]*?width:\s*calc\(100% \+ var\(--booking-morph-padding-inline, 12px\) \+ 2px\);[\s\S]*?margin:\s*calc\(-1px - var\(--booking-morph-padding-block, 10px\)\) calc\(-1px - var\(--booking-morph-padding-inline, 12px\)\) calc\(-1px - var\(--booking-morph-padding-block, 10px\)\) 0;[\s\S]*?border-right-color:\s*transparent/);
+  assert.match(css, /@media \(min-width: 601px\)[\s\S]*?\.booking-bar\s*\{[^}]*border-right-color:\s*transparent/);
+  assert.match(css, /\.button-search:disabled\s*\{[\s\S]*?cursor:\s*not-allowed/);
 });
 
 test('a rolagem interpola a barra real até a geometria do encaixe', () => {
@@ -72,26 +83,22 @@ test('ao tocar o cabeçalho a barra se dissolve, fecha o espaço e retorna à he
   assert.match(script, /nextPhase === 'past'[\s\S]*?bookingDock\.classList\.add\('is-collapsed'\)/);
 });
 
-test('no celular o encaixe usa o resumo compacto e pode ser expandido', () => {
-  assert.match(css, /@media \(max-width: 600px\)[\s\S]*?\.booking-dock\s*\{[^}]*--booking-dock-top-space:/);
-  assert.match(css, /\.booking-is-docked \.booking-dock-mobile-toggle\s*\{[^}]*display:\s*flex;/);
-  assert.match(css, /\.booking-is-morphing \.booking-bar::after\s*\{[^}]*inset:\s*0;[^}]*background:\s*rgba\(250,249,246,var\(--booking-summary-cover-progress\)\);/);
-  assert.match(css, /\.booking-is-morphing \.booking-dock-mobile-toggle\s*\{[^}]*top:\s*0;[^}]*bottom:\s*0;/);
-  assert.match(css, /\.booking-is-morphing \.booking-dock-mobile-toggle > \.booking-dock-mobile-copy,[\s\S]*?opacity:\s*var\(--booking-summary-progress\);/);
-  assert.match(css, /\.booking-is-morphing \.booking-field\s*\{[^}]*opacity:\s*calc\(1 - var\(--booking-summary-progress\)\);/);
-  assert.match(css, /\.booking-dock:not\(\.is-mobile-expanded\) \.booking-field\s*\{[^}]*display:\s*none;/);
-  assert.match(css, /\.booking-dock\.is-mobile-expanded \.booking-bar/);
+test('no celular o encaixe desaparece e cede lugar ao CTA com painel inferior', () => {
+  assert.match(css, /@media \(max-width: 600px\)[\s\S]*?\.booking-dock\s*\{[^}]*display:\s*none;/);
+  assert.match(css, /\.booking-mobile-fab\.is-visible\s*\{[^}]*opacity:\s*1;[^}]*pointer-events:\s*auto/);
+  assert.match(css, /\.booking-mobile-backdrop\.is-open \.booking-mobile-panel/);
+  assert.match(mobileExperience, /window\.scrollY >= floatingThreshold\(\)/);
+  assert.match(mobileExperience, /function openPanel\(\)/);
+  assert.match(mobileExperience, /function closePanel\(/);
   assert.doesNotMatch(css, /body\.booking-is-docked main\s*\{[^}]*padding-bottom:/);
-  assert.match(controller, /function setMobileDockExpanded\(expanded/);
-  assert.match(controller, /mobileDockToggle\.addEventListener\('click'/);
-  assert.match(controller, /event\.key === 'Escape'[\s\S]*?setMobileDockExpanded\(false/);
+  assert.doesNotMatch(controller, /setMobileDockExpanded|mobileDockToggle/);
 });
 
-test('resumos acompanham datas e hóspedes e a troca fecha painéis abertos', () => {
-  assert.match(controller, /function updateMobileDockSummary\(\)/);
-  assert.match(controller, /mobileDockDates\.textContent/);
-  assert.match(controller, /mobileDockGuests\.textContent = summary\.text/);
+test('a troca de superfície preserva o estado e fecha seletores abertos', () => {
+  assert.match(mobileExperience, /panelSlot\.append\(bookingForm\)/);
+  assert.match(mobileExperience, /bookingHome\.append\(bookingForm\)/);
   assert.match(controller, /document\.addEventListener\('booking:dockchange'/);
+  assert.match(controller, /document\.addEventListener\('booking:mobilepanelchange'/);
   assert.match(controller, /closeCalendar\(\);\s*closeGuestMenu\(\);/);
 });
 

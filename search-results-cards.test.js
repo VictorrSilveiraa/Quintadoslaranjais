@@ -1,0 +1,105 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+
+const search = fs.readFileSync('busca.js', 'utf8');
+const searchCss = fs.readFileSync('busca.css', 'utf8');
+const gallery = fs.readFileSync('chalet-gallery.js', 'utf8');
+const details = fs.readFileSync('chalet-details.js', 'utf8');
+const galleryCss = fs.readFileSync('chalet-gallery.css', 'utf8');
+
+test('todos os resultados usam o mesmo carrossel e a mesma hierarquia', () => {
+  assert.match(search, /search-card-carousel/);
+  assert.match(search, /SearchResultsModel\.galleryPreview/);
+  assert.match(search, /ChaletGallery\.openAll/);
+  assert.match(search, /SearchResultsModel\.cardFacts/);
+  assert.match(search, /function resultVisual/);
+  assert.match(search, /function resultContent/);
+  assert.doesNotMatch(search, /function (?:featuredVisual|staticVisual|featuredContent|alternativeContent)/);
+  assert.doesNotMatch(search, /search-chalet--(?:featured|alternative)/);
+  assert.match(gallery, /openAll/);
+});
+
+test('a galeria retorna o foco para um controle ativo dentro do modal', () => {
+  assert.match(search, /ChaletGallery\.openAll\(trigger,/);
+  assert.doesNotMatch(search, /ChaletGallery\.openAll\(\);/);
+});
+
+test('cards equivalentes usam a área de 1150px e preservam a fotografia completa', () => {
+  assert.match(searchCss, /search-results\s*\{[\s\S]*?width:\s*min\(1150px,/);
+  assert.match(searchCss, /search-controls\s*\{[\s\S]*?width:\s*min\(1150px,\s*calc\(100%\s*-\s*48px\)\)/);
+  assert.match(searchCss, /search-chalet\s*\{[\s\S]*?grid-template-columns:\s*405px\s+minmax\(0,\s*1fr\)/);
+  assert.match(searchCss, /search-carousel-image\s*\{[\s\S]*?object-fit:\s*contain/);
+  assert.match(searchCss, /search-chalet-content\s*\{[\s\S]*?align-content:\s*center/);
+  assert.match(search, /cardAmenities\(chalet, results\.current, 8\)/);
+  assert.match(search, /search-results-list/);
+  assert.doesNotMatch(search, /alternativesTitle/);
+});
+
+test('cards quadrados usam ações editoriais alinhadas à direita', () => {
+  assert.match(searchCss, /search-chalet\s*\{[\s\S]*?border-radius:\s*0/);
+  assert.match(searchCss, /search-compact-aside\s*\{[\s\S]*?border-left:\s*0/);
+  assert.match(searchCss, /search-actions\s*\{[\s\S]*?justify-content:\s*flex-end/);
+  assert.match(searchCss, /search-details\s*\{[\s\S]*?padding:\s*0\s+0\s+2px;[\s\S]*?border:\s*0;[\s\S]*?border-bottom:\s*1px\s+solid\s+currentColor/);
+  assert.match(searchCss, /search-reserve\s*\{[\s\S]*?min-height:\s*48px;[\s\S]*?padding:\s*0\s+18px;[\s\S]*?background:\s*var\(--color-forest\);[\s\S]*?color:\s*#fff/);
+  assert.match(searchCss, /search-reserve\s*\{[\s\S]*?font:\s*500\s+12px\/1\.2\s+var\(--font-body\);[\s\S]*?letter-spacing:\s*\.16em;[\s\S]*?text-transform:\s*uppercase/);
+  assert.doesNotMatch(search, /reserve\.append\(uiIcon\('external'\)\)/);
+  assert.ok(search.indexOf("make('button', 'search-details'") < search.indexOf("make('a', 'search-reserve'"));
+});
+
+test('conteúdo e ações formam um único bloco vertical sem vazio intermediário', () => {
+  assert.match(search, /content\.append\(aside\);\s*article\.append\(resultVisual\(chalet, recommended, index\), content\)/);
+  assert.match(searchCss, /search-chalet-content\s*\{[\s\S]*?align-content:\s*center/);
+  assert.match(searchCss, /search-compact-aside\s*\{[\s\S]*?padding:\s*4px\s+0\s+0/);
+  assert.doesNotMatch(searchCss, /search-chalet\s*\{[\s\S]*?grid-template-rows:\s*minmax\(0,\s*1fr\)\s+auto/);
+});
+
+test('comodidades usam 12px no desktop e preservam a escala compacta no celular', () => {
+  assert.match(searchCss, /search-amenities li\s*\{[\s\S]*?font-size:\s*\.75rem/);
+  assert.match(searchCss, /@media \(max-width:\s*767px\)[\s\S]*?search-amenities li\s*\{[\s\S]*?font-size:\s*\.6875rem/);
+});
+
+test('ações móveis equilibram o link secundário e o CTA compacto sem provocar rolagem horizontal', () => {
+  assert.match(searchCss, /@media \(max-width:\s*767px\)[\s\S]*?search-actions\s*\{[\s\S]*?display:\s*flex;[\s\S]*?justify-content:\s*space-between/);
+  assert.match(searchCss, /@media \(max-width:\s*767px\)[\s\S]*?search-details\s*\{[\s\S]*?width:\s*auto/);
+  assert.match(searchCss, /@media \(max-width:\s*767px\)[\s\S]*?search-reserve\s*\{[\s\S]*?width:\s*auto;[\s\S]*?min-height:\s*42px;[\s\S]*?background:\s*transparent;[\s\S]*?color:\s*var\(--color-forest\)/);
+});
+
+test('galeria móvel oculta setas e apresenta Ver fotos como controle editorial claro', () => {
+  assert.match(searchCss, /@media \(max-width:\s*767px\)[\s\S]*?search-carousel-arrow\s*\{[\s\S]*?display:\s*none/);
+  assert.match(searchCss, /@media \(max-width:\s*767px\)[\s\S]*?search-view-photos\s*\{[\s\S]*?min-height:\s*40px;[\s\S]*?border-radius:\s*0;[\s\S]*?background:\s*var\(--color-surface\);[\s\S]*?color:\s*var\(--color-forest\);[\s\S]*?backdrop-filter:\s*none/);
+});
+
+test('galeria usa rótulo curto e preserva a contagem no nome acessível', () => {
+  assert.match(search, /make\('button', 'glass search-view-photos', 'Ver fotos'\)/);
+  assert.match(search, /`Ver todas as \$\{total\} fotos de \$\{chalet\.name\}`/);
+});
+
+test('estado inicial da busca mantém o botão Reservar contornado', () => {
+  assert.match(searchCss, /search-page\s+\.button-header\s*\{[\s\S]*?border-color:\s*rgba\(77,\s*53,\s*40,/);
+  assert.match(searchCss, /search-unavailable-section\s*>\s*h2\s*\{[\s\S]*?var\(--font-display\)/);
+});
+
+test('a busca abre a galeria com retorno aos resultados e torna o card clicável', () => {
+  assert.match(search, /openAll\(trigger,\s*\{\s*returnTo:\s*'search'\s*\}\)/);
+  assert.match(search, /article\.addEventListener\('click'/);
+  assert.match(search, /ChaletDetails\.open\(chalet\.key, detailsButton, results\.current\)/);
+});
+
+test('fatos usam aquarelas menores sem descrições secundárias', () => {
+  assert.match(search, /copy\.append\(make\('strong', '', factTitle\)\)/);
+  assert.doesNotMatch(search, /make\('small', '', detail\)/);
+  assert.match(searchCss, /search-detail-fact-artwork\s*\{[\s\S]*?width:\s*30px;[\s\S]*?height:\s*30px/);
+});
+
+test('resultados exibem uma única nota de disponibilidade após as listas', () => {
+  assert.match(search, /search-results-note/);
+  assert.equal((search.match(/Disponibilidade e valores são confirmados no Airbnb\./g) || []).length, 1);
+  assert.match(search, /Indisponíveis para esta busca/);
+});
+
+test('modal padroniza hóspedes e permite títulos de ambientes em duas linhas', () => {
+  assert.match(details, /Até \$\{active\.capacity\} hóspedes/);
+  assert.doesNotMatch(details, /Até \$\{active\.capacity\} pessoas/);
+  assert.match(galleryCss, /gal-room-card-copy strong[\s\S]*?-webkit-line-clamp:\s*2/);
+});

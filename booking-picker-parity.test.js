@@ -117,11 +117,11 @@ test('mudança da prévia elimina transições para quem prefere movimento reduz
 });
 
 test('faixas seguem a geometria semanal neutra das referências', () => {
-  assert.match(detailsCss, /--calendar-range:\s*#c7c7c7/);
+  assert.match(detailsCss, /--calendar-range:\s*rgba\(77,53,40,\.14\)/);
   assert.match(detailsCss, /\.is-segment-start::before/);
   assert.match(detailsCss, /\.is-segment-end::before/);
   assert.match(detailsCss, /\.has-bridge-before::after/);
   assert.match(detailsCss, /\.has-bridge-after::after/);
-  assert.match(detailsCss, /background:\s*#222222/);
+  assert.match(detailsCss, /background:\s*var\(--color-primary\)/);
   assert.doesNotMatch(detailsCss, /content:\s*"Dia de check-in"/);
 });

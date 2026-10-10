@@ -16,7 +16,7 @@ test('a página editorial existe e apresenta as cinco experiências aprovadas', 
   const html = read(pagePath);
 
   assert.match(html, /<html lang="pt-BR">/);
-  assert.match(html, /<h1[^>]*>Experiências para viver sem pressa\.<\/h1>/);
+  assert.match(html, /<h1[^>]*>\s*<span>Experiências para<\/span>\s*<span>viver sem pressa\.<\/span>\s*<\/h1>/);
   for (const id of ['cafe-da-manha', 'jacuzzi-rustica', 'gastronomia', 'fogueira', 'parque-ubajara']) {
     assert.match(html, new RegExp(`<section[^>]+id="${id}"`));
   }
@@ -33,8 +33,8 @@ test('a navegação mantém Experiências ativa e retorna às seções da págin
   assert.match(html, /href="index\.html#reservas"[^>]*>Reservar<\/a>/);
   assert.match(html, /href="index\.html#reservas"[^>]*>\s*Planejar minha estadia/s);
   assert.match(html, /href="#gastronomia">Gastronomia<\/a>/);
-  assert.match(html, /<span class="nav-link nav-link--future" aria-disabled="true">Galeria<\/span>/);
-  assert.match(html, /<span class="nav-link nav-link--future" aria-disabled="true">Contato<\/span>/);
+  assert.doesNotMatch(html, />Galeria<\//);
+  assert.match(html, /<a class="nav-link" href="contato\.html">Contato<\/a>/);
   assert.doesNotMatch(html, /index\.html#(?:gastronomia|galeria|contato)/);
 });
 
@@ -88,17 +88,17 @@ test('o layout alterna composições, adapta-se ao mobile e evita rolagem horizo
   assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.experience-story[^}]*grid-template-columns:\s*1fr/s);
   assert.match(css, /@media\s*\(max-width:\s*600px\)/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
-  assert.match(css, /\.experience-page-kicker,[\s\S]*?color:\s*#8b4f32/s);
+  assert.match(css, /\.experience-page-kicker,[\s\S]*?color:\s*var\(--color-accent\)/s);
   assert.match(css, /\.experience-story--cinematic h2\s*\{[^}]*color:\s*var\(--color-forest\)/s);
 });
 
-test('o menu da página inicial liga Gastronomia ao conteúdo real e preserva itens futuros sem links quebrados', () => {
+test('o menu da página inicial liga Gastronomia ao conteúdo real e omite a aba de galeria', () => {
   const home = read(path.join(root, 'index.html'));
   const homeScript = read(path.join(root, 'site-nav.js'));
 
   assert.match(home, /href="experiencias\.html#gastronomia">Gastronomia<\/a>/);
-  assert.match(home, /<span class="nav-link nav-link--future" aria-disabled="true">Galeria<\/span>/);
-  assert.match(home, /<span class="nav-link nav-link--future" aria-disabled="true">Contato<\/span>/);
+  assert.doesNotMatch(home, />Galeria<\//);
+  assert.match(home, /<a class="nav-link" href="contato\.html">Contato<\/a>/);
   assert.match(homeScript, /siteNav\.querySelectorAll\('a\.nav-link'\)/);
 });
 

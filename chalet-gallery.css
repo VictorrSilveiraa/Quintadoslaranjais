@@ -2,25 +2,28 @@ body.has-gal-tour, body.has-gal-lightbox { overflow: hidden; }
 .gal-tour[hidden], .gal-lightbox[hidden], .gal-main-placeholder[hidden], .gal-lightbox-placeholder[hidden], .gal-lightbox-image[hidden], .gal-main-open img[hidden] { display: none !important; }
 
 /* Foto principal e cards de cômodo dentro do modal do chalé. */
-.gal-main-open { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #d8e0d4; cursor: pointer; }
+.gal-main-open { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #e9e2da; cursor: pointer; }
 .gal-main-open img, .gal-main-open > .gal-placeholder { display: block; width: 100%; height: 100%; object-fit: cover; }
+.chalet-gallery-track { display: block; width: 100%; height: 100%; }
+.gal-main-open .chalet-gallery-slide--previous,
+.gal-main-open .chalet-gallery-slide--next { display: none; }
 .gal-main-open:hover img { transform: scale(1.015); }
-.gal-view-all { position: absolute; z-index: 2; right: 20px; bottom: 19px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 39px; padding: 7px 13px; border: 1px solid rgba(28,54,38,.16); border-radius: 9px; background: rgba(255,255,255,.96); color: var(--color-forest); box-shadow: 0 5px 16px rgba(16,32,22,.14); font-size: var(--type-control-small); font-weight: 700; cursor: pointer; }
+.gal-view-all { position: absolute; z-index: 2; right: 20px; bottom: 19px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 7px 13px; border: 1px solid rgba(77,53,40,.3); border-radius: 0; background: rgba(255,255,255,.96); color: var(--color-forest); box-shadow: 0 5px 16px rgba(46,22,15,.14); font-size: var(--type-control-small); font-weight: 500; cursor: pointer; }
 .gal-view-all:hover { background: white; }
 .gal-view-all svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 1.4; }
 .chalet-gallery-count { z-index: 2; }
 .chalet-gallery-nav { z-index: 2; }
 .gal-room-grid { display: grid; grid-template-columns: repeat(var(--gal-room-count,6),minmax(0,1fr)); gap: 7px; margin: 10px 12px 0; }
-.gal-room-card { position: relative; display: block; aspect-ratio: 4 / 3; min-width: 0; overflow: hidden; padding: 0; border: 0; border-radius: 0; background: #d7dfd2; text-align: left; cursor: pointer; }
+.gal-room-card { position: relative; display: block; aspect-ratio: 4 / 3; min-width: 0; overflow: hidden; padding: 0; border: 0; border-radius: 0; background: #e9e2da; text-align: left; cursor: pointer; }
 .gal-room-card-cover, .gal-room-card-cover > * { display: block; width: 100%; height: 100%; object-fit: cover; }
 .gal-room-card::after { content: ""; position: absolute; inset: 25% 0 0; background: linear-gradient(180deg, transparent, rgba(8,22,15,.76)); pointer-events: none; }
 .gal-room-card-copy { position: absolute; z-index: 1; right: 8px; bottom: 8px; left: 8px; min-width: 0; color: white; }
-.gal-room-card-copy strong { display: block; overflow: hidden; max-width: 100%; color: white; font: 600 var(--type-label)/1.25 var(--font-body); text-overflow: ellipsis; white-space: nowrap; }
+.gal-room-card-copy strong { display: -webkit-box; overflow: hidden; max-width: 100%; color: white; font: 500 var(--type-label)/1.25 var(--font-body); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .gal-room-card:hover .gal-cover-media { filter: brightness(1.08); }
 
 /* As prévias são blocos CSS; substitua fotos: [] por arquivos reais no módulo de dados. */
 .gal-placeholder { display: grid; place-items: center; padding: 20px; background: linear-gradient(135deg, #dce7db, #b8c9b9 54%, #e5d6bc); color: var(--color-forest); text-align: center; }
-.gal-placeholder span { max-width: 18ch; font: 500 clamp(16px,2vw,26px)/1.3 var(--font-display); }
+.gal-placeholder span { max-width: 18ch; font: var(--font-weight-editorial) clamp(16px,2vw,26px)/1.3 var(--font-display); }
 .gal-placeholder--quarto { background: linear-gradient(135deg,#e7ddd1,#c5b49e 55%,#eff0e4); }
 .gal-placeholder--banheiro { background: linear-gradient(135deg,#e4e9e3,#b8cfc8 60%,#f1e9d9); }
 .gal-placeholder--area-de-jantar { background: linear-gradient(135deg,#ebdfc7,#cfb99d 55%,#dfebe0); }
@@ -29,42 +32,42 @@ body.has-gal-tour, body.has-gal-lightbox { overflow: hidden; }
 .gal-room-card .gal-placeholder span, .gal-tour-nav-cover .gal-placeholder span { display: none; }
 
 /* Tour por fotos em tela cheia. */
-.gal-tour { position: fixed; z-index: 90; inset: 0; background: #fcfbf8; color: var(--color-ink); }
+.gal-tour { position: fixed; z-index: 90; inset: 0; background: var(--color-surface); color: var(--color-ink); }
 .gal-tour-shell { height: 100dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-color: #bac6ba transparent; }
-.gal-tour-header { position: sticky; z-index: 5; top: 0; display: flex; align-items: center; gap: 16px; min-height: 60px; padding: 9px max(24px,calc((100vw - 1260px)/2)); border-bottom: 1px solid #e8ebe5; background: #fcfbf8; }
-.gal-tour-back { display: grid; place-items: center; flex: 0 0 39px; width: 39px; height: 39px; padding: 0; border: 1px solid #d5ddd4; border-radius: 50%; background: white; color: var(--color-forest); cursor: pointer; }
+.gal-tour-header { position: sticky; z-index: 5; top: 0; display: flex; align-items: center; gap: 16px; min-height: 60px; padding: 9px max(24px,calc((100vw - 1260px)/2)); border-bottom: 1px solid var(--color-line); background: var(--color-surface); }
+.gal-tour-back { display: grid; place-items: center; flex: 0 0 39px; width: 39px; height: 39px; padding: 0; border: 1px solid var(--color-line); border-radius: 50%; background: white; color: var(--color-forest); cursor: pointer; }
 .gal-tour-back svg { width: 19px; height: 19px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.gal-tour-header h2 { margin: 0; color: var(--color-forest); font: 500 var(--type-subheading)/1.2 var(--font-display); }
-.gal-tour-nav { position: sticky; z-index: 4; top: 60px; padding: 16px 24px 13px; background: #fcfbf8; }
+.gal-tour-header h2 { margin: 0; color: var(--color-forest); font: var(--font-weight-editorial) var(--type-subheading)/1.2 var(--font-display); }
+.gal-tour-nav { position: sticky; z-index: 4; top: 60px; padding: 16px 24px 13px; background: var(--color-surface); }
 .gal-tour-nav-inner { width: min(1212px,100%); margin: 0 auto; }
-.gal-tour-nav-heading { margin: 0 0 12px; color: var(--color-ink); font: 700 var(--type-body-large)/1.25 var(--font-body); }
+.gal-tour-nav-heading { margin: 0 0 12px; color: var(--color-ink); font: 500 var(--type-body-large)/1.25 var(--font-body); }
 .gal-tour-nav-list { display: grid; grid-template-columns: repeat(var(--gal-room-count,6),minmax(0,1fr)); gap: 16px; width: min(1212px,100%); }
 .gal-tour-nav-item { display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-width: 0; padding: 0; border: 0; background: transparent; color: var(--color-ink); text-align: left; font: 500 var(--type-caption)/1.3 var(--font-body); cursor: pointer; }
 .gal-tour-nav-item:hover, .gal-tour-nav-item.is-active { color: var(--color-forest); }
-.gal-tour-nav-item.is-active { font-weight: 700; }
-.gal-tour-nav-cover { display: block; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 0; background: #d9e3d8; }
+.gal-tour-nav-item.is-active { font-weight: 500; }
+.gal-tour-nav-cover { display: block; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 0; background: #e9e2da; }
 .gal-tour-nav-cover > * { width: 100%; height: 100%; object-fit: cover; }
 .gal-tour-nav-item > span:last-child { display: block; min-height: 2.6em; }
 .gal-tour-nav-item.is-active .gal-tour-nav-cover { outline: 2px solid var(--color-forest); outline-offset: 2px; }
 .gal-tour-content { width: min(1260px,100%); margin: 0 auto; padding: 42px 24px 80px; }
 .gal-room-section { display: grid; grid-template-columns: minmax(180px,.32fr) minmax(0,1fr); gap: 30px; margin-bottom: 68px; scroll-margin-top: 170px; }
 .gal-room-heading { position: sticky; z-index: 2; top: var(--gal-heading-top, 240px); align-self: start; }
-.gal-room-heading h3 { margin: 0; color: #222; font: 600 23px/1.25 Arial, sans-serif; }
-.gal-room-heading p { margin: 7px 0 0; color: #6c6c6c; font: 400 14px/1.5 Arial, sans-serif; }
-.gal-room-heading .gal-room-preview-note { color: var(--color-earth-contrast); font-size: var(--type-label); font-weight: 700; letter-spacing: .03em; }
+.gal-room-heading h3 { margin: 0; color: #222; font: 500 23px/1.25 var(--font-body); }
+.gal-room-heading p { margin: 7px 0 0; color: #6c6c6c; font: 400 14px/1.5 var(--font-body); }
+.gal-room-heading .gal-room-preview-note { color: var(--color-earth-contrast); font-size: var(--type-label); font-weight: 500; letter-spacing: .03em; }
 .gal-mosaic { --gal-gap: 10px; display: flex; flex-direction: column; gap: var(--gal-gap); min-width: 0; }
 .gal-mosaic-row { display: flex; align-items: stretch; gap: var(--gal-gap); width: 100%; min-width: 0; }
 .gal-mosaic-side { display: flex; flex: 0 0 auto; flex-direction: column; gap: var(--gal-gap); min-width: 0; }
-.gal-mosaic-photo { display: block; flex: 0 0 auto; min-width: 0; overflow: hidden; padding: 0; border: 0; border-radius: 0; background: #d9e3d8; cursor: zoom-in; }
+.gal-mosaic-photo { display: block; flex: 0 0 auto; min-width: 0; overflow: hidden; padding: 0; border: 0; border-radius: 0; background: #e9e2da; cursor: zoom-in; }
 .gal-mosaic-media { display: block; width: 100%; height: 100%; object-fit: cover; }
 .gal-mosaic-photo .gal-placeholder { display: grid; place-items: center; }
 .gal-mosaic-photo:hover .gal-mosaic-media { transform: scale(1.025); }
 
 /* Lightbox acima do tour. */
-.gal-lightbox { position: fixed; z-index: 100; inset: 0; display: flex; flex-direction: column; background: #111b16; color: white; }
+.gal-lightbox { position: fixed; z-index: 100; inset: 0; display: flex; flex-direction: column; background: var(--color-primary-dark); color: white; }
 .gal-lightbox-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 78px; padding: 14px clamp(18px,3vw,46px); }
 .gal-lightbox-header > div { display: flex; flex-direction: column; gap: 3px; }
-.gal-lightbox-counter { font-size: var(--type-caption); font-weight: 700; }
+.gal-lightbox-counter { font-size: var(--type-caption); font-weight: 500; }
 .gal-lightbox-room { font: 500 var(--type-subheading)/1.2 var(--font-display); }
 .gal-lightbox-close, .gal-lightbox-prev, .gal-lightbox-next { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255,255,255,.36); border-radius: 50%; background: rgba(255,255,255,.09); color: white; cursor: pointer; }
 .gal-lightbox-close:hover, .gal-lightbox-prev:hover, .gal-lightbox-next:hover { background: rgba(255,255,255,.2); }
@@ -87,13 +90,13 @@ body.has-gal-tour, body.has-gal-lightbox { overflow: hidden; }
   .gal-tour-nav-list { display: flex; gap: 14px; width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
   .gal-tour-nav-item { flex: 0 0 145px; }
   .gal-room-section { display: block; }
-  .gal-room-heading { display: block; position: sticky; top: var(--gal-heading-top, 240px); margin-bottom: 17px; padding: 8px 0 12px; background: #fcfbf8; }
+  .gal-room-heading { display: block; position: sticky; top: var(--gal-heading-top, 240px); margin-bottom: 17px; padding: 8px 0 12px; background: var(--color-surface); }
   .gal-room-heading h3 { padding: 0 0 5px; }
   .gal-room-heading p { margin: 0; }
   .gal-tour-content { padding-top: 30px; }
 }
 @media (max-width: 600px) {
-  .gal-view-all { right: 12px; bottom: 12px; min-height: 39px; padding: 6px 9px; }
+  .gal-view-all { right: 12px; bottom: 12px; min-height: 48px; padding: 6px 9px; }
   .gal-room-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(108px,32%); gap: 6px; margin-top: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
   .gal-room-card-copy { right: 7px; bottom: 7px; left: 7px; }
   .gal-room-card-copy strong { font-size: var(--type-label); }
@@ -110,7 +113,141 @@ body.has-gal-tour, body.has-gal-lightbox { overflow: hidden; }
   .gal-lightbox-header { min-height: 67px; padding: 10px 16px; }
   .gal-lightbox-stage { display: flex; justify-content: center; padding: 8px 12px 24px; }
   .gal-lightbox-image { max-height: calc(100dvh - 120px); }
-  .gal-lightbox-prev, .gal-lightbox-next { position: absolute; z-index: 2; top: 50%; width: 40px; height: 40px; background: rgba(17,27,22,.58); }
+  .gal-lightbox-prev, .gal-lightbox-next { position: absolute; z-index: 2; top: 50%; width: 40px; height: 40px; background: rgba(46,22,15,.58); }
   .gal-lightbox-prev { left: 10px; }
   .gal-lightbox-next { right: 10px; }
+}
+@media (max-width: 600px) {
+  .gal-view-all { display: none; }
+  .gal-mobile-counter {
+    position: absolute;
+    z-index: 4;
+    right: 12px;
+    bottom: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(40,25,15,.7);
+    color: white;
+    font: 600 13px/1 var(--font-body);
+    cursor: pointer;
+  }
+  .gal-mobile-counter:active { transform: scale(.96); }
+  .chalet-gallery-nav,
+  .chalet-modal-close {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    box-shadow: none;
+    background: rgba(255,255,255,.84);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .chalet-gallery-nav svg,
+  .chalet-modal-close svg { width: 20px; height: 20px; stroke-width: 1.5; }
+  .gal-room-grid { grid-auto-columns: minmax(112px,31%); padding-right: 20px; }
+}
+@media (max-width: 600px) {
+  .gal-mobile-counter { top: auto; left: auto; width: auto; height: auto; }
+  .gal-room-grid {
+    grid-auto-rows: 84px;
+    margin: -24px 0 0;
+    padding: 24px 20px 4px 20px;
+  }
+}
+@media (max-width: 600px) {
+  .gal-room-grid { height: 112px; }
+}
+@media (max-width: 600px) {
+  .gal-room-grid { height: 112px !important; }
+}
+@media (max-width: 600px) {
+  .gal-room-grid { flex: 0 0 112px; }
+}
+
+@media (max-width: 600px) {
+  .chalet-modal .gal-room-grid { height: auto !important; flex: 0 0 auto; margin: 20px 20px 0; padding: 0 0 4px; }
+}
+
+/* Controles compactos e discretos, inspirados na leitura do Airbnb em telas móveis. */
+@media (max-width: 600px) {
+  .gal-mobile-counter {
+    right: 12px;
+    bottom: 34px;
+    min-width: 0;
+    min-height: 25px;
+    padding: 0 8px;
+    border-radius: 5px;
+    background: rgba(40,25,15,.72);
+    font: 600 11px/1 var(--font-body);
+    letter-spacing: .01em;
+  }
+
+  .chalet-gallery-nav,
+  .chalet-modal-close {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(249,248,246,.94);
+    box-shadow: 0 2px 8px rgba(46,22,15,.12);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .chalet-gallery-nav svg,
+  .chalet-modal-close svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.55;
+  }
+
+  .chalet-modal-close { top: 14px; right: 14px; }
+  .chalet-gallery-prev { left: 14px; }
+  .chalet-gallery-next { right: 14px; }
+}
+/* Trilho contínuo: anterior, atual e próxima permanecem montadas durante todo o gesto. */
+@media (max-width: 600px) {
+  .gal-main-open {
+    overflow: hidden;
+    overscroll-behavior-x: contain;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .gal-main-open:hover img { transform: none; }
+  .chalet-gallery-track {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    transform: translate3d(-33.333333%, 0, 0);
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+  .gal-main-open .chalet-gallery-slide {
+    position: relative;
+    display: block;
+    flex: 0 0 33.333333%;
+    width: 33.333333%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    pointer-events: none;
+  }
+  .gal-main-open.is-dragging .chalet-gallery-track {
+    transition: none;
+  }
+  .gal-main-open.is-settling .chalet-gallery-track {
+    transition: transform 240ms cubic-bezier(.2,.8,.2,1);
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 600px) {
+  .gal-main-open.is-settling .chalet-gallery-track { transition: none; }
 }

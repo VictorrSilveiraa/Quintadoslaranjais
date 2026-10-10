@@ -1,10 +1,12 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const path = require('node:path');
 
 const html = fs.readFileSync('./index.html', 'utf8');
 const css = fs.readFileSync('./styles.css', 'utf8');
 const script = fs.readFileSync('./script.js', 'utf8');
+const mobileHero = path.join(__dirname, 'assets', 'hero', 'refugio-tropical-fogueira-mobile.webp');
 
 test('hero permanece fixa durante a abertura da cortina', () => {
   assert.match(css, /\.hero\s*\{[\s\S]*?position:\s*sticky;[\s\S]*?top:\s*0;[\s\S]*?height:\s*100svh;[\s\S]*?z-index:\s*0;/);
@@ -43,4 +45,19 @@ test('progresso da cortina usa rAF e termina em 75% da altura sem estreitar a he
 test('movimento reduzido mantém a hero estática', () => {
   assert.match(script, /if \(curtainHero\)[\s\S]*?if \(!prefersReducedMotion\)[\s\S]*?--hero-curtain-shade/);
   assert.match(css, /@media \(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.hero\s*\{[^}]*--hero-curtain-shade:\s*0;/);
+});
+
+test('mobile usa a fotografia vertical otimizada sem alterar a imagem do desktop', () => {
+  assert.ok(fs.existsSync(mobileHero), 'a fotografia WebP da hero mobile precisa existir');
+  const bytes = fs.readFileSync(mobileHero);
+  assert.equal(bytes.subarray(0, 4).toString('ascii'), 'RIFF');
+  assert.equal(bytes.subarray(8, 12).toString('ascii'), 'WEBP');
+  assert.match(css, /\.hero\s*\{[\s\S]*?background-image:\s*url\("assets\/laranja-da-terra\/exterior\/fachada-principal\.webp"\)/);
+  assert.match(css, /@media \(max-width:\s*600px\)[\s\S]*?\.hero\s*\{[^}]*background-image:\s*url\("assets\/hero\/refugio-tropical-fogueira-mobile\.webp"\)/);
+});
+
+test('mobile exibe só o título sobre a foto e preserva a busca', () => {
+  assert.match(css, /@media \(max-width:\s*600px\)[\s\S]*?\.hero-content \.eyebrow,\s*\.hero-content \.hero-description,\s*\.hero-content \.hero-actions\s*\{ display: none; \}/);
+  assert.match(css, /@media \(max-width:\s*600px\)[\s\S]*?\.hero h1\s*\{[^}]*text-shadow:/);
+  assert.match(css, /@media \(max-width:\s*600px\)[\s\S]*?\.home-page \.hero \.booking-bar\s*\{[^}]*min-height: 136px/);
 });

@@ -13,6 +13,7 @@ let bookingPhase = 'home';
 let bookingDockTimer = 0;
 let bookingRelocationTimer = 0;
 let bookingMorphGeometry = null;
+const isMobileBookingViewport = () => window.matchMedia('(max-width: 600px)').matches;
 
 const {
   getMorphProgress,
@@ -211,6 +212,17 @@ if (curtainHero) {
     }
 
     if (bookingDock && bookingHome && bookingSentinel && bookingForm && highlights && getMorphProgress) {
+      if (isMobileBookingViewport()) {
+        clearTimeout(bookingDockTimer);
+        bookingPhase = 'home';
+        bookingMorphGeometry = null;
+        document.body.classList.remove('booking-is-morphing', 'booking-is-docked');
+        bookingDock.classList.remove('is-active', 'is-leaving', 'is-collapsed');
+        bookingDock.setAttribute('aria-hidden', 'true');
+        if (!document.body.classList.contains('has-booking-mobile-panel') && bookingForm.parentElement !== bookingHome) bookingHome.append(bookingForm);
+        resetBookingRelocation();
+        return;
+      }
       if (!bookingMorphGeometry) bookingMorphGeometry = measureBookingMorph();
       if (!bookingMorphGeometry) return;
       const headerHeight = siteHeader?.offsetHeight || 0;

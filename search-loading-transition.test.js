@@ -1,0 +1,58 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+
+const home = fs.readFileSync('index.html', 'utf8');
+const searchPage = fs.readFileSync('busca.html', 'utf8');
+const search = fs.readFileSync('busca.js', 'utf8');
+const booking = fs.readFileSync('booking-controller.js', 'utf8');
+const styles = fs.existsSync('search-loading.css') ? fs.readFileSync('search-loading.css', 'utf8') : '';
+const loading = fs.existsSync('search-loading.js') ? fs.readFileSync('search-loading.js', 'utf8') : '';
+
+test('a busca possui uma tela inicial acessível com a aquarela fornecida', () => {
+  assert.ok(fs.existsSync('assets/search-loading-botanical.png'));
+  assert.match(searchPage, /<body class="search-page is-search-loading">/);
+  assert.match(searchPage, /class="search-loading"[^>]*role="status"[^>]*aria-live="polite"/);
+  assert.match(searchPage, /assets\/search-loading-botanical\.png/);
+  assert.match(searchPage, /Preparando as melhores opções para você/);
+  assert.match(searchPage, /class="search-loading-progress"/);
+});
+
+test('as duas páginas carregam o mesmo componente antes do controlador de reservas', () => {
+  [home, searchPage].forEach((page) => {
+    assert.match(page, /search-loading\.css/);
+    assert.match(page, /search-loading\.js/);
+    assert.ok(page.indexOf('search-loading.js') < page.indexOf('booking-controller.js'));
+  });
+});
+
+test('o visual usa a identidade existente e uma única animação conceitual', () => {
+  assert.match(styles, /\.search-loading\s*\{[\s\S]*?position:\s*fixed;[\s\S]*?z-index:\s*100;[\s\S]*?background:\s*var\(--color-paper\)/);
+  assert.match(styles, /\.search-loading-artwork\s*\{[\s\S]*?width:\s*clamp\(210px,\s*23vw,\s*300px\)/);
+  assert.match(styles, /\.search-loading-progress\s*\{[\s\S]*?background:\s*rgba\(77,\s*53,\s*40,\s*\.14\)/);
+  assert.match(styles, /\.search-loading-progress::after\s*\{[\s\S]*?background:\s*var\(--color-forest\);[\s\S]*?animation:\s*search-loading-progress/);
+  assert.match(styles, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?animation:\s*none/);
+});
+
+test('o controlador mantém uma transição contínua com duração total limitada', () => {
+  assert.match(loading, /const\s+FULL_DURATION\s*=\s*1000/);
+  assert.match(loading, /sessionStorage\.setItem\(STORAGE_KEY/);
+  assert.match(loading, /function\s+navigate\(url\)/);
+  assert.match(loading, /function\s+transition\(callback\)/);
+  assert.match(loading, /function\s+reveal\(callback\)/);
+  assert.match(loading, /window\.SearchLoading\s*=\s*\{\s*show,\s*hide,\s*navigate,\s*transition,\s*reveal\s*\}/);
+  assert.match(loading, /addEventListener\('pageshow'/);
+});
+
+test('a navegação só mostra o loading depois que a busca foi validada', () => {
+  const validation = booking.indexOf('BookingSearch.validate(state, localToday)');
+  const navigation = booking.indexOf('SearchLoading.navigate');
+  assert.ok(validation >= 0 && navigation > validation);
+  assert.match(booking, /window\.SearchLoading\s*\?\s*SearchLoading\.navigate\(url\)\s*:\s*location\.assign\(url\)/);
+});
+
+test('a busca inicial e a atualização renderizam atrás da mesma transição', () => {
+  assert.match(search, /SearchLoading\.transition\(\(\)\s*=>\s*\{[\s\S]*?history\.pushState/);
+  assert.match(search, /SearchLoading\.reveal\(restore\)/);
+  assert.doesNotMatch(search, /\n\s*restore\(\);\s*\n\}\)\(\);/);
+});

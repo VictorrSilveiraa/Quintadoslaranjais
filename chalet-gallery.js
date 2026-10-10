@@ -1,4 +1,54 @@
 (function attachChaletGallery(global) {
+  const navigation = {
+    normalizeReturnTarget(value) {
+      return value === 'search' ? 'search' : 'details';
+    },
+    shouldCloseDetails(returnTarget, hasGalleryLayer) {
+      return navigation.normalizeReturnTarget(returnTarget) === 'search' && !hasGalleryLayer;
+    },
+    mainGallerySwipeStep(start, end, threshold = 32) {
+      const dx = end.x - start.x;
+      const dy = end.y - start.y;
+      if (Math.abs(dx) < threshold || Math.abs(dx) < Math.abs(dy) * 1.2) return 0;
+      return dx < 0 ? 1 : -1;
+    },
+    mainGalleryDragState(dx, width, activation = 8) {
+      const safeWidth = Math.max(1, width || 1);
+      const currentX = Math.max(-safeWidth, Math.min(safeWidth, dx));
+      if (Math.abs(currentX) < activation) return { step: 0, currentX: 0, previewX: 0 };
+      const step = currentX < 0 ? 1 : -1;
+      return { step, currentX, previewX: currentX + step * safeWidth };
+    },
+    mainGalleryShouldCommit(dx, width, ratio = .2) {
+      return Math.abs(dx) >= Math.max(1, width || 1) * ratio;
+    },
+    mainGalleryShouldCommitGesture(dx, width, velocityX = 0, ratio = .16) {
+      const distance = Math.abs(dx);
+      const distanceCommit = distance >= Math.max(1, width || 1) * ratio;
+      const velocityCommit = distance >= 24 && Math.abs(velocityX) >= .35;
+      return distanceCommit || velocityCommit;
+    },
+    mainGalleryTrackOffset(dx, width) {
+      const safeWidth = Math.max(1, width || 1);
+      const boundedDx = Math.max(-safeWidth, Math.min(safeWidth, dx || 0));
+      return -safeWidth + boundedDx;
+    },
+    mainGallerySettleOffset(step, width) {
+      const safeWidth = Math.max(1, width || 1);
+      const boundedStep = Math.max(-1, Math.min(1, step || 0));
+      const offset = -(1 + boundedStep) * safeWidth;
+      return offset === 0 ? 0 : offset;
+    },
+    mainGalleryGestureAxis(currentAxis, dx, dy, activation = 6) {
+      if (currentAxis) return currentAxis;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < activation) return null;
+      return Math.abs(dx) > Math.abs(dy) ? 'horizontal' : 'vertical';
+    },
+    mainGalleryShouldSuppressClick(now, suppressUntil) {
+      return suppressUntil > now;
+    }
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = navigation;
   if (typeof document === 'undefined') return;
   const source = global.ChaletGalleryData;
   const details = document.querySelector('.chalet-modal-backdrop');
@@ -6,9 +56,23 @@
   const lightbox = document.querySelector('.gal-lightbox');
   if (!source || !details || !tour || !lightbox) return;
 
-  const mainImage = details.querySelector('.chalet-gallery-image');
+  const mainImage = details.querySelector('.chalet-gallery-image:not(.chalet-gallery-preview)');
+  const mainPreview = details.querySelector('.chalet-gallery-preview');
   const mainPlaceholder = details.querySelector('.gal-main-placeholder');
   const mainOpen = details.querySelector('.gal-main-open');
+  const mainTrack = document.createElement('span');
+  const mainNextImage = mainImage.cloneNode(false);
+  mainTrack.className = 'chalet-gallery-track';
+  mainPreview.className = 'chalet-gallery-image chalet-gallery-slide chalet-gallery-slide--previous';
+  mainImage.className = 'chalet-gallery-image chalet-gallery-slide chalet-gallery-slide--current';
+  mainNextImage.className = 'chalet-gallery-image chalet-gallery-slide chalet-gallery-slide--next';
+  mainPreview.removeAttribute('hidden');
+  mainPreview.alt = '';
+  mainPreview.setAttribute('aria-hidden', 'true');
+  mainNextImage.alt = '';
+  mainNextImage.setAttribute('aria-hidden', 'true');
+  mainOpen.insertBefore(mainTrack, mainImage);
+  mainTrack.append(mainPreview, mainImage, mainNextImage);
   const mainCount = details.querySelector('.chalet-gallery-count');
   const mainPrev = details.querySelector('.chalet-gallery-prev');
   const mainNext = details.querySelector('.chalet-gallery-next');
@@ -32,8 +96,10 @@
   const session = `quinta-gallery-${Date.now()}-${Math.random().toString(36).slice(2)}`;
   let key = null, name = '', gallery = { rooms: [], photos: [] }, mainIndex = 0, mainStartIndex = 0, lightboxIndex = 0;
   let tourOpener = null, lightboxOpener = null, activeRoomId = null, historyBusy = false, touchStart = null, activeRoomFrame = 0;
+  let tourReturnTarget = 'details', mainSwipeStart = null, mainTouchStart = null, suppressMainOpenClickUntil = 0, mainDragFrame = 0, mainSettleToken = 0, mainSettleTimer = 0;
   let roomSections = [];
   const pendingMosaics = new Set();
+  const prefetchedMainSources = new Set();
   let mosaicLayoutFrame = 0;
 
   function makePlaceholder(photo, className = '') {
@@ -58,24 +124,68 @@
     return image;
   }
 
-  function showMain(index) {
+  function prefetchMainNeighbors(index = mainIndex) {
+    if (gallery.photos.length < 2) return;
+    for (const offset of [-4, -3, -2, -1, 1, 2, 3, 4]) {
+      const photo = gallery.photos[(index + offset + gallery.photos.length) % gallery.photos.length];
+      if (!photo?.src || photo.placeholder || prefetchedMainSources.has(photo.src)) continue;
+      prefetchedMainSources.add(photo.src);
+      const preload = new Image();
+      preload.decoding = 'async';
+      preload.src = photo.src;
+      preload.decode?.().catch(() => {});
+    }
+  }
+
+  function setMainSlide(image, photo, current = false) {
+    const unavailable = !photo || photo.placeholder;
+    image.hidden = unavailable;
+    if (unavailable) return;
+    if (image.getAttribute('src') !== photo.src) image.src = photo.src;
+    image.alt = current ? photo.alt : '';
+    image.toggleAttribute('aria-hidden', !current);
+    image.decode?.().catch(() => {});
+  }
+
+  function placeMainTrackAtCenter() {
+    const width = Math.max(1, mainOpen.clientWidth);
+    mainTrack.style.transform = matchMedia('(max-width: 600px)').matches
+      ? `translate3d(${navigation.mainGalleryTrackOffset(0, width)}px, 0, 0)`
+      : '';
+  }
+
+  function renderMainSlides() {
+    setMainSlide(mainPreview, photoAt(mainIndex - 1));
+    setMainSlide(mainImage, photoAt(mainIndex), true);
+    setMainSlide(mainNextImage, photoAt(mainIndex + 1));
+    placeMainTrackAtCenter();
+  }
+
+  function showMain(index, animate = false) {
     if (!gallery.photos.length) return;
     mainIndex = (index + gallery.photos.length) % gallery.photos.length;
     const photo = gallery.photos[mainIndex];
-    mainImage.hidden = Boolean(photo.placeholder);
+    mainOpen.classList.remove('is-dragging', 'is-settling');
+    renderMainSlides();
     mainPlaceholder.hidden = !photo.placeholder;
     if (photo.placeholder) {
       mainPlaceholder.className = `gal-main-placeholder gal-placeholder gal-placeholder--${photo.roomId}`;
       mainPlaceholder.setAttribute('aria-label', photo.alt);
       mainPlaceholder.textContent = `Fotos de ${photo.roomTitle} em breve`;
     } else {
-      mainImage.src = photo.src;
-      mainImage.alt = photo.alt;
+      if (animate && !matchMedia('(max-width: 600px)').matches && !reduceMotion() && typeof mainImage.animate === 'function') {
+        mainImage.getAnimations().forEach((animation) => animation.cancel());
+        mainImage.animate([
+          { opacity: .78, transform: 'scale(1.014)' },
+          { opacity: 1, transform: 'scale(1)' }
+        ], { duration: 160, easing: 'cubic-bezier(.16,1,.3,1)' });
+      }
     }
     const displayIndex = (mainIndex - mainStartIndex + gallery.photos.length) % gallery.photos.length + 1;
     mainOpen.setAttribute('aria-label', `Abrir tour por fotos do chalé. Foto ${displayIndex} de ${gallery.photos.length}: ${photo.roomTitle}`);
     mainCount.textContent = `${displayIndex} / ${gallery.photos.length}`;
     mainPrev.hidden = mainNext.hidden = gallery.photos.length < 2;
+    prefetchMainNeighbors();
   }
 
   function makeCover(photo, className) {
@@ -341,9 +451,10 @@
     history.pushState({ ...state, __gal: historyMarker(layer, index, fromTour) }, '', layer === 'tour' ? '#galeria' : `#foto-${index + 1}`);
   }
 
-  function openTour(roomId = null, trigger = viewAll) {
+  function openTour(roomId = null, trigger = viewAll, options = {}) {
     if (!gallery.rooms.length) return;
     if (tour.hidden) {
+      tourReturnTarget = navigation.normalizeReturnTarget(options.returnTo);
       tourOpener = trigger;
       renderTour();
       tour.hidden = false;
@@ -424,6 +535,10 @@
     document.body.classList.remove('has-gal-tour');
     if (wasLightboxOpen && !wasTourOpen) restoreFocus(lightboxOpener, mainOpen);
     else if (wasTourOpen) restoreFocus(tourOpener, viewAll);
+    if (navigation.shouldCloseDetails(tourReturnTarget, false)) {
+      tourReturnTarget = 'details';
+      global.ChaletDetails?.close();
+    }
   }
 
   function closeTop() {
@@ -446,16 +561,162 @@
     tourContent.replaceChildren();
     tour.hidden = true;
     lightbox.hidden = true;
+    tourReturnTarget = 'details';
     setTourInert(false);
     setDetailsInert(false);
     document.body.classList.remove('has-gal-tour', 'has-gal-lightbox');
     showMain(mainStartIndex);
+    requestAnimationFrame(placeMainTrackAtCenter);
     renderRoomCards();
   }
 
-  mainPrev.addEventListener('click', () => showMain(mainIndex - 1));
-  mainNext.addEventListener('click', () => showMain(mainIndex + 1));
-  mainOpen.addEventListener('click', () => openTour(null, mainOpen));
+  mainPrev.addEventListener('click', () => showMain(mainIndex - 1, true));
+  mainNext.addEventListener('click', () => showMain(mainIndex + 1, true));
+
+  function photoAt(index) {
+    return gallery.photos[(index + gallery.photos.length) % gallery.photos.length];
+  }
+
+  function resetMainTrack() {
+    if (mainDragFrame) cancelAnimationFrame(mainDragFrame);
+    mainDragFrame = 0;
+    mainSettleToken += 1;
+    if (mainSettleTimer) window.clearTimeout(mainSettleTimer);
+    mainSettleTimer = 0;
+    mainOpen.classList.remove('is-dragging', 'is-settling');
+    placeMainTrackAtCenter();
+  }
+
+  function renderMainDrag(state) {
+    if (!state || state.axis !== 'horizontal' || mainOpen.classList.contains('is-settling')) return null;
+    const { dx } = state;
+    const drag = navigation.mainGalleryDragState(dx, mainOpen.clientWidth);
+    state.drag = drag;
+    mainOpen.classList.add('is-dragging');
+    mainTrack.style.transform = `translate3d(${navigation.mainGalleryTrackOffset(drag.currentX, mainOpen.clientWidth)}px, 0, 0)`;
+    return drag;
+  }
+
+  function queueMainDrag() {
+    if (mainDragFrame) return;
+    mainDragFrame = requestAnimationFrame(() => {
+      mainDragFrame = 0;
+      renderMainDrag(mainSwipeStart);
+    });
+  }
+
+  function settleMainDrag(state, drag, commit) {
+    if (!drag?.step) {
+      resetMainTrack();
+      return;
+    }
+    const targetIndex = state.startIndex + drag.step;
+    const target = photoAt(targetIndex);
+    const canCommit = commit && !target?.placeholder;
+    const width = Math.max(1, mainOpen.clientWidth);
+    const token = ++mainSettleToken;
+    mainOpen.classList.add('is-settling');
+    suppressMainOpenClickUntil = performance.now() + 180;
+
+    let completed = false;
+    const complete = (event) => {
+      if (event && (event.target !== mainTrack || event.propertyName !== 'transform')) return;
+      if (completed) return;
+      completed = true;
+      mainTrack.removeEventListener('transitionend', complete);
+      if (mainSettleTimer) window.clearTimeout(mainSettleTimer);
+      mainSettleTimer = 0;
+      if (token !== mainSettleToken) return;
+      mainOpen.classList.remove('is-settling');
+      if (canCommit) showMain(targetIndex);
+      else resetMainTrack();
+    };
+    const applyTarget = () => {
+      if (token !== mainSettleToken) return;
+      mainOpen.classList.remove('is-dragging');
+      const settleStep = canCommit ? drag.step : 0;
+      mainTrack.style.transform = `translate3d(${navigation.mainGallerySettleOffset(settleStep, width)}px, 0, 0)`;
+      if (reduceMotion()) complete();
+      else {
+        mainTrack.addEventListener('transitionend', complete);
+        mainSettleTimer = window.setTimeout(complete, 360);
+      }
+    };
+
+    requestAnimationFrame(applyTarget);
+  }
+
+  function finishMainSwipe(event, cancelled = false) {
+    const state = mainSwipeStart;
+    if (!state || event.pointerId !== state.pointerId) return;
+    mainSwipeStart = null;
+    if (state.axis !== 'horizontal') {
+      if (state.axis === 'vertical') suppressMainOpenClickUntil = performance.now() + 160;
+      return;
+    }
+    if (!cancelled) state.dx = event.clientX - state.x;
+    const drag = renderMainDrag(state);
+    const commit = drag?.step && navigation.mainGalleryShouldCommitGesture(drag.currentX, mainOpen.clientWidth, state.velocityX);
+    settleMainDrag(state, drag, commit);
+  }
+
+  mainOpen.addEventListener('pointerdown', (event) => {
+    if (!matchMedia('(max-width: 600px)').matches || mainOpen.classList.contains('is-settling')) return;
+    mainSwipeStart = {
+      x: event.clientX,
+      y: event.clientY,
+      pointerId: event.pointerId,
+      startIndex: mainIndex,
+      dx: 0,
+      dy: 0,
+      axis: null,
+      drag: null,
+      lastX: event.clientX,
+      lastTime: event.timeStamp || performance.now(),
+      velocityX: 0
+    };
+    if (event.pointerType !== 'touch') mainOpen.setPointerCapture?.(event.pointerId);
+  });
+  mainOpen.addEventListener('pointermove', (event) => {
+    const state = mainSwipeStart;
+    if (!state || event.pointerId !== state.pointerId) return;
+    const dx = event.clientX - state.x;
+    const dy = event.clientY - state.y;
+    state.axis = navigation.mainGalleryGestureAxis(state.axis, dx, dy);
+    state.dy = dy;
+    if (!state.axis || state.axis === 'vertical') return;
+    if (event.cancelable) event.preventDefault();
+    const now = event.timeStamp || performance.now();
+    const elapsed = now - state.lastTime;
+    if (elapsed > 0) state.velocityX = (event.clientX - state.lastX) / elapsed;
+    state.lastX = event.clientX;
+    state.lastTime = now;
+    state.dx = dx;
+    queueMainDrag();
+  });
+  mainOpen.addEventListener('pointerup', (event) => finishMainSwipe(event));
+  mainOpen.addEventListener('pointercancel', (event) => finishMainSwipe(event, true));
+  mainOpen.addEventListener('touchstart', (event) => {
+    if (!matchMedia('(max-width: 600px)').matches || event.touches.length !== 1) return;
+    mainTouchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY, axis: null };
+  }, { passive: true });
+  mainOpen.addEventListener('touchmove', (event) => {
+    if (!mainTouchStart || event.touches.length !== 1) return;
+    const dx = event.touches[0].clientX - mainTouchStart.x;
+    const dy = event.touches[0].clientY - mainTouchStart.y;
+    mainTouchStart.axis = navigation.mainGalleryGestureAxis(mainTouchStart.axis, dx, dy);
+    if (mainTouchStart.axis === 'horizontal' && event.cancelable) event.preventDefault();
+  }, { passive: false });
+  mainOpen.addEventListener('touchend', () => { mainTouchStart = null; }, { passive: true });
+  mainOpen.addEventListener('touchcancel', () => { mainTouchStart = null; }, { passive: true });
+  mainOpen.addEventListener('click', (event) => {
+    if (navigation.mainGalleryShouldSuppressClick(performance.now(), suppressMainOpenClickUntil)) {
+      event.preventDefault();
+      return;
+    }
+    openTour(null, mainOpen);
+  });
+  mainCount.addEventListener('click', () => openTour(null, mainCount));
   mainOpen.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowLeft') { event.preventDefault(); showMain(mainIndex - 1); }
     if (event.key === 'ArrowRight') { event.preventDefault(); showMain(mainIndex + 1); }
@@ -464,7 +725,10 @@
   const tourChromeObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(updateHeadingOffset) : null;
   tourChromeObserver?.observe(tourHeader);
   tourChromeObserver?.observe(tourNav);
-  window.addEventListener('resize', () => { if (!tour.hidden) { updateHeadingOffset(); layoutAllMosaics(); } });
+  window.addEventListener('resize', () => {
+    if (!mainSwipeStart && !mainOpen.classList.contains('is-settling')) placeMainTrackAtCenter();
+    if (!tour.hidden) { updateHeadingOffset(); layoutAllMosaics(); }
+  });
   tourShell.addEventListener('scroll', scheduleActiveRoomUpdate, { passive: true });
   tourBack.addEventListener('click', closeTop);
   lightboxClose.addEventListener('click', closeTop);
@@ -501,5 +765,10 @@
     else if (!root.contains(document.activeElement)) { event.preventDefault(); first.focus(); }
   });
 
-  global.ChaletGallery = { mount, dismiss: () => applyHistoryState(null), isOverlayOpen: () => !tour.hidden || !lightbox.hidden };
+  global.ChaletGallery = {
+    mount,
+    openAll: (trigger = viewAll, options = {}) => openTour(null, trigger, options),
+    dismiss: () => applyHistoryState(null),
+    isOverlayOpen: () => !tour.hidden || !lightbox.hidden
+  };
 })(typeof window !== 'undefined' ? window : globalThis);
