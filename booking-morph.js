@@ -21,6 +21,10 @@
 
   const getCenteredOffset = (containerWidth, elementWidth) => (containerWidth - elementWidth) / 2;
 
+  const shouldSuspendStickyHero = ({ scrollY, coverStart, isMobile }) => (
+    Boolean(isMobile) && scrollY >= Math.max(0, coverStart)
+  );
+
   const interpolateBookingMetrics = (start, end, progress) => Object.fromEntries(
     Object.keys(start).map((key) => [key, lerp(start[key], end[key], progress)]),
   );
@@ -33,6 +37,7 @@
     getSummaryCoverProgress,
     getHandoffScroll,
     getCenteredOffset,
+    shouldSuspendStickyHero,
     interpolateBookingMetrics,
   };
 }));

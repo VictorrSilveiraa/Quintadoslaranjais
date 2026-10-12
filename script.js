@@ -22,6 +22,7 @@ const {
   getSummaryCoverProgress,
   getHandoffScroll,
   getCenteredOffset,
+  shouldSuspendStickyHero,
   interpolateBookingMetrics,
   lerp,
 } = window.BookingMorph || {};
@@ -205,6 +206,14 @@ if (curtainHero) {
 
   const updateHeroCurtain = () => {
     curtainFrame = 0;
+    const isMobile = isMobileBookingViewport();
+    const coverStart = highlights
+      ? highlights.getBoundingClientRect().top + window.scrollY
+      : curtainHero.offsetHeight;
+    curtainHero.classList.toggle(
+      'is-render-suspended',
+      shouldSuspendStickyHero?.({ scrollY: window.scrollY, coverStart, isMobile }) ?? false,
+    );
     if (!prefersReducedMotion) {
       const curtainDistance = window.innerHeight * 0.75;
       const progress = Math.min(1, Math.max(0, window.scrollY / curtainDistance));

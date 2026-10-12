@@ -9,6 +9,7 @@ const {
   getSummaryCoverProgress,
   getHandoffScroll,
   getCenteredOffset,
+  shouldSuspendStickyHero,
   interpolateBookingMetrics,
 } = require('./booking-morph.js');
 
@@ -46,6 +47,13 @@ test('calcula o encontro quando o topo do encaixe coincide com o topo final da b
 test('centraliza pela largura útil do documento sem incluir a barra de rolagem', () => {
   assert.equal(getCenteredOffset(1425, 920), 252.5);
   assert.equal(getCenteredOffset(375, 343), 16);
+});
+
+test('suspende a pintura da hero mobile somente depois que o conteúdo a cobre', () => {
+  assert.equal(shouldSuspendStickyHero({ scrollY: 895, coverStart: 896, isMobile: true }), false);
+  assert.equal(shouldSuspendStickyHero({ scrollY: 896, coverStart: 896, isMobile: true }), true);
+  assert.equal(shouldSuspendStickyHero({ scrollY: 5100, coverStart: 896, isMobile: true }), true);
+  assert.equal(shouldSuspendStickyHero({ scrollY: 5100, coverStart: 896, isMobile: false }), false);
 });
 
 test('interpola dimensões reais sem escalar textos ou ícones', () => {

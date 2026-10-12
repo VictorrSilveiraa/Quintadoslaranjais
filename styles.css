@@ -1049,10 +1049,10 @@ h1.reveal { animation-delay: .18s; }
   .brand { width: 184px; }
   .button-header { display: none; }
   .hero {
-    position: relative;
     align-items: flex-start;
     height: 100svh;
   }
+  .hero.is-render-suspended { visibility: hidden; }
   .hero-media img { object-position: center center; }
   .hero::before {
     background: linear-gradient(
