@@ -40,8 +40,8 @@ test('as páginas usam o monograma botânico como favicon', () => {
 
   for (const file of ['index.html', 'busca.html', 'experiencias.html', 'contato.html']) {
     const html = read(file);
-    assert.match(html, /rel="icon" type="image\/png" href="assets\/brand\/favicon-l-botanico\.png\?v=20261012"/);
-    assert.match(html, /rel="apple-touch-icon" href="assets\/brand\/apple-touch-icon\.png\?v=20261012"/);
+    assert.match(html, /rel="icon" type="image\/png" href="assets\/brand\/favicon-l-botanico\.png\?v=20261012-centered"/);
+    assert.match(html, /rel="apple-touch-icon" href="assets\/brand\/apple-touch-icon\.png\?v=20261012-centered"/);
   }
 });
 
