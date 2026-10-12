@@ -42,6 +42,12 @@ test('a FAQ inclui carrossel, assets com dimensões e dados estruturados', () =>
   assert.match(faqCss, /grid-template-columns:\s*minmax\(0,\s*2fr\)\s+minmax\(0,\s*3fr\)/);
 });
 
+test('a FAQ cobre a hero mesmo antes do CSS adiado terminar de carregar', () => {
+  const mainCss = read('styles.css');
+
+  assert.match(mainCss, /\.faq-section\s*\{[^}]*position:\s*relative[^}]*z-index:\s*10[^}]*background:\s*var\(--color-surface\)/s);
+});
+
 test('o modelo da FAQ mantém um único item aberto e cicla o carrossel', () => {
   assert.deepEqual(accordionState(7), [false, false, false, false, false, false, false]);
   assert.deepEqual(accordionState(7, 3), [false, false, false, true, false, false, false]);
