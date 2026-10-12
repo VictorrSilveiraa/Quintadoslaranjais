@@ -371,8 +371,8 @@ test('gera uma imagem WebP leve para o mapa e o fallback', () => {
 });
 
 test('declara o favicon e mantém imagens lazy com espaço reservado', () => {
-  assert.match(html, /<link[^>]+rel=["']icon["'][^>]+href=["']favicon\.ico["']/);
-  assert.ok(fs.existsSync(path.join(root, 'favicon.ico')));
+  assert.match(html, /<link[^>]+rel=["']icon["'][^>]+href=["']assets\/brand\/favicon-l-botanico\.png\?v=20261012["']/);
+  assert.ok(fs.existsSync(path.join(root, 'assets', 'brand', 'favicon-l-botanico.png')));
   const lazyImages = [...html.matchAll(/<img\b[^>]*loading=["']lazy["'][^>]*>/g)].map((match) => match[0]);
   assert.ok(lazyImages.length > 0);
   lazyImages.forEach((image) => {

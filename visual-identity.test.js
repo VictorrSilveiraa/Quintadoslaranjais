@@ -32,6 +32,19 @@ test('as quatro páginas carregam Cormorant e Montserrat localmente sem troca de
   assert.match(read('serve-lan.cjs'), /'\.woff2':\s*'font\/woff2'/);
 });
 
+test('as páginas usam o monograma botânico como favicon', () => {
+  for (const asset of ['assets/brand/favicon-l-botanico.png', 'assets/brand/apple-touch-icon.png']) {
+    assert.ok(fs.existsSync(asset), `${asset} precisa existir`);
+    assert.equal(fs.readFileSync(asset).subarray(1, 4).toString('ascii'), 'PNG');
+  }
+
+  for (const file of ['index.html', 'busca.html', 'experiencias.html', 'contato.html']) {
+    const html = read(file);
+    assert.match(html, /rel="icon" type="image\/png" href="assets\/brand\/favicon-l-botanico\.png\?v=20261012"/);
+    assert.match(html, /rel="apple-touch-icon" href="assets\/brand\/apple-touch-icon\.png\?v=20261012"/);
+  }
+});
+
 test('tokens semânticos e aliases mantêm a paleta quente em todos os componentes', () => {
   const css = read('styles.css');
   for (const [token, value] of Object.entries({
