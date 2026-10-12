@@ -34,7 +34,7 @@ test('mantém a aquarela inteira como transição independente entre avaliaçõe
   const transition = html.indexOf('<div class="location-transition-art"', location);
 
   assert.ok(location >= 0 && transition > location);
-  assert.match(html, /<section class="loc-section"[\s\S]*?class="location-transition-art"[^>]*aria-hidden="true"[\s\S]*?src="assets\/about\/location-citrus-watercolor\.png"/);
+  assert.match(html, /<section class="loc-section"[\s\S]*?class="location-transition-art"[^>]*aria-hidden="true"[\s\S]*?src="assets\/performance\/location-citrus-480\.webp"[^>]*srcset="[^"]*location-citrus-768\.webp/);
   assert.match(css, /\.location-transition-art\s*\{[\s\S]*?position:\s*absolute[\s\S]*?height:\s*0[\s\S]*?overflow:\s*visible/s);
   assert.match(css, /\.location-transition-art img\s*\{[\s\S]*?bottom:\s*clamp\(-215px,\s*-11vw,\s*-145px\)[\s\S]*?left:\s*0[\s\S]*?width:\s*clamp\(270px,\s*20vw,\s*340px\)[\s\S]*?object-fit:\s*contain/s);
   assert.doesNotMatch(css, /\.loc-section::before\s*\{/);
@@ -149,9 +149,10 @@ test('mantém o conteúdo editorial e as ações de rota aprovados', () => {
   assert.match(html, /Abrir navegação no Waze/);
 });
 
-test('apresenta clima ao vivo com unidade inseparável e oculta o item em falha', () => {
+test('reserva o espaço do clima antes da resposta para não deslocar a rolagem', () => {
+  assert.match(html, /data-loc-temperature(?![^>]*hidden)[^>]*>[\s\S]*?data-loc-temperature-value>Clima de serra<\/span>/);
   assert.match(controller, /temperatureValue\.textContent\s*=\s*`Clima de serra · \$\{Math\.round\(value\)\}\\u00A0°C agora`/);
-  assert.match(controller, /catch\s*\{\s*temperatureTag\.hidden\s*=\s*true/s);
+  assert.doesNotMatch(controller, /temperatureTag\.hidden\s*=/);
 });
 
 test('simplifica as informações e reúne Google Maps e Waze em um único modal', () => {
@@ -315,12 +316,12 @@ test('usa somente controles próprios de tela cheia e retorno ao local', () => {
   assert.match(controller, /map\.resize\(\)/);
 });
 
-test('consulta o clima só na ativação e oculta a tag quando houver falha', () => {
+test('consulta o clima só na ativação sem inserir ou remover a linha', () => {
   assert.match(controller, /api\.open-meteo\.com\/v1\/forecast/);
   assert.match(controller, /current=temperature_2m/);
   assert.match(controller, /Math\.round\(/);
   assert.match(controller, /data-loc-temperature/);
-  assert.match(controller, /temperature[^\n]*hidden\s*=\s*true|temperatureTag\.hidden\s*=\s*true/s);
+  assert.doesNotMatch(controller, /temperatureTag\.hidden\s*=/);
 });
 
 test('implementa marcador visual sem popup, fallback e redimensionamento', () => {

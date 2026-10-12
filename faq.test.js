@@ -29,7 +29,9 @@ test('a FAQ inclui carrossel, assets com dimensões e dados estruturados', () =>
   const faqCss = read('faq.css');
 
   assert.match(html, /data-faq-carousel/);
-  assert.equal((html.match(/assets\/faq\/faq-chale-0[1-3]\.png/g) || []).length, 3);
+  assert.equal((html.match(/src="assets\/performance\/faq-chale-0[1-3]-480\.webp"/g) || []).length, 3);
+  assert.equal((html.match(/srcset="[^"]*faq-chale-0[1-3]-960\.webp 960w"/g) || []).length, 3);
+  assert.doesNotMatch(html, /assets\/faq\/faq-chale-0[1-3]\.png/);
   assert.equal((html.match(/loading="lazy"/g) || []).length >= 3, true);
   assert.match(html, /application\/ld\+json/);
   assert.match(html, /"@type": "FAQPage"/);

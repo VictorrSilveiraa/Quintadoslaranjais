@@ -40,3 +40,33 @@ test('mantém os principais assets otimizados dentro do orçamento de transferê
     assert.ok(size <= budget, `${file} excedeu o orçamento: ${size} > ${budget}`);
   }
 });
+
+test('limita o pico de imagens ao chegar na localização e no FAQ pelo mobile', () => {
+  const mobileAssets = [
+    'assets/performance/location-citrus-480.webp',
+    'assets/performance/faq-chale-01-480.webp',
+    'assets/performance/faq-chale-02-480.webp',
+    'assets/performance/faq-chale-03-480.webp',
+    'assets/performance/footer-botanico-480.webp',
+  ];
+
+  const transferSize = mobileAssets.reduce((total, file) => {
+    return total + fs.statSync(path.join(root, file)).size;
+  }, 0);
+
+  assert.ok(
+    transferSize <= 450_000,
+    `a região localização/FAQ excedeu o orçamento mobile: ${transferSize} > 450000`,
+  );
+
+  const criticalRegion = html.slice(
+    html.indexOf('<section class="loc-section"'),
+    html.indexOf('</footer>'),
+  );
+
+  for (const file of mobileAssets) {
+    assert.match(criticalRegion, new RegExp(file.replaceAll('/', '\\/').replace('.', '\\.')));
+  }
+
+  assert.doesNotMatch(criticalRegion, /assets\/(?:about\/location-citrus-watercolor|faq\/faq-chale-0[1-3]|footer\/moldura-botanica-chale)\.png/);
+});

@@ -11,7 +11,7 @@ test('a landing page termina com um rodapé editorial completo e acessível', ()
 
   assert.ok(footer > faq);
   assert.match(html, /<footer class="site-footer"[^>]*aria-labelledby="site-footer-title"[^>]*data-site-footer/);
-  assert.match(html, /<img class="site-footer-backdrop"[^>]*src="assets\/footer\/moldura-botanica-chale\.png"[^>]*alt=""[^>]*width="1674"[^>]*height="937"[^>]*loading="lazy"[^>]*decoding="async"/);
+  assert.match(html, /<img class="site-footer-backdrop"[^>]*src="assets\/performance\/footer-botanico-480\.webp"[^>]*srcset="[^"]*footer-botanico-1200\.webp 1200w"[^>]*alt=""[^>]*width="1672"[^>]*height="941"[^>]*loading="lazy"[^>]*decoding="async"/);
   assert.match(html, /id="site-footer-title"/);
   assert.match(html, /aria-label="Navegação do rodapé"/);
   assert.match(html, /aria-label="Chalés"/);

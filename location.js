@@ -104,7 +104,6 @@ const LOCAL = {
     : CONFIG.zoomInicialDesktop;
 
   async function loadWeather() {
-    temperatureTag.hidden = true;
     const endpoint = `https://api.open-meteo.com/v1/forecast?latitude=${LOCAL.lat}&longitude=${LOCAL.lng}&current=temperature_2m&timezone=America%2FFortaleza`;
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 7000);
@@ -115,9 +114,8 @@ const LOCAL = {
       const value = Number(data?.current?.temperature_2m);
       if (!Number.isFinite(value)) throw new Error('Temperatura indisponível.');
       temperatureValue.textContent = `Clima de serra · ${Math.round(value)}\u00A0°C agora`;
-      temperatureTag.hidden = false;
     } catch {
-      temperatureTag.hidden = true;
+      temperatureValue.textContent = 'Clima de serra';
     } finally {
       window.clearTimeout(timeout);
     }
