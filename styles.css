@@ -45,6 +45,23 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+html.is-restoring-scroll { scroll-behavior: auto !important; }
+html.is-restoring-scroll .site-header,
+html.is-restoring-scroll .booking-bar,
+html.is-restoring-scroll .booking-dock,
+html.is-restoring-scroll .booking-mobile-fab { transition: none !important; }
+html.is-restored-navigation .reveal { animation: none !important; }
+html.is-restored-navigation [data-reveal],
+html.is-restored-navigation .about-quinta-visual[data-reveal] figcaption {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+html.is-restored-navigation .experience-page-hero-copy > * {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
 body { margin: 0; color: var(--color-ink); background: var(--color-surface); font: 400 var(--type-body)/1.6 var(--font-body); }
 button, input, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }

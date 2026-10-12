@@ -24,6 +24,12 @@
   transition-delay: 0s;
 }
 
+html.is-restored-navigation .search-loading {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 .search-loading.is-leaving {
   opacity: 0;
   pointer-events: none;

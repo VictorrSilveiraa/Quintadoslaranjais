@@ -71,7 +71,6 @@
   }
 
   function transition(callback) {
-    try { sessionStorage.setItem(STORAGE_KEY, String(Date.now())); } catch (_) {}
     show();
     requestAnimationFrame(() => {
       callback();
@@ -81,10 +80,18 @@
 
   function reveal(callback) {
     let started = Date.now();
+    let rawStart = '';
     try {
-      started = Number(sessionStorage.getItem(STORAGE_KEY)) || started;
+      rawStart = sessionStorage.getItem(STORAGE_KEY) || '';
+      started = Number(rawStart) || started;
       sessionStorage.removeItem(STORAGE_KEY);
     } catch (_) {}
+    const hadTransition = Boolean(rawStart);
+    if (!hadTransition) {
+      callback();
+      hide(true);
+      return;
+    }
     show();
     callback();
     const elapsed = Date.now() - started;

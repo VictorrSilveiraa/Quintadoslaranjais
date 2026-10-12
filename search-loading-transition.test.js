@@ -56,3 +56,13 @@ test('a busca inicial e a atualização renderizam atrás da mesma transição',
   assert.match(search, /SearchLoading\.reveal\(restore\)/);
   assert.doesNotMatch(search, /\n\s*restore\(\);\s*\n\}\)\(\);/);
 });
+
+test('um F5 renderiza imediatamente sem repetir a transição artificial', () => {
+  assert.match(loading, /const hadTransition = Boolean\(rawStart\)/);
+  assert.match(loading, /if \(!hadTransition\)\s*\{\s*callback\(\);\s*hide\(true\);\s*return;/);
+  const samePageTransition = loading.slice(
+    loading.indexOf('function transition(callback)'),
+    loading.indexOf('function reveal(callback)'),
+  );
+  assert.doesNotMatch(samePageTransition, /sessionStorage\.setItem\(STORAGE_KEY/);
+});

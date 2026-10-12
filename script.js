@@ -1,4 +1,5 @@
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isRestoredNavigation = window.PageLifecycle?.isRestoredNavigation() ?? false;
 const revealItems = document.querySelectorAll('[data-reveal]');
 const chaletArrivalCards = document.querySelectorAll('.chalets-grid .chalet-card[data-chalet-arrival]');
 const curtainHero = document.querySelector('.hero');
@@ -254,11 +255,12 @@ if (curtainHero) {
   window.addEventListener('scroll', scheduleHeroCurtain, { passive: true });
   window.addEventListener('resize', () => { bookingMorphGeometry = null; updateHeaderHeight(); scheduleHeroCurtain(); });
   window.addEventListener('load', () => { bookingMorphGeometry = null; updateHeaderHeight(); scheduleHeroCurtain(); });
+  document.addEventListener('site:scrollrestored', scheduleHeroCurtain);
   updateHeaderHeight();
   updateHeroCurtain();
 }
 
-if ('IntersectionObserver' in window && !prefersReducedMotion) {
+if ('IntersectionObserver' in window && !prefersReducedMotion && !isRestoredNavigation) {
   document.documentElement.classList.add('scroll-reveal');
   const revealObserver = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -301,6 +303,7 @@ if (chaletArrivalCards.length) {
   window.addEventListener('scroll', scheduleChaletArrival, { passive: true });
   window.addEventListener('resize', scheduleChaletArrival);
   window.addEventListener('load', scheduleChaletArrival);
+  document.addEventListener('site:scrollrestored', scheduleChaletArrival);
   updateChaletArrival();
 }
 

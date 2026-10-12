@@ -186,6 +186,7 @@
   });
 
   window.addEventListener('scroll', scheduleFloatingButton, { passive: true });
+  document.addEventListener('site:scrollrestored', scheduleFloatingButton);
   window.addEventListener('resize', () => {
     if (!mobileQuery.matches && isOpen) closePanel(false, true);
     scheduleFloatingButton();

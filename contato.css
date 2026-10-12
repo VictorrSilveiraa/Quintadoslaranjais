@@ -241,3 +241,10 @@
   .contact-action { transition: none; }
   .contact-action:hover { transform: none; }
 }
+
+.is-restored-navigation .contact-panel,
+.is-restored-navigation .contact-panel > :is(.contact-eyebrow, h1, .contact-intro),
+.is-restored-navigation .contact-details > div,
+.is-restored-navigation .contact-action {
+  animation: none !important;
+}

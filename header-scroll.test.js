@@ -15,7 +15,7 @@ test('na página inicial o cabeçalho só fica branco quando a folha cobre toda 
   assert.match(nav, /const curtainSection = document\.body\.classList\.contains\('home-page'\)\s*\?\s*document\.querySelector\('\.highlights'\)/);
   assert.match(nav, /curtainSection\.getBoundingClientRect\(\)\.top <= siteHeader\.offsetHeight/);
   assert.match(nav, /curtainSection\s*\?\s*[^:]+\s*:\s*window\.scrollY > 24/);
-  assert.match(home, /<script src="site-nav\.js\?v=20261010-mobile-navigation-motion"><\/script>/);
+  assert.match(home, /<script src="site-nav\.js\?v=20261011-reload-lifecycle"><\/script>/);
 });
 
 test('demais páginas preservam o gatilho curto existente', () => {

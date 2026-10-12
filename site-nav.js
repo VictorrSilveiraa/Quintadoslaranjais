@@ -53,6 +53,7 @@ const scheduleNavUpdate = () => {
 
 window.addEventListener('scroll', scheduleNavUpdate, { passive: true });
 window.addEventListener('resize', scheduleNavUpdate, { passive: true });
+document.addEventListener('site:scrollrestored', scheduleNavUpdate);
 updateHeaderOnScroll();
 updateActiveNav();
 
@@ -137,6 +138,7 @@ function scrollToStableAnchor(target, { behavior = 'auto', hash = null } = {}) {
 }
 
 window.addEventListener('load', () => {
+  if (window.PageLifecycle?.isRestoredNavigation()) return;
   if (!window.location.hash) return;
   const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
   if (!target) return;

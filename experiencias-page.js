@@ -3,6 +3,7 @@ const siteNav = document.querySelector('.site-nav');
 const menuToggle = document.querySelector('.menu-toggle');
 const brand = siteHeader?.querySelector('.brand');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isRestoredNavigation = window.PageLifecycle?.isRestoredNavigation() ?? false;
 const experiencesNavLink = siteNav?.querySelector('a[href="experiencias.html"]');
 const gastronomyNavLink = siteNav?.querySelector('a[href="#gastronomia"]');
 const experiencesHero = document.querySelector('.experience-page-hero');
@@ -103,6 +104,7 @@ const schedulePageUpdate = () => {
 };
 
 window.addEventListener('scroll', schedulePageUpdate, { passive: true });
+document.addEventListener('site:scrollrestored', schedulePageUpdate);
 window.addEventListener('resize', () => {
   schedulePageUpdate();
   if (window.innerWidth > 900) setMenuOpen(false);
@@ -112,7 +114,7 @@ updateActiveNav();
 
 const revealItems = document.querySelectorAll('[data-reveal]');
 
-if ('IntersectionObserver' in window && !prefersReducedMotion) {
+if ('IntersectionObserver' in window && !prefersReducedMotion && !isRestoredNavigation) {
   document.body.classList.add('motion-ready');
   const revealObserver = new IntersectionObserver((entries) => {
     for (const entry of entries) {

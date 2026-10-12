@@ -7,6 +7,7 @@ const root = __dirname;
 const port = SiteConfig.local.port;
 const files = new Set([
   'site-config.js',
+  'page-lifecycle.js',
   'index.html',
   'experiencias.html',
   'busca.html',
