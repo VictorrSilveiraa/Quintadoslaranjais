@@ -8,6 +8,7 @@ const port = SiteConfig.local.port;
 const files = new Set([
   'site-config.js',
   'page-lifecycle.js',
+  'fonts.css',
   'index.html',
   'experiencias.html',
   'busca.html',
@@ -64,6 +65,7 @@ const types = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.woff2': 'font/woff2',
   '.webp': 'image/webp',
   '.avif': 'image/avif',
   '.png': 'image/png',

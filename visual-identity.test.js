@@ -4,13 +4,32 @@ const fs = require('node:fs');
 
 const read = file => fs.readFileSync(file, 'utf8');
 
-test('as quatro páginas carregam Cormorant e Montserrat sem as fontes anteriores', () => {
+test('as quatro páginas carregam Cormorant e Montserrat localmente sem troca de fonte', () => {
+  const fontFiles = [
+    'assets/fonts/cormorant-latin.woff2',
+    'assets/fonts/cormorant-italic-latin.woff2',
+    'assets/fonts/montserrat-latin.woff2',
+  ];
+  for (const font of fontFiles) {
+    assert.ok(fs.existsSync(font), `${font} precisa existir`);
+    assert.equal(fs.readFileSync(font).subarray(0, 4).toString('ascii'), 'wOF2');
+  }
+
+  const fonts = read('fonts.css');
+  assert.match(fonts, /font-family:\s*"Cormorant"[\s\S]*?font-weight:\s*300 600[\s\S]*?font-display:\s*block/);
+  assert.match(fonts, /font-family:\s*"Cormorant"[\s\S]*?font-style:\s*italic[\s\S]*?font-display:\s*block/);
+  assert.match(fonts, /font-family:\s*"Montserrat"[\s\S]*?font-weight:\s*400 700[\s\S]*?font-display:\s*block/);
+
   for (const file of ['index.html', 'busca.html', 'experiencias.html', 'contato.html']) {
     const html = read(file);
-    assert.match(html, /family=Cormorant:/);
-    assert.match(html, /family=Montserrat:/);
+    assert.match(html, /fonts\.css\?v=20261011-local-fonts/);
+    assert.match(html, /rel="preload" href="assets\/fonts\/cormorant-latin\.woff2" as="font" type="font\/woff2" crossorigin/);
+    assert.match(html, /rel="preload" href="assets\/fonts\/montserrat-latin\.woff2" as="font" type="font\/woff2" crossorigin/);
+    assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com|display=swap/);
     assert.doesNotMatch(html, /Playfair\+Display|DM\+Sans/);
   }
+
+  assert.match(read('serve-lan.cjs'), /'\.woff2':\s*'font\/woff2'/);
 });
 
 test('tokens semânticos e aliases mantêm a paleta quente em todos os componentes', () => {
