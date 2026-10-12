@@ -19,6 +19,7 @@ const guestMenu = document.querySelector('#booking-guests-menu');
 const guestRows = [...guestMenu.querySelectorAll('.chalet-modal-guest-row')];
 const serviceBackdrop = document.querySelector('.service-modal-backdrop');
 const serviceClose = serviceBackdrop.querySelector('.service-modal-close');
+const serviceImage = serviceBackdrop.querySelector('[data-service-animal-image]');
 let serviceOpener = guestMenu.querySelector('.service-animal-link');
 const today = new Date(), localToday = BookingDates.toISO(today);
 const fullDate = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -385,6 +386,9 @@ setupSheetGesture(calendar, closeCalendar);
 setupSheetGesture(guestMenu, closeGuestMenu);
 
 function openServiceModal(opener = guestMenu.querySelector('.service-animal-link')) {
+  if (serviceImage && !serviceImage.currentSrc && !serviceImage.getAttribute('src')) {
+    serviceImage.src = serviceImage.dataset.src;
+  }
   serviceOpener = opener; serviceBackdrop.hidden = false; setBookingModal(serviceBackdrop); document.body.classList.add('has-service-modal');
   const chaletBackdrop = document.querySelector('.chalet-modal-backdrop');
   if (chaletBackdrop && !chaletBackdrop.hidden) chaletBackdrop.inert = true;

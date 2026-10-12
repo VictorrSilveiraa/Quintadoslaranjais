@@ -47,6 +47,7 @@ test('o banner quadrado cria hierarquia tipográfica e ritmo editorial somente n
 
 test('usa a nova imagem panorâmica otimizada como cenário principal', () => {
   assert.match(html, /<img class="experiences-background" src="assets\/experiencias\/jardim-spa-principal\.webp" alt="" width="1916" height="821" loading="lazy" decoding="async" aria-hidden="true" \/>/);
+  assert.match(html, /<picture class="experiences-background experiences-background--mobile"[\s\S]*?<source type="image\/avif"[\s\S]*?<img src="assets\/performance\/experiencias-mobile-768\.webp"/);
 });
 
 test('o menu e o painel abrem a página completa de experiências', () => {

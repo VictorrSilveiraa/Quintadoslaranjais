@@ -20,12 +20,13 @@ test('insere a localização logo após as avaliações e antes do fim do conte�
   assert.ok(reviews >= 0 && location > reviews);
   assert.ok(location < html.indexOf('</main>'));
   assert.match(html, /id="localizacao"[^>]*aria-labelledby="loc-title"/);
-  assert.match(html, /<link rel="stylesheet" href="location\.css\?[^"']+"/);
+  assert.match(html, /<link rel="preload" as="style" href="location\.css\?[^"']+"/);
   assert.match(html, /<script src="location\.js\?[^"']+"><\/script>/);
-  const vendorCss = html.indexOf('assets/vendor/quinta-map-5.24.0.css');
-  const vendorScript = html.indexOf('assets/vendor/quinta-map-5.24.0.js');
-  assert.ok(vendorCss >= 0 && vendorCss < html.indexOf('location.css'));
-  assert.ok(vendorScript >= 0 && vendorScript < html.indexOf('location.js'));
+  assert.doesNotMatch(html, /<link[^>]+assets\/vendor\/quinta-map-5\.24\.0\.css/);
+  assert.doesNotMatch(html, /<script[^>]+assets\/vendor\/quinta-map-5\.24\.0\.js/);
+  assert.match(controller, /MAPLIBRE_LOCAL_CSS\s*=\s*['"]assets\/vendor\/quinta-map-5\.24\.0\.css/);
+  assert.match(controller, /MAPLIBRE_LOCAL_JS\s*=\s*['"]assets\/vendor\/quinta-map-5\.24\.0\.js/);
+  assert.match(controller, /IntersectionObserver[\s\S]*?rootMargin:\s*['"]200px/);
 });
 
 test('mantém a aquarela inteira como transição independente entre avaliações e localização', () => {
@@ -371,8 +372,8 @@ test('gera uma imagem WebP leve para o mapa e o fallback', () => {
 });
 
 test('declara o favicon e mantém imagens lazy com espaço reservado', () => {
-  assert.match(html, /<link[^>]+rel=["']icon["'][^>]+href=["']assets\/brand\/favicon-l-botanico\.png\?v=20261012-centered["']/);
-  assert.ok(fs.existsSync(path.join(root, 'assets', 'brand', 'favicon-l-botanico.png')));
+  assert.match(html, /<link[^>]+rel=["']icon["'][^>]+sizes=["']48x48["'][^>]+href=["']assets\/performance\/favicon-48\.png\?v=20261012-performance["']/);
+  assert.ok(fs.existsSync(path.join(root, 'assets', 'performance', 'favicon-48.png')));
   const lazyImages = [...html.matchAll(/<img\b[^>]*loading=["']lazy["'][^>]*>/g)].map((match) => match[0]);
   assert.ok(lazyImages.length > 0);
   lazyImages.forEach((image) => {

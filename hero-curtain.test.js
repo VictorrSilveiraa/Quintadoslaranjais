@@ -6,7 +6,7 @@ const path = require('node:path');
 const html = fs.readFileSync('./index.html', 'utf8');
 const css = fs.readFileSync('./styles.css', 'utf8');
 const script = fs.readFileSync('./script.js', 'utf8');
-const mobileHero = path.join(__dirname, 'assets', 'hero', 'refugio-tropical-fogueira-mobile.webp');
+const mobileHero = path.join(__dirname, 'assets', 'performance', 'hero-mobile-828.avif');
 
 test('hero permanece fixa durante a abertura da cortina', () => {
   assert.match(css, /\.hero\s*\{[\s\S]*?position:\s*sticky;[\s\S]*?top:\s*0;[\s\S]*?height:\s*100svh;[\s\S]*?z-index:\s*0;/);
@@ -26,7 +26,9 @@ test('folha de conteúdo cobre a hero sem esconder o cabeçalho', () => {
 test('camada de escurecimento pertence à hero e não cobre seus controles', () => {
   assert.match(html, /<span class="hero-curtain-shade" aria-hidden="true"><\/span>/);
   assert.match(css, /\.hero-curtain-shade\s*\{[\s\S]*?opacity:\s*var\(--hero-curtain-shade,\s*0\);/);
-  assert.match(css, /\.hero-content\s*\{[^}]*z-index:\s*2;/);
+  assert.match(css, /\.hero-media\s*\{[^}]*z-index:\s*0;/);
+  assert.match(css, /\.hero-curtain-shade\s*\{[^}]*z-index:\s*2;/);
+  assert.match(css, /\.hero-content\s*\{[^}]*z-index:\s*3;/);
 });
 
 test('progresso da cortina usa rAF e termina em 75% da altura sem estreitar a hero', () => {
@@ -48,12 +50,13 @@ test('movimento reduzido mantém a hero estática', () => {
 });
 
 test('mobile usa a fotografia vertical otimizada sem alterar a imagem do desktop', () => {
-  assert.ok(fs.existsSync(mobileHero), 'a fotografia WebP da hero mobile precisa existir');
+  assert.ok(fs.existsSync(mobileHero), 'a fotografia AVIF da hero mobile precisa existir');
   const bytes = fs.readFileSync(mobileHero);
-  assert.equal(bytes.subarray(0, 4).toString('ascii'), 'RIFF');
-  assert.equal(bytes.subarray(8, 12).toString('ascii'), 'WEBP');
-  assert.match(css, /\.hero\s*\{[\s\S]*?background-image:\s*url\("assets\/laranja-da-terra\/exterior\/fachada-principal\.webp"\)/);
-  assert.match(css, /@media \(max-width:\s*600px\)[\s\S]*?\.hero\s*\{[^}]*background-image:\s*url\("assets\/hero\/refugio-tropical-fogueira-mobile\.webp"\)/);
+  assert.equal(bytes.subarray(4, 12).toString('ascii'), 'ftypavif');
+  assert.match(html, /<source media="\(max-width: 600px\)" type="image\/avif" srcset="assets\/performance\/hero-mobile-480\.avif 480w, assets\/performance\/hero-mobile-828\.avif 828w"/);
+  assert.match(html, /<source type="image\/webp" srcset="assets\/performance\/hero-desktop-1280\.webp 1280w, assets\/performance\/hero-desktop-1672\.webp 1672w"/);
+  assert.match(css, /\.hero-media img\s*\{[^}]*object-position:\s*center right/);
+  assert.match(css, /@media \(max-width:\s*600px\)[\s\S]*?\.hero-media img\s*\{[^}]*object-position:\s*center center/);
 });
 
 test('mobile exibe só o título sobre a foto e preserva a busca', () => {

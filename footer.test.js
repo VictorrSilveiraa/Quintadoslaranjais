@@ -85,7 +85,7 @@ test('o topo refinado usa a logo oficial, escala reduzida e ritmo compacto', () 
   const html = read('index.html');
   const css = read('assets/footer/footer.css');
 
-  assert.match(html, /<img class="site-footer-logo"[^>]*src="assets\/logo-quinta-dos-laranjais\.png"[^>]*alt="Quinta dos Laranjais"[^>]*width="2172"[^>]*height="724"/);
+  assert.match(html, /<img class="site-footer-logo"[^>]*src="assets\/performance\/logo-quinta-336\.webp"[^>]*alt="Quinta dos Laranjais"[^>]*width="336"[^>]*height="112"/);
   assert.doesNotMatch(html, /<p class="site-footer-brand">Quinta dos Laranjais<\/p>/);
   assert.match(css, /\.site-footer-logo\s*\{[\s\S]*?width:\s*clamp\([^;]+\);[\s\S]*?filter:\s*brightness\(0\) invert\(1\)/);
   assert.match(css, /\.site-footer-lead h2\s*\{[\s\S]*?clamp\(2\.4rem,\s*3\.55vw,\s*3\.65rem\)\/1\.02/);

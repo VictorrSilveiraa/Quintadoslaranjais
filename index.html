@@ -6,21 +6,21 @@
     <meta name="theme-color" content="#ffffff" />
     <meta name="description" content="Chalés aconchegantes e contato com a natureza para uma estadia inesquecível." />
     <script src="page-lifecycle.js?v=20261011-reload-lifecycle"></script>
-    <link rel="icon" type="image/png" href="assets/brand/favicon-l-botanico.png?v=20261012-centered" />
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/performance/favicon-48.png?v=20261012-performance" />
     <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=20261012-centered" />
     <link rel="preload" href="assets/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/cormorant-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="fonts.css?v=20261011-local-fonts" />
-    <link rel="stylesheet" href="styles.css?v=20261011-reload-lifecycle" />
-    <link rel="stylesheet" href="chalet-details.css?v=20261009-mobile-cta-square-v5" />
-    <link rel="stylesheet" href="chalet-gallery.css?v=20261009-mobile-gallery-gesture-v6" />
-    <link rel="stylesheet" href="assets/search-loading.css?v=20261011-reload-lifecycle" />
-    <link rel="stylesheet" href="assets/reviews.css?v=20261008-reviews-mobile-carousel" />
-    <link rel="stylesheet" href="assets/vendor/quinta-map-5.24.0.css?v=5.24.0" />
-    <link rel="stylesheet" href="location.css?v=20261009-mobile-fullscreen-controls" />
-    <link rel="stylesheet" href="faq.css?v=20261008-faq-mobile-type" />
-    <link rel="stylesheet" href="assets/footer/footer.css?v=20261008-mobile-accordions" />
+    <link rel="stylesheet" href="styles.css?v=20261012-mobile-performance" />
+    <link rel="preload" as="style" href="chalet-details.css?v=20261009-mobile-cta-square-v5" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" as="style" href="chalet-gallery.css?v=20261009-mobile-gallery-gesture-v6" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" as="style" href="assets/search-loading.css?v=20261011-reload-lifecycle" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" as="style" href="assets/reviews.css?v=20261008-reviews-mobile-carousel" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" as="style" href="location.css?v=20261009-mobile-fullscreen-controls" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" as="style" href="faq.css?v=20261008-faq-mobile-type" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" as="style" href="assets/footer/footer.css?v=20261008-mobile-accordions" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="chalet-details.css?v=20261009-mobile-cta-square-v5" /><link rel="stylesheet" href="chalet-gallery.css?v=20261009-mobile-gallery-gesture-v6" /><link rel="stylesheet" href="assets/search-loading.css?v=20261011-reload-lifecycle" /><link rel="stylesheet" href="assets/reviews.css?v=20261008-reviews-mobile-carousel" /><link rel="stylesheet" href="location.css?v=20261009-mobile-fullscreen-controls" /><link rel="stylesheet" href="faq.css?v=20261008-faq-mobile-type" /><link rel="stylesheet" href="assets/footer/footer.css?v=20261008-mobile-accordions" /></noscript>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -42,7 +42,7 @@
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="#inicio" aria-label="Quinta dos Laranjais, início">
-          <img src="assets/logo-quinta-dos-laranjais.png" alt="" width="2172" height="724" />
+          <img src="assets/performance/logo-quinta-336.webp" alt="" width="336" height="112" fetchpriority="high" decoding="async" />
         </a>
 
         <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
@@ -75,6 +75,12 @@
 
     <main>
       <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <picture class="hero-media" aria-hidden="true">
+          <source media="(max-width: 600px)" type="image/avif" srcset="assets/performance/hero-mobile-480.avif 480w, assets/performance/hero-mobile-828.avif 828w" sizes="100vw" />
+          <source media="(max-width: 600px)" type="image/webp" srcset="assets/performance/hero-mobile-480.webp 480w, assets/performance/hero-mobile-828.webp 828w" sizes="100vw" />
+          <source type="image/webp" srcset="assets/performance/hero-desktop-1280.webp 1280w, assets/performance/hero-desktop-1672.webp 1672w" sizes="100vw" />
+          <img src="assets/performance/hero-desktop-1672.webp" alt="" width="1672" height="941" fetchpriority="high" decoding="async" />
+        </picture>
         <span class="hero-curtain-shade" aria-hidden="true"></span>
         <div class="hero-content">
           <p class="eyebrow reveal"><span class="hero-eyebrow-desktop">Viçosa do Ceará · Sítio Tabatinga</span><span class="hero-eyebrow-mobile">Pousada &amp; hospedagem rural</span></p>
@@ -95,19 +101,19 @@
         <h2 class="sr-only" id="highlights-title">Destaques da estadia</h2>
         <ul class="highlights-list">
           <li class="highlight" data-reveal>
-            <img class="highlight-icon" src="assets/highlights/nota-airbnb.png" alt="" width="192" height="192" decoding="async" />
+            <img class="highlight-icon" src="assets/performance/highlight-nota-96.webp" alt="" width="96" height="96" decoding="async" />
             <div><h3>Nota 5,0 no Airbnb</h3><p>Mais de 300 avaliações</p></div>
           </li>
           <li class="highlight" data-reveal>
-            <img class="highlight-icon" src="assets/highlights/superhost.png" alt="" width="192" height="192" decoding="async" />
+            <img class="highlight-icon" src="assets/performance/highlight-superhost-96.webp" alt="" width="96" height="96" decoding="async" />
             <div><h3>Superhost</h3><p>Hospitalidade reconhecida</p></div>
           </li>
           <li class="highlight" data-reveal>
-            <img class="highlight-icon" src="assets/highlights/cafe-da-manha.png" alt="" width="192" height="192" decoding="async" />
+            <img class="highlight-icon" src="assets/performance/highlight-cafe-96.webp" alt="" width="96" height="96" decoding="async" />
             <div><h3>Café da manhã incluso</h3><p>Produtos regionais</p></div>
           </li>
           <li class="highlight" data-reveal>
-            <img class="highlight-icon" src="assets/highlights/fogueira.png" alt="" width="192" height="192" decoding="async" />
+            <img class="highlight-icon" src="assets/performance/highlight-fogueira-96.webp" alt="" width="96" height="96" decoding="async" />
             <div><h3>Fogueira cortesia</h3><p>Noites ainda mais especiais</p></div>
           </li>
         </ul>
@@ -120,7 +126,10 @@
         <div class="about-quinta-inner">
           <figure class="about-quinta-visual" data-reveal>
             <figcaption>Viçosa do Ceará</figcaption>
-            <img src="assets/about/refugio-tropical-cabana-rustica.webp?v=20261008-cabana" alt="Chalé rústico da Quinta dos Laranjais entre jardim e redes" width="1448" height="1086" loading="lazy" decoding="async" />
+            <picture>
+              <source type="image/avif" srcset="assets/performance/about-quinta-640.avif 640w, assets/performance/about-quinta-960.avif 960w" sizes="(max-width: 900px) calc(100vw - 48px), 50vw" />
+              <img src="assets/performance/about-quinta-960.webp" srcset="assets/performance/about-quinta-640.webp 640w, assets/performance/about-quinta-960.webp 960w" sizes="(max-width: 900px) calc(100vw - 48px), 50vw" alt="Chalé rústico da Quinta dos Laranjais entre jardim e redes" width="960" height="720" loading="lazy" decoding="async" />
+            </picture>
             <dl class="about-quinta-facts">
               <div><dt>3</dt><dd>chalés</dd></div>
               <div><dt>4 km</dt><dd>do centro</dd></div>
@@ -149,7 +158,7 @@
           </div>
           <div class="chalets-grid">
             <article class="chalet-card" aria-labelledby="chalet-lima-title" data-chalet-arrival>
-              <div class="chalet-card-media"><img src="assets/laranja-lima/exterior/01.webp" alt="Chalé Laranja Lima com varanda, redes e jardim" width="1672" height="941" loading="lazy" decoding="async" /></div>
+              <div class="chalet-card-media"><picture><source type="image/avif" srcset="assets/performance/chalet-lima-480.avif 480w, assets/performance/chalet-lima-640.avif 640w, assets/performance/chalet-lima-960.avif 960w" sizes="(max-width: 900px) calc(100vw - 48px), 33vw" /><img src="assets/performance/chalet-lima-960.webp" srcset="assets/performance/chalet-lima-480.webp 480w, assets/performance/chalet-lima-640.webp 640w, assets/performance/chalet-lima-960.webp 960w" sizes="(max-width: 900px) calc(100vw - 48px), 33vw" alt="Chalé Laranja Lima com varanda, redes e jardim" width="960" height="540" loading="lazy" decoding="async" /></picture></div>
               <div class="chalet-card-body">
                 <h3 id="chalet-lima-title">Laranja <strong><em>Lima</em></strong></h3>
                 <p>Um chalé para família e amigos, com área gourmet, varanda e vista para as montanhas.</p>
@@ -163,7 +172,7 @@
             </article>
 
             <article class="chalet-card" aria-labelledby="chalet-terra-title" data-chalet-arrival>
-              <div class="chalet-card-media"><img src="assets/laranja-da-terra/quintal/chale-fogueira-noite.webp" alt="Chalé Laranja da Terra iluminado à noite sob o céu estrelado" width="1672" height="941" loading="lazy" decoding="async" /><span class="chalet-guest-favorite"><img src="assets/guest-favorite-trophy.png" alt="" width="24" height="24" decoding="async" /> Preferido dos hóspedes</span></div>
+              <div class="chalet-card-media"><picture><source type="image/avif" srcset="assets/performance/chalet-terra-480.avif 480w, assets/performance/chalet-terra-640.avif 640w, assets/performance/chalet-terra-960.avif 960w" sizes="(max-width: 900px) calc(100vw - 48px), 33vw" /><img src="assets/performance/chalet-terra-960.webp" srcset="assets/performance/chalet-terra-480.webp 480w, assets/performance/chalet-terra-640.webp 640w, assets/performance/chalet-terra-960.webp 960w" sizes="(max-width: 900px) calc(100vw - 48px), 33vw" alt="Chalé Laranja da Terra iluminado à noite sob o céu estrelado" width="960" height="540" loading="lazy" decoding="async" /></picture><span class="chalet-guest-favorite"><img src="assets/performance/guest-favorite-trophy-24.webp" alt="" width="24" height="24" decoding="async" /> Preferido dos hóspedes</span></div>
               <div class="chalet-card-body">
                 <h3 id="chalet-terra-title">Laranja <strong><em>da Terra</em></strong></h3>
                 <p>Ideal para quem busca tranquilidade e uma vista deslumbrante para a natureza.</p>
@@ -177,7 +186,7 @@
             </article>
 
             <article class="chalet-card" aria-labelledby="chalet-tangerina-title" data-chalet-arrival>
-              <div class="chalet-card-media"><img src="assets/chale-tangerina/exterior/01.webp" alt="Chalé Tangerina cercado de vegetação e jardim ensolarado" width="1672" height="941" loading="lazy" decoding="async" /></div>
+              <div class="chalet-card-media"><picture><source type="image/avif" srcset="assets/performance/chalet-tangerina-480.avif 480w, assets/performance/chalet-tangerina-640.avif 640w, assets/performance/chalet-tangerina-960.avif 960w" sizes="(max-width: 900px) calc(100vw - 48px), 33vw" /><img src="assets/performance/chalet-tangerina-960.webp" srcset="assets/performance/chalet-tangerina-480.webp 480w, assets/performance/chalet-tangerina-640.webp 640w, assets/performance/chalet-tangerina-960.webp 960w" sizes="(max-width: 900px) calc(100vw - 48px), 33vw" alt="Chalé Tangerina cercado de vegetação e jardim ensolarado" width="960" height="540" loading="lazy" decoding="async" /></picture></div>
               <div class="chalet-card-body">
                 <h3 id="chalet-tangerina-title">Chalé <strong><em>Tangerina</em></strong></h3>
                 <p>Um chalé para família e amigos, com área gourmet, varanda e vista para as montanhas.</p>
@@ -195,7 +204,7 @@
 
       <section class="experiences" id="experiencias" aria-labelledby="experiences-title">
         <img class="experiences-background" src="assets/experiencias/jardim-spa-principal.webp" alt="" width="1916" height="821" loading="lazy" decoding="async" aria-hidden="true" />
-        <img class="experiences-background experiences-background--mobile" src="assets/experiencias/jacuzzi-rustica-mobile-central.webp?v=20261008-mobile-central" alt="" width="1254" height="1254" loading="lazy" decoding="async" aria-hidden="true" />
+        <picture class="experiences-background experiences-background--mobile" aria-hidden="true"><source type="image/avif" srcset="assets/performance/experiencias-mobile-480.avif 480w, assets/performance/experiencias-mobile-768.avif 768w" sizes="100vw" /><img src="assets/performance/experiencias-mobile-768.webp" srcset="assets/performance/experiencias-mobile-480.webp 480w, assets/performance/experiencias-mobile-768.webp 768w" sizes="100vw" alt="" width="768" height="768" loading="lazy" decoding="async" /></picture>
         <div class="experiences-layout">
           <div class="experiences-intro" data-reveal data-reveal-repeat style="--reveal-delay: 80ms">
             <h2 id="experiences-title"><span>Experiências que</span> <span>fazem o tempo</span> <span>desacelerar.</span></h2>
@@ -428,7 +437,7 @@
       <div class="site-footer-inner">
         <div class="site-footer-lead" data-reveal data-reveal-repeat>
           <div class="site-footer-lead-copy">
-            <img class="site-footer-logo" src="assets/logo-quinta-dos-laranjais.png" alt="Quinta dos Laranjais" width="2172" height="724" loading="lazy" decoding="async" />
+            <img class="site-footer-logo" src="assets/performance/logo-quinta-336.webp" alt="Quinta dos Laranjais" width="336" height="112" loading="lazy" decoding="async" />
             <h2 id="site-footer-title">Entre laranjeiras, o tempo aprende a desacelerar.</h2>
             <p>Um refúgio na serra para descansar com privacidade, natureza e o cuidado de uma hospedagem feita sem pressa.</p>
           </div>
@@ -587,7 +596,7 @@
     </div>
 
     <script src="site-config.js?v=20261007-local-origin"></script>
-    <script src="booking-shell.js?v=20261009-mobile-gallery-track-v1"></script>
+    <script src="booking-shell.js?v=20261012-lazy-service-image"></script>
     <script src="booking-dates.js?v=20261001-airbnb-range"></script>
     <script src="booking-guests.js"></script>
     <script src="booking-mobile-model.js?v=20261008-mobile-panel"></script>
@@ -596,14 +605,13 @@
     <script src="anchor-navigation.js?v=20261002-stable-anchor-2"></script>
     <script src="site-nav.js?v=20261011-reload-lifecycle"></script>
     <script src="assets/search-loading.js?v=20261011-reload-lifecycle"></script>
-    <script src="booking-controller.js?v=20261009-chalet-shared-booking"></script>
+    <script src="booking-controller.js?v=20261012-lazy-service-image"></script>
     <script src="booking-morph.js?v=20261002-booking-morph"></script>
     <script src="booking-mobile-experience.js?v=20261011-reload-lifecycle"></script>
     <script src="chalet-arrival.js?v=20261002-viewport-fix"></script>
     <script src="assets/reviews-data.js?v=20261003-official-links"></script>
     <script src="assets/reviews-carousel-model.js?v=20261008-reviews-mobile-carousel"></script>
-    <script src="assets/reviews-carousel.js?v=20261008-reviews-mobile-carousel"></script>
-    <script src="assets/vendor/quinta-map-5.24.0.js?v=5.24.0"></script>
+    <script src="assets/reviews-carousel.js?v=20261012-review-stars-a11y"></script>
     <script src="location-config.js?v=20261007-local-origin"></script>
     <script src="location-route-model.js?v=20261005-route-clearance"></script>
     <script src="location.js?v=20261009-mobile-fullscreen-controls"></script>

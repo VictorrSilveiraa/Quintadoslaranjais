@@ -141,26 +141,26 @@ a { color: inherit; text-decoration: none; }
   width: 100%;
   height: 100svh;
   z-index: 0;
-  background-image: url("assets/laranja-da-terra/exterior/fachada-principal.webp");
-  background-size: cover;
-  background-position: center right;
-  background-repeat: no-repeat;
+  background: #28372e;
 }
+
+.hero-media { position: absolute; z-index: 0; inset: 0; display: block; overflow: hidden; pointer-events: none; }
+.hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center right; }
 
 /* O degradê é uma camada independente; o arquivo da imagem permanece original. */
 .hero::before {
   content: "";
   position: absolute;
-  z-index: 0;
+  z-index: 1;
   inset: 0;
   background:
     linear-gradient(90deg, rgba(11,31,23,.68) 0%, rgba(14,42,30,.5) 34%, rgba(14,42,30,.16) 57%, rgba(14,42,30,.01) 78%),
     linear-gradient(180deg, rgba(9,29,21,.06), rgba(9,29,21,.01) 62%, rgba(9,29,21,.04));
   pointer-events: none;
 }
-.hero::after { content: ""; position: absolute; z-index: 0; right: 0; bottom: 0; left: 0; height: 90px; background: linear-gradient(180deg, rgba(250,249,246,0), rgba(250,249,246,.42)); pointer-events: none; }
-.hero-curtain-shade { position: absolute; z-index: 1; inset: 0; background: #000; opacity: var(--hero-curtain-shade, 0); pointer-events: none; will-change: opacity; }
-.hero-content { position: relative; z-index: 2; width: min(650px, 55vw); margin-left: var(--space-page); padding-top: 42px; padding-bottom: 110px; }
+.hero::after { content: ""; position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; height: 90px; background: linear-gradient(180deg, rgba(250,249,246,0), rgba(250,249,246,.42)); pointer-events: none; }
+.hero-curtain-shade { position: absolute; z-index: 2; inset: 0; background: #000; opacity: var(--hero-curtain-shade, 0); pointer-events: none; will-change: opacity; }
+.hero-content { position: relative; z-index: 3; width: min(650px, 55vw); margin-left: var(--space-page); padding-top: 42px; padding-bottom: 110px; }
 .eyebrow { margin: 0 0 20px; color: #e9bd9c; font-size: .6875rem; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; }
 h1 { max-width: 650px; margin: 0; color: var(--color-forest); font: 300 var(--type-hero)/1.05 var(--font-display); letter-spacing: .005em; }
 h1 em { font-weight: 400; }
@@ -462,6 +462,8 @@ body.has-service-modal { overflow: hidden; }
 .about-quinta-inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(40px, 5vw, 80px); max-width: 1280px; margin: 0 auto; }
 .about-quinta-visual { position: relative; min-width: 0; margin: 0; overflow: hidden; box-shadow: 0 20px 44px rgba(77,53,40,.13); }
 .about-quinta-visual img { display: block; width: 100%; height: auto; }
+.about-quinta-visual picture,
+.chalet-card-media picture { display: block; }
 .about-quinta-visual::after { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, transparent 38%, rgba(12,30,21,.38) 61%, rgba(12,30,21,.94) 100%); pointer-events: none; }
 .about-quinta-visual figcaption { position: absolute; z-index: 2; top: 20px; left: 20px; max-width: calc(100% - 40px); padding: 11px 15px; border: 1px solid rgba(255,255,255,.72); border-radius: 12px; background: rgba(249,248,246,.84); color: var(--color-ink); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-size: var(--type-caption); font-weight: 400; letter-spacing: .02em; }
 .about-quinta-content { min-width: 0; }
@@ -580,6 +582,7 @@ body.has-service-modal { overflow: hidden; }
   filter: saturate(.72) contrast(.94) brightness(.85);
   transform: scale(1.012);
 }
+.experiences-background img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: inherit; }
 .experiences-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(420px, .92fr);
@@ -1041,9 +1044,8 @@ h1.reveal { animation-delay: .18s; }
   .hero {
     align-items: flex-start;
     height: 100svh;
-    background-image: url("assets/hero/refugio-tropical-fogueira-mobile.webp");
-    background-position: center center;
   }
+  .hero-media img { object-position: center center; }
   .hero::before {
     background: linear-gradient(
       180deg,

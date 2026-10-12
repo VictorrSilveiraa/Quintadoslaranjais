@@ -7,7 +7,8 @@ const css = fs.readFileSync('./styles.css', 'utf8');
 
 test('a foto da faixa Sobre a Quinta usa a cabana rústica e o selo de localização simplificado', () => {
   assert.match(html, /<figcaption>Viçosa do Ceará<\/figcaption>/);
-  assert.match(html, /src="assets\/about\/refugio-tropical-cabana-rustica\.webp\?v=20261008-cabana"/);
+  assert.match(html, /srcset="assets\/performance\/about-quinta-640\.avif 640w, assets\/performance\/about-quinta-960\.avif 960w"/);
+  assert.match(html, /src="assets\/performance\/about-quinta-960\.webp"/);
   assert.match(html, /alt="Chalé rústico da Quinta dos Laranjais entre jardim e redes"/);
 });
 

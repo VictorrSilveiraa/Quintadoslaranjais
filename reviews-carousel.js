@@ -60,6 +60,7 @@
 
   function appendStars(parent, rating, className = '') {
     parent.className = className;
+    parent.setAttribute('role', 'img');
     parent.setAttribute('aria-label', `Nota ${rating} de 5`);
     for (let index = 0; index < 5; index += 1) {
       const star = createSvg('#icon-star');
