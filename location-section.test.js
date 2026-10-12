@@ -361,6 +361,10 @@ test('usa a geometria, os tokens e os breakpoints definidos', () => {
   assert.doesNotMatch(css, /\.loc-map-zoom/);
 });
 
+test('preserva a área renderizável do mapa quando o CSS do MapLibre chega depois', () => {
+  assert.match(css, /\.loc-map\.maplibregl-map\s*\{[^}]*position:\s*absolute[^}]*inset:\s*0/s);
+});
+
 test('gera uma imagem WebP leve para o mapa e o fallback', () => {
   const imagePath = path.join(root, 'img', 'localizacao-chale.webp');
   assert.ok(fs.existsSync(imagePath));

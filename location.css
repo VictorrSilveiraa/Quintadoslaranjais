@@ -567,6 +567,12 @@
   background: #E5F1CC;
 }
 
+/* O MapLibre pode ser carregado após esta folha; mantenha o canvas preso ao shell. */
+.loc-map.maplibregl-map {
+  position: absolute;
+  inset: 0;
+}
+
 .loc-map-loading {
   position: absolute;
   inset: 0;
