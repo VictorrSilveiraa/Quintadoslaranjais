@@ -15,6 +15,10 @@ test('hero permanece fixa durante a abertura da cortina', () => {
   assert.doesNotMatch(css, /@media \(max-width:\s*600px\)[\s\S]*?\.hero\s*\{[^}]*min-height:\s*850px/);
 });
 
+test('mobile retira a hero da camada sticky para não atravessar o mapa no Safari', () => {
+  assert.match(css, /@media \(max-width:\s*600px\)[\s\S]*?\.hero\s*\{[^}]*position:\s*relative;/);
+});
+
 test('folha de conteúdo cobre a hero sem esconder o cabeçalho', () => {
   assert.match(html, /<body class="home-page">/);
   assert.match(css, /\.site-header\s*\{[\s\S]*?z-index:\s*10;/);
