@@ -4,34 +4,189 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#2e160f" />
-    <meta name="description" content="Conheça o restaurante Flor de Laranjeira, na Quinta dos Laranjais, em Viçosa do Ceará." />
+    <meta name="description" content="Flor de Laranjeira: restaurante intimista com lareira, vinhos e gastronomia artesanal na Quinta dos Laranjais, em Viçosa do Ceará." />
     <script src="page-lifecycle.js?v=20261011-reload-lifecycle"></script>
     <link rel="icon" type="image/png" sizes="48x48" href="assets/performance/favicon-48.png?v=20261012-performance" />
     <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=20261012-centered" />
+    <link rel="preload" href="assets/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href="assets/gastronomia/hero-desktop-1600.webp" imagesrcset="assets/gastronomia/hero-desktop-960.webp 960w, assets/gastronomia/hero-desktop-1600.webp 1600w" imagesizes="100vw" />
     <link rel="stylesheet" href="fonts.css?v=20261011-local-fonts" />
     <link rel="stylesheet" href="styles.css?v=20261014-desktop-chalet-rail-v6" />
-    <title>Flor de Laranjeira — Quinta dos Laranjais</title>
+    <link rel="stylesheet" href="gastronomia.css?v=20261014-gastronomia-page-v1" />
+    <link rel="preload" as="style" href="assets/footer/footer.css?v=20261008-mobile-accordions" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="assets/footer/footer.css?v=20261008-mobile-accordions" /></noscript>
+    <title>Flor de Laranjeira — Restaurante da Quinta dos Laranjais</title>
   </head>
   <body class="gastronomy-page">
     <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
-    <header class="site-header is-scrolled">
+    <header class="site-header" data-gastronomy-header>
       <div class="header-inner">
-        <a class="brand" href="index.html#inicio" aria-label="Quinta dos Laranjais, início"><img src="assets/performance/logo-quinta-336.webp" alt="" width="336" height="112" /></a>
+        <a class="brand" href="index.html#inicio" aria-label="Quinta dos Laranjais, início"><img src="assets/performance/logo-quinta-336.webp" alt="" width="336" height="112" decoding="async" /></a>
         <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
           <p class="site-nav-place">Sítio Tabatinga · Viçosa do Ceará</p>
           <div class="site-nav-links">
-            <a class="nav-link" href="index.html#inicio">Início</a>
-            <a class="nav-link" href="index.html#acomodacoes">Acomodações</a>
-            <a class="nav-link" href="experiencias.html">Experiências</a>
-            <a class="nav-link is-active" href="gastronomia.html" aria-current="page">Gastronomia</a>
-            <a class="nav-link" href="contato.html">Contato</a>
+            <a class="nav-link" href="index.html#inicio">Início</a><a class="nav-link" href="index.html#acomodacoes">Acomodações</a><a class="nav-link" href="experiencias.html">Experiências</a><a class="nav-link is-active" href="gastronomia.html" aria-current="page">Gastronomia</a><a class="nav-link" href="contato.html">Contato</a>
           </div>
+          <div class="site-nav-footer"><a class="site-nav-book" href="#reservas-restaurante">Reservar uma mesa</a><div class="site-nav-contact"><a href="tel:+5588999279960">+55 (88) 99927-9960</a><span>Terça a domingo e feriados</span><a href="https://www.instagram.com/quintadoslaranjaischales" target="_blank" rel="noopener noreferrer">Instagram</a></div></div>
         </nav>
         <div class="header-actions"><a class="button button-header" href="#reservas-restaurante">Reservar</a><button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span></span></button></div>
       </div>
     </header>
-    <main id="conteudo"><h1>Flor de Laranjeira</h1></main>
+    <main id="conteudo">
+      <section class="restaurant-hero" aria-labelledby="restaurant-title" data-restaurant-hero>
+        <picture class="restaurant-hero-media"><source media="(max-width: 700px)" srcset="assets/gastronomia/hero-mobile-480.webp 480w, assets/gastronomia/hero-mobile-828.webp 828w" sizes="100vw" /><img src="assets/gastronomia/hero-desktop-1600.webp" srcset="assets/gastronomia/hero-desktop-960.webp 960w, assets/gastronomia/hero-desktop-1600.webp 1600w" sizes="100vw" alt="Salão do Flor de Laranjeira iluminado por luminárias artesanais em uma noite acolhedora" width="1600" height="1000" fetchpriority="high" decoding="async" /></picture>
+        <span class="restaurant-hero-shade" aria-hidden="true"></span>
+        <div class="restaurant-hero-content">
+          <p class="restaurant-kicker">RESTAURANTE DA QUINTA</p>
+          <img class="restaurant-brandmark" src="assets/experiencias/gastronomia/flor-de-laranjeira-logo.webp" alt="Flor de Laranjeira" width="480" height="368" />
+          <h1 id="restaurant-title">Uma noite para saborear <em>sem pressa.</em></h1>
+          <a class="restaurant-button restaurant-button--light" data-restaurant-reservation href="https://wa.me/5588999279960?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20uma%20mesa%20no%20restaurante%20Flor%20de%20Laranjeira.%0AData%3A%20%0AHor%C3%A1rio%3A%20%0AQuantidade%20de%20pessoas%3A%20" target="_blank" rel="noopener noreferrer" aria-label="Reservar uma mesa no Flor de Laranjeira pelo WhatsApp (abre em nova aba)"><span>Reservar uma mesa</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg></a>
+        </div>
+      </section>
+
+      <section class="restaurant-intro restaurant-section" aria-labelledby="restaurant-intro-title">
+        <div class="restaurant-intro-copy" data-reveal>
+          <p class="restaurant-eyebrow">FLOR DE LARANJEIRA</p>
+          <h2 id="restaurant-intro-title">Um encontro entre aconchego e sabor.</h2>
+          <p>O Flor de Laranjeira é um restaurante intimista e romântico, com luz baixa, lareira, vinhos e gastronomia artesanal. Um espaço pensado para conversas longas, celebrações discretas e momentos inesquecíveis.</p>
+          <p>A atmosfera da serra continua à mesa, com cuidado em cada detalhe e o ritmo tranquilo que faz parte da Quinta.</p>
+        </div>
+        <figure class="restaurant-intro-photo" data-reveal><img src="assets/gastronomia/ambiente-mesa.webp" alt="Mesa preparada ao lado da adega do Flor de Laranjeira" width="800" height="1100" loading="lazy" decoding="async" /></figure>
+      </section>
+
+      <section class="restaurant-atmosphere" aria-labelledby="atmosphere-title">
+        <div class="restaurant-section restaurant-atmosphere-heading" data-reveal><p class="restaurant-eyebrow">A ATMOSFERA</p><h2 id="atmosphere-title">Luz suave, fogo aceso e tempo de sobra.</h2></div>
+        <div class="restaurant-atmosphere-grid">
+          <figure class="restaurant-atmosphere-main" data-reveal><img src="assets/gastronomia/ambiente-sala.webp" alt="Lareira acesa e poltronas no salão noturno do restaurante" width="1200" height="800" loading="lazy" decoding="async" /></figure>
+          <div class="restaurant-atmosphere-note" data-reveal><span>01</span><h3>Para viver a noite</h3><p>Mesas acolhedoras, vinhos e uma lareira que aproxima as pessoas.</p></div>
+          <figure class="restaurant-atmosphere-secondary" data-reveal><img src="assets/gastronomia/ambiente-lareira.webp" alt="Área da lareira cercada pelo verde durante o dia" width="1200" height="800" loading="lazy" decoding="async" /></figure>
+        </div>
+      </section>
+
+      <section class="restaurant-menu restaurant-section" aria-labelledby="menu-title">
+        <div class="restaurant-menu-copy" data-reveal><p class="restaurant-eyebrow">GASTRONOMIA ARTESANAL</p><h2 id="menu-title">Sabores preparados com intenção.</h2><p>Uma cozinha artesanal, feita para ser apreciada com calma. A apresentação cuidadosa e a luz da mesa transformam cada refeição em parte da experiência.</p></div>
+        <div class="restaurant-dishes">
+          <figure class="restaurant-dish restaurant-dish--wide" data-reveal><img src="assets/gastronomia/prato-vela.webp" alt="Prato servido à luz de vela em uma mesa do restaurante" width="1200" height="900" loading="lazy" decoding="async" /></figure>
+          <figure class="restaurant-dish" data-reveal><img src="assets/gastronomia/prato-salmao.webp" alt="Prato artesanal servido sobre louça clara" width="900" height="900" loading="lazy" decoding="async" /></figure>
+          <figure class="restaurant-dish" data-reveal><img src="assets/gastronomia/prato-risoto.webp" alt="Risoto artesanal apresentado em prato escuro" width="900" height="900" loading="lazy" decoding="async" /></figure>
+        </div>
+      </section>
+
+      <section class="restaurant-reservations" id="reservas-restaurante" aria-labelledby="reservations-title">
+        <div class="restaurant-reservations-media"><img src="assets/gastronomia/ambiente-mesa.webp" alt="Detalhe de mesa e adega do Flor de Laranjeira" width="800" height="1100" loading="lazy" decoding="async" /></div>
+        <div class="restaurant-reservations-panel" data-reveal>
+          <p class="restaurant-eyebrow">FUNCIONAMENTO E RESERVAS</p><h2 id="reservations-title">Planeje sua experiência à mesa.</h2>
+          <dl class="restaurant-hours"><div><dt>Dias</dt><dd>Terça-feira a domingo e feriados</dd></div><div><dt>Almoço</dt><dd><time datetime="12:00">12h</time> às <time datetime="15:00">15h</time></dd></div><div><dt>Jantar</dt><dd><time datetime="18:00">18h</time> às <time datetime="22:00">22h</time></dd></div></dl>
+          <div class="restaurant-reservation-copy"><p>O restaurante funciona mediante reserva, exceto para hóspedes da pousada.</p><p>Para solicitar sua mesa, informe data, horário e quantidade de pessoas. É necessário o pagamento de um valor antecipado, que varia conforme a quantidade de pessoas e será informado durante o atendimento.</p></div>
+          <a class="restaurant-button" data-restaurant-reservation href="https://wa.me/5588999279960?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20uma%20mesa%20no%20restaurante%20Flor%20de%20Laranjeira.%0AData%3A%20%0AHor%C3%A1rio%3A%20%0AQuantidade%20de%20pessoas%3A%20" target="_blank" rel="noopener noreferrer" aria-label="Reservar uma mesa no Flor de Laranjeira pelo WhatsApp (abre em nova aba)"><span>Solicitar reserva</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg></a>
+        </div>
+      </section>
+
+      <section class="restaurant-closing" aria-labelledby="closing-title">
+        <img src="assets/gastronomia/hero-desktop-1600.webp" alt="Salão iluminado do Flor de Laranjeira" width="1600" height="1000" loading="lazy" decoding="async" />
+        <span aria-hidden="true"></span><div data-reveal><p class="restaurant-eyebrow">FLOR DE LARANJEIRA</p><h2 id="closing-title">Reserve uma noite para lembrar.</h2><a class="restaurant-button restaurant-button--light" data-restaurant-reservation href="https://wa.me/5588999279960?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20uma%20mesa%20no%20restaurante%20Flor%20de%20Laranjeira.%0AData%3A%20%0AHor%C3%A1rio%3A%20%0AQuantidade%20de%20pessoas%3A%20" target="_blank" rel="noopener noreferrer" aria-label="Reservar uma mesa no Flor de Laranjeira pelo WhatsApp (abre em nova aba)"><span>Reservar pelo WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg></a></div>
+      </section>
+    </main>
+    <a class="restaurant-floating-cta" data-restaurant-floating href="#reservas-restaurante" aria-label="Ir para reservas do restaurante"><span>Reservar uma mesa</span></a>
+    <footer class="site-footer" id="rodape" aria-labelledby="site-footer-title" data-site-footer>
+      <img class="site-footer-backdrop" src="assets/footer/moldura-botanica-chale.png" alt="" width="1674" height="937" loading="lazy" decoding="async" />
+      <div class="site-footer-inner">
+        <div class="site-footer-lead" data-reveal data-reveal-repeat>
+          <div class="site-footer-lead-copy">
+            <img class="site-footer-logo" src="assets/logo-quinta-dos-laranjais.png" alt="Quinta dos Laranjais" width="2172" height="724" loading="lazy" decoding="async" />
+            <h2 id="site-footer-title">Entre laranjeiras, o tempo aprende a desacelerar.</h2>
+            <p>Um refúgio na serra para descansar com privacidade, natureza e o cuidado de uma hospedagem feita sem pressa.</p>
+          </div>
+          <a class="site-footer-cta" href="index.html#reservas">
+            <span>Reservar no Airbnb</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+          </a>
+        </div>
+
+        <div class="site-footer-grid" data-reveal data-reveal-repeat>
+          <nav class="site-footer-column" aria-label="Navegação do rodapé">
+            <h3>Navegação</h3>
+            <ul>
+              <li><a class="site-footer-link" href="index.html#inicio">Início</a></li>
+              <li><a class="site-footer-link" href="index.html#acomodacoes">Chalés</a></li>
+              <li><a class="site-footer-link" href="experiencias.html">Experiências</a></li>
+              <li><a class="site-footer-link" href="index.html#avaliacoes">Avaliações</a></li>
+              <li><a class="site-footer-link" href="index.html#localizacao">Localização</a></li>
+              <li><a class="site-footer-link" href="index.html#faq">Perguntas frequentes</a></li>
+              <li><a class="site-footer-link" href="contato.html">Contato</a></li>
+            </ul>
+          </nav>
+
+          <nav class="site-footer-column" aria-label="Chalés">
+            <h3>Chalés</h3>
+            <ul>
+              <li><a class="site-footer-link" href="index.html#acomodacoes">Laranja Lima</a></li>
+              <li><a class="site-footer-link" href="index.html#acomodacoes">Chalé Tangerina</a></li>
+              <li><a class="site-footer-link" href="index.html#acomodacoes">Laranja da Terra</a></li>
+            </ul>
+          </nav>
+
+          <nav class="site-footer-column site-footer-column--experiences" aria-label="Experiências">
+            <h3>Experiências</h3>
+            <ul>
+              <li><a class="site-footer-link" href="experiencias.html#cafe-da-manha">Café da manhã</a></li>
+              <li><a class="site-footer-link" href="experiencias.html#fogueira">Fogueira ao ar livre</a></li>
+              <li><a class="site-footer-link" href="experiencias.html#jacuzzi-rustica">Jacuzzi rústica</a></li>
+              <li><a class="site-footer-link" href="gastronomia.html">Restaurante Flor de Laranjeira</a></li>
+              <li><a class="site-footer-link" href="experiencias.html#parque-ubajara">Parque Nacional de Ubajara</a></li>
+            </ul>
+          </nav>
+
+          <section class="site-footer-column site-footer-contact" aria-labelledby="site-footer-contact-title">
+            <h3 id="site-footer-contact-title">Contato e localização</h3>
+            <address>
+              <span>Sítio Tabatinga · Viçosa do Ceará</span>
+              <a class="site-footer-link" href="https://wa.me/5588999279960?text=Ol%C3%A1%2C%20Kaique!%20Vi%20o%20site%20da%20Quinta%20dos%20Laranjais%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20chal%C3%A9s." target="_blank" rel="noopener noreferrer">+55 (88) 99927-9960</a>
+              <a class="site-footer-link site-footer-placeholder" href="mailto:SEU_EMAIL@DOMINIO.COM" data-footer-placeholder="email" aria-disabled="true">SEU_EMAIL@DOMINIO.COM</a>
+              <span>Atendimento diário · 8h às 22h</span>
+            </address>
+            <a class="site-footer-route" href="index.html#localizacao">
+              <span>Como chegar</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+            </a>
+          </section>
+        </div>
+
+        <div class="site-footer-meta" data-reveal data-reveal-repeat>
+          <div class="site-footer-stay">
+            <span><small>Check-in</small>14:00 às 17:00</span>
+            <span><small>Check-out</small>Antes das 11:00</span>
+          </div>
+          <nav class="site-footer-social" aria-label="Redes sociais">
+            <a href="https://www.instagram.com/quintadoslaranjaischales" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></svg>
+            </a>
+            <a href="https://wa.me/5588999279960?text=Ol%C3%A1%2C%20Kaique!%20Vi%20o%20site%20da%20Quinta%20dos%20Laranjais%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20chal%C3%A9s." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4A8 8 0 1 1 20 11.6Z" /><path d="M9 8.5c.4 2.7 1.8 4.1 4.5 4.5l1-1.2c.2-.2.5-.3.8-.1l2 1c.3.1.4.4.3.7-.4 1.3-1.5 2.1-2.9 2.1-3.7-.2-6-2.5-6.2-6.2 0-1.4.8-2.5 2.1-2.9.3-.1.6 0 .7.3l1 2c.2.3.1.6-.1.8L11 10.5" /></svg>
+            </a>
+            <a href="https://www.airbnb.com.br/users/SEU_PERFIL" data-footer-placeholder="airbnb" aria-disabled="true" aria-label="Airbnb — link a configurar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c-1.2 0-2 1-2.8 2.6L5.4 15c-.7 1.5-.3 3.2 1 4 1.5.9 3.3 0 5.6-2.5 2.3 2.5 4.1 3.4 5.6 2.5 1.3-.8 1.7-2.5 1-4l-3.8-7.9C14 5.5 13.2 4.5 12 4.5Z" /><path d="M12 10.5c-1.5 2.7-2.5 4.3-3.4 5.2M12 10.5c1.5 2.7 2.5 4.3 3.4 5.2" /></svg>
+            </a>
+          </nav>
+        </div>
+
+        <div class="site-footer-bottom">
+          <p>© <span data-footer-year>2026</span> Quinta dos Laranjais</p>
+          <nav aria-label="Informações legais">
+            <a class="site-footer-link site-footer-placeholder" href="#" data-footer-placeholder="privacy" aria-disabled="true">Política de privacidade</a>
+            <a class="site-footer-link site-footer-placeholder" href="#" data-footer-placeholder="terms" aria-disabled="true">Termos de uso</a>
+          </nav>
+          <a class="site-footer-top" href="#conteudo">
+            <span>Voltar ao topo</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M7 10l5-5 5 5" /></svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
     <script src="site-config.js?v=20261014-gastronomia-page-v1"></script>
     <script src="site-nav.js?v=20261014-gastronomia-page-v1"></script>
+    <script src="assets/footer/footer.js?v=20261008-mobile-accordions"></script>
   </body>
 </html>

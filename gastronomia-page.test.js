@@ -39,3 +39,45 @@ test('fotografias da Gastronomia usam derivados responsivos dentro do orçamento
     assert.ok(fs.statSync(assetPath).size <= 450 * 1024, `${asset} precisa ter no máximo 450 KB`);
   }
 });
+
+test('página apresenta ambiente, horários e regras de reserva sem inventar cardápio', () => {
+  const html = read('gastronomia.html');
+  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  assert.match(html, /Flor de Laranjeira/);
+  assert.match(html, /intimista[^<]*romântico|romântico[^<]*intimista/i);
+  for (const term of ['luz baixa', 'lareira', 'vinhos', 'gastronomia artesanal', 'terça-feira a domingo', 'feriados']) {
+    assert.match(html, new RegExp(term, 'i'));
+  }
+  assert.match(html, /datetime="12:00">12h<\/time> às <time datetime="15:00">15h/);
+  assert.match(html, /datetime="18:00">18h<\/time> às <time datetime="22:00">22h/);
+  assert.match(html, /exceto para hóspedes|hóspedes da pousada[^<]*não precisam/i);
+  assert.match(html, /data[^<]*horário[^<]*quantidade de pessoas/i);
+  assert.match(html, /valor antecipado[^<]*quantidade de pessoas/i);
+  assert.doesNotMatch(html, /R\$\s*\d|cardápio completo/i);
+});
+
+test('três CTAs iniciam a reserva do restaurante no WhatsApp oficial', () => {
+  const html = read('gastronomia.html');
+  const links = [...html.matchAll(/<a[^>]+data-restaurant-reservation[^>]+>/g)].map((match) => match[0]);
+  assert.equal(links.length, 3);
+  for (const link of links) {
+    assert.match(link, /https:\/\/wa\.me\/5588999279960\?text=/);
+    assert.match(link, /target="_blank"/);
+    assert.match(link, /rel="noopener noreferrer"/);
+  }
+  assert.match(decodeURIComponent(links[0]), /Data:/);
+  assert.match(decodeURIComponent(links[0]), /Horário:/);
+  assert.match(decodeURIComponent(links[0]), /Quantidade de pessoas:/);
+});
+
+test('layout reserva enquadramentos próprios e mantém a experiência acessível no mobile', () => {
+  const html = read('gastronomia.html');
+  const css = read('gastronomia.css');
+  assert.match(html, /<source[^>]+media="\(max-width: 700px\)"[^>]+hero-mobile-828\.webp/);
+  assert.match(html, /hero-desktop-960\.webp 960w[^>]+hero-desktop-1600\.webp 1600w/);
+  assert.match(html, /fetchpriority="high"/);
+  assert.match(css, /@media\s*\(max-width:\s*760px\)/);
+  assert.match(css, /overflow-x:\s*clip/);
+  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+  assert.match(css, /:focus-visible/);
+});
