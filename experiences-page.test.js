@@ -24,6 +24,15 @@ test('a página editorial existe e apresenta as cinco experiências aprovadas', 
   assert.doesNotMatch(html, /distância|horário de funcionamento|Google Maps/i);
 });
 
+test('Flor de Laranjeira aparece como convite para a página independente', () => {
+  const html = read(pagePath);
+  const restaurant = html.slice(html.indexOf('id="gastronomia"'), html.indexOf('id="jacuzzi-rustica"'));
+  assert.match(restaurant, /href="gastronomia\.html"[^>]*>\s*Conhecer o restaurante/s);
+  assert.doesNotMatch(restaurant, /Reservar pelo WhatsApp|pagamento antecipado|12h às 15h/);
+  const script = read(scriptPath);
+  assert.doesNotMatch(script, /gastronomyIsActive|gastronomyNavLink|key: 'gastronomia'/);
+});
+
 test('a navegação mantém Experiências ativa e retorna às seções da página inicial', () => {
   const html = read(pagePath);
 

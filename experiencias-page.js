@@ -5,10 +5,7 @@ const brand = siteHeader?.querySelector('.brand');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isRestoredNavigation = window.PageLifecycle?.isRestoredNavigation() ?? false;
 const experiencesNavLink = siteNav?.querySelector('a[href="experiencias.html"]');
-const gastronomyNavLink = siteNav?.querySelector('a[href="#gastronomia"]');
 const experiencesHero = document.querySelector('.experience-page-hero');
-const gastronomySection = document.getElementById('gastronomia');
-const getActiveSectionKey = window.SectionNavigation?.getActiveSectionKey;
 const menuExitDuration = prefersReducedMotion ? 0 : 460;
 let menuCloseTimer = 0;
 
@@ -16,25 +13,6 @@ const updateHeader = () => {
   siteHeader?.classList.toggle('is-scrolled', window.scrollY > 8 || document.body.classList.contains('experiences-page'));
 };
 
-const updateActiveNav = () => {
-  if (!getActiveSectionKey || !experiencesHero || !gastronomySection) return;
-  const threshold = (siteHeader?.offsetHeight || 0) + 24;
-  const activeKey = getActiveSectionKey([
-    { key: 'experiencias', top: experiencesHero.getBoundingClientRect().top },
-    { key: 'gastronomia', top: gastronomySection.getBoundingClientRect().top },
-  ], threshold);
-
-  const gastronomyIsActive = activeKey === 'gastronomia';
-  experiencesNavLink?.classList.toggle('is-active', !gastronomyIsActive);
-  gastronomyNavLink?.classList.toggle('is-active', gastronomyIsActive);
-  if (gastronomyIsActive) {
-    experiencesNavLink?.removeAttribute('aria-current');
-    gastronomyNavLink?.setAttribute('aria-current', 'location');
-  } else {
-    gastronomyNavLink?.removeAttribute('aria-current');
-    experiencesNavLink?.setAttribute('aria-current', 'page');
-  }
-};
 
 const setMenuOpen = (open) => {
   if (!siteNav || !menuToggle) return;
@@ -99,7 +77,6 @@ const schedulePageUpdate = () => {
   pageUpdateFrame = requestAnimationFrame(() => {
     pageUpdateFrame = 0;
     updateHeader();
-    updateActiveNav();
   });
 };
 
@@ -110,7 +87,6 @@ window.addEventListener('resize', () => {
   if (window.innerWidth > 900) setMenuOpen(false);
 }, { passive: true });
 updateHeader();
-updateActiveNav();
 
 const revealItems = document.querySelectorAll('[data-reveal]');
 
