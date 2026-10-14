@@ -6,6 +6,8 @@ const { chaletData } = require('./chalet-data.js');
 const { getGallery } = require('./chalet-gallery-data.js');
 
 const root = __dirname;
+const homeHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const homeCss = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
 
 test('assets dos novos chalés usam caminhos normalizados e capas válidas', () => {
   [
@@ -16,6 +18,32 @@ test('assets dos novos chalés usam caminhos normalizados e capas válidas', () 
     assert.equal(fs.existsSync(assetPath), true, `${relativePath} deve existir`);
     assert.ok(fs.statSync(assetPath).size > 0, `${relativePath} deve ter conteúdo`);
   });
+});
+
+test('home apresenta cinco chalés em ordem e identifica os novos sem avaliações fictícias', () => {
+  const homeCards = Array.from(homeHtml.matchAll(/<article class="chalet-card"[\s\S]*?<\/article>/g), ([card]) => card);
+  assert.equal(homeCards.length, 5);
+  assert.deepEqual(
+    homeCards.map((card) => card.match(/data-chalet="([^"]+)"/)?.[1]),
+    ['lima', 'terra', 'tangerina', 'beija-flor', 'bromelia']
+  );
+  for (const key of ['beija-flor', 'bromelia']) {
+    const card = homeCards.find((item) => item.includes(`data-chalet="${key}"`));
+    assert.match(card, /class="chalet-status"[^>]*>Novo</);
+    assert.doesNotMatch(card, /icon-star|avaliações/);
+    assert.match(card, /loading="lazy"/);
+    assert.match(card, /decoding="async"/);
+    assert.match(card, /width="960" height="\d+"/);
+  }
+});
+
+test('grade de cinco chalés equilibra desktop, tablet e mobile sem reordenar o DOM', () => {
+  assert.match(homeCss, /\.chalets-grid\s*\{[^}]*grid-template-columns:\s*repeat\(6,\s*minmax\(0,\s*1fr\)\)/s);
+  assert.match(homeCss, /\.chalet-card\s*\{[^}]*grid-column:\s*span 2/s);
+  assert.match(homeCss, /\.chalet-card:nth-child\(4\)\s*\{[^}]*grid-column:\s*2 \/ span 2/s);
+  assert.match(homeCss, /\.chalet-card:nth-child\(5\)\s*\{[^}]*grid-column:\s*4 \/ span 2/s);
+  assert.match(homeCss, /@media \(max-width: 1050px\)[\s\S]*?\.chalets-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2,/s);
+  assert.match(homeCss, /@media \(max-width: 650px\)[\s\S]*?\.chalets-grid\s*\{[^}]*grid-template-columns:\s*1fr/s);
 });
 
 test('galerias dos novos chalés incluem ambientes próprios e compartilhados sem placeholders', () => {

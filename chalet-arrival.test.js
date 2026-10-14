@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 
 const { getCardViewportTop, getArrivalAction } = require('./chalet-arrival');
+const fs = require('node:fs');
 
 test('mede a posição do card no viewport mesmo quando offsetTop pertence à grade', () => {
   const card = {
@@ -10,6 +11,13 @@ test('mede a posição do card no viewport mesmo quando offsetTop pertence à gr
   };
 
   assert.equal(getCardViewportTop(card), 1672);
+});
+
+test('a cascata contempla os cinco cards e respeita movimento reduzido', () => {
+  const css = fs.readFileSync('./styles.css', 'utf8');
+  assert.match(css, /\.chalet-motion \.chalets-grid \.chalet-card:nth-child\(4\)/);
+  assert.match(css, /\.chalet-motion \.chalets-grid \.chalet-card:nth-child\(5\)/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.chalet-motion \.chalets-grid \.chalet-card/);
 });
 
 test('mantém o card preparado até ele alcançar o gatilho da cascata', () => {

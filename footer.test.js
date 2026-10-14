@@ -53,7 +53,7 @@ test('links do rodapé reutilizam os destinos e os diálogos existentes', () => 
   for (const anchor of ['#inicio', '#acomodacoes', '#avaliacoes', '#localizacao', '#faq', 'contato.html']) {
     assert.match(footer, new RegExp(`href="${anchor.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
   }
-  for (const chalet of ['lima', 'tangerina', 'terra']) {
+  for (const chalet of ['lima', 'tangerina', 'terra', 'beija-flor', 'bromelia']) {
     assert.match(footer, new RegExp(`class="[^"]*chalet-details-button[^"]*"[^>]*data-chalet="${chalet}"`));
   }
   for (const experience of ['cafe-da-manha', 'fogueira', 'jacuzzi-rustica', 'gastronomia', 'parque-ubajara']) {
