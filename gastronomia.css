@@ -4,19 +4,29 @@
   color: var(--color-primary);
 }
 
-.gastronomy-page .site-header:not(.is-scrolled):not(.menu-open) {
+.gastronomy-page .skip-link {
+  position: fixed;
+  z-index: 200;
+  top: 12px;
+  left: 12px;
+  transform: translateY(-200%);
+}
+
+.gastronomy-page .skip-link:focus { transform: translateY(0); }
+
+.gastronomy-page .site-header:not(.is-scrolled):not(.menu-is-open) {
   background: transparent;
   border-bottom-color: transparent;
   box-shadow: none;
 }
 
-.gastronomy-page .site-header:not(.is-scrolled):not(.menu-open) .nav-link,
-.gastronomy-page .site-header:not(.is-scrolled):not(.menu-open) .button-header,
-.gastronomy-page .site-header:not(.is-scrolled):not(.menu-open) .menu-toggle {
+.gastronomy-page .site-header:not(.is-scrolled):not(.menu-is-open) .nav-link,
+.gastronomy-page .site-header:not(.is-scrolled):not(.menu-is-open) .button-header,
+.gastronomy-page .site-header:not(.is-scrolled):not(.menu-is-open) .menu-toggle {
   color: var(--color-white);
 }
 
-.gastronomy-page .site-header:not(.is-scrolled):not(.menu-open) .brand img {
+.gastronomy-page .site-header:not(.is-scrolled):not(.menu-is-open) .brand img {
   filter: brightness(0) invert(1);
 }
 
@@ -64,8 +74,8 @@
 }
 
 .restaurant-kicker { color: #ead6bd; }
-.restaurant-brandmark { width: 210px; height: auto; margin: -20px 0 18px; filter: brightness(0) invert(1); object-fit: contain; }
-.restaurant-hero h1 { max-width: 700px; margin: 0 0 38px; font: 300 clamp(54px, 6.4vw, 96px)/.92 var(--font-display); letter-spacing: -.035em; }
+.restaurant-brandmark { width: 210px; height: auto; margin: -20px 0 18px; filter: none; object-fit: contain; }
+.restaurant-hero h1 { max-width: 700px; margin: 0 0 38px; color: var(--color-white); font: 300 clamp(54px, 6.4vw, 96px)/.92 var(--font-display); letter-spacing: -.035em; }
 .restaurant-hero h1 em { font-weight: 300; }
 
 .restaurant-button {
@@ -169,7 +179,7 @@
 
 @media (max-width: 760px) {
   .gastronomy-page { overflow-x: clip; padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
-  .gastronomy-page .site-header:not(.menu-open) .brand img { filter: brightness(0) invert(1); }
+  .gastronomy-page .site-header:not(.is-scrolled):not(.menu-is-open) .brand img { filter: brightness(0) invert(1); }
   .restaurant-section,
   .restaurant-atmosphere-grid,
   .restaurant-reservations { width: calc(100% - 32px); }

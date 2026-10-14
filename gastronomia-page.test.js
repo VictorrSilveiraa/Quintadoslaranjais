@@ -90,3 +90,24 @@ test('CTA flutuante aparece somente entre a hero e o encerramento, fora do menu'
   assert.equal(shouldShowFloatingCta({ heroVisible: false, finalVisible: false, menuOpen: true }), false);
   assert.match(read('gastronomia.css'), /body\.menu-is-open\s+\.restaurant-floating-cta/);
 });
+
+test('metadados identificam o Flor de Laranjeira como restaurante com reservas', () => {
+  const html = read('gastronomia.html');
+  assert.match(html, /<title>Flor de Laranjeira — Restaurante da Quinta dos Laranjais<\/title>/);
+  assert.match(html, /<meta name="description" content="[^"]*Flor de Laranjeira[^"]*"/);
+  const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(json, 'a página precisa declarar dados estruturados');
+  const data = JSON.parse(json);
+  assert.equal(data['@type'], 'Restaurant');
+  assert.equal(data.name, 'Flor de Laranjeira');
+  assert.equal(data.acceptsReservations, true);
+  assert.equal(data.openingHoursSpecification.length, 2);
+});
+
+test('hero mantém título e logo legíveis sem exibir o atalho de conteúdo', () => {
+  const css = read('gastronomia.css');
+  assert.match(css, /\.gastronomy-page\s+\.skip-link\s*\{[^}]*position:\s*fixed[^}]*transform:\s*translateY\(-200%\)/s);
+  assert.match(css, /\.restaurant-brandmark\s*\{[^}]*filter:\s*none/s);
+  assert.match(css, /\.restaurant-hero h1\s*\{[^}]*color:\s*var\(--color-white\)/s);
+  assert.match(css, /\.gastronomy-page \.site-header:not\(\.is-scrolled\):not\(\.menu-is-open\) \.brand img/);
+});
