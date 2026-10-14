@@ -56,9 +56,10 @@ test('links do rodapé reutilizam os destinos e os diálogos existentes', () => 
   for (const chalet of ['lima', 'tangerina', 'terra', 'beija-flor', 'bromelia']) {
     assert.match(footer, new RegExp(`class="[^"]*chalet-details-button[^"]*"[^>]*data-chalet="${chalet}"`));
   }
-  for (const experience of ['cafe-da-manha', 'fogueira', 'jacuzzi-rustica', 'gastronomia', 'parque-ubajara']) {
+  for (const experience of ['cafe-da-manha', 'fogueira', 'jacuzzi-rustica', 'parque-ubajara']) {
     assert.match(footer, new RegExp(`experiencias\\.html#${experience}`));
   }
+  assert.match(footer, /href="gastronomia\.html">Restaurante Flor de Laranjeira<\/a>/);
   assert.match(footer, /https:\/\/wa\.me\/5588999279960/);
 });
 

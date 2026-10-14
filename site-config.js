@@ -14,6 +14,7 @@
     home: 'index.html',
     search: 'busca.html',
     experiences: 'experiencias.html',
+    gastronomy: 'gastronomia.html',
     contact: 'contato.html'
   });
 

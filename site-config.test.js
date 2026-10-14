@@ -8,6 +8,7 @@ test('resolve todas as páginas oficiais a partir da origem local canônica', ()
   assert.equal(SiteConfig.resolvePage('home'), 'http://localhost:8765/index.html');
   assert.equal(SiteConfig.resolvePage('search'), 'http://localhost:8765/busca.html');
   assert.equal(SiteConfig.resolvePage('experiences'), 'http://localhost:8765/experiencias.html');
+  assert.equal(SiteConfig.resolvePage('gastronomy'), 'http://localhost:8765/gastronomia.html');
   assert.equal(SiteConfig.resolvePage('contact'), 'http://localhost:8765/contato.html');
 });
 

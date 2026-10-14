@@ -7,7 +7,7 @@ const root = __dirname;
 
 test('o servidor local disponibiliza todos os scripts e estilos declarados nas páginas', () => {
   const server = fs.readFileSync(path.join(root, 'serve-lan.cjs'), 'utf8');
-  const pages = ['index.html', 'experiencias.html', 'busca.html', 'contato.html'];
+  const pages = ['index.html', 'experiencias.html', 'gastronomia.html', 'busca.html', 'contato.html'];
 
   for (const page of pages) {
     const html = fs.readFileSync(path.join(root, page), 'utf8');
