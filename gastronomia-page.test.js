@@ -18,3 +18,24 @@ test('Gastronomia possui página oficial e todos os acessos deixam a antiga ânc
 
   assert.equal(fs.existsSync(path.join(root, 'gastronomia.html')), true);
 });
+
+test('fotografias da Gastronomia usam derivados responsivos dentro do orçamento', () => {
+  const assets = [
+    'hero-desktop-960.webp',
+    'hero-desktop-1600.webp',
+    'hero-mobile-480.webp',
+    'hero-mobile-828.webp',
+    'ambiente-sala.webp',
+    'ambiente-mesa.webp',
+    'ambiente-lareira.webp',
+    'prato-vela.webp',
+    'prato-salmao.webp',
+    'prato-risoto.webp'
+  ];
+
+  for (const asset of assets) {
+    const assetPath = path.join(root, 'assets', 'gastronomia', asset);
+    assert.equal(fs.existsSync(assetPath), true, `${asset} precisa existir`);
+    assert.ok(fs.statSync(assetPath).size <= 450 * 1024, `${asset} precisa ter no máximo 450 KB`);
+  }
+});
