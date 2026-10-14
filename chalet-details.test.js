@@ -81,7 +81,7 @@ test('detalhes abertos diretamente começam sem datas e resultados preservam a b
   assert.notEqual(modalBookingState(search), search);
 });
 
-test('os destaques dos três chalés usam as aquarelas correspondentes', () => {
+test('os destaques dos cinco chalés usam as aquarelas correspondentes', () => {
   const expected = {
     guest: 'assets/chalet-details/guests-watercolor.png',
     bed: 'assets/chalet-details/bed-watercolor.png',
@@ -97,6 +97,8 @@ test('os destaques dos três chalés usam as aquarelas correspondentes', () => {
   assert.deepEqual(chaletData.lima.facts.map(([glyph]) => factArtworkFor(glyph)), [expected.guest, expected.bed, expected.mountain]);
   assert.deepEqual(chaletData.terra.facts.map(([glyph]) => factArtworkFor(glyph)), [expected.guest, expected.bed, expected.leaf]);
   assert.deepEqual(chaletData.tangerina.facts.map(([glyph]) => factArtworkFor(glyph)), [expected.guest, expected.bed, expected.mountain]);
+  assert.deepEqual(chaletData['beija-flor'].facts.map(([glyph]) => factArtworkFor(glyph)), [expected.guest, expected.bed, expected.leaf]);
+  assert.deepEqual(chaletData.bromelia.facts.map(([glyph]) => factArtworkFor(glyph)), [expected.guest, expected.bed, expected.leaf]);
 });
 
 test('a faixa de destaques dimensiona e alinha as aquarelas de forma responsiva', () => {

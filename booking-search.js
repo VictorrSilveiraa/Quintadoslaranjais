@@ -33,7 +33,7 @@
     return reasons.join(' ');
   }
   function rank(state) {
-    const ordered = ['terra', 'lima', 'tangerina'].map(key => catalog.chaletData[key]).sort((a, b) => a.capacity - b.capacity);
+    const ordered = ['terra', 'beija-flor', 'bromelia', 'lima', 'tangerina'].map(key => catalog.chaletData[key]).sort((a, b) => a.capacity - b.capacity);
     const compatible = [], incompatible = [];
     for (const chalet of ordered) {
       const conflict = reason(chalet, state);

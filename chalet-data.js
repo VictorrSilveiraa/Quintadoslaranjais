@@ -12,6 +12,12 @@
     'Acomoda até 5 pessoas: uma cama king, uma cama de solteiro, um colchão no chão e uma rede. O dormitório e a área gourmet são integrados. Há ar-condicionado, Smart TV e Wi-Fi.',
     'A área gourmet dispõe de pia, fogão elétrico, utensílios, micro-ondas, cafeteira e sanduicheira. Do lado de fora, a varanda tem vista para as montanhas; o chuveiro e a jacuzzi rústica convidam a relaxar. Há espaço para fogueira e caminhadas pelo sítio.'
   ] };
+  const intimateChaletFacts = [['guest', 'Até 3 pessoas', 'Ideal para casal'], ['bed', '1 quarto · 1 cama', 'Conforto intimista'], ['leaf', 'Vista para o jardim', 'Natureza e sossego']];
+  const intimateChaletAmenities = [['wifi', 'Wi-Fi'], ['hammock', 'Varanda com rede'], ['coffee', 'Café da manhã incluso'], ['snow', 'Ar-condicionado'], ['bath', 'Banheiro privado'], ['minibar', 'Frigobar'], ['fire', 'Lareira externa'], ['tv', 'Smart TV'], ...sharedAmenities];
+  const intimateChaletSpace = { title: 'O espaço', paragraphs: [
+    'O chalé acomoda até 3 hóspedes em uma proposta acolhedora e intimista, com 1 quarto, 1 cama e banheiro privado. Conta com ar-condicionado, Smart TV, frigobar e Wi-Fi.',
+    'Na área externa, a varanda com rede se abre para o jardim e para a natureza da Quinta. A área de jantar e o jardim compartilhados completam a experiência com conforto e tranquilidade.'
+  ] };
   const data = {
     lima: {
       name: 'Laranja Lima', capacity: 5, petCapacity: 2,
@@ -54,6 +60,28 @@
         intro: 'O Chalé Tangerina fica na Quinta dos Laranjais Chalés, no Sítio Tabatinga, a 4 km do centro de Viçosa do Ceará. O acesso é por asfalto, com apenas os últimos 500 m em estrada de terra. Viva uma experiência em contato com a natureza, o canto dos pássaros, a paz e o aconchego. Café da manhã incluso e uma fogueira à noite como cortesia.',
         sections: [familyChaletSpace, ...sharedStorySections]
       }
+    },
+    'beija-flor': {
+      name: 'Chalé Beija-flor', capacity: 3, petCapacity: 2,
+      description: 'O Chalé Beija-flor é ideal para casal que busca uma proposta mais intimista e exclusiva. Você não vai querer sair desse lugar charmoso e único.',
+      facts: intimateChaletFacts,
+      amenities: intimateChaletAmenities,
+      airbnb: 'https://www.airbnb.com.br/rooms/1706240776584966660',
+      story: {
+        intro: 'O Chalé Beija-flor fica na Quinta dos Laranjais, no Sítio Tabatinga, a 4 km do centro de Viçosa do Ceará. Uma proposta intimista e exclusiva em contato com a natureza, com café da manhã incluso.',
+        sections: [intimateChaletSpace, ...sharedStorySections]
+      }
+    },
+    bromelia: {
+      name: 'Chalé Bromélia', capacity: 3, petCapacity: 2,
+      description: 'O Chalé Bromélia é ideal para casal que busca uma proposta mais intimista e exclusiva. Reúne bom gosto e conforto para dias inesquecíveis. Você não vai querer sair desse lugar charmoso e único.',
+      facts: intimateChaletFacts,
+      amenities: intimateChaletAmenities,
+      airbnb: 'https://www.airbnb.com.br/rooms/1706122426531594159',
+      story: {
+        intro: 'O Chalé Bromélia fica na Quinta dos Laranjais, no Sítio Tabatinga, a 4 km do centro de Viçosa do Ceará. Reúne bom gosto, conforto e uma proposta intimista em contato com a natureza, com café da manhã incluso.',
+        sections: [intimateChaletSpace, ...sharedStorySections]
+      }
     }
   };
   const paths = {
@@ -67,6 +95,7 @@
     tv: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8m-4-4v4"/>',
     bath: '<path d="M4 11h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-6Zm2 0V6a3 3 0 0 1 6 0m-2 2h4M7 21v1m10-1v1"/>',
     kitchen: '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M7 15h.01M11 15h.01M16 13h3v4h-3z"/>',
+    minibar: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M9 6v1m0 7v2"/>',
     shower: '<path d="M5 20V8a4 4 0 0 1 4-4h3m0 0a4 4 0 0 1 4 4v1m-6 0h12M12 13v1m4-1v1m4-1v1m-8 5v1m4-1v1m4-1v1"/>',
     hammock: '<path d="M2 7v12m20-12v12M3 8c4 8 14 8 18 0M5 9l2 4m12-4-2 4M7 13c2 3 8 3 10 0"/>',
     parking: '<path d="M26 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0zM7 18a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm20.7-5 .41 1.12A4.97 4.97 0 0 1 30 18v9a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-2H8v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9c0-1.57.75-2.96 1.89-3.88L4.3 13H2v-2h3v.15L6.82 6.3A2 2 0 0 1 8.69 5h14.62c.83 0 1.58.52 1.87 1.3L27 11.15V11h3v2h-2.3zM6 25H4v2h2v-2zm22 0h-2v2h2v-2zm0-2v-5a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v5h24zm-3-10h.56L23.3 7H8.69l-2.25 6H25zm-15 7h12v-2H10v2z"/>',
@@ -97,6 +126,8 @@
   Object.assign(data.lima, { key: 'lima', rating: '5,0', reviews: 128, cover: 'assets/laranja-lima/exterior/01.webp' });
   Object.assign(data.terra, { key: 'terra', rating: '5,0', reviews: 96, cover: 'assets/laranja-da-terra/quintal/chale-fogueira-noite.webp' });
   Object.assign(data.tangerina, { key: 'tangerina', rating: '5,0', reviews: 112, cover: 'assets/chale-tangerina/exterior/01.webp' });
+  Object.assign(data['beija-flor'], { key: 'beija-flor', statusLabel: 'Novo', cover: 'assets/chale-beija-flor/exterior/capa.webp' });
+  Object.assign(data.bromelia, { key: 'bromelia', statusLabel: 'Novo', cover: 'assets/chale-bromelia/exterior/capa.webp' });
   const api = { chaletData: data, paths, validateReservationDates, buildReservationUrl, stayNights };
   global.ChaletCatalog = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
