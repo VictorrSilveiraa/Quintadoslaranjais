@@ -157,4 +157,5 @@ test('hero conserva seu ritmo próprio no celular e a mídia de reservas não ul
   assert.match(css, /\.restaurant-reservations-media,\s*\.restaurant-reservations-panel\s*\{[^}]*height:\s*100%[^}]*min-height:\s*0/s);
   assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.restaurant-kicker\s*\{[^}]*margin-bottom:\s*10px/s);
   assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.restaurant-brandmark\s*\{[^}]*margin:\s*-14px 0 8px/s);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.restaurant-hero-content\s*\{[^}]*margin:\s*0 auto/s);
 });

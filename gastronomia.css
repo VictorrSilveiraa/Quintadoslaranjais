@@ -197,7 +197,7 @@
   .restaurant-hero { min-height: 100svh; align-items: end; }
   .restaurant-hero-media img { object-position: center 45%; }
   .restaurant-hero-shade { background: linear-gradient(0deg, rgba(25,13,9,.8) 0%, rgba(25,13,9,.2) 58%, rgba(25,13,9,.26) 100%); }
-  .restaurant-hero-content { width: calc(100% - 40px); padding: 150px 0 48px; }
+  .restaurant-hero-content { width: calc(100% - 40px); margin: 0 auto; padding: 150px 0 48px; }
   .restaurant-kicker { margin-bottom: 10px; font-size: 9px; }
   .restaurant-brandmark { width: 148px; margin: -14px 0 8px; }
   .restaurant-hero h1 { max-width: 340px; margin-bottom: 28px; font-size: clamp(44px, 13vw, 58px); }
