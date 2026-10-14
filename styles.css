@@ -491,14 +491,20 @@ body.has-service-modal { overflow: hidden; }
 .chalets { padding: 0 var(--space-page) clamp(100px, 10vw, 152px); background: var(--color-paper); scroll-margin-top: 112px; }
 .chalets-inner { max-width: 1280px; margin: 0 auto; }
 .chalets-icon-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.chalets-heading { margin-bottom: 38px; }
+.chalets-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 38px; }
 .chalets-heading h2 { margin: 0; color: var(--color-forest); font: var(--font-weight-editorial) var(--type-section-large)/1.12 var(--font-display); font-style: normal; letter-spacing: -.025em; }
 .chalets-heading h2 strong,
 .chalets-heading h2 em { color: inherit; font: inherit; font-style: normal; font-weight: var(--font-weight-editorial); }
-.chalets-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
-.chalet-card { grid-column: span 2; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid rgba(77,53,40,.1); border-radius: 15px; background: var(--color-white); box-shadow: 0 2px 4px rgba(77,53,40,.045), 0 12px 26px rgba(77,53,40,.075), 0 30px 54px rgba(77,53,40,.045); transform-origin: center bottom; cursor: pointer; }
-.chalet-card:nth-child(4) { grid-column: 2 / span 2; }
-.chalet-card:nth-child(5) { grid-column: 4 / span 2; }
+.chalet-rail-nav { display: flex; flex: 0 0 auto; gap: 8px; }
+.chalet-rail-nav button { display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border: 1px solid rgba(77,53,40,.28); border-radius: 50%; background: transparent; color: var(--color-primary); cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease, opacity .2s ease; }
+.chalet-rail-nav button:hover:not(:disabled) { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-white); }
+.chalet-rail-nav button:disabled { opacity: .32; cursor: not-allowed; }
+.chalet-rail-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.chalets-grid { display: flex; align-items: stretch; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: rgba(77,53,40,.34) transparent; scroll-behavior: smooth; }
+.chalets-grid::-webkit-scrollbar { height: 6px; }
+.chalets-grid::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(77,53,40,.34); }
+.chalets-grid::-webkit-scrollbar-track { background: transparent; }
+.chalet-card { display: flex; flex: 0 0 calc((100% - 48px) / 3); flex-direction: column; min-width: 0; overflow: hidden; scroll-snap-align: start; border: 1px solid rgba(77,53,40,.1); border-radius: 15px; background: var(--color-white); box-shadow: 0 2px 4px rgba(77,53,40,.045), 0 12px 26px rgba(77,53,40,.075), 0 30px 54px rgba(77,53,40,.045); transform-origin: center bottom; cursor: pointer; }
 .chalet-card-media { position: relative; overflow: hidden; }
 .chalet-guest-favorite { position: absolute; z-index: 1; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 5px; max-width: calc(100% - 24px); padding: 6px 10px; border-radius: 999px; background: #fff; color: #222; font: 500 12px/1.25 var(--font-body); pointer-events: none; }
 .chalet-card-media img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
@@ -755,10 +761,9 @@ h1.reveal { animation-delay: .18s; }
 }
 
 @media (max-width: 1050px) {
-  .chalets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .chalet-card,
-  .chalet-card:nth-child(4),
-  .chalet-card:nth-child(5) { grid-column: auto; }
+  .chalet-rail-nav { display: none; }
+  .chalets-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; overflow: visible; scroll-snap-type: none; }
+  .chalet-card { flex: initial; }
   .chalet-card:last-child { grid-column: 1 / -1; justify-self: center; width: calc((100% - 20px) / 2); }
 }
 

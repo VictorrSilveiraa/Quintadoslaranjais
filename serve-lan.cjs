@@ -46,6 +46,7 @@ const files = new Set([
   'search-results-model.js',
   'chalet-data.js',
   'chalet-arrival.js',
+  'chalet-rail.js',
   'anchor-navigation.js',
   'section-navigation.js',
   'site-nav.js',

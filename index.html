@@ -12,7 +12,7 @@
     <link rel="preload" href="assets/fonts/cormorant-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="fonts.css?v=20261011-local-fonts" />
-    <link rel="stylesheet" href="styles.css?v=20261014-intimate-chalets-mobile-amenities" />
+    <link rel="stylesheet" href="styles.css?v=20261014-desktop-chalet-rail" />
     <link rel="preload" as="style" href="chalet-details.css?v=20261013-five-chalets" onload="this.onload=null;this.rel='stylesheet'" />
     <link rel="preload" as="style" href="chalet-gallery.css?v=20261009-mobile-gallery-gesture-v6" onload="this.onload=null;this.rel='stylesheet'" />
     <link rel="preload" as="style" href="assets/search-loading.css?v=20261011-reload-lifecycle" onload="this.onload=null;this.rel='stylesheet'" />
@@ -155,8 +155,12 @@
         <div class="chalets-inner">
           <div class="chalets-heading" data-reveal>
             <h2 id="chalets-title">Nossos <strong><em>chalés</em></strong></h2>
+            <div class="chalet-rail-nav" aria-label="Navegação dos chalés">
+              <button type="button" data-chalet-rail-prev aria-label="Ver chalés anteriores" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" /></svg></button>
+              <button type="button" data-chalet-rail-next aria-label="Ver próximos chalés"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7" /></svg></button>
+            </div>
           </div>
-          <div class="chalets-grid">
+          <div class="chalets-grid" data-chalet-rail>
             <article class="chalet-card" aria-labelledby="chalet-lima-title" data-chalet-arrival>
               <div class="chalet-card-media"><picture><source type="image/avif" srcset="assets/performance/chalet-lima-480.avif 480w, assets/performance/chalet-lima-640.avif 640w, assets/performance/chalet-lima-960.avif 960w" sizes="(max-width: 900px) calc(100vw - 48px), 33vw" /><img src="assets/performance/chalet-lima-960.webp" srcset="assets/performance/chalet-lima-480.webp 480w, assets/performance/chalet-lima-640.webp 640w, assets/performance/chalet-lima-960.webp 960w" sizes="(max-width: 900px) calc(100vw - 48px), 33vw" alt="Chalé Laranja Lima com varanda, redes e jardim" width="960" height="540" loading="lazy" decoding="async" /></picture></div>
               <div class="chalet-card-body">
@@ -639,6 +643,7 @@
     <script src="booking-morph.js?v=20261012-mobile-hero-curtain"></script>
     <script src="booking-mobile-experience.js?v=20261011-reload-lifecycle"></script>
     <script src="chalet-arrival.js?v=20261002-viewport-fix"></script>
+    <script src="chalet-rail.js?v=20261014-desktop-rail"></script>
     <script src="assets/reviews-data.js?v=20261003-official-links"></script>
     <script src="assets/reviews-carousel-model.js?v=20261008-reviews-mobile-carousel"></script>
     <script src="assets/reviews-carousel.js?v=20261012-review-stars-a11y"></script>

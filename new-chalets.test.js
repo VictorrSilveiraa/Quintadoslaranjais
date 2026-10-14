@@ -13,20 +13,21 @@ const experiencesHtml = fs.readFileSync(path.join(root, 'experiencias.html'), 'u
 const contactHtml = fs.readFileSync(path.join(root, 'contato.html'), 'utf8');
 
 test('páginas versionam os assets alterados dos refinamentos dos chalés intimistas', () => {
-  const release = '20261014-intimate-chalets-mobile-amenities';
+  const stylesheetRelease = '20261014-desktop-chalet-rail';
+  const chaletRelease = '20261014-intimate-chalets-mobile-amenities';
 
   for (const html of [homeHtml, searchHtml, experiencesHtml, contactHtml]) {
-    assert.match(html, new RegExp(`styles\\.css\\?v=${release}`));
+    assert.match(html, new RegExp(`styles\\.css\\?v=${stylesheetRelease}`));
   }
 
   for (const html of [homeHtml, searchHtml]) {
     for (const asset of ['chalet-data.js', 'chalet-gallery-data.js']) {
-      assert.match(html, new RegExp(`${asset.replace('.', '\\.')}\\?v=${release}`));
+      assert.match(html, new RegExp(`${asset.replace('.', '\\.')}\\?v=${chaletRelease}`));
     }
   }
 
-  assert.match(searchHtml, new RegExp(`busca\\.css\\?v=${release}`));
-  assert.match(searchHtml, new RegExp(`busca\\.js\\?v=${release}`));
+  assert.match(searchHtml, new RegExp(`busca\\.css\\?v=${chaletRelease}`));
+  assert.match(searchHtml, new RegExp(`busca\\.js\\?v=${chaletRelease}`));
 });
 
 test('assets dos novos chalés usam caminhos normalizados e capas válidas', () => {
@@ -91,11 +92,12 @@ test('cópia institucional da home comunica o catálogo atual de cinco chalés',
   assert.doesNotMatch(homeHtml, /Cada chalé tem sua própria jacuzzi/);
 });
 
-test('grade de cinco chalés equilibra desktop, tablet e mobile sem reordenar o DOM', () => {
-  assert.match(homeCss, /\.chalets-grid\s*\{[^}]*grid-template-columns:\s*repeat\(6,\s*minmax\(0,\s*1fr\)\)/s);
-  assert.match(homeCss, /\.chalet-card\s*\{[^}]*grid-column:\s*span 2/s);
-  assert.match(homeCss, /\.chalet-card:nth-child\(4\)\s*\{[^}]*grid-column:\s*2 \/ span 2/s);
-  assert.match(homeCss, /\.chalet-card:nth-child\(5\)\s*\{[^}]*grid-column:\s*4 \/ span 2/s);
+test('catálogo de cinco chalés usa uma faixa única no desktop e preserva a grade em telas menores', () => {
+  assert.match(homeCss, /\.chalets-grid\s*\{[^}]*display:\s*flex[^}]*overflow-x:\s*auto[^}]*scroll-snap-type:\s*x mandatory/s);
+  assert.match(homeCss, /\.chalet-card\s*\{[^}]*flex:\s*0 0 calc\(\(100% - 48px\) \/ 3\)[^}]*scroll-snap-align:\s*start/s);
+  assert.match(homeHtml, /data-chalet-rail/);
+  assert.match(homeHtml, /data-chalet-rail-prev/);
+  assert.match(homeHtml, /data-chalet-rail-next/);
   assert.match(homeCss, /@media \(max-width: 1050px\)[\s\S]*?\.chalets-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2,/s);
   assert.match(homeCss, /@media \(max-width: 650px\)[\s\S]*?\.chalets-grid\s*\{[^}]*grid-template-columns:\s*1fr/s);
 });
