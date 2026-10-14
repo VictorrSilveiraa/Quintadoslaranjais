@@ -123,12 +123,21 @@
     const utc = (iso) => Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)));
     return Math.round((utc(departure) - utc(arrival)) / 86400000);
   }
+  function getListingMeta(chalet) {
+    if (chalet?.statusLabel) return { kind: 'status', label: chalet.statusLabel };
+    return {
+      kind: 'rating',
+      rating: chalet.rating,
+      reviews: chalet.reviews,
+      label: `${chalet.rating} · ${chalet.reviews} avaliações`
+    };
+  }
   Object.assign(data.lima, { key: 'lima', rating: '5,0', reviews: 128, cover: 'assets/laranja-lima/exterior/01.webp' });
   Object.assign(data.terra, { key: 'terra', rating: '5,0', reviews: 96, cover: 'assets/laranja-da-terra/quintal/chale-fogueira-noite.webp' });
   Object.assign(data.tangerina, { key: 'tangerina', rating: '5,0', reviews: 112, cover: 'assets/chale-tangerina/exterior/01.webp' });
   Object.assign(data['beija-flor'], { key: 'beija-flor', statusLabel: 'Novo', cover: 'assets/chale-beija-flor/exterior/capa.webp' });
   Object.assign(data.bromelia, { key: 'bromelia', statusLabel: 'Novo', cover: 'assets/chale-bromelia/exterior/capa.webp' });
-  const api = { chaletData: data, paths, validateReservationDates, buildReservationUrl, stayNights };
+  const api = { chaletData: data, paths, validateReservationDates, buildReservationUrl, stayNights, getListingMeta };
   global.ChaletCatalog = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

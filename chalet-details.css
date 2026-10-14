@@ -300,6 +300,8 @@ body.has-chalet-modal { overflow: hidden; }
 .chalet-modal-title-row { display: contents; }
 .chalet-modal-rating-value { display: contents; }
 .chalet-modal-review-count { display: none; }
+.chalet-modal-review-count.is-status { display: inline-flex; align-items: center; color: var(--color-earth); font: 500 .6875rem/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; }
+.chalet-modal-meta.is-status { align-items: center; }
 
 @media (max-width: 600px) {
   .chalet-modal-kicker { display: none; }
@@ -310,6 +312,7 @@ body.has-chalet-modal { overflow: hidden; }
   .chalet-modal-meta svg { width: 14px; height: 14px; }
   .chalet-modal-meta strong { font-size: .8125rem; font-weight: 600; line-height: 1; }
   .chalet-modal-review-count { display: block; grid-area: reviews; color: var(--color-muted); font-size: .5rem; font-weight: 500; line-height: 1.2; white-space: nowrap; }
+  .chalet-modal-review-count.is-status { align-self: center; color: var(--color-earth); font-size: .625rem; line-height: 1; }
   .chalet-modal-meta > span:not(.chalet-modal-rating-value) { display: none; }
   .chalet-modal-description { order: 3; margin: 20px 20px 0; }
   .gal-room-grid { order: 4; position: relative; z-index: auto; margin: 20px 20px 0; max-width: calc(100% - 40px); padding: 0; border-radius: 0; background: transparent; }

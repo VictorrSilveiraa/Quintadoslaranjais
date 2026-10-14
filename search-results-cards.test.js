@@ -20,6 +20,12 @@ test('todos os resultados usam o mesmo carrossel e a mesma hierarquia', () => {
   assert.match(gallery, /openAll/);
 });
 
+test('resultados usam metadados compartilhados e não montam avaliações indefinidas', () => {
+  assert.match(search, /getListingMeta\(chalet\)/);
+  assert.match(search, /search-rating--status/);
+  assert.doesNotMatch(search, /`\$\{chalet\.rating\} · \$\{chalet\.reviews\} avaliações`/);
+});
+
 test('a galeria retorna o foco para um controle ativo dentro do modal', () => {
   assert.match(search, /ChaletGallery\.openAll\(trigger,/);
   assert.doesNotMatch(search, /ChaletGallery\.openAll\(\);/);

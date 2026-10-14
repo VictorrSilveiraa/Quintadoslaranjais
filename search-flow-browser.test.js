@@ -35,7 +35,8 @@ test('a busca iniciada na home encerra o loading e mostra os resultados', { skip
     await page.locator('.search-loading').waitFor({ state: 'hidden', timeout: 3000 });
 
     assert.equal(pageErrors.length, 0, `a busca não deve gerar exceções: ${pageErrors.join(' | ')}`);
-    assert.equal(await page.locator('.search-chalet').count(), 3);
+    assert.equal(await page.locator('.search-chalet').count(), 5);
+    assert.equal(await page.locator('.search-rating--status').count(), 2);
     assert.equal(await page.locator('body').evaluate((body) => body.classList.contains('is-search-loading')), false);
     assert.match(await page.locator('#search-summary').innerText(), /1 hóspede.*12 nov.*14 nov.*2 noites/);
   } finally {

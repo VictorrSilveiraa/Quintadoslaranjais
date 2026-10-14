@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { chaletData } = require('./chalet-data.js');
+const { chaletData, getListingMeta } = require('./chalet-data.js');
 const { getGallery } = require('./chalet-gallery-data.js');
 
 const root = __dirname;
@@ -18,6 +18,17 @@ test('assets dos novos chalés usam caminhos normalizados e capas válidas', () 
     assert.equal(fs.existsSync(assetPath), true, `${relativePath} deve existir`);
     assert.ok(fs.statSync(assetPath).size > 0, `${relativePath} deve ter conteúdo`);
   });
+});
+
+test('metadados de apresentação distinguem avaliações reais do estado Novo', () => {
+  assert.deepEqual(getListingMeta(chaletData.terra), {
+    kind: 'rating', rating: '5,0', reviews: 96, label: '5,0 · 96 avaliações'
+  });
+  for (const key of ['beija-flor', 'bromelia']) {
+    assert.deepEqual(getListingMeta(chaletData[key]), {
+      kind: 'status', label: 'Novo'
+    });
+  }
 });
 
 test('home apresenta cinco chalés em ordem e identifica os novos sem avaliações fictícias', () => {

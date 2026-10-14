@@ -57,7 +57,9 @@
   };
 
   function ratingNode(chalet) {
-    const rating = make('p', 'search-rating', `${chalet.rating} · ${chalet.reviews} avaliações`);
+    const meta = ChaletCatalog.getListingMeta(chalet);
+    const rating = make('p', `search-rating${meta.kind === 'status' ? ' search-rating--status' : ''}`, meta.label);
+    if (meta.kind === 'status') return rating;
     const star = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     star.setAttribute('viewBox', '0 0 24 24'); star.setAttribute('aria-hidden', 'true');
     star.innerHTML = '<path d="m12 2 3 6.2 6.8 1-4.9 4.8 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8-4.9-4.8 6.8-1z"/>';

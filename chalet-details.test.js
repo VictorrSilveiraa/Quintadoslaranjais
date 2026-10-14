@@ -146,7 +146,7 @@ test('o CTA móvel do detalhe é uma camada irmã do modal rolável', () => {
   assert.ok(detailsCss.includes('.chalet-modal.has-chalet-picker + .chalet-modal-mobile-availability,'));
 });
 
-test('o cabeçalho móvel dos detalhes agrupa nome e avaliação, e move ambientes após a descrição', () => {
+test('o cabeçalho móvel dos detalhes agrupa nome e metadados, e move ambientes após a descrição', () => {
   const shell = fs.readFileSync('./booking-shell.js', 'utf8');
   const details = fs.readFileSync('./chalet-details.js', 'utf8');
   const detailsCss = fs.readFileSync('./chalet-details.css', 'utf8');
@@ -154,7 +154,8 @@ test('o cabeçalho móvel dos detalhes agrupa nome e avaliação, e move ambient
 
   assert.ok(shell.includes('chalet-modal-title-row'));
   assert.ok(shell.includes('chalet-modal-review-count'));
-  assert.match(details, /chalet-modal-review-count.*active\.reviews/);
+  assert.match(details, /getListingMeta\(active\)/);
+  assert.match(details, /is-status/);
   assert.match(detailsCss, /\.chalet-modal-title-row\s*\{ order: 2;/);
   assert.match(detailsCss, /\.gal-room-grid\s*\{[\s\S]*?order: 4;/);
   assert.match(galleryCss, /\.chalet-modal \.gal-room-grid\s*\{[\s\S]*?height: auto !important;/);

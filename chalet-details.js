@@ -1,6 +1,6 @@
 (() => {
   const catalog = typeof module !== 'undefined' && module.exports ? require('./chalet-data.js') : window.ChaletCatalog;
-  const { chaletData: data, paths, validateReservationDates, buildReservationUrl, stayNights } = catalog;
+  const { chaletData: data, paths, validateReservationDates, buildReservationUrl, stayNights, getListingMeta } = catalog;
   function compactMonthGrid(days) {
     let end = days.length;
     while (end > 7 && days.slice(end - 7, end).every((day) => !day.inMonth)) end -= 7;
@@ -72,7 +72,16 @@
   }
   function render() {
     $('#chalet-modal-title').textContent = active.name;
-    $('.chalet-modal-review-count').textContent = `(${active.reviews} avaliações)`;
+    const listingMeta = getListingMeta(active);
+    const meta = $('.chalet-modal-meta');
+    const ratingValue = $('.chalet-modal-rating-value');
+    const reviewCount = $('.chalet-modal-review-count');
+    meta.classList.toggle('is-status', listingMeta.kind === 'status');
+    meta.setAttribute('aria-label', listingMeta.label);
+    ratingValue.hidden = listingMeta.kind === 'status';
+    if (listingMeta.kind === 'rating') ratingValue.querySelector('strong').textContent = listingMeta.rating;
+    reviewCount.classList.toggle('is-status', listingMeta.kind === 'status');
+    reviewCount.textContent = listingMeta.kind === 'status' ? listingMeta.label : `(${listingMeta.reviews} avaliações)`;
     $('#chalet-modal-description').textContent = active.description;
     $('.chalet-modal-capacity').textContent = `Até ${active.capacity} hóspedes`;
     guestLimit.textContent = `Este espaço acomoda no máximo ${active.capacity} hóspedes, não incluindo bebês. Se você for levar mais de dois animais de estimação, avise ao anfitrião.`;
