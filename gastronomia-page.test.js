@@ -139,3 +139,13 @@ test('refinamento editorial usa as fotografias nomeadas e ancora a hero à esque
   assert.match(css, /\.restaurant-hero-content\s*\{[^}]*justify-items:\s*start[^}]*text-align:\s*left/s);
   assert.match(css, /\.restaurant-atmosphere-intro\s*\{/);
 });
+
+test('refinamentos preservam a borda editorial, a escala da reserva e o enquadramento móvel', () => {
+  const css = read('gastronomia.css');
+
+  assert.match(css, /\.restaurant-hero-content\s*\{[^}]*width:\s*100%[^}]*margin:\s*0[^}]*padding:\s*170px clamp\(48px, 5\.2vw, 104px\) 96px/s);
+  assert.match(css, /\.restaurant-brandmark\s*\{[^}]*margin:\s*0 0 24px/s);
+  assert.match(css, /\.restaurant-atmosphere-intro\s*\{[^}]*width:\s*min\(1440px, calc\(100% - 80px\)\)[^}]*margin:\s*0 auto 68px/s);
+  assert.match(css, /\.restaurant-reservations\s*\{[^}]*height:\s*clamp\(660px, 47vw, 780px\)/s);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.restaurant-intro-photo\s*\{[^}]*margin-inline:\s*auto/s);
+});
