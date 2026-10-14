@@ -13,7 +13,7 @@ const experiencesHtml = fs.readFileSync(path.join(root, 'experiencias.html'), 'u
 const contactHtml = fs.readFileSync(path.join(root, 'contato.html'), 'utf8');
 
 test('páginas versionam os assets alterados dos refinamentos dos chalés intimistas', () => {
-  const stylesheetRelease = '20261014-desktop-chalet-rail-v5';
+  const stylesheetRelease = '20261014-desktop-chalet-rail-v6';
   const chaletRelease = '20261014-intimate-chalets-mobile-amenities';
 
   for (const html of [homeHtml, searchHtml, experiencesHtml, contactHtml]) {
@@ -105,6 +105,11 @@ test('catálogo de cinco chalés usa uma faixa única no desktop e preserva a gr
   assert.match(homeHtml, /data-chalet-rail-next/);
   assert.match(homeCss, /@media \(max-width: 1050px\)[\s\S]*?\.chalets-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2,[^}]*margin:\s*0[^}]*padding:\s*0/s);
   assert.match(homeCss, /@media \(max-width: 650px\)[\s\S]*?\.chalets-grid\s*\{[^}]*grid-template-columns:\s*1fr/s);
+});
+
+test('animação desktop não desloca cards para dentro ou para fora do recorte da faixa', () => {
+  assert.match(homeCss, /@media \(min-width: 1051px\)[\s\S]*?\.chalet-motion \.chalets-grid \.chalet-card\s*\{[^}]*transform:\s*none/s);
+  assert.match(homeCss, /@media \(min-width: 1051px\)[\s\S]*?\.chalet-motion \.chalets-grid \.chalet-card\.is-arriving\s*\{[^}]*animation-name:\s*chalet-rail-fade/s);
 });
 
 test('galerias dos novos chalés incluem ambientes próprios e compartilhados sem placeholders', () => {

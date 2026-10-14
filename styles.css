@@ -686,6 +686,16 @@ body.has-service-modal { overflow: hidden; }
   to { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
 }
 
+@keyframes chalet-rail-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (min-width: 1051px) {
+  .chalet-motion .chalets-grid .chalet-card { transform: none; }
+  .chalet-motion .chalets-grid .chalet-card.is-arriving { animation-name: chalet-rail-fade; }
+}
+
 @media (max-width: 1050px) {
   .chalet-motion .chalets-grid .chalet-card:nth-child(3).is-arriving { animation-delay: 0ms; }
 }
