@@ -81,3 +81,12 @@ test('layout reserva enquadramentos próprios e mantém a experiência acessíve
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
   assert.match(css, /:focus-visible/);
 });
+
+test('CTA flutuante aparece somente entre a hero e o encerramento, fora do menu', () => {
+  const { shouldShowFloatingCta } = require('./gastronomia-page.js');
+  assert.equal(shouldShowFloatingCta({ heroVisible: false, finalVisible: false, menuOpen: false }), true);
+  assert.equal(shouldShowFloatingCta({ heroVisible: true, finalVisible: false, menuOpen: false }), false);
+  assert.equal(shouldShowFloatingCta({ heroVisible: false, finalVisible: true, menuOpen: false }), false);
+  assert.equal(shouldShowFloatingCta({ heroVisible: false, finalVisible: false, menuOpen: true }), false);
+  assert.match(read('gastronomia.css'), /body\.menu-is-open\s+\.restaurant-floating-cta/);
+});
