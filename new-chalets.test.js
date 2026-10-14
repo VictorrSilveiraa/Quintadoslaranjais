@@ -8,6 +8,32 @@ const { getGallery } = require('./chalet-gallery-data.js');
 const root = __dirname;
 const homeHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const homeCss = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+const searchHtml = fs.readFileSync(path.join(root, 'busca.html'), 'utf8');
+const experiencesHtml = fs.readFileSync(path.join(root, 'experiencias.html'), 'utf8');
+const contactHtml = fs.readFileSync(path.join(root, 'contato.html'), 'utf8');
+
+test('páginas versionam os assets alterados da entrega de cinco chalés', () => {
+  const release = '20261013-five-chalets';
+
+  for (const html of [homeHtml, searchHtml, experiencesHtml, contactHtml]) {
+    assert.match(html, new RegExp(`styles\\.css\\?v=${release}`));
+  }
+
+  for (const html of [homeHtml, searchHtml]) {
+    for (const asset of [
+      'chalet-details.css',
+      'chalet-data.js',
+      'booking-search.js',
+      'chalet-gallery-data.js',
+      'chalet-details.js'
+    ]) {
+      assert.match(html, new RegExp(`${asset.replace('.', '\\.')}\\?v=${release}`));
+    }
+  }
+
+  assert.match(searchHtml, new RegExp(`busca\\.css\\?v=${release}`));
+  assert.match(searchHtml, new RegExp(`busca\\.js\\?v=${release}`));
+});
 
 test('assets dos novos chalés usam caminhos normalizados e capas válidas', () => {
   [
@@ -46,6 +72,13 @@ test('home apresenta cinco chalés em ordem e identifica os novos sem avaliaçõ
     assert.match(card, /decoding="async"/);
     assert.match(card, /width="960" height="\d+"/);
   }
+});
+
+test('cópia institucional da home comunica o catálogo atual de cinco chalés', () => {
+  assert.doesNotMatch(homeHtml, /Três chalés|3 chalés/);
+  assert.match(homeHtml, /Cinco chalés entre jardins/);
+  assert.match(homeHtml, /<dt>5<\/dt><dd>chalés<\/dd>/);
+  assert.doesNotMatch(homeHtml, /Cada chalé tem sua própria jacuzzi/);
 });
 
 test('grade de cinco chalés equilibra desktop, tablet e mobile sem reordenar o DOM', () => {

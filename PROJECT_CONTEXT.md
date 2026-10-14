@@ -2,7 +2,7 @@
 
 ## 1. Visão geral
 
-**Quinta dos Laranjais** é um site de apresentação e conversão para uma pousada rural boutique em **Viçosa do Ceará, Ceará**, com três chalés. A proposta é transmitir uma hospedagem de alto padrão, intimista e natural, e levar o visitante da descoberta do lugar até a escolha do chalé e o redirecionamento final para o Airbnb.
+**Quinta dos Laranjais** é um site de apresentação e conversão para uma pousada rural boutique em **Viçosa do Ceará, Ceará**, com cinco chalés. A proposta é transmitir uma hospedagem de alto padrão, intimista e natural, e levar o visitante da descoberta do lugar até a escolha do chalé e o redirecionamento final para o Airbnb.
 
 O site não processa pagamento nem reserva diretamente. A conversão termina nos anúncios do Airbnb.
 
@@ -297,7 +297,7 @@ Ambientes recorrentes:
 
 A arquitetura aprovada usa visão rápida no modal → exploração de ambientes → mosaico editorial → lightbox.
 
-No snapshot atual todos os ambientes cadastrados dos três chalés possuem fotos, embora `DEV_PLACEHOLDERS` continue como `true`.
+No snapshot atual todos os ambientes cadastrados dos cinco chalés possuem fotos, embora `DEV_PLACEHOLDERS` continue como `true`.
 
 ## 8. Página de experiências (`experiencias.html`)
 

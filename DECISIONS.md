@@ -180,7 +180,7 @@ Consequência: manter sincronização até uma consolidação explícita e testa
 
 **Status:** vigente tecnicamente, aparentemente não necessário para os ambientes atuais.
 
-`DEV_PLACEHOLDERS = true` permite criar placeholders quando um ambiente não tem fotos. No snapshot atual, os ambientes cadastrados dos três chalés têm fotos.
+`DEV_PLACEHOLDERS = true` permite criar placeholders quando um ambiente não tem fotos. No snapshot atual, os ambientes cadastrados dos cinco chalés têm fotos.
 
 Consequência: antes de produção, avaliar se deve ser `false` para impedir qualquer placeholder editorial de aparecer caso dados mudem.
 

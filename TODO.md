@@ -85,7 +85,7 @@ Existem pares idênticos na raiz e em `assets/`:
 ## P1 — Revisar `DEV_PLACEHOLDERS`
 
 - [ ] Avaliar mudar `DEV_PLACEHOLDERS` para `false` antes de produção.
-- [ ] Hoje todos os ambientes cadastrados dos três chalés possuem fotos; placeholders não parecem necessários em produção.
+- [ ] Hoje todos os ambientes cadastrados dos cinco chalés possuem fotos; placeholders não parecem necessários em produção.
 
 ## P1 — Revisar linguagem e dados dos chalés
 
@@ -108,7 +108,7 @@ Desktop:
 - [ ] 1440px — home completa.
 - [ ] barra de reserva no hero e durante morph/dock.
 - [ ] modais de datas/hóspedes.
-- [ ] cards dos 3 chalés.
+- [ ] cards dos 5 chalés.
 - [ ] modal de detalhes + galeria + lightbox.
 - [ ] experiências.
 - [ ] reviews com autoplay, drag, pause e modal Airbnb.
