@@ -138,8 +138,10 @@
 .restaurant-dish img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
 .restaurant-dish:hover img { transform: scale(1.025); }
 
-.restaurant-reservations { width: min(1440px, calc(100% - 80px)); height: clamp(660px, 47vw, 780px); margin: 0 auto 150px; display: grid; grid-template-columns: .95fr 1.05fr; min-height: 0; background: var(--color-white); box-shadow: 0 24px 70px rgba(77,53,40,.09); }
+.restaurant-reservations { width: min(1440px, calc(100% - 80px)); height: clamp(660px, 47vw, 780px); margin: 0 auto 150px; display: grid; grid-template-columns: .95fr 1.05fr; align-items: stretch; min-height: 0; background: var(--color-white); box-shadow: 0 24px 70px rgba(77,53,40,.09); }
 .restaurant-reservations-media { overflow: hidden; }
+.restaurant-reservations-media,
+.restaurant-reservations-panel { height: 100%; min-height: 0; box-sizing: border-box; }
 .restaurant-reservations-media picture,
 .restaurant-reservations-media img { display: block; width: 100%; height: 100%; }
 .restaurant-reservations-media img { object-fit: cover; object-position: center; }
@@ -181,6 +183,8 @@
   .restaurant-dishes { grid-template-columns: 1.2fr .8fr; }
   .restaurant-dish:last-child { display: none; }
   .restaurant-reservations { height: auto; min-height: 680px; grid-template-columns: .8fr 1.2fr; }
+  .restaurant-reservations-media,
+  .restaurant-reservations-panel { height: auto; }
 }
 
 @media (max-width: 760px) {
@@ -194,8 +198,8 @@
   .restaurant-hero-media img { object-position: center 45%; }
   .restaurant-hero-shade { background: linear-gradient(0deg, rgba(25,13,9,.8) 0%, rgba(25,13,9,.2) 58%, rgba(25,13,9,.26) 100%); }
   .restaurant-hero-content { width: calc(100% - 40px); padding: 150px 0 48px; }
-  .restaurant-kicker { margin-bottom: 18px; font-size: 9px; }
-  .restaurant-brandmark { width: 148px; margin: 0 0 16px; }
+  .restaurant-kicker { margin-bottom: 10px; font-size: 9px; }
+  .restaurant-brandmark { width: 148px; margin: -14px 0 8px; }
   .restaurant-hero h1 { max-width: 340px; margin-bottom: 28px; font-size: clamp(44px, 13vw, 58px); }
   .restaurant-button { width: 100%; min-height: 52px; }
   .restaurant-intro { padding-block: 82px; }

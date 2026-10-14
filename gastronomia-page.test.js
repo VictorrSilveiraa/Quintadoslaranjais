@@ -149,3 +149,12 @@ test('refinamentos preservam a borda editorial, a escala da reserva e o enquadra
   assert.match(css, /\.restaurant-reservations\s*\{[^}]*height:\s*clamp\(660px, 47vw, 780px\)/s);
   assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.restaurant-intro-photo\s*\{[^}]*margin-inline:\s*auto/s);
 });
+
+test('hero conserva seu ritmo próprio no celular e a mídia de reservas não ultrapassa o painel no desktop', () => {
+  const css = read('gastronomia.css');
+
+  assert.match(css, /\.restaurant-reservations\s*\{[^}]*align-items:\s*stretch/s);
+  assert.match(css, /\.restaurant-reservations-media,\s*\.restaurant-reservations-panel\s*\{[^}]*height:\s*100%[^}]*min-height:\s*0/s);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.restaurant-kicker\s*\{[^}]*margin-bottom:\s*10px/s);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.restaurant-brandmark\s*\{[^}]*margin:\s*-14px 0 8px/s);
+});
