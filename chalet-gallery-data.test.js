@@ -85,6 +85,19 @@ test('Tangerina exibe sete cômodos com fotos próprias e cópias dos espaços c
   }
 });
 
+test('novos chalés preservam índices contínuos e reutilizam os ambientes compartilhados', () => {
+  for (const key of ['beija-flor', 'bromelia']) {
+    const gallery = getGallery(key);
+    gallery.photos.forEach((photo, index) => assert.equal(photo.index, index));
+    gallery.rooms.forEach((room) => assert.equal(gallery.photos[room.startIndex].roomId, room.id));
+    for (const roomId of ['area-de-jantar', 'jardim-compartilhado']) {
+      const room = gallery.rooms.find((item) => item.id === roomId);
+      assert.ok(room);
+      assert.ok(room.fotos.every((photo) => photo.src.startsWith('assets/laranja-da-terra/')));
+    }
+  }
+});
+
 test('mosaico abre cada cômodo com destaque horizontal e encaixa formatos variados', () => {
   const ratios = [4 / 3, 9 / 16, 3 / 4, 1, 16 / 9, 9 / 16, 3 / 2];
   for (const width of [349, 700, 940]) {

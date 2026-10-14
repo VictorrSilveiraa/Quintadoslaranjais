@@ -266,6 +266,56 @@
     ]
   };
 
+  const makeRoomPhotos = (directory, chaletName, roomName, files) => files.map(([file, width, height], index) => ({
+    src: `${directory}/${file}`,
+    alt: `${roomName} do ${chaletName}, vista ${index + 1}`,
+    width,
+    height
+  }));
+  const sharedDining = galleries.terra.find((room) => room.id === 'area-de-jantar');
+  const sharedGarden = galleries.terra.find((room) => room.id === 'jardim-frontal');
+  const sharedRooms = () => [
+    { ...sharedDining, fotos: sharedDining.fotos.map((photo) => ({ ...photo })) },
+    { ...sharedGarden, id: 'jardim-compartilhado', titulo: 'Jardim compartilhado', fotos: sharedGarden.fotos.map((photo) => ({ ...photo })) }
+  ];
+
+  galleries['beija-flor'] = [
+    { id: 'exterior', titulo: 'Exterior', descricao: 'Fachada · Varanda com rede · Jardim', fotos: [
+      { src: 'assets/chale-beija-flor/exterior/capa.webp', alt: 'Fachada noturna do Chalé Beija-flor com varanda, rede e fogueira acesa', width: 1920, height: 1278 },
+      { src: 'assets/chale-beija-flor/exterior/01.webp', alt: 'Vista externa do Chalé Beija-flor em meio ao jardim', width: 1920, height: 1278 }
+    ] },
+    { id: 'quarto', titulo: 'Quarto', descricao: '1 quarto · 1 cama · Ar-condicionado', fotos: makeRoomPhotos('assets/chale-beija-flor/quarto', 'Chalé Beija-flor', 'Quarto', [
+      ['01.webp', 1920, 1278], ['02.avif', 1920, 1278], ['03.webp', 1920, 2885], ['04.webp', 1920, 2885],
+      ['05.avif', 1920, 1278], ['06.webp', 1920, 2885], ['07.avif', 1920, 1278], ['08.webp', 1920, 2885]
+    ]) },
+    { id: 'banheiro', titulo: 'Banheiro completo', descricao: 'Banheiro privado · Chuveiro', fotos: makeRoomPhotos('assets/chale-beija-flor/banheiro', 'Chalé Beija-flor', 'Banheiro', [
+      ['01.webp', 1920, 2885], ['02.webp', 1920, 2885], ['03.avif', 1920, 2885], ['04.webp', 1920, 2885],
+      ['05.webp', 1920, 2885], ['06.webp', 1920, 2885], ['07.webp', 1920, 2885]
+    ]) },
+    { id: 'sala', titulo: 'Sala de estar', descricao: 'Espaço de descanso · Frigobar', fotos: [
+      { src: 'assets/chale-beija-flor/sala/01.avif', alt: 'Sala de estar do Chalé Beija-flor com decoração acolhedora', width: 1920, height: 2885 }
+    ] },
+    ...sharedRooms()
+  ];
+
+  galleries.bromelia = [
+    { id: 'exterior', titulo: 'Exterior', descricao: 'Fachada · Varanda · Jardim', fotos: [
+      { src: 'assets/chale-bromelia/exterior/capa.webp', alt: 'Fachada noturna do Chalé Bromélia vista pelo caminho do jardim', width: 1920, height: 2885 },
+      ...makeRoomPhotos('assets/chale-bromelia/exterior', 'Chalé Bromélia', 'Exterior', [
+        ['01.webp', 1920, 2885], ['02.webp', 1920, 2885], ['03.webp', 1920, 2885]
+      ])
+    ] },
+    { id: 'quarto', titulo: 'Quarto', descricao: '1 quarto · 1 cama · Ar-condicionado', fotos: makeRoomPhotos('assets/chale-bromelia/quarto', 'Chalé Bromélia', 'Quarto', [
+      ['01.webp', 1920, 2885], ['02.webp', 1920, 2885], ['03.webp', 1920, 1278], ['04.webp', 1920, 2885],
+      ['05.webp', 1920, 2885], ['06.webp', 1920, 2885], ['07.webp', 1920, 1278]
+    ]) },
+    { id: 'banheiro', titulo: 'Banheiro completo', descricao: 'Banheiro privado · Chuveiro', fotos: makeRoomPhotos('assets/chale-bromelia/banheiro', 'Chalé Bromélia', 'Banheiro', [
+      ['01.webp', 1920, 2885], ['02.webp', 1920, 2885], ['03.webp', 1920, 2885],
+      ['04.webp', 1920, 2885], ['05.webp', 1920, 2885], ['06.webp', 1920, 2885]
+    ]) },
+    ...sharedRooms()
+  ];
+
   function buildGallery(source, includePlaceholders = DEV_PLACEHOLDERS) {
     let nextIndex = 0;
     const rooms = source.map((room) => {

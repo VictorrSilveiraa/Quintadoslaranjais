@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chaletData } = require('./chalet-data.js');
+const { getGallery } = require('./chalet-gallery-data.js');
 
 const root = __dirname;
 
@@ -15,6 +16,32 @@ test('assets dos novos chalés usam caminhos normalizados e capas válidas', () 
     assert.equal(fs.existsSync(assetPath), true, `${relativePath} deve existir`);
     assert.ok(fs.statSync(assetPath).size > 0, `${relativePath} deve ter conteúdo`);
   });
+});
+
+test('galerias dos novos chalés incluem ambientes próprios e compartilhados sem placeholders', () => {
+  for (const key of ['beija-flor', 'bromelia']) {
+    const gallery = getGallery(key);
+    assert.deepEqual(
+      gallery.rooms.map(({ id }) => id),
+      key === 'beija-flor'
+        ? ['exterior', 'quarto', 'banheiro', 'sala', 'area-de-jantar', 'jardim-compartilhado']
+        : ['exterior', 'quarto', 'banheiro', 'area-de-jantar', 'jardim-compartilhado']
+    );
+    assert.ok(gallery.photos.length > 0);
+    assert.ok(gallery.photos.every((photo, index) => {
+      assert.equal(photo.index, index);
+      assert.equal(photo.placeholder, undefined);
+      assert.ok(photo.alt);
+      assert.ok(photo.width > 0 && photo.height > 0);
+      assert.equal(fs.existsSync(path.join(root, photo.src)), true, photo.src);
+      return true;
+    }));
+    for (const roomId of ['area-de-jantar', 'jardim-compartilhado']) {
+      const room = gallery.rooms.find(({ id }) => id === roomId);
+      assert.ok(room.fotos.length > 0);
+      assert.ok(room.fotos.every(({ src }) => src.startsWith('assets/laranja-da-terra/')));
+    }
+  }
 });
 
 test('catálogo descreve os dois novos chalés sem avaliações inventadas', () => {
