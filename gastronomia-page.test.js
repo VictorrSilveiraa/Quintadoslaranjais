@@ -111,3 +111,31 @@ test('hero mantém título e logo legíveis sem exibir o atalho de conteúdo', (
   assert.match(css, /\.restaurant-hero h1\s*\{[^}]*color:\s*var\(--color-white\)/s);
   assert.match(css, /\.gastronomy-page \.site-header:not\(\.is-scrolled\):not\(\.menu-is-open\) \.brand img/);
 });
+
+test('refinamento editorial usa as fotografias nomeadas e ancora a hero à esquerda', () => {
+  const html = read('gastronomia.html');
+  const css = read('gastronomia.css');
+  const assets = [
+    'intro-mesa-640.webp',
+    'intro-mesa-1000.webp',
+    'atmosfera-fogo.webp',
+    'atmosfera-vinhos.webp',
+    'reservas-sala-640.webp',
+    'reservas-sala-1000.webp'
+  ];
+
+  for (const asset of assets) {
+    const assetPath = path.join(root, 'assets', 'gastronomia', asset);
+    assert.equal(fs.existsSync(assetPath), true, `${asset} precisa existir`);
+    assert.ok(fs.statSync(assetPath).size <= 450 * 1024, `${asset} precisa ter no máximo 450 KB`);
+  }
+
+  assert.match(html, /intro-mesa-640\.webp 640w[^>]+intro-mesa-1000\.webp 1000w/);
+  assert.match(html, /atmosfera-fogo\.webp/);
+  assert.match(html, /atmosfera-vinhos\.webp/);
+  assert.match(html, /reservas-sala-640\.webp 640w[^>]+reservas-sala-1000\.webp 1000w/);
+  assert.doesNotMatch(html, />A ATMOSFERA</i);
+  assert.doesNotMatch(html, /restaurant-atmosphere-note|>01</);
+  assert.match(css, /\.restaurant-hero-content\s*\{[^}]*justify-items:\s*start[^}]*text-align:\s*left/s);
+  assert.match(css, /\.restaurant-atmosphere-intro\s*\{/);
+});
