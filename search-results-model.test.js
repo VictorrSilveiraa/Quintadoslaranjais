@@ -125,6 +125,22 @@ test('entrega as oito comodidades curadas do Laranja da Terra', () => {
   ]);
 });
 
+test('entrega oito comodidades curadas aos novos chalés sem jacuzzi', () => {
+  const expected = [
+    { icon: 'coffee', label: 'Café da manhã' },
+    { icon: 'snow', label: 'Ar-condicionado' },
+    { icon: 'hammock', label: 'Varanda com rede' },
+    { icon: 'minibar', label: 'Frigobar' },
+    { icon: 'fire', label: 'Lareira externa' },
+    { icon: 'tv', label: 'Smart TV' },
+    { icon: 'parking', label: 'Estacionamento' },
+    { icon: 'wifi', label: 'Wi-Fi' }
+  ];
+  for (const key of ['beija-flor', 'bromelia']) {
+    assert.deepEqual(ResultsModel.cardAmenities({ key }, {}, 8), expected);
+  }
+});
+
 test('monta a prévia com a primeira foto de cada ambiente e preserva o total', () => {
   const gallery = {
     rooms: [

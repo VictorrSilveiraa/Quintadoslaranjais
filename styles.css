@@ -509,6 +509,7 @@ body.has-service-modal { overflow: hidden; }
 .chalet-card h3 strong,
 .chalet-card h3 em { color: inherit; font: inherit; font-style: normal; font-weight: var(--font-weight-editorial); }
 .chalet-card-body > p { min-height: 3.15em; margin: 12px 0 0; color: var(--color-muted); font-size: var(--type-body-small); line-height: 1.58; }
+.chalet-card--intimate .chalet-card-body > p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .chalet-features { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 25px 0 0; padding: 0; list-style: none; }
 .chalet-features li { display: inline-flex; align-items: center; gap: 7px; color: var(--color-muted); font-size: var(--type-caption); font-weight: 500; white-space: nowrap; }
 .chalet-icon { flex: 0 0 18px; width: 18px; height: 18px; fill: none; stroke: var(--color-forest); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

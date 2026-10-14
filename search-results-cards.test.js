@@ -31,11 +31,11 @@ test('a galeria retorna o foco para um controle ativo dentro do modal', () => {
   assert.doesNotMatch(search, /ChaletGallery\.openAll\(\);/);
 });
 
-test('cards equivalentes usam a área de 1150px e preservam a fotografia completa', () => {
+test('cards equivalentes usam a área de 1150px e preenchem toda a moldura fotográfica', () => {
   assert.match(searchCss, /search-results\s*\{[\s\S]*?width:\s*min\(1150px,/);
   assert.match(searchCss, /search-controls\s*\{[\s\S]*?width:\s*min\(1150px,\s*calc\(100%\s*-\s*48px\)\)/);
   assert.match(searchCss, /search-chalet\s*\{[\s\S]*?grid-template-columns:\s*405px\s+minmax\(0,\s*1fr\)/);
-  assert.match(searchCss, /search-carousel-image\s*\{[\s\S]*?object-fit:\s*contain/);
+  assert.match(searchCss, /search-carousel-image\s*\{[\s\S]*?object-fit:\s*cover/);
   assert.match(searchCss, /search-chalet-content\s*\{[\s\S]*?align-content:\s*center/);
   assert.match(search, /cardAmenities\(chalet, results\.current, 8\)/);
   assert.match(search, /search-results-list/);
@@ -63,6 +63,7 @@ test('conteúdo e ações formam um único bloco vertical sem vazio intermediár
 test('comodidades usam 12px no desktop e preservam a escala compacta no celular', () => {
   assert.match(searchCss, /search-amenities li\s*\{[\s\S]*?font-size:\s*\.75rem/);
   assert.match(searchCss, /@media \(max-width:\s*767px\)[\s\S]*?search-amenities li\s*\{[\s\S]*?font-size:\s*\.6875rem/);
+  assert.doesNotMatch(searchCss, /search-amenities li:nth-child\(n \+ 5\)\s*\{\s*display:\s*none/);
 });
 
 test('ações móveis equilibram o link secundário e o CTA compacto sem provocar rolagem horizontal', () => {

@@ -284,7 +284,7 @@
       { src: 'assets/chale-beija-flor/exterior/capa.webp', alt: 'Fachada noturna do Chalé Beija-flor com varanda, rede e fogueira acesa', width: 1920, height: 1278 },
       { src: 'assets/chale-beija-flor/exterior/01.webp', alt: 'Vista externa do Chalé Beija-flor em meio ao jardim', width: 1920, height: 1278 }
     ] },
-    { id: 'quarto', titulo: 'Quarto', descricao: '1 quarto · 1 cama · Ar-condicionado', fotos: makeRoomPhotos('assets/chale-beija-flor/quarto', 'Chalé Beija-flor', 'Quarto', [
+    { id: 'quarto', titulo: 'Quarto', descricao: '2 camas · Ar-condicionado', fotos: makeRoomPhotos('assets/chale-beija-flor/quarto', 'Chalé Beija-flor', 'Quarto', [
       ['01.webp', 1920, 1278], ['02.avif', 1920, 1278], ['03.webp', 1920, 2885], ['04.webp', 1920, 2885],
       ['05.avif', 1920, 1278], ['06.webp', 1920, 2885], ['07.avif', 1920, 1278], ['08.webp', 1920, 2885]
     ]) },
@@ -305,7 +305,7 @@
         ['01.webp', 1920, 2885], ['02.webp', 1920, 2885], ['03.webp', 1920, 2885]
       ])
     ] },
-    { id: 'quarto', titulo: 'Quarto', descricao: '1 quarto · 1 cama · Ar-condicionado', fotos: makeRoomPhotos('assets/chale-bromelia/quarto', 'Chalé Bromélia', 'Quarto', [
+    { id: 'quarto', titulo: 'Quarto', descricao: '2 camas · Ar-condicionado', fotos: makeRoomPhotos('assets/chale-bromelia/quarto', 'Chalé Bromélia', 'Quarto', [
       ['01.webp', 1920, 2885], ['02.webp', 1920, 2885], ['03.webp', 1920, 1278], ['04.webp', 1920, 2885],
       ['05.webp', 1920, 2885], ['06.webp', 1920, 2885], ['07.webp', 1920, 1278]
     ]) },

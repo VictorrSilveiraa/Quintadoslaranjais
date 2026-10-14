@@ -71,6 +71,14 @@
     terra: [
       ['bath', 'Jacuzzi externa'], ['coffee', 'Café da manhã'], ['snow', 'Ar-condicionado'], ['paw', 'Aceita pets'],
       ['hammock', 'Varanda com rede'], ['fire', 'Lareira externa'], ['shower', 'Banheiro interno'], ['wifi', 'Wi-Fi']
+    ],
+    'beija-flor': [
+      ['coffee', 'Café da manhã'], ['snow', 'Ar-condicionado'], ['hammock', 'Varanda com rede'], ['minibar', 'Frigobar'],
+      ['fire', 'Lareira externa'], ['tv', 'Smart TV'], ['parking', 'Estacionamento'], ['wifi', 'Wi-Fi']
+    ],
+    bromelia: [
+      ['coffee', 'Café da manhã'], ['snow', 'Ar-condicionado'], ['hammock', 'Varanda com rede'], ['minibar', 'Frigobar'],
+      ['fire', 'Lareira externa'], ['tv', 'Smart TV'], ['parking', 'Estacionamento'], ['wifi', 'Wi-Fi']
     ]
   };
   function cardAmenities(chalet, state, limit = 4) {

@@ -12,21 +12,15 @@ const searchHtml = fs.readFileSync(path.join(root, 'busca.html'), 'utf8');
 const experiencesHtml = fs.readFileSync(path.join(root, 'experiencias.html'), 'utf8');
 const contactHtml = fs.readFileSync(path.join(root, 'contato.html'), 'utf8');
 
-test('páginas versionam os assets alterados da entrega de cinco chalés', () => {
-  const release = '20261013-five-chalets';
+test('páginas versionam os assets alterados dos refinamentos dos chalés intimistas', () => {
+  const release = '20261014-intimate-chalets-refinement';
 
   for (const html of [homeHtml, searchHtml, experiencesHtml, contactHtml]) {
     assert.match(html, new RegExp(`styles\\.css\\?v=${release}`));
   }
 
   for (const html of [homeHtml, searchHtml]) {
-    for (const asset of [
-      'chalet-details.css',
-      'chalet-data.js',
-      'booking-search.js',
-      'chalet-gallery-data.js',
-      'chalet-details.js'
-    ]) {
+    for (const asset of ['chalet-data.js', 'chalet-gallery-data.js']) {
       assert.match(html, new RegExp(`${asset.replace('.', '\\.')}\\?v=${release}`));
     }
   }
@@ -58,7 +52,7 @@ test('metadados de apresentação distinguem avaliações reais do estado Novo',
 });
 
 test('home apresenta cinco chalés em ordem e identifica os novos sem avaliações fictícias', () => {
-  const homeCards = Array.from(homeHtml.matchAll(/<article class="chalet-card"[\s\S]*?<\/article>/g), ([card]) => card);
+  const homeCards = Array.from(homeHtml.matchAll(/<article class="chalet-card(?:[^\"]*)"[\s\S]*?<\/article>/g), ([card]) => card);
   assert.equal(homeCards.length, 5);
   assert.deepEqual(
     homeCards.map((card) => card.match(/data-chalet="([^"]+)"/)?.[1]),
@@ -72,6 +66,21 @@ test('home apresenta cinco chalés em ordem e identifica os novos sem avaliaçõ
     assert.match(card, /decoding="async"/);
     assert.match(card, /width="960" height="\d+"/);
   }
+});
+
+test('os novos chalés resumem a estadia em duas linhas e informam duas camas', () => {
+  for (const key of ['beija-flor', 'bromelia']) {
+    const card = Array.from(homeHtml.matchAll(/<article class="chalet-card(?:[^\"]*)"[\s\S]*?<\/article>/g), ([item]) => item)
+      .find((item) => item.includes(`data-chalet="${key}"`));
+    assert.match(card, /chalet-card--intimate/);
+    assert.match(card, /<li>[\s\S]*?>2 camas<\/li>/);
+    assert.doesNotMatch(card, /1 quarto\s*·\s*1 cama/);
+    assert.equal(chaletData[key].facts.find(([icon]) => icon === 'bed')[1], '2 camas');
+    assert.match(chaletData[key].story.sections[0].paragraphs[0], /2 camas/);
+    assert.doesNotMatch(chaletData[key].story.sections[0].paragraphs[0], /1 quarto, 1 cama/);
+    assert.equal(getGallery(key).rooms.find(({ id }) => id === 'quarto').descricao, '2 camas · Ar-condicionado');
+  }
+  assert.match(homeCss, /\.chalet-card--intimate \.chalet-card-body > p\s*\{[\s\S]*?-webkit-line-clamp:\s*2/);
 });
 
 test('cópia institucional da home comunica o catálogo atual de cinco chalés', () => {
