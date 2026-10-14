@@ -761,6 +761,7 @@
   .search-card-heading { flex-wrap: wrap; gap: 6px 16px; }
   .search-chalet-content h2,
   .search-chalet-content h3 { font-size: 1.75rem; }
+  .search-amenities li:nth-child(n + 5) { display: none; }
   .search-carousel-arrow { display: none; }
   .search-photo-labels { top: 12px; left: 12px; max-width: calc(100% - 24px); }
   .glass { min-height: 32px; padding-inline: 10px; font-size: .6875rem; }

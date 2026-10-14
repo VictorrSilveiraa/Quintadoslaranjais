@@ -13,7 +13,7 @@ const experiencesHtml = fs.readFileSync(path.join(root, 'experiencias.html'), 'u
 const contactHtml = fs.readFileSync(path.join(root, 'contato.html'), 'utf8');
 
 test('páginas versionam os assets alterados dos refinamentos dos chalés intimistas', () => {
-  const release = '20261014-intimate-chalets-refinement';
+  const release = '20261014-intimate-chalets-mobile-amenities';
 
   for (const html of [homeHtml, searchHtml, experiencesHtml, contactHtml]) {
     assert.match(html, new RegExp(`styles\\.css\\?v=${release}`));
@@ -76,6 +76,7 @@ test('os novos chalés resumem a estadia em duas linhas e informam duas camas', 
     assert.match(card, /<li>[\s\S]*?>2 camas<\/li>/);
     assert.doesNotMatch(card, /1 quarto\s*·\s*1 cama/);
     assert.equal(chaletData[key].facts.find(([icon]) => icon === 'bed')[1], '2 camas');
+    assert.equal(chaletData[key].amenities.some(([icon, label]) => icon === 'bed' && label === 'Cama queen e de solteiro'), true);
     assert.match(chaletData[key].story.sections[0].paragraphs[0], /2 camas/);
     assert.doesNotMatch(chaletData[key].story.sections[0].paragraphs[0], /1 quarto, 1 cama/);
     assert.equal(getGallery(key).rooms.find(({ id }) => id === 'quarto').descricao, '2 camas · Ar-condicionado');

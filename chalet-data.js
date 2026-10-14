@@ -13,7 +13,7 @@
     'A área gourmet dispõe de pia, fogão elétrico, utensílios, micro-ondas, cafeteira e sanduicheira. Do lado de fora, a varanda tem vista para as montanhas; o chuveiro e a jacuzzi rústica convidam a relaxar. Há espaço para fogueira e caminhadas pelo sítio.'
   ] };
   const intimateChaletFacts = [['guest', 'Até 3 pessoas', 'Ideal para casal'], ['bed', '2 camas', 'Conforto intimista'], ['leaf', 'Vista para o jardim', 'Natureza e sossego']];
-  const intimateChaletAmenities = [['wifi', 'Wi-Fi'], ['hammock', 'Varanda com rede'], ['coffee', 'Café da manhã incluso'], ['snow', 'Ar-condicionado'], ['bath', 'Banheiro privado'], ['minibar', 'Frigobar'], ['fire', 'Lareira externa'], ['tv', 'Smart TV'], ...sharedAmenities];
+  const intimateChaletAmenities = [['wifi', 'Wi-Fi'], ['hammock', 'Varanda com rede'], ['coffee', 'Café da manhã incluso'], ['snow', 'Ar-condicionado'], ['bath', 'Banheiro privado'], ['minibar', 'Frigobar'], ['fire', 'Lareira externa'], ['bed', 'Cama queen e de solteiro'], ['tv', 'Smart TV'], ...sharedAmenities];
   const intimateChaletSpace = { title: 'O espaço', paragraphs: [
     'O chalé acomoda até 3 hóspedes em uma proposta acolhedora e intimista, com 2 camas e banheiro privado. Conta com ar-condicionado, Smart TV, frigobar e Wi-Fi.',
     'Na área externa, a varanda com rede se abre para o jardim e para a natureza da Quinta. A área de jantar e o jardim compartilhados completam a experiência com conforto e tranquilidade.'

@@ -63,7 +63,7 @@ test('conteúdo e ações formam um único bloco vertical sem vazio intermediár
 test('comodidades usam 12px no desktop e preservam a escala compacta no celular', () => {
   assert.match(searchCss, /search-amenities li\s*\{[\s\S]*?font-size:\s*\.75rem/);
   assert.match(searchCss, /@media \(max-width:\s*767px\)[\s\S]*?search-amenities li\s*\{[\s\S]*?font-size:\s*\.6875rem/);
-  assert.doesNotMatch(searchCss, /search-amenities li:nth-child\(n \+ 5\)\s*\{\s*display:\s*none/);
+  assert.match(searchCss, /@media \(max-width:\s*767px\)[\s\S]*?search-amenities li:nth-child\(n \+ 5\)\s*\{\s*display:\s*none/);
 });
 
 test('ações móveis equilibram o link secundário e o CTA compacto sem provocar rolagem horizontal', () => {
