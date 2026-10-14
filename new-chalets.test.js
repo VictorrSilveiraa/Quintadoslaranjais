@@ -13,7 +13,7 @@ const experiencesHtml = fs.readFileSync(path.join(root, 'experiencias.html'), 'u
 const contactHtml = fs.readFileSync(path.join(root, 'contato.html'), 'utf8');
 
 test('páginas versionam os assets alterados dos refinamentos dos chalés intimistas', () => {
-  const stylesheetRelease = '20261014-desktop-chalet-rail-v4';
+  const stylesheetRelease = '20261014-desktop-chalet-rail-v5';
   const chaletRelease = '20261014-intimate-chalets-mobile-amenities';
 
   for (const html of [homeHtml, searchHtml, experiencesHtml, contactHtml]) {
@@ -94,6 +94,7 @@ test('cópia institucional da home comunica o catálogo atual de cinco chalés',
 
 test('catálogo de cinco chalés usa uma faixa única no desktop e preserva a grade em telas menores', () => {
   assert.match(homeCss, /\.chalets-grid\s*\{[^}]*display:\s*flex[^}]*overflow-x:\s*auto[^}]*scroll-snap-type:\s*x mandatory/s);
+  assert.match(homeCss, /\.chalets-grid\s*\{[^}]*scroll-padding-inline:\s*32px/s, 'o snap deve respeitar a área lateral reservada para as sombras');
   assert.match(homeCss, /\.chalets-grid\s*\{[^}]*scrollbar-width:\s*none/s);
   assert.match(homeCss, /\.chalets-grid::\-webkit-scrollbar\s*\{[^}]*display:\s*none/s);
   assert.match(homeCss, /\.chalets-grid\s*\{[^}]*margin:\s*-36px -32px -64px[^}]*padding:\s*36px 32px 64px/s);

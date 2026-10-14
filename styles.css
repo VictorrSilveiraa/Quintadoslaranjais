@@ -500,7 +500,7 @@ body.has-service-modal { overflow: hidden; }
 .chalet-rail-nav button:hover:not(:disabled) { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-white); }
 .chalet-rail-nav button:disabled { opacity: .32; cursor: not-allowed; }
 .chalet-rail-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.chalets-grid { display: flex; align-items: stretch; gap: 32px; margin: -36px -32px -64px; padding: 36px 32px 64px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth; }
+.chalets-grid { display: flex; align-items: stretch; gap: 32px; margin: -36px -32px -64px; padding: 36px 32px 64px; overflow-x: auto; scroll-padding-inline: 32px; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth; }
 .chalets-grid::-webkit-scrollbar { display: none; }
 .chalet-card { display: flex; flex: 0 0 calc((100% - 64px) / 3); flex-direction: column; min-width: 0; overflow: hidden; scroll-snap-align: start; border: 1px solid rgba(77,53,40,.1); border-radius: 15px; background: var(--color-white); box-shadow: 0 2px 4px rgba(77,53,40,.045), 0 12px 26px rgba(77,53,40,.075), 0 30px 54px rgba(77,53,40,.045); transform-origin: center bottom; cursor: pointer; }
 .chalet-card-media { position: relative; overflow: hidden; }
