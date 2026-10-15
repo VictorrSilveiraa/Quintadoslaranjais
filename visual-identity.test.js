@@ -16,13 +16,13 @@ test('as quatro páginas carregam Cormorant e Montserrat localmente sem troca de
   }
 
   const fonts = read('fonts.css');
-  assert.match(fonts, /font-family:\s*"Cormorant"[\s\S]*?font-weight:\s*300 600[\s\S]*?font-display:\s*block/);
-  assert.match(fonts, /font-family:\s*"Cormorant"[\s\S]*?font-style:\s*italic[\s\S]*?font-display:\s*block/);
-  assert.match(fonts, /font-family:\s*"Montserrat"[\s\S]*?font-weight:\s*400 700[\s\S]*?font-display:\s*block/);
+  assert.match(fonts, /font-family:\s*"Cormorant"[\s\S]*?font-weight:\s*300 600[\s\S]*?font-display:\s*swap/);
+  assert.match(fonts, /font-family:\s*"Cormorant"[\s\S]*?font-style:\s*italic[\s\S]*?font-display:\s*swap/);
+  assert.match(fonts, /font-family:\s*"Montserrat"[\s\S]*?font-weight:\s*400 700[\s\S]*?font-display:\s*swap/);
 
   for (const file of ['index.html', 'busca.html', 'experiencias.html', 'contato.html']) {
     const html = read(file);
-    assert.match(html, /fonts\.css\?v=20261011-local-fonts/);
+    assert.match(html, /fonts\.css\?v=20261015-font-display/);
     assert.match(html, /rel="preload" href="assets\/fonts\/cormorant-latin\.woff2" as="font" type="font\/woff2" crossorigin/);
     assert.match(html, /rel="preload" href="assets\/fonts\/montserrat-latin\.woff2" as="font" type="font\/woff2" crossorigin/);
     assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com|display=swap/);

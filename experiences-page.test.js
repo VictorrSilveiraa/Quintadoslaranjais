@@ -48,7 +48,7 @@ test('a navegação mantém Experiências ativa e retorna às seções da págin
   assert.doesNotMatch(html, /index\.html#(?:gastronomia|galeria|contato)/);
 });
 
-test('as composições preservam o JPG original da fogueira e usam WebP nas demais experiências', () => {
+test('as composições usam imagens responsivas modernas e preservam seus fallbacks', () => {
   const html = read(pagePath);
   const sections = [...html.matchAll(/<section class="experience-story[^"]*"[^>]*>[\s\S]*?<\/section>/g)].map(([section]) => section);
 
@@ -59,16 +59,12 @@ test('as composições preservam o JPG original da fogueira e usam WebP nas dema
     assert.ok(photos.length >= 1 && photos.length <= 3, 'cada experiência deve ter entre uma e três fotografias');
     assert.doesNotMatch(section, /<a[^>]*>[\s\S]*?<img|<button[^>]*>[\s\S]*?<img/);
     for (const image of images) {
-      if (section.includes('id="fogueira"')) {
-        assert.match(image, /src="assets\/experiencias\/fogueira\/fogueira-original\.jpg"/);
-        assert.doesNotMatch(image, /srcset=/);
-      } else {
-        assert.match(image, /src="[^"]+\.webp"/);
-      }
+      assert.match(image, /src="[^"]+\.(?:webp|jpg)"/);
       assert.match(image, /loading="lazy"/);
       assert.match(image, /decoding="async"/);
       assert.match(image, /width="\d+" height="\d+"/);
     }
+    assert.match(section, /type="image\/avif"/);
   }
 });
 

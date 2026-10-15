@@ -38,10 +38,16 @@
   background: var(--color-primary-dark);
 }
 
-.experience-page-hero-image {
+.experience-page-hero-media {
   position: absolute;
   z-index: -2;
   inset: 0;
+  display: block;
+  overflow: hidden;
+}
+
+.experience-page-hero-image {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -651,6 +657,9 @@
 
 .breakfast-gallery { display: grid; gap: 12px; max-width: 640px; }
 .breakfast-gallery figure { margin: 0; min-width: 0; overflow: hidden; background: #e9e1d5; }
+.breakfast-gallery picture,
+.fire-story-photo picture,
+.jacuzzi-detail picture { display: block; width: 100%; height: 100%; }
 .breakfast-gallery img { display: block; width: 100%; height: auto; }
 .breakfast-main { aspect-ratio: 4 / 3; }
 .breakfast-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -734,6 +743,7 @@
 .jacuzzi-detail { aspect-ratio: 16 / 9; margin-top: 40px; }
 .jacuzzi-main picture,
 .jacuzzi-main img,
+.jacuzzi-detail picture,
 .jacuzzi-detail img { display: block; width: 100%; height: 100%; }
 .jacuzzi-main img,
 .jacuzzi-detail img { object-fit: cover; }

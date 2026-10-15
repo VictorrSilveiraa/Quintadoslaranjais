@@ -8,12 +8,13 @@
     <script src="page-lifecycle.js?v=20261011-reload-lifecycle"></script>
     <link rel="icon" type="image/png" sizes="48x48" href="assets/performance/favicon-48.png?v=20261012-performance" />
     <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=20261012-centered" />
+    <link rel="preload" as="image" href="assets/performance/experiencias-hero-768.avif" imagesrcset="assets/performance/experiencias-hero-480.avif 480w, assets/performance/experiencias-hero-768.avif 768w" imagesizes="100vw" type="image/avif" media="(max-width: 900px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/experiencias/abertura-jardim.webp" imagesrcset="assets/experiencias/abertura-jardim-960.webp 960w, assets/experiencias/abertura-jardim.webp 1672w" imagesizes="100vw" type="image/webp" media="(min-width: 901px)" fetchpriority="high" />
     <link rel="preload" href="assets/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/fonts/cormorant-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="fonts.css?v=20261011-local-fonts" />
+    <link rel="stylesheet" href="fonts.css?v=20261015-font-display" />
     <link rel="stylesheet" href="styles.css?v=20261015-mobile-menu-exit-v2" />
-    <link rel="stylesheet" href="experiencias-page.css?v=20261014-imersao-roteiros-v3" />
+    <link rel="stylesheet" href="experiencias-page.css?v=20261015-mobile-performance" />
     <link rel="preload" as="style" href="assets/footer/footer.css?v=20261008-mobile-accordions" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="assets/footer/footer.css?v=20261008-mobile-accordions" /></noscript>
     <title>Experiências — Quinta dos Laranjais</title>
@@ -24,7 +25,7 @@
     <header class="site-header is-scrolled">
       <div class="header-inner">
         <a class="brand" href="index.html#inicio" aria-label="Quinta dos Laranjais, início">
-          <img src="assets/logo-quinta-dos-laranjais.png" alt="" width="2172" height="724" />
+          <img src="assets/performance/logo-quinta-336.webp" alt="" width="336" height="112" fetchpriority="high" decoding="async" />
         </a>
 
         <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
@@ -57,7 +58,11 @@
 
     <main id="conteudo">
       <section class="experience-page-hero" aria-labelledby="experience-page-title">
-        <img class="experience-page-hero-image" src="assets/experiencias/abertura-jardim.webp" srcset="assets/experiencias/abertura-jardim-960.webp 960w, assets/experiencias/abertura-jardim.webp 1672w" sizes="100vw" alt="Banheira natural de imersão e cadeiras de descanso cercadas pelo jardim da Quinta" width="1672" height="941" decoding="async" fetchpriority="high" />
+        <picture class="experience-page-hero-media">
+          <source media="(max-width: 900px)" type="image/avif" srcset="assets/performance/experiencias-hero-480.avif 480w, assets/performance/experiencias-hero-768.avif 768w" sizes="100vw" />
+          <source media="(max-width: 900px)" type="image/webp" srcset="assets/performance/experiencias-hero-480.webp 480w, assets/performance/experiencias-hero-768.webp 768w" sizes="100vw" />
+          <img class="experience-page-hero-image" src="assets/experiencias/abertura-jardim.webp" srcset="assets/experiencias/abertura-jardim-960.webp 960w, assets/experiencias/abertura-jardim.webp 1672w" sizes="100vw" alt="Banheira natural de imersão e cadeiras de descanso cercadas pelo jardim da Quinta" width="1672" height="941" decoding="sync" fetchpriority="high" />
+        </picture>
         <div class="experience-page-hero-copy" data-reveal data-reveal-repeat>
           <h1 id="experience-page-title"><span>Experiências para</span><span>viver sem pressa.</span></h1>
           <p>Natureza, sabores e momentos compartilhados. Viva a Quinta no seu próprio ritmo.</p>
@@ -70,14 +75,26 @@
         <section class="experience-story experience-story--breakfast" id="cafe-da-manha" aria-labelledby="cafe-title">
           <div class="breakfast-gallery">
             <figure class="breakfast-main" data-reveal data-reveal-repeat>
-              <img src="assets/experiencias/cafe-da-manha/buffet.webp" srcset="assets/experiencias/cafe-da-manha/buffet-640.webp 640w, assets/experiencias/cafe-da-manha/buffet.webp 1440w" sizes="(max-width: 900px) 90vw, 48vw" alt="Buffet de café da manhã com frutas, bolos e pães, entre flores e luminárias artesanais" width="1440" height="1080" loading="lazy" decoding="async" />
+              <picture>
+                <source media="(max-width: 900px)" type="image/avif" srcset="assets/performance/experiencias-buffet-480.avif 480w, assets/performance/experiencias-buffet-768.avif 768w" sizes="calc(100vw - 40px)" />
+                <source media="(max-width: 900px)" type="image/webp" srcset="assets/performance/experiencias-buffet-480.webp 480w, assets/performance/experiencias-buffet-768.webp 768w" sizes="calc(100vw - 40px)" />
+                <img src="assets/experiencias/cafe-da-manha/buffet.webp" srcset="assets/experiencias/cafe-da-manha/buffet-640.webp 640w, assets/experiencias/cafe-da-manha/buffet.webp 1440w" sizes="48vw" alt="Buffet de café da manhã com frutas, bolos e pães, entre flores e luminárias artesanais" width="1440" height="1080" loading="lazy" decoding="async" fetchpriority="low" />
+              </picture>
             </figure>
             <div class="breakfast-details">
               <figure data-reveal data-reveal-repeat style="--reveal-delay: 100ms">
-                <img src="assets/experiencias/cafe-da-manha/frutas.webp" srcset="assets/experiencias/cafe-da-manha/frutas-640.webp 640w, assets/experiencias/cafe-da-manha/frutas.webp 900w" sizes="(max-width: 900px) 44vw, 24vw" alt="Frutas frescas e geleia sobre o balcão de madeira, decorado com flores" width="900" height="1200" loading="lazy" decoding="async" />
+                <picture>
+                  <source media="(max-width: 900px)" type="image/avif" srcset="assets/performance/experiencias-frutas-400.avif 400w" sizes="calc(50vw - 24px)" />
+                  <source media="(max-width: 900px)" type="image/webp" srcset="assets/performance/experiencias-frutas-400.webp 400w" sizes="calc(50vw - 24px)" />
+                  <img src="assets/experiencias/cafe-da-manha/frutas.webp" srcset="assets/experiencias/cafe-da-manha/frutas-640.webp 640w, assets/experiencias/cafe-da-manha/frutas.webp 900w" sizes="24vw" alt="Frutas frescas e geleia sobre o balcão de madeira, decorado com flores" width="900" height="1200" loading="lazy" decoding="async" fetchpriority="low" />
+                </picture>
               </figure>
               <figure data-reveal data-reveal-repeat style="--reveal-delay: 220ms">
-                <img src="assets/experiencias/cafe-da-manha/bebidas.webp" srcset="assets/experiencias/cafe-da-manha/bebidas-640.webp 640w, assets/experiencias/cafe-da-manha/bebidas.webp 900w" sizes="(max-width: 900px) 44vw, 24vw" alt="Bebidas em recipientes de vidro e café em garrafas térmicas sobre uma mesa rústica" width="900" height="1200" loading="lazy" decoding="async" />
+                <picture>
+                  <source media="(max-width: 900px)" type="image/avif" srcset="assets/performance/experiencias-bebidas-400.avif 400w" sizes="calc(50vw - 24px)" />
+                  <source media="(max-width: 900px)" type="image/webp" srcset="assets/performance/experiencias-bebidas-400.webp 400w" sizes="calc(50vw - 24px)" />
+                  <img src="assets/experiencias/cafe-da-manha/bebidas.webp" srcset="assets/experiencias/cafe-da-manha/bebidas-640.webp 640w, assets/experiencias/cafe-da-manha/bebidas.webp 900w" sizes="24vw" alt="Bebidas em recipientes de vidro e café em garrafas térmicas sobre uma mesa rústica" width="900" height="1200" loading="lazy" decoding="async" fetchpriority="low" />
+                </picture>
               </figure>
             </div>
           </div>
@@ -101,7 +118,11 @@
               </div>
             </div>
             <figure class="fire-story-photo" data-reveal data-reveal-repeat>
-              <img src="assets/experiencias/fogueira/fogueira-original.jpg" alt="Mulher assando um marshmallow junto à fogueira, diante do chalé iluminado à noite" width="1672" height="941" loading="lazy" decoding="async" />
+              <picture>
+                <source media="(max-width: 900px)" type="image/avif" srcset="assets/performance/experiencias-fogueira-480.avif 480w, assets/performance/experiencias-fogueira-768.avif 768w" sizes="calc(100vw - 40px)" />
+                <source media="(max-width: 900px)" type="image/webp" srcset="assets/performance/experiencias-fogueira-480.webp 480w, assets/performance/experiencias-fogueira-768.webp 768w" sizes="calc(100vw - 40px)" />
+                <img src="assets/experiencias/fogueira/fogueira-original.jpg" alt="Mulher assando um marshmallow junto à fogueira, diante do chalé iluminado à noite" width="1672" height="941" loading="lazy" decoding="async" fetchpriority="low" />
+              </picture>
             </figure>
           </div>
         </section>
@@ -114,11 +135,17 @@
               <p class="jacuzzi-closing">Sem fila, sem horário, sem ninguém por perto. Só você, quem você escolheu levar e o silêncio do campo.</p>
             </div>
             <figure class="jacuzzi-detail" data-reveal data-reveal-repeat style="--reveal-delay: 100ms">
-              <img src="assets/experiencias/jacuzzi/banho-flores-1440.webp" srcset="assets/experiencias/jacuzzi/banho-flores-640.webp 640w, assets/experiencias/jacuzzi/banho-flores-1440.webp 1440w" sizes="(max-width: 900px) 90vw, 42vw" alt="Banheira natural de imersão preparada com flores, cercada por plantas e cadeiras de descanso" width="1440" height="810" loading="lazy" decoding="async" />
+              <picture>
+                <source media="(max-width: 900px)" type="image/avif" srcset="assets/performance/experiencias-banho-flores-480.avif 480w, assets/performance/experiencias-banho-flores-768.avif 768w" sizes="calc(100vw - 40px)" />
+                <source media="(max-width: 900px)" type="image/webp" srcset="assets/performance/experiencias-banho-flores-480.webp 480w, assets/performance/experiencias-banho-flores-768.webp 768w" sizes="calc(100vw - 40px)" />
+                <img src="assets/experiencias/jacuzzi/banho-flores-1440.webp" srcset="assets/experiencias/jacuzzi/banho-flores-640.webp 640w, assets/experiencias/jacuzzi/banho-flores-1440.webp 1440w" sizes="42vw" alt="Banheira natural de imersão preparada com flores, cercada por plantas e cadeiras de descanso" width="1440" height="810" loading="lazy" decoding="async" fetchpriority="low" />
+              </picture>
             </figure>
           </div>
           <figure class="jacuzzi-main" data-reveal data-reveal-repeat>
             <picture>
+              <source media="(max-width: 900px)" type="image/avif" srcset="assets/performance/experiencias-banheira-natural-480.avif 480w, assets/performance/experiencias-banheira-natural-768.avif 768w" sizes="calc(100vw - 40px)" />
+              <source media="(max-width: 900px)" type="image/webp" srcset="assets/performance/experiencias-banheira-natural-480.webp 480w, assets/performance/experiencias-banheira-natural-768.webp 768w" sizes="calc(100vw - 40px)" />
               <source type="image/avif" srcset="assets/experiencias/jacuzzi/banheira-natural-640.avif 640w, assets/experiencias/jacuzzi/banheira-natural-960.avif 960w" sizes="(max-width: 900px) 90vw, 44vw" />
               <img src="assets/experiencias/jacuzzi/banheira-natural-960.webp" srcset="assets/experiencias/jacuzzi/banheira-natural-640.webp 640w, assets/experiencias/jacuzzi/banheira-natural-960.webp 960w" sizes="(max-width: 900px) 90vw, 44vw" alt="Banheira natural de imersão com flores em um jardim tropical reservado" width="1086" height="1448" loading="lazy" decoding="async" />
             </picture>
@@ -287,7 +314,7 @@
       <div class="site-footer-inner">
         <div class="site-footer-lead" data-reveal data-reveal-repeat>
           <div class="site-footer-lead-copy">
-            <img class="site-footer-logo" src="assets/logo-quinta-dos-laranjais.png" alt="Quinta dos Laranjais" width="2172" height="724" loading="lazy" decoding="async" />
+            <img class="site-footer-logo" src="assets/performance/logo-quinta-336.webp" alt="Quinta dos Laranjais" width="336" height="112" loading="lazy" decoding="async" />
             <h2 id="site-footer-title">Entre laranjeiras, o tempo aprende a desacelerar.</h2>
             <p>Um refúgio na serra para descansar com privacidade, natureza e o cuidado de uma hospedagem feita sem pressa.</p>
           </div>
