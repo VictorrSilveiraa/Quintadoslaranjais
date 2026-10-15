@@ -132,9 +132,9 @@
       label: `${chalet.rating} · ${chalet.reviews} avaliações`
     };
   }
-  Object.assign(data.lima, { key: 'lima', rating: '5,0', reviews: 128, cover: 'assets/laranja-lima/exterior/01.webp' });
-  Object.assign(data.terra, { key: 'terra', rating: '5,0', reviews: 96, cover: 'assets/laranja-da-terra/quintal/chale-fogueira-noite.webp' });
-  Object.assign(data.tangerina, { key: 'tangerina', rating: '5,0', reviews: 112, cover: 'assets/chale-tangerina/exterior/01.webp' });
+  Object.assign(data.lima, { key: 'lima', rating: '5,0', reviews: 14, cover: 'assets/laranja-lima/exterior/01.webp' });
+  Object.assign(data.terra, { key: 'terra', rating: '5,0', reviews: 21, cover: 'assets/laranja-da-terra/quintal/chale-fogueira-noite.webp' });
+  Object.assign(data.tangerina, { key: 'tangerina', statusLabel: 'Novo', cover: 'assets/chale-tangerina/exterior/01.webp' });
   Object.assign(data['beija-flor'], { key: 'beija-flor', statusLabel: 'Novo', cover: 'assets/chale-beija-flor/exterior/capa.webp' });
   Object.assign(data.bromelia, { key: 'bromelia', statusLabel: 'Novo', cover: 'assets/chale-bromelia/exterior/capa.webp' });
   const api = { chaletData: data, paths, validateReservationDates, buildReservationUrl, stayNights, getListingMeta };

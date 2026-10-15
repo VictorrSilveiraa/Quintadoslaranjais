@@ -13,21 +13,22 @@ const experiencesHtml = fs.readFileSync(path.join(root, 'experiencias.html'), 'u
 const contactHtml = fs.readFileSync(path.join(root, 'contato.html'), 'utf8');
 
 test('páginas versionam os assets alterados dos refinamentos dos chalés intimistas', () => {
-  const stylesheetRelease = '20261014-desktop-chalet-rail-v6';
-  const chaletRelease = '20261014-intimate-chalets-mobile-amenities';
+  const stylesheetRelease = '20261015-mobile-menu-exit-v2';
+  const chaletDataRelease = '20261015-review-counts';
+  const chaletGalleryRelease = '20261014-intimate-chalets-mobile-amenities';
+  const reservationRelease = '20261014-reservation-choice';
 
   for (const html of [homeHtml, searchHtml, experiencesHtml, contactHtml]) {
     assert.match(html, new RegExp(`styles\\.css\\?v=${stylesheetRelease}`));
   }
 
   for (const html of [homeHtml, searchHtml]) {
-    for (const asset of ['chalet-data.js', 'chalet-gallery-data.js']) {
-      assert.match(html, new RegExp(`${asset.replace('.', '\\.')}\\?v=${chaletRelease}`));
-    }
+    assert.match(html, new RegExp(`chalet-data\\.js\\?v=${chaletDataRelease}`));
+    assert.match(html, new RegExp(`chalet-gallery-data\\.js\\?v=${chaletGalleryRelease}`));
   }
 
-  assert.match(searchHtml, new RegExp(`busca\\.css\\?v=${chaletRelease}`));
-  assert.match(searchHtml, new RegExp(`busca\\.js\\?v=${chaletRelease}`));
+  assert.match(searchHtml, new RegExp(`busca\\.css\\?v=${chaletGalleryRelease}`));
+  assert.match(searchHtml, new RegExp(`busca\\.js\\?v=${reservationRelease}`));
 });
 
 test('assets dos novos chalés usam caminhos normalizados e capas válidas', () => {
@@ -43,9 +44,12 @@ test('assets dos novos chalés usam caminhos normalizados e capas válidas', () 
 
 test('metadados de apresentação distinguem avaliações reais do estado Novo', () => {
   assert.deepEqual(getListingMeta(chaletData.terra), {
-    kind: 'rating', rating: '5,0', reviews: 96, label: '5,0 · 96 avaliações'
+    kind: 'rating', rating: '5,0', reviews: 21, label: '5,0 · 21 avaliações'
   });
-  for (const key of ['beija-flor', 'bromelia']) {
+  assert.deepEqual(getListingMeta(chaletData.lima), {
+    kind: 'rating', rating: '5,0', reviews: 14, label: '5,0 · 14 avaliações'
+  });
+  for (const key of ['tangerina', 'beija-flor', 'bromelia']) {
     assert.deepEqual(getListingMeta(chaletData[key]), {
       kind: 'status', label: 'Novo'
     });
@@ -59,7 +63,7 @@ test('home apresenta cinco chalés em ordem e identifica os novos sem avaliaçõ
     homeCards.map((card) => card.match(/data-chalet="([^"]+)"/)?.[1]),
     ['lima', 'terra', 'tangerina', 'beija-flor', 'bromelia']
   );
-  for (const key of ['beija-flor', 'bromelia']) {
+  for (const key of ['tangerina', 'beija-flor', 'bromelia']) {
     const card = homeCards.find((item) => item.includes(`data-chalet="${key}"`));
     assert.match(card, /class="chalet-status"[^>]*>Novo</);
     assert.doesNotMatch(card, /icon-star|avaliações/);
@@ -105,6 +109,42 @@ test('catálogo de cinco chalés usa uma faixa única no desktop e preserva a gr
   assert.match(homeHtml, /data-chalet-rail-next/);
   assert.match(homeCss, /@media \(max-width: 1050px\)[\s\S]*?\.chalets-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2,[^}]*margin:\s*0[^}]*padding:\s*0/s);
   assert.match(homeCss, /@media \(max-width: 650px\)[\s\S]*?\.chalets-grid\s*\{[^}]*grid-template-columns:\s*1fr/s);
+});
+
+test('sombras dos três cards visíveis permanecem dentro da área de respiro do trilho', () => {
+  const railRule = homeCss.match(/\.chalets-grid\s*\{([^}]*)\}/)?.[1] || '';
+  const cardRule = homeCss.match(/\.chalet-card\s*\{([^}]*)\}/)?.[1] || '';
+  const hoverRule = homeCss.match(/\.chalet-card:hover\s*\{([^}]*)\}/)?.[1] || '';
+  const railGutter = Number(railRule.match(/padding:\s*\d+px\s+(\d+)px\s+\d+px/)?.[1]);
+  const railBottom = Number(railRule.match(/padding:\s*\d+px\s+\d+px\s+(\d+)px/)?.[1]);
+  const shadowLayers = (rule) => {
+    const declaration = rule.match(/box-shadow:\s*([^;]+)/)?.[1] || '';
+    return Array.from(declaration.matchAll(/(-?\d+)(?:px)?\s+(-?\d+)(?:px)?\s+(\d+)px(?:\s+(-?\d+)px)?\s+rgba\([^)]+\)/g), (match) => ({
+      x: Number(match[1]),
+      y: Number(match[2]),
+      blur: Number(match[3]),
+      spread: Number(match[4] || 0)
+    }));
+  };
+
+  assert.equal(railGutter, 32);
+  assert.equal(railBottom, 64);
+  for (const rule of [cardRule, hoverRule]) {
+    const layers = shadowLayers(rule);
+    assert.ok(layers.length > 0, 'cada estado do card deve declarar sua sombra');
+    for (const layer of layers) {
+      const visibleBlurRadius = layer.blur * 1.5;
+      assert.ok(Math.abs(layer.x) + visibleBlurRadius + layer.spread <= railGutter, 'a sombra lateral não pode alcançar o recorte do trilho');
+      assert.ok(layer.y + visibleBlurRadius + layer.spread <= railBottom, 'a sombra inferior não pode alcançar o recorte do trilho');
+    }
+  }
+});
+
+test('trilho desktop dissolve as sombras nas duas extremidades sem alterar a largura dos cards', () => {
+  const desktopRule = homeCss.match(/@media \(min-width: 1051px\)\s*\{([\s\S]*?)\n\}/)?.[1] || '';
+
+  assert.match(desktopRule, /\.chalets-grid\s*\{[^}]*-webkit-mask-image:\s*linear-gradient\(to right, transparent 0, #000 32px, #000 calc\(100% - 32px\), transparent 100%\)[^}]*mask-image:\s*linear-gradient\(to right, transparent 0, #000 32px, #000 calc\(100% - 32px\), transparent 100%\)/s);
+  assert.match(homeCss, /\.chalet-card\s*\{[^}]*flex:\s*0 0 calc\(\(100% - 64px\) \/ 3\)/s);
 });
 
 test('animação desktop não desloca cards para dentro ou para fora do recorte da faixa', () => {

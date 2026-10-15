@@ -57,7 +57,7 @@ document.addEventListener('site:scrollrestored', scheduleNavUpdate);
 updateHeaderOnScroll();
 updateActiveNav();
 
-const menuExitDuration = prefersReducedMotion ? 0 : 460;
+const menuExitDuration = prefersReducedMotion ? 0 : 320;
 let menuCloseTimer = 0;
 
 const finishMenuClose = () => {

@@ -11,24 +11,25 @@ const serverPath = path.join(root, 'serve-lan.cjs');
 
 const read = (file) => fs.readFileSync(file, 'utf8');
 
-test('a página editorial existe e apresenta as cinco experiências aprovadas', () => {
+test('a página editorial apresenta as experiências da Quinta e os dois roteiros da serra', () => {
   assert.ok(fs.existsSync(pagePath), 'experiencias.html precisa existir');
   const html = read(pagePath);
 
   assert.match(html, /<html lang="pt-BR">/);
   assert.match(html, /<h1[^>]*>\s*<span>Experiências para<\/span>\s*<span>viver sem pressa\.<\/span>\s*<\/h1>/);
-  for (const id of ['cafe-da-manha', 'jacuzzi-rustica', 'gastronomia', 'fogueira', 'parque-ubajara']) {
+  for (const id of ['cafe-da-manha', 'jacuzzi-rustica', 'fogueira', 'vicosa-do-ceara', 'serra-da-ibiapaba']) {
     assert.match(html, new RegExp(`<section[^>]+id="${id}"`));
   }
+  assert.match(html, /<li[^>]+id="parque-ubajara"/);
   assert.match(html, /Parque Nacional de Ubajara/);
   assert.doesNotMatch(html, /distância|horário de funcionamento|Google Maps/i);
 });
 
-test('Flor de Laranjeira aparece como convite para a página independente', () => {
+test('a página de experiências não duplica o convite do restaurante independente', () => {
   const html = read(pagePath);
-  const restaurant = html.slice(html.indexOf('id="gastronomia"'), html.indexOf('id="jacuzzi-rustica"'));
-  assert.match(restaurant, /href="gastronomia\.html"[^>]*>\s*Conhecer o restaurante/s);
-  assert.doesNotMatch(restaurant, /Reservar pelo WhatsApp|pagamento antecipado|12h às 15h/);
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  assert.doesNotMatch(main, /id="gastronomia"/);
+  assert.doesNotMatch(main, /restaurant-teaser|Flor de Laranjeira/);
   const script = read(scriptPath);
   assert.doesNotMatch(script, /gastronomyIsActive|gastronomyNavLink|key: 'gastronomia'/);
 });
@@ -51,7 +52,7 @@ test('as composições preservam o JPG original da fogueira e usam WebP nas dema
   const html = read(pagePath);
   const sections = [...html.matchAll(/<section class="experience-story[^"]*"[^>]*>[\s\S]*?<\/section>/g)].map(([section]) => section);
 
-  assert.equal(sections.length, 5);
+  assert.equal(sections.length, 3);
   for (const section of sections) {
     const images = [...section.matchAll(/<img\b[^>]*>/g)].map(([image]) => image);
     const photos = images.filter(image => !image.includes('class="restaurant-logo"'));
@@ -69,6 +70,17 @@ test('as composições preservam o JPG original da fogueira e usam WebP nas dema
       assert.match(image, /width="\d+" height="\d+"/);
     }
   }
+});
+
+test('a experiência de imersão usa a nova linguagem e a fotografia tropical otimizada', () => {
+  const html = read(pagePath);
+  const jacuzzi = html.slice(html.indexOf('id="jacuzzi-rustica"'), html.indexOf('id="vicosa-do-ceara"'));
+
+  assert.match(jacuzzi, /Sua banheira natural de imersão/);
+  assert.match(jacuzzi, /uma banheira natural de imersão/);
+  assert.match(jacuzzi, /banheira-natural-960\.webp/);
+  assert.match(jacuzzi, /type="image\/avif"/);
+  assert.doesNotMatch(jacuzzi, /Sua jacuzzi entre o verde/);
 });
 
 test('a página carrega somente o script próprio e oferece animações recorrentes', () => {

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f9f8f6" />
-    <meta name="description" content="Conheça as experiências da Quinta dos Laranjais: café da manhã, jacuzzi rústica, gastronomia, fogueira e natureza nos arredores." />
+    <meta name="description" content="Viva as experiências da Quinta dos Laranjais e descubra roteiros por Viçosa do Ceará, Ubajara, Tianguá e a Serra da Ibiapaba." />
     <script src="page-lifecycle.js?v=20261011-reload-lifecycle"></script>
     <link rel="icon" type="image/png" sizes="48x48" href="assets/performance/favicon-48.png?v=20261012-performance" />
     <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=20261012-centered" />
@@ -12,8 +12,8 @@
     <link rel="preload" href="assets/fonts/cormorant-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="fonts.css?v=20261011-local-fonts" />
-    <link rel="stylesheet" href="styles.css?v=20261014-desktop-chalet-rail-v6" />
-    <link rel="stylesheet" href="experiencias-page.css?v=20261009-mobile-modules-v2" />
+    <link rel="stylesheet" href="styles.css?v=20261015-mobile-menu-exit-v2" />
+    <link rel="stylesheet" href="experiencias-page.css?v=20261014-imersao-roteiros-v3" />
     <link rel="preload" as="style" href="assets/footer/footer.css?v=20261008-mobile-accordions" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="assets/footer/footer.css?v=20261008-mobile-accordions" /></noscript>
     <title>Experiências — Quinta dos Laranjais</title>
@@ -57,7 +57,7 @@
 
     <main id="conteudo">
       <section class="experience-page-hero" aria-labelledby="experience-page-title">
-        <img class="experience-page-hero-image" src="assets/experiencias/abertura-jardim.webp" srcset="assets/experiencias/abertura-jardim-960.webp 960w, assets/experiencias/abertura-jardim.webp 1672w" sizes="100vw" alt="Jacuzzi rústica e cadeiras de descanso cercadas pelo jardim da Quinta" width="1672" height="941" decoding="async" fetchpriority="high" />
+        <img class="experience-page-hero-image" src="assets/experiencias/abertura-jardim.webp" srcset="assets/experiencias/abertura-jardim-960.webp 960w, assets/experiencias/abertura-jardim.webp 1672w" sizes="100vw" alt="Banheira natural de imersão e cadeiras de descanso cercadas pelo jardim da Quinta" width="1672" height="941" decoding="async" fetchpriority="high" />
         <div class="experience-page-hero-copy" data-reveal data-reveal-repeat>
           <h1 id="experience-page-title"><span>Experiências para</span><span>viver sem pressa.</span></h1>
           <p>Natureza, sabores e momentos compartilhados. Viva a Quinta no seu próprio ritmo.</p>
@@ -106,61 +106,168 @@
           </div>
         </section>
 
-        <section class="experience-story experience-story--restaurant restaurant-teaser" id="gastronomia" aria-labelledby="gastronomia-title">
-          <div class="restaurant-gallery">
-            <figure class="restaurant-main" data-reveal data-reveal-repeat>
-              <img class="restaurant-photo" src="assets/experiencias/gastronomia/ambiente-1440.webp" srcset="assets/experiencias/gastronomia/ambiente-640.webp 640w, assets/experiencias/gastronomia/ambiente-1440.webp 1440w" sizes="(max-width: 900px) 90vw, 52vw" alt="Mesa para dois no Flor de Laranjeira, sob luminárias artesanais e luz acolhedora" width="1440" height="1080" loading="lazy" decoding="async" />
-              <img class="restaurant-logo" src="assets/experiencias/gastronomia/flor-de-laranjeira-logo.webp" alt="Restaurante Flor de Laranjeira — Viçosa do Ceará" width="480" height="368" loading="lazy" decoding="async" />
-            </figure>
-          </div>
-          <div class="experience-story-copy restaurant-copy">
-            <h2 id="gastronomia-title" data-reveal data-reveal-repeat>Flor de Laranjeira</h2>
-            <div class="restaurant-text" data-reveal data-reveal-repeat style="--reveal-delay: 140ms">
-              <p>Sem sair da Quinta, a experiência continua à mesa em um ambiente intimista, com luz suave, lareira e gastronomia artesanal.</p>
-              <a class="restaurant-reservation-link" href="gastronomia.html">Conhecer o restaurante</a>
-            </div>
-          </div>
-        </section>
-
         <section class="experience-story experience-story--jacuzzi" id="jacuzzi-rustica" aria-labelledby="jacuzzi-title">
           <div class="jacuzzi-copy">
-            <h2 id="jacuzzi-title" data-reveal data-reveal-repeat>Sua jacuzzi entre o verde</h2>
+            <h2 id="jacuzzi-title" data-reveal data-reveal-repeat>Sua banheira natural de imersão</h2>
             <div class="jacuzzi-text" data-reveal data-reveal-repeat style="--reveal-delay: 140ms">
-              <p>No quintal de cada chalé, um refúgio só seu: uma jacuzzi rústica cercada por um jardim que envolve tudo de calma. É só entrar, relaxar e deixar a água quente fazer o resto, enquanto o vento balança as folhas e o dia desacelera.</p>
+              <p>No quintal de cada chalé, um refúgio só seu: uma banheira natural de imersão cercada por um jardim que envolve tudo de calma. É só entrar, relaxar e deixar a água quente fazer o resto, enquanto o vento balança as folhas e o dia desacelera.</p>
               <p class="jacuzzi-closing">Sem fila, sem horário, sem ninguém por perto. Só você, quem você escolheu levar e o silêncio do campo.</p>
             </div>
             <figure class="jacuzzi-detail" data-reveal data-reveal-repeat style="--reveal-delay: 100ms">
-              <img src="assets/experiencias/jacuzzi/banho-flores-1440.webp" srcset="assets/experiencias/jacuzzi/banho-flores-640.webp 640w, assets/experiencias/jacuzzi/banho-flores-1440.webp 1440w" sizes="(max-width: 900px) 90vw, 42vw" alt="Jacuzzi rústica preparada com flores, cercada por plantas e cadeiras de descanso" width="1440" height="810" loading="lazy" decoding="async" />
+              <img src="assets/experiencias/jacuzzi/banho-flores-1440.webp" srcset="assets/experiencias/jacuzzi/banho-flores-640.webp 640w, assets/experiencias/jacuzzi/banho-flores-1440.webp 1440w" sizes="(max-width: 900px) 90vw, 42vw" alt="Banheira natural de imersão preparada com flores, cercada por plantas e cadeiras de descanso" width="1440" height="810" loading="lazy" decoding="async" />
             </figure>
           </div>
           <figure class="jacuzzi-main" data-reveal data-reveal-repeat>
-            <img src="assets/experiencias/jacuzzi/jardim-960.webp" srcset="assets/experiencias/jacuzzi/jardim-640.webp 640w, assets/experiencias/jacuzzi/jardim-960.webp 960w" sizes="(max-width: 900px) 90vw, 44vw" alt="Jacuzzi com flores e roupões em um jardim tropical reservado" width="960" height="1440" loading="lazy" decoding="async" />
+            <picture>
+              <source type="image/avif" srcset="assets/experiencias/jacuzzi/banheira-natural-640.avif 640w, assets/experiencias/jacuzzi/banheira-natural-960.avif 960w" sizes="(max-width: 900px) 90vw, 44vw" />
+              <img src="assets/experiencias/jacuzzi/banheira-natural-960.webp" srcset="assets/experiencias/jacuzzi/banheira-natural-640.webp 640w, assets/experiencias/jacuzzi/banheira-natural-960.webp 960w" sizes="(max-width: 900px) 90vw, 44vw" alt="Banheira natural de imersão com flores em um jardim tropical reservado" width="1086" height="1448" loading="lazy" decoding="async" />
+            </picture>
           </figure>
         </section>
 
-        <section class="experience-story experience-story--destination" id="parque-ubajara" aria-labelledby="parque-title">
-          <div class="destination-heading">
-            <h2 id="parque-title" data-reveal data-reveal-repeat>Parque Nacional de Ubajara</h2>
-            <p class="experience-mobile-subtitle">Um passeio nos arredores da sua hospedagem.</p>
-          </div>
-          <div class="destination-gallery">
-            <figure class="destination-landscape" data-reveal data-reveal-repeat>
-              <img src="assets/experiencias/ubajara/teleferico-1440.webp" srcset="assets/experiencias/ubajara/teleferico-640.webp 640w, assets/experiencias/ubajara/teleferico-1440.webp 1440w" sizes="(max-width: 900px) 90vw, 57vw" alt="Teleférico sobre a mata verde e as paredes rochosas do Parque Nacional de Ubajara" width="1440" height="960" loading="lazy" decoding="async" />
-            </figure>
-            <div class="destination-aside">
-            <div class="destination-proximity" data-reveal data-reveal-repeat style="--reveal-delay: 140ms">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16.5 26a1.5 1.5 0 0 0-.14 3H26v2h-9.5a3.5 3.5 0 0 1-.2-7H28a1 1 0 0 0 1-1c0-.48-.4-.93-.89-1H8v3H6v-3H2v-2h4v-8.26c-.9.74-2.03 1.2-3.28 1.26H2v-2h.5A3.5 3.5 0 0 0 6 7.7v-.96c-.9.74-2.03 1.2-3.28 1.26H2V6h.5A3.5 3.5 0 0 0 6 2.7V2h2v.5A3.5 3.5 0 0 0 11.3 6h.7v2h-.5A5.48 5.48 0 0 1 8 6.74v.76a3.5 3.5 0 0 0 3.3 3.5h.7v2h-.5A5.48 5.48 0 0 1 8 11.74V20h1.46L20.5 3.38a3 3 0 0 1 4.86-.2l.14.2 5.33 8.07-1.66 1.1-1.7-2.55H24.5l-2.7 3.6a1 1 0 0 1-1.51.1l-.09-.1-2.17-2.9-6.17 9.3H28a3 3 0 0 1 .18 6H28zm5.73-21.61-.07.1-2.96 4.45 1.8 2.4 2.2-2.94a1 1 0 0 1 .68-.4H26.16l-2.33-3.52a1 1 0 0 0-1.6-.1z" /></svg>
-              <div><p>A cerca de 1 hora de carro da Quinta</p><span>Um passeio nos arredores da sua hospedagem.</span></div>
+        <section class="route-chapter route-chapter--local" id="vicosa-do-ceara" aria-labelledby="vicosa-route-title">
+          <header class="route-chapter-intro" data-reveal data-reveal-repeat>
+            <p class="route-chapter-label">Na cidade</p>
+            <h2 id="vicosa-route-title">Viçosa do Ceará, em quatro paradas</h2>
+            <p>Um roteiro para atravessar a história, os horizontes e os sabores que dão identidade à cidade.</p>
+          </header>
+
+          <ol class="local-route-list">
+            <li class="local-route-stop" data-reveal data-reveal-repeat>
+              <figure class="route-stop-photo">
+                <picture class="route-photo-source">
+                  <source type="image/avif" srcset="assets/experiencias/vicosa/igreja-matriz-640.avif 640w, assets/experiencias/vicosa/igreja-matriz-1080.avif 1080w" sizes="(max-width: 900px) calc(100vw - 40px), 52vw" />
+                  <img src="assets/experiencias/vicosa/igreja-matriz-1080.webp" srcset="assets/experiencias/vicosa/igreja-matriz-640.webp 640w, assets/experiencias/vicosa/igreja-matriz-1080.webp 1080w" sizes="(max-width: 900px) calc(100vw - 40px), 52vw" alt="Igreja Matriz de Nossa Senhora da Assunção no centro histórico de Viçosa do Ceará" width="1080" height="617" loading="lazy" decoding="async" />
+                </picture>
+              </figure>
+              <div class="route-stop-copy">
+                <p class="route-stop-location">Centro histórico</p>
+                <h3>Igreja Matriz</h3>
+                <p>Comece pelo coração histórico de Viçosa. A Igreja de Nossa Senhora da Assunção guarda a memória da presença jesuítica e permanece como um dos grandes marcos arquitetônicos da cidade.</p>
+              </div>
+            </li>
+
+            <li class="local-route-stop local-route-stop--reverse" data-reveal data-reveal-repeat>
+              <figure class="route-stop-photo">
+                <picture class="route-photo-source">
+                  <source type="image/avif" srcset="assets/experiencias/vicosa/igreja-do-ceu-640.avif 640w, assets/experiencias/vicosa/igreja-do-ceu-1080.avif 1080w" sizes="(max-width: 900px) calc(100vw - 40px), 52vw" />
+                  <img src="assets/experiencias/vicosa/igreja-do-ceu-1080.webp" srcset="assets/experiencias/vicosa/igreja-do-ceu-640.webp 640w, assets/experiencias/vicosa/igreja-do-ceu-1080.webp 1080w" sizes="(max-width: 900px) calc(100vw - 40px), 52vw" alt="Igreja de Nossa Senhora das Vitórias no alto do Morro do Céu" width="1080" height="723" loading="lazy" decoding="async" />
+                </picture>
+              </figure>
+              <div class="route-stop-copy">
+                <p class="route-stop-location">Morro do Céu</p>
+                <h3>Igreja do Céu</h3>
+                <p>No alto do morro, a Igreja de Nossa Senhora das Vitórias convida a uma pausa contemplativa. História, fé e uma vista aberta sobre Viçosa se encontram em um dos cenários mais simbólicos da cidade.</p>
+              </div>
+            </li>
+
+            <li class="local-route-stop local-route-stop--gallery" data-reveal data-reveal-repeat>
+              <div class="route-stop-gallery">
+                <figure class="route-stop-photo route-stop-photo--main">
+                  <picture class="route-photo-source">
+                    <source type="image/avif" srcset="assets/experiencias/vicosa/engenho-detalhe-640.avif 640w, assets/experiencias/vicosa/engenho-detalhe-1080.avif 1080w" sizes="(max-width: 900px) calc(100vw - 40px), 40vw" />
+                    <img src="assets/experiencias/vicosa/engenho-detalhe-1080.webp" srcset="assets/experiencias/vicosa/engenho-detalhe-640.webp 640w, assets/experiencias/vicosa/engenho-detalhe-1080.webp 1080w" sizes="(max-width: 900px) calc(100vw - 40px), 40vw" alt="Casa de engenho com varanda e fachada colorida em Viçosa do Ceará" width="1080" height="720" loading="lazy" decoding="async" />
+                  </picture>
+                </figure>
+                <figure class="route-stop-photo route-stop-photo--detail">
+                  <picture class="route-photo-source">
+                    <source type="image/avif" srcset="assets/experiencias/vicosa/engenhos-640.avif 640w, assets/experiencias/vicosa/engenhos-1080.avif 1080w" sizes="(max-width: 900px) calc(50vw - 24px), 20vw" />
+                    <img src="assets/experiencias/vicosa/engenhos-1080.webp" srcset="assets/experiencias/vicosa/engenhos-640.webp 640w, assets/experiencias/vicosa/engenhos-1080.webp 1080w" sizes="(max-width: 900px) calc(50vw - 24px), 20vw" alt="Tonéis de madeira em um engenho de cachaça da região de Viçosa do Ceará" width="1080" height="810" loading="lazy" decoding="async" />
+                  </picture>
+                </figure>
+              </div>
+              <div class="route-stop-copy">
+                <p class="route-stop-location">Saberes da serra</p>
+                <h3>Rota dos Engenhos de Cachaça</h3>
+                <p>Entre alambiques, tonéis e histórias de família, os engenhos revelam uma tradição rural que atravessa gerações. Uma experiência para conhecer de perto o cuidado por trás da produção artesanal.</p>
+              </div>
+            </li>
+
+            <li class="local-route-stop local-route-stop--reverse local-route-stop--gallery" data-reveal data-reveal-repeat>
+              <div class="route-stop-gallery route-stop-gallery--waterfalls">
+                <figure class="route-stop-photo route-stop-photo--main">
+                  <picture class="route-photo-source">
+                    <source type="image/avif" srcset="assets/experiencias/vicosa/cachoeiras-640.avif 640w, assets/experiencias/vicosa/cachoeiras-1080.avif 1080w" sizes="(max-width: 900px) calc(100vw - 40px), 40vw" />
+                    <img src="assets/experiencias/vicosa/cachoeiras-1080.webp" srcset="assets/experiencias/vicosa/cachoeiras-640.webp 640w, assets/experiencias/vicosa/cachoeiras-1080.webp 1080w" sizes="(max-width: 900px) calc(100vw - 40px), 40vw" alt="Cascata entre pedras e vegetação densa em Viçosa do Ceará" width="1080" height="810" loading="lazy" decoding="async" />
+                  </picture>
+                </figure>
+                <figure class="route-stop-photo route-stop-photo--detail route-stop-photo--portrait">
+                  <picture class="route-photo-source">
+                    <source type="image/avif" srcset="assets/experiencias/vicosa/cachoeiras-detalhe-640.avif 640w, assets/experiencias/vicosa/cachoeiras-detalhe-1080.avif 1080w" sizes="(max-width: 900px) calc(50vw - 24px), 20vw" />
+                    <img src="assets/experiencias/vicosa/cachoeiras-detalhe-1080.webp" srcset="assets/experiencias/vicosa/cachoeiras-detalhe-640.webp 640w, assets/experiencias/vicosa/cachoeiras-detalhe-1080.webp 1080w" sizes="(max-width: 900px) calc(50vw - 24px), 20vw" alt="Queda-d'água cercada pela mata em Viçosa do Ceará" width="1080" height="1440" loading="lazy" decoding="async" />
+                  </picture>
+                </figure>
+              </div>
+              <div class="route-stop-copy">
+                <p class="route-stop-location">Natureza</p>
+                <h3>Cachoeiras de Viçosa</h3>
+                <p>Entre mata, pedras e águas frias da serra, as cachoeiras completam o roteiro com um mergulho na paisagem natural. Antes de sair, confirme com a Quinta as condições de acesso e a melhor forma de visita.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="route-chapter route-chapter--surroundings" id="serra-da-ibiapaba" aria-labelledby="serra-route-title">
+          <header class="route-chapter-intro" data-reveal data-reveal-repeat>
+            <p class="route-chapter-label">Nos arredores</p>
+            <h2 id="serra-route-title">Três bate-voltas pela Ibiapaba</h2>
+            <p>Escolha um destino por vez e volte ao fim do dia para o silêncio da Quinta.</p>
+          </header>
+
+          <ol class="day-trip-list">
+            <li class="day-trip" id="parque-ubajara" data-reveal data-reveal-repeat>
+              <div class="day-trip-gallery">
+                <figure class="day-trip-photo day-trip-photo--main">
+                  <img src="assets/experiencias/ubajara/teleferico-1440.webp" srcset="assets/experiencias/ubajara/teleferico-640.webp 640w, assets/experiencias/ubajara/teleferico-1440.webp 1440w" sizes="(max-width: 900px) calc(100vw - 40px), 52vw" alt="Teleférico sobre a mata e as paredes rochosas do Parque Nacional de Ubajara" width="1440" height="960" loading="lazy" decoding="async" />
+                </figure>
+                <figure class="day-trip-photo day-trip-photo--detail">
+                  <img src="assets/experiencias/ubajara/gruta-960.webp" srcset="assets/experiencias/ubajara/gruta-640.webp 640w, assets/experiencias/ubajara/gruta-960.webp 960w" sizes="(max-width: 900px) 44vw, 20vw" alt="Formações rochosas iluminadas no interior da Gruta de Ubajara" width="960" height="960" loading="lazy" decoding="async" />
+                </figure>
+              </div>
+              <div class="day-trip-copy">
+                <p class="route-stop-location">Ubajara</p>
+                <h3>Parque Nacional de Ubajara</h3>
+                <p>O parque reúne mata, mirantes, trilhas e a conhecida Gruta de Ubajara. É um passeio para alternar contemplação e caminhada, com paisagens que mostram a mudança entre a serra e o sertão.</p>
+              </div>
+            </li>
+
+            <li class="day-trip day-trip--reverse" data-reveal data-reveal-repeat>
+              <figure class="day-trip-photo day-trip-photo--single">
+                <picture class="route-photo-source">
+                  <source type="image/avif" srcset="assets/experiencias/arredores/sitio-do-bosco-640.avif 640w, assets/experiencias/arredores/sitio-do-bosco-1080.avif 1080w" sizes="(max-width: 900px) calc(100vw - 40px), 52vw" />
+                  <img src="assets/experiencias/arredores/sitio-do-bosco-1080.webp" srcset="assets/experiencias/arredores/sitio-do-bosco-640.webp 640w, assets/experiencias/arredores/sitio-do-bosco-1080.webp 1080w" sizes="(max-width: 900px) calc(100vw - 40px), 52vw" alt="Mirante iluminado ao entardecer no Sítio do Bosco, em Tianguá" width="1080" height="720" loading="lazy" decoding="async" />
+                </picture>
+              </figure>
+              <div class="day-trip-copy">
+                <p class="route-stop-location">Tianguá</p>
+                <h3>Sítio do Bosco</h3>
+                <p>Mirantes, trilhas e o pôr do sol fazem do Sítio do Bosco uma pausa de natureza e horizonte aberto. Um programa que pode ser tranquilo ou ganhar um pouco mais de aventura, conforme o ritmo do dia.</p>
+              </div>
+            </li>
+
+            <li class="day-trip" data-reveal data-reveal-repeat>
+              <figure class="day-trip-photo day-trip-photo--single">
+                <picture class="route-photo-source">
+                  <source type="image/avif" srcset="assets/experiencias/arredores/fazenda-santo-expedito-640.avif 640w, assets/experiencias/arredores/fazenda-santo-expedito-1080.avif 1080w" sizes="(max-width: 900px) calc(100vw - 40px), 52vw" />
+                  <img src="assets/experiencias/arredores/fazenda-santo-expedito-1080.webp" srcset="assets/experiencias/arredores/fazenda-santo-expedito-640.webp 640w, assets/experiencias/arredores/fazenda-santo-expedito-1080.webp 1080w" sizes="(max-width: 900px) calc(100vw - 40px), 52vw" alt="Fileiras de rosas vermelhas cultivadas em estufa na Fazenda Santo Expedito" width="1080" height="720" loading="lazy" decoding="async" />
+                </picture>
+              </figure>
+              <div class="day-trip-copy">
+                <p class="route-stop-location">Ubajara</p>
+                <h3>Fazenda Santo Expedito</h3>
+                <p>Jardins e estufas de rosas revelam outra face da serra. A visita guiada aproxima o viajante do cultivo de flores e transforma o passeio rural em uma experiência delicada e contemplativa.</p>
+              </div>
+            </li>
+          </ol>
+
+          <aside class="route-help" aria-labelledby="route-help-title" data-reveal data-reveal-repeat>
+            <div>
+              <h3 id="route-help-title">Quer ajuda para montar seu roteiro?</h3>
+              <p>Conte quantos dias terá na serra. A equipe da Quinta ajuda a combinar os passeios com o ritmo da sua hospedagem.</p>
+              <small>Acessos, horários e necessidade de agendamento podem mudar. Confirme antes de sair.</small>
             </div>
-            <figure class="destination-cave" data-reveal data-reveal-repeat style="--reveal-delay: 140ms">
-              <img src="assets/experiencias/ubajara/gruta-960.webp" srcset="assets/experiencias/ubajara/gruta-640.webp 640w, assets/experiencias/ubajara/gruta-960.webp 960w" sizes="(max-width: 900px) 70vw, 30vw" alt="Formações rochosas iluminadas no interior da Gruta de Ubajara" width="960" height="960" loading="lazy" decoding="async" />
-            </figure>
-            </div>
-          </div>
-          <div class="destination-text">
-            <p data-reveal data-reveal-repeat>A cerca de uma hora da Quinta, a serra guarda um dos cenários mais impressionantes do Ceará. No Parque Nacional de Ubajara, o clima ameno, a mata verde e as vistas abertas para o sertão fazem da visita um passeio para respirar fundo e se reconectar com a natureza.</p>
-            <p data-reveal data-reveal-repeat style="--reveal-delay: 140ms">Explore trilhas, descubra cachoeiras e conheça a famosa Gruta de Ubajara, com suas formações de séculos. Um passeio para quem gosta de aventura, mas também de contemplar.</p>
-          </div>
+            <a class="route-help-link" href="https://wa.me/5588999279960?text=Ol%C3%A1!%20Estou%20planejando%20minha%20estadia%20na%20Quinta%20dos%20Laranjais%20e%20gostaria%20de%20ajuda%20para%20montar%20um%20roteiro%20por%20Vi%C3%A7osa%20do%20Cear%C3%A1%20e%20pela%20Serra%20da%20Ibiapaba." target="_blank" rel="noopener noreferrer">Falar com a pousada</a>
+          </aside>
         </section>
       </div>
 
@@ -185,7 +292,7 @@
             <p>Um refúgio na serra para descansar com privacidade, natureza e o cuidado de uma hospedagem feita sem pressa.</p>
           </div>
           <a class="site-footer-cta" href="index.html#reservas">
-            <span>Reservar no Airbnb</span>
+            <span>Reservar</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
           </a>
         </div>
@@ -218,8 +325,10 @@
             <ul>
               <li><a class="site-footer-link" href="experiencias.html#cafe-da-manha">Café da manhã</a></li>
               <li><a class="site-footer-link" href="experiencias.html#fogueira">Fogueira ao ar livre</a></li>
-              <li><a class="site-footer-link" href="experiencias.html#jacuzzi-rustica">Jacuzzi rústica</a></li>
+              <li><a class="site-footer-link" href="experiencias.html#jacuzzi-rustica">Banheira natural de imersão</a></li>
               <li><a class="site-footer-link" href="gastronomia.html">Restaurante Flor de Laranjeira</a></li>
+              <li><a class="site-footer-link" href="experiencias.html#vicosa-do-ceara">Roteiro em Viçosa</a></li>
+              <li><a class="site-footer-link" href="experiencias.html#serra-da-ibiapaba">Serra da Ibiapaba</a></li>
               <li><a class="site-footer-link" href="experiencias.html#parque-ubajara">Parque Nacional de Ubajara</a></li>
             </ul>
           </nav>
@@ -273,7 +382,7 @@
 
     <script src="site-config.js?v=20261007-local-origin"></script>
     <script src="section-navigation.js?v=20261002-active-sections"></script>
-    <script src="experiencias-page.js?v=20261011-reload-lifecycle"></script>
+    <script src="experiencias-page.js?v=20261015-mobile-menu-exit-v2"></script>
     <script src="assets/footer/footer.js?v=20261008-mobile-accordions"></script>
   </body>
 </html>

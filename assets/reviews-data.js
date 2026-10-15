@@ -1,11 +1,11 @@
 /*
- * RESUMO PROVISÓRIO — REVISAR ANTES DA PUBLICAÇÃO:
+ * RESUMO CONFIRMADO:
  * As 12 avaliações, nomes, notas, fotos e links dos anúncios abaixo são
- * reais. Somente os números apresentados no resumo ainda são provisórios.
+ * reais. O resumo reúne as 35 avaliações confirmadas dos chalés publicados.
  */
 window.QuintaReviewsData = Object.freeze({
   summary: Object.freeze({
-    countLabel: 'Mais de 300',
+    countLabel: '35',
     score: '4,98',
     maxScore: '5,0'
   }),
@@ -121,7 +121,6 @@ Lindo, tranquilo, reservado, limpo, organizado e todos os outros adjetivos sinô
   ]),
   listings: Object.freeze([
     Object.freeze({ name: 'Laranja Lima', url: 'https://www.airbnb.com.br/rooms/819817143471556212/reviews?review_page_entrypoint=show_all' }),
-    Object.freeze({ name: 'Chalé Tangerina', url: 'https://www.airbnb.com.br/rooms/1058823188884866940/reviews?review_page_entrypoint=show_all' }),
     Object.freeze({ name: 'Laranja da Terra', url: 'https://www.airbnb.com.br/rooms/883176059632724325/reviews?review_page_entrypoint=show_all' })
   ])
 });

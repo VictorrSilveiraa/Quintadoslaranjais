@@ -502,7 +502,7 @@ body.has-service-modal { overflow: hidden; }
 .chalet-rail-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .chalets-grid { display: flex; align-items: stretch; gap: 32px; margin: -36px -32px -64px; padding: 36px 32px 64px; overflow-x: auto; scroll-padding-inline: 32px; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth; }
 .chalets-grid::-webkit-scrollbar { display: none; }
-.chalet-card { display: flex; flex: 0 0 calc((100% - 64px) / 3); flex-direction: column; min-width: 0; overflow: hidden; scroll-snap-align: start; border: 1px solid rgba(77,53,40,.1); border-radius: 15px; background: var(--color-white); box-shadow: 0 2px 4px rgba(77,53,40,.045), 0 12px 26px rgba(77,53,40,.075), 0 30px 54px rgba(77,53,40,.045); transform-origin: center bottom; cursor: pointer; }
+.chalet-card { display: flex; flex: 0 0 calc((100% - 64px) / 3); flex-direction: column; min-width: 0; overflow: hidden; scroll-snap-align: start; border: 1px solid rgba(77,53,40,.1); border-radius: 15px; background: var(--color-white); box-shadow: 0 2px 4px rgba(77,53,40,.045), 0 10px 18px -10px rgba(77,53,40,.12), 0 22px 32px -20px rgba(77,53,40,.1); transform-origin: center bottom; cursor: pointer; }
 .chalet-card-media { position: relative; overflow: hidden; }
 .chalet-guest-favorite { position: absolute; z-index: 1; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 5px; max-width: calc(100% - 24px); padding: 6px 10px; border-radius: 999px; background: #fff; color: #222; font: 500 12px/1.25 var(--font-body); pointer-events: none; }
 .chalet-card-media img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
@@ -643,10 +643,61 @@ body.has-service-modal { overflow: hidden; }
   .experiences-panel { background: rgba(46,22,15,.94); }
 }
 
+.restaurant-home {
+  position: relative;
+  z-index: 1;
+  padding: clamp(96px, 10vw, 152px) var(--space-page);
+  background: var(--color-surface);
+}
+.restaurant-home-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(360px, .82fr);
+  align-items: center;
+  gap: clamp(42px, 5vw, 96px);
+  width: min(100%, 1600px);
+  margin: 0 auto;
+}
+.restaurant-home-media {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(124px, .46fr);
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+}
+.restaurant-home-media figure { margin: 0; overflow: hidden; background: #e9e2d8; }
+.restaurant-home-main-image { aspect-ratio: 4 / 3; }
+.restaurant-home-detail-stack { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; min-width: 0; height: 100%; }
+.restaurant-home-detail-image { min-height: 0; }
+.restaurant-home-media picture,
+.restaurant-home-media img { display: block; width: 100%; height: 100%; }
+.restaurant-home-media img { object-fit: cover; }
+.restaurant-home-main-image img { object-position: center; }
+.restaurant-home-detail-image img { object-position: center; }
+.restaurant-home-copy { max-width: 470px; }
+.restaurant-home-logo { display: block; width: clamp(94px, 9vw, 122px); height: auto; margin: 0 0 21px; }
+.restaurant-home-copy h2 { margin: 0; color: var(--color-primary); font: var(--font-weight-editorial) var(--type-section-large)/1.03 var(--font-display); letter-spacing: -.025em; }
+.restaurant-home-copy p { max-width: 43ch; margin: 21px 0 30px; color: var(--color-text-muted); font-size: var(--type-body); line-height: 1.7; }
+.restaurant-home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 27px;
+  border: 1px solid var(--color-primary);
+  background: transparent;
+  color: var(--color-primary);
+  font: 500 12px/1.2 var(--font-body);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  transition: background .25s ease, color .25s ease, transform .25s ease;
+}
+.restaurant-home-link:hover { transform: translateY(-2px); background: var(--color-primary); color: var(--color-white); }
+.restaurant-home-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+
 @media (hover: hover) and (pointer: fine) {
   .chalet-card { transition: border-color .35s ease, box-shadow .45s cubic-bezier(.16,1,.3,1); }
   .chalet-card-media::after { transition: opacity .45s ease; }
-  .chalet-card:hover { border-color: rgba(77,53,40,.16); box-shadow: 0 3px 6px rgba(77,53,40,.055), 0 18px 38px rgba(77,53,40,.105), 0 36px 64px rgba(77,53,40,.065); }
+  .chalet-card:hover { border-color: rgba(77,53,40,.16); box-shadow: 0 3px 6px rgba(77,53,40,.055), 0 14px 24px -14px rgba(77,53,40,.14), 0 26px 36px -24px rgba(77,53,40,.1); }
   .chalet-card:hover .chalet-card-media::after { opacity: 1; }
 }
 
@@ -692,6 +743,7 @@ body.has-service-modal { overflow: hidden; }
 }
 
 @media (min-width: 1051px) {
+  .chalets-grid { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%); }
   .chalet-motion .chalets-grid .chalet-card { transform: none; }
   .chalet-motion .chalets-grid .chalet-card.is-arriving { animation-name: chalet-rail-fade; }
 }
@@ -846,9 +898,10 @@ h1.reveal { animation-delay: .18s; }
 }
 
 @media (max-width: 900px) {
+  html { scrollbar-gutter: stable; }
   body.menu-is-open { overflow: hidden; }
   .header-inner { position: relative; z-index: 2; min-height: 84px; margin-inline: 16px; padding-top: 16px; grid-template-columns: 1fr auto; }
-  body .site-header:is(.menu-is-open, .menu-is-closing) {
+  body .site-header.menu-is-open {
     height: 100dvh;
     border-color: rgba(77,53,40,.16);
     background: var(--color-surface);
@@ -856,10 +909,8 @@ h1.reveal { animation-delay: .18s; }
   }
   .site-header.menu-is-open .header-actions,
   .site-header.menu-is-closing .header-actions {
-    position: fixed;
+    position: relative;
     z-index: 4;
-    top: max(18px, env(safe-area-inset-top));
-    right: 16px;
   }
   .site-nav {
     display: flex;
@@ -1152,6 +1203,17 @@ h1.reveal { animation-delay: .18s; }
   .experiences-button { width: 100%; min-height: 48px; border-color: rgba(255,255,255,.94); background: transparent; color: var(--color-white); box-shadow: none; transition: none; }
   .experiences-button:hover { border-color: rgba(255,255,255,.94); background: transparent; color: var(--color-white); }
   .experiences-button:focus-visible { border-color: rgba(255,255,255,.94); background: transparent; color: var(--color-white); outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  .restaurant-home { padding: 76px 24px 84px; }
+  .restaurant-home-inner { grid-template-columns: 1fr; gap: 37px; }
+  .restaurant-home-media { grid-template-columns: 1fr; gap: 8px; }
+  .restaurant-home-main-image { aspect-ratio: 4 / 3; }
+  .restaurant-home-detail-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; gap: 8px; height: auto; }
+  .restaurant-home-detail-image { aspect-ratio: 4 / 3; }
+  .restaurant-home-copy { max-width: none; }
+  .restaurant-home-logo { width: 100px; margin-bottom: 18px; }
+  .restaurant-home-copy h2 { font-size: clamp(2.5rem, 11.2vw, 3.1rem); }
+  .restaurant-home-copy p { max-width: 36ch; margin-top: 17px; margin-bottom: 27px; font-size: .9375rem; line-height: 1.7; }
+  .restaurant-home-link { width: 100%; }
   .booking-dock-sentinel { bottom: 24px; width: calc(100% - 32px); height: 136px; }
   .booking-dock { display: none; }
   .booking-mobile-fab {

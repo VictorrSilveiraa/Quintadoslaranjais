@@ -1,0 +1,207 @@
+.reservation-choice-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--color-modal-backdrop);
+  backdrop-filter: blur(var(--modal-backdrop-blur));
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms ease-out, visibility 200ms ease-out;
+}
+
+.reservation-choice-backdrop[hidden] { display: none; }
+.reservation-choice-backdrop.is-open { opacity: 1; visibility: visible; }
+body.has-reservation-choice { overflow: hidden; }
+
+.reservation-choice-modal {
+  width: min(520px, 100%);
+  max-height: calc(100dvh - 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  overflow: auto;
+  padding: 36px;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  box-shadow: 0 24px 70px rgba(46, 22, 15, .26);
+  transform: translateY(14px);
+  transition: transform 220ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.reservation-choice-backdrop.is-open .reservation-choice-modal { transform: translateY(0); }
+.reservation-choice-handle { display: none; }
+
+.reservation-choice-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.reservation-choice-header h2 {
+  margin: 0;
+  font: 400 36px/1.1 Cormorant, Georgia, serif;
+  letter-spacing: -.02em;
+}
+
+.reservation-choice-close {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.reservation-choice-close svg,
+.reservation-choice-whatsapp svg,
+.reservation-choice-airbnb svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reservation-choice-close svg { width: 14px; stroke-width: 1.2; }
+.reservation-choice-close:hover { background: #f1ede8; }
+.reservation-choice-close:focus-visible,
+.reservation-choice-whatsapp:focus-visible,
+.reservation-choice-airbnb:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+.reservation-choice-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.reservation-choice-summary-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reservation-choice-summary-item small {
+  color: var(--color-text-muted);
+  font: 400 12px/1.2 Montserrat, Arial, sans-serif;
+}
+
+.reservation-choice-summary-item strong {
+  color: var(--color-primary);
+  font: 500 14px/1.3 Montserrat, Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.reservation-choice-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reservation-choice-whatsapp,
+.reservation-choice-airbnb {
+  min-width: 0;
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 24px;
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: background-color 160ms ease-out, color 160ms ease-out;
+}
+
+.reservation-choice-whatsapp {
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.reservation-choice-airbnb {
+  border: 1px solid var(--color-line);
+  background: transparent;
+}
+
+.reservation-choice-option-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reservation-choice-option-copy strong {
+  font: 500 16px/1.3 Montserrat, Arial, sans-serif;
+  letter-spacing: .01em;
+}
+
+.reservation-choice-option-copy small {
+  font: 400 13px/1.5 Montserrat, Arial, sans-serif;
+}
+
+.reservation-choice-whatsapp .reservation-choice-option-copy small { color: rgba(249, 248, 246, .84); }
+.reservation-choice-airbnb .reservation-choice-option-copy small { color: var(--color-text-muted); }
+.reservation-choice-whatsapp svg,
+.reservation-choice-airbnb svg { width: 20px; flex: 0 0 20px; stroke-width: 1.2; }
+.reservation-choice-whatsapp:hover { background: var(--color-primary-dark); }
+.reservation-choice-airbnb:hover { background: #f1ede8; }
+
+@media (max-width: 700px) {
+  .reservation-choice-backdrop {
+    align-items: end;
+    padding: 0;
+  }
+
+  .reservation-choice-modal {
+    width: 100%;
+    max-height: calc(100dvh - 16px);
+    gap: 20px;
+    padding: 12px 24px max(36px, env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: 16px 16px 0 0;
+    transform: translateY(28px);
+  }
+
+  .reservation-choice-handle {
+    width: 36px;
+    height: 4px;
+    display: block;
+    align-self: center;
+    border-radius: 2px;
+    background: var(--color-line);
+  }
+
+  .reservation-choice-header { gap: 16px; }
+  .reservation-choice-header h2 { padding-top: 4px; font-size: 32px; }
+  .reservation-choice-close { width: 40px; height: 40px; }
+  .reservation-choice-summary { grid-template-columns: 1.15fr 1fr 1fr; gap: 12px; padding: 14px 0; }
+  .reservation-choice-whatsapp,
+  .reservation-choice-airbnb { min-height: 0; gap: 16px; padding: 20px; }
+  .reservation-choice-option-copy strong { font-size: 16px; }
+}
+
+@media (max-width: 360px) {
+  .reservation-choice-modal { padding-right: 20px; padding-left: 20px; }
+  .reservation-choice-summary { gap: 8px; }
+  .reservation-choice-summary-item small { font-size: 11px; }
+  .reservation-choice-summary-item strong { font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reservation-choice-backdrop,
+  .reservation-choice-modal,
+  .reservation-choice-whatsapp,
+  .reservation-choice-airbnb { transition: none; }
+}

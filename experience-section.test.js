@@ -67,7 +67,7 @@ test('o painel de experiências e seus elementos usam cantos retos', () => {
 test('a animação da seção é rearmada sempre que ela sai da tela', () => {
   const experiencesMarkup = html.slice(
     html.indexOf('<section class="experiences"'),
-    html.indexOf('<section class="rv-reviews"')
+    html.indexOf('</section>', html.indexOf('<section class="experiences"')) + '</section>'.length,
   );
   assert.equal((experiencesMarkup.match(/data-reveal-repeat/g) || []).length, 5);
   assert.match(script, /const repeatReveal = entry\.target\.hasAttribute\('data-reveal-repeat'\)/);

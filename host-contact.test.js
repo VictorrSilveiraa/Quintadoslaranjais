@@ -15,9 +15,9 @@ test('o cartão antigo do anfitrião saiu da home e do CSS compartilhado', () =>
   assert.match(home, /<a class="nav-link" href="contato\.html">Contato<\/a>/);
 });
 
-test('mantém o total geral de avaliações em mais de 300 em todas as fontes', () => {
-  assert.match(home, /data-rv-count-value>300<\/strong>/);
-  assert.match(home, /Mais de 300 avaliações/);
-  assert.match(reviewsData, /countLabel:\s*['"]Mais de 300['"]/);
-  assert.match(reviewsDataDuplicate, /countLabel:\s*['"]Mais de 300['"]/);
+test('mantém o total geral de avaliações em 35 em todas as fontes', () => {
+  assert.match(home, /data-rv-count-value>35<\/strong>/);
+  assert.match(home, /35 avaliações/);
+  assert.match(reviewsData, /countLabel:\s*['"]35['"]/);
+  assert.match(reviewsDataDuplicate, /countLabel:\s*['"]35['"]/);
 });

@@ -29,7 +29,7 @@ test('a seção fica imediatamente depois das experiências e mantém o carrosse
 
 test('o título usa duas linhas na fonte editorial e os nomes dos chalés preservam caixa normal', () => {
   assert.equal((html.match(/class="rv-title-line(?:\s[^"']*)?"/g) || []).length, 2);
-  assert.match(html, /Mais de[\s\S]*rv-count-number[\s\S]*data-rv-count-value[\s\S]*>300<[\s\S]*avaliações/);
+  assert.match(html, /rv-count-number[\s\S]*data-rv-count-value[\s\S]*>35<[\s\S]*avaliações/);
   assert.match(html, /<span>no<\/span>[\s\S]*rv-airbnb-word[^>]*>Airbnb<[\s\S]*<span>de<\/span>[\s\S]*rv-guests-emphasis[^>]*>nossos hóspedes<\/em>/);
   assert.doesNotMatch(html, /rv-airbnb-logo/);
   assert.match(css, /\.rv-title\s*\{[^}]*font-family:\s*var\(--font-display\)/s);
@@ -75,17 +75,16 @@ test('o componente usa somente classes prefixadas e os tokens visuais do site', 
 });
 
 test('os dados usam as doze avaliações reais e os links oficiais na sequência enviada', () => {
-  assert.match(dataSource, /RESUMO PROVISÓRIO/i);
-  assert.match(dataSource, /antes da publicação/i);
+  assert.match(dataSource, /35 avaliações confirmadas/i);
+  assert.doesNotMatch(dataSource, /provisórios/i);
   assert.match(dataSource, /window\.QuintaReviewsData/);
   assert.doesNotMatch(dataSource, /Texto de exemplo/i);
   assert.equal(reviewsData.reviews.length, 12);
-  assert.equal(reviewsData.listings.length, 3);
+  assert.equal(reviewsData.listings.length, 2);
   assert.deepEqual(
     Array.from(reviewsData.listings, ({ name, url }) => `${name}|${url}`),
     [
       'Laranja Lima|https://www.airbnb.com.br/rooms/819817143471556212/reviews?review_page_entrypoint=show_all',
-      'Chalé Tangerina|https://www.airbnb.com.br/rooms/1058823188884866940/reviews?review_page_entrypoint=show_all',
       'Laranja da Terra|https://www.airbnb.com.br/rooms/883176059632724325/reviews?review_page_entrypoint=show_all'
     ]
   );
@@ -117,7 +116,7 @@ test('os dados usam as doze avaliações reais e os links oficiais na sequência
     assert.equal(signature.subarray(8, 12).toString('ascii'), 'WEBP');
   });
   assert.equal(new Set(reviewsData.reviews.map((review) => review.photo)).size, 12);
-  assert.match(dataSource, /countLabel:\s*["']Mais de 300["']/);
+  assert.match(dataSource, /countLabel:\s*["']35["']/);
   assert.match(dataSource, /score:\s*["']4,98["']/);
   assert.match(css, /\.rv-review-text\s*\{[^}]*white-space:\s*pre-line/s);
   assert.match(css, /\.rv-avatar\s*\{[^}]*position:\s*relative/s);

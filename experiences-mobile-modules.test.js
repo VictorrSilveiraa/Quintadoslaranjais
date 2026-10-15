@@ -5,14 +5,16 @@ const fs = require('node:fs');
 const html = fs.readFileSync('./experiencias.html', 'utf8');
 const css = fs.readFileSync('./experiencias-page.css', 'utf8');
 
-test('somente Ubajara mantém um indicador informativo no módulo mobile', () => {
+test('os roteiros substituem o indicador isolado de Ubajara por contexto editorial', () => {
   assert.doesNotMatch(html, /class="experience-mobile-tag"/);
-  assert.match(html, /class="destination-proximity"[\s\S]*?A cerca de 1 hora de carro da Quinta/);
-  assert.match(html, /class="experience-mobile-subtitle"[^>]*>Um passeio nos arredores da sua hospedagem\.<\/p>/);
+  assert.doesNotMatch(html, /class="destination-proximity"/);
+  assert.match(html, /id="vicosa-do-ceara"/);
+  assert.match(html, /id="serra-da-ibiapaba"/);
+  assert.match(html, /id="parque-ubajara"/);
 });
 
 test('o módulo mobile fixa ritmo, imagens e CTAs sem alterar o desktop', () => {
-  const mobileStart = css.lastIndexOf('@media (max-width: 600px)');
+  const mobileStart = css.indexOf('@media (max-width: 600px)');
   assert.ok(mobileStart >= 0);
   const mobile = css.slice(mobileStart);
 
@@ -27,4 +29,8 @@ test('o módulo mobile fixa ritmo, imagens e CTAs sem alterar o desktop', () => 
   assert.match(mobile, /\.destination-proximity\s*\{[^}]*border:\s*0[^}]*background:\s*transparent/s);
   assert.match(mobile, /\.experience-story--destination\s*\{[^}]*background:\s*transparent/s);
   assert.match(mobile, /\.restaurant-reservation-link,[\s\S]*?\.experience-page-cta-link\s*\{[^}]*width:\s*100%[^}]*min-height:\s*52px/s);
+  assert.match(mobile, /\.route-chapter\s*\{[^}]*padding-left:\s*20px/s);
+  assert.match(mobile, /\.route-help-link\s*\{[^}]*width:\s*100%[^}]*min-height:\s*52px/s);
+  assert.match(mobile, /\.day-trip-gallery\s*\{[^}]*grid-template-columns:\s*1fr[^}]*height:\s*auto/s);
+  assert.match(mobile, /\.day-trip-gallery \.day-trip-photo--detail\s*\{\s*display:\s*none/s);
 });

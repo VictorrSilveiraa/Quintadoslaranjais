@@ -176,10 +176,15 @@
     details.addEventListener('click', () => ChaletDetails.open(chalet.key, details, results.current));
     actions.append(details);
     if (!unavailable) {
-      const reserve = make('a', 'search-reserve', 'Reservar no Airbnb');
-      reserve.href = ChaletCatalog.buildReservationUrl(chalet.airbnb, results.current.checkin, results.current.checkout, results.current);
-      reserve.target = '_blank'; reserve.rel = 'noopener noreferrer';
-      reserve.setAttribute('aria-label', `Reservar ${chalet.name} no Airbnb (abre em nova aba)`);
+      const reserve = make('button', 'search-reserve', 'Reservar');
+      reserve.type = 'button';
+      reserve.setAttribute('aria-haspopup', 'dialog');
+      reserve.setAttribute('aria-controls', 'reservation-choice-modal');
+      reserve.setAttribute('aria-label', `Reservar ${chalet.name}`);
+      reserve.addEventListener('click', () => {
+        const airbnbUrl = ChaletCatalog.buildReservationUrl(chalet.airbnb, results.current.checkin, results.current.checkout, results.current);
+        window.ReservationChoice.open({ chalet, state: results.current, airbnbUrl, returnFocus: reserve });
+      });
       actions.append(reserve);
     }
     return actions;

@@ -6,7 +6,7 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 const isRestoredNavigation = window.PageLifecycle?.isRestoredNavigation() ?? false;
 const experiencesNavLink = siteNav?.querySelector('a[href="experiencias.html"]');
 const experiencesHero = document.querySelector('.experience-page-hero');
-const menuExitDuration = prefersReducedMotion ? 0 : 460;
+const menuExitDuration = prefersReducedMotion ? 0 : 320;
 let menuCloseTimer = 0;
 
 const updateHeader = () => {

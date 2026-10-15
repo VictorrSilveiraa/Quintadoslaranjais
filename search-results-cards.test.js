@@ -50,7 +50,7 @@ test('cards quadrados usam ações editoriais alinhadas à direita', () => {
   assert.match(searchCss, /search-reserve\s*\{[\s\S]*?min-height:\s*48px;[\s\S]*?padding:\s*0\s+18px;[\s\S]*?background:\s*var\(--color-forest\);[\s\S]*?color:\s*#fff/);
   assert.match(searchCss, /search-reserve\s*\{[\s\S]*?font:\s*500\s+12px\/1\.2\s+var\(--font-body\);[\s\S]*?letter-spacing:\s*\.16em;[\s\S]*?text-transform:\s*uppercase/);
   assert.doesNotMatch(search, /reserve\.append\(uiIcon\('external'\)\)/);
-  assert.ok(search.indexOf("make('button', 'search-details'") < search.indexOf("make('a', 'search-reserve'"));
+  assert.ok(search.indexOf("make('button', 'search-details'") < search.indexOf("make('button', 'search-reserve'"));
 });
 
 test('conteúdo e ações formam um único bloco vertical sem vazio intermediário', () => {

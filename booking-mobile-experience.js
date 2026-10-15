@@ -79,7 +79,7 @@
     document.documentElement.style.scrollBehavior = previousScrollBehavior;
   }
 
-  function finishClosing(returnFocus) {
+  function finishClosing(returnFocus, afterClose) {
     clearTimeout(closeTimer);
     const closingContext = chaletContext;
     if (closingContext) window.ChaletDetails?.syncMobileBooking?.(closingContext.key, window.BookingBar.getState());
@@ -95,19 +95,20 @@
     if (returnFocus && returnFocusTarget?.isConnected) returnFocusTarget.focus({ preventScroll: true });
     else if (returnFocus && floatingButton.classList.contains('is-visible')) floatingButton.focus({ preventScroll: true });
     returnFocusTarget = null;
+    afterClose?.();
   }
 
-  function closePanel(returnFocus = true, immediate = false) {
+  function closePanel(returnFocus = true, immediate = false, afterClose = null) {
     if (!isOpen) return;
     isOpen = false;
     floatingButton.setAttribute('aria-expanded', 'false');
     backdrop.classList.remove('is-open');
     document.dispatchEvent(new CustomEvent('booking:mobilepanelchange', { detail: { open: false } }));
-    if (immediate || prefersReducedMotion.matches) return finishClosing(returnFocus);
+    if (immediate || prefersReducedMotion.matches) return finishClosing(returnFocus, afterClose);
     const finish = (event) => {
       if (event && (event.target !== panel || event.propertyName !== 'transform')) return;
       panel.removeEventListener('transitionend', finish);
-      finishClosing(returnFocus);
+      finishClosing(returnFocus, afterClose);
     };
     panel.addEventListener('transitionend', finish);
     closeTimer = window.setTimeout(() => finish(), 340);
@@ -115,7 +116,7 @@
 
   function updateSubmitLabel() {
     submitButton.textContent = 'BUSCAR DISPONIBILIDADE';
-    if (chaletContext) submitButton.textContent = 'RESERVAR NO AIRBNB';
+    if (chaletContext) submitButton.textContent = 'RESERVAR';
   }
   function openPanel() {
     const options = arguments[0] || {};
@@ -127,7 +128,11 @@
       window.BookingBar.setSubmitOverride((state) => {
         const result = window.ChaletDetails?.reserveFromMobileBooking?.(chaletContext.key, state);
         if (result?.error) return result;
-        closePanel(false, true);
+        const focusTarget = returnFocusTarget;
+        closePanel(false, true, () => window.ReservationChoice.open({
+          ...result.reservation,
+          returnFocus: focusTarget
+        }));
         return result;
       });
     } else window.BookingBar.clearSubmitOverride();

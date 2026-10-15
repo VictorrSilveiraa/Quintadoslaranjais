@@ -150,8 +150,8 @@
     const ready = Boolean(active?.airbnb) && !conflict && !validateReservationDates(checkin.value, checkout.value, today);
     mobileAvailability.hidden = !active?.airbnb;
     mobileAvailability.dataset.ready = String(ready);
-    mobileAvailability.querySelector('span').textContent = ready ? 'Reservar no Airbnb' : 'Conferir disponibilidade';
-    mobileAvailability.setAttribute('aria-label', ready ? 'Reservar no Airbnb' : 'Conferir disponibilidade');
+    mobileAvailability.querySelector('span').textContent = ready ? 'Reservar' : 'Conferir disponibilidade';
+    mobileAvailability.setAttribute('aria-label', ready ? `Reservar ${active?.name || 'chalé'}` : 'Conferir disponibilidade');
   }
   function syncOverlayAccessibility() {
     const popupOpen = !calendar.hidden || !guestMenu.hidden;
@@ -359,10 +359,7 @@
     const conflict = BookingSearch.reason(chalet, state);
     if (conflict) return { error: conflict };
     const url = buildReservationUrl(chalet.airbnb, state.checkin, state.checkout, state);
-    const reservation = window.open(url, '_blank');
-    if (reservation) reservation.opener = null;
-    else window.location.assign(url);
-    return { ok: true };
+    return { ok: true, reservation: { chalet, state, airbnbUrl: url } };
   }
   window.ChaletDetails = { open, close, syncMobileBooking, reserveFromMobileBooking };
   document.querySelectorAll('.chalet-details-button').forEach((button) => button.addEventListener('click', () => open(button.dataset.chalet, button)));
@@ -525,10 +522,14 @@
       return;
     }
     const url = buildReservationUrl(active.airbnb, checkin.value, checkout.value, guestCounts);
-    message.textContent = `Abrindo o anúncio do ${active.name} no Airbnb…`;
+    const state = { checkin: checkin.value, checkout: checkout.value, ...guestCounts };
+    message.textContent = 'Escolha como prefere concluir sua reserva.';
     message.classList.remove('is-error');
-    const reservation = window.open(url, '_blank');
-    if (reservation) reservation.opener = null;
-    else window.location.assign(url);
+    window.ReservationChoice.open({
+      chalet: active,
+      state,
+      airbnbUrl: url,
+      returnFocus: form.querySelector('.chalet-modal-book')
+    });
   });
 })();

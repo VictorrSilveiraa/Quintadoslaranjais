@@ -15,7 +15,7 @@ test('na página inicial o cabeçalho só fica branco quando a folha cobre toda 
   assert.match(nav, /const curtainSection = document\.body\.classList\.contains\('home-page'\)\s*\?\s*document\.querySelector\('\.highlights'\)/);
   assert.match(nav, /curtainSection\.getBoundingClientRect\(\)\.top <= siteHeader\.offsetHeight/);
   assert.match(nav, /curtainSection\s*\?\s*[^:]+\s*:\s*window\.scrollY > 24/);
-  assert.match(home, /<script src="site-nav\.js\?v=20261011-reload-lifecycle"><\/script>/);
+  assert.match(home, /<script src="site-nav\.js\?v=20261015-mobile-menu-exit-v2"><\/script>/);
 });
 
 test('demais páginas preservam o gatilho curto existente', () => {
@@ -54,13 +54,32 @@ test('menu móvel usa ícone sem caixa e navegação editorial em tela inteira',
 });
 
 test('menu móvel mantém o fechamento visível e anima a composição na entrada e saída', () => {
-  assert.match(styles, /\.site-header\.menu-is-open \.header-actions,[\s\S]*?\.site-header\.menu-is-closing \.header-actions\s*\{[\s\S]*?position:\s*fixed;[\s\S]*?z-index:\s*4;[\s\S]*?top:\s*max\(/);
+  assert.match(styles, /\.site-header\.menu-is-open \.header-actions,[\s\S]*?\.site-header\.menu-is-closing \.header-actions\s*\{[\s\S]*?position:\s*relative;[\s\S]*?z-index:\s*4;/);
   assert.match(styles, /\.site-nav\s*\{[\s\S]*?transition:[\s\S]*?visibility\s+0s\s+linear\s+\.46s/);
   assert.match(styles, /\.site-nav\.is-open\s*\{[\s\S]*?transition-delay:\s*0s/);
   assert.match(styles, /\.site-nav-place,[\s\S]*?\.site-nav-footer\s*\{[\s\S]*?opacity:\s*0;[\s\S]*?translate3d/);
   assert.match(styles, /\.site-nav\.is-open \.site-nav-links \.nav-link:nth-child\(5\)[\s\S]*?transition-delay:/);
   assert.match(styles, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.site-nav-place,[\s\S]*?\.site-nav-footer[\s\S]*?transition:\s*none/);
-  assert.match(nav, /const menuExitDuration = prefersReducedMotion \? 0 : 460/);
+  assert.match(nav, /const menuExitDuration = prefersReducedMotion \? 0 : 320/);
   assert.match(nav, /siteNav\.classList\.add\('is-closing'\)/);
   assert.match(experiencesPage, /siteNav\.classList\.add\('is-closing'\)/);
+});
+
+test('fechamento libera a tela branca junto com a opacidade do menu', () => {
+  const openHeaderRule = styles.match(/body \.site-header\.menu-is-open\s*\{([^}]*)\}/)?.[1] || '';
+
+  assert.match(openHeaderRule, /height:\s*100dvh/);
+  assert.match(openHeaderRule, /background:\s*var\(--color-surface\)/);
+  assert.doesNotMatch(styles, /body \.site-header:is\(\.menu-is-open,\s*\.menu-is-closing\)/);
+  assert.match(styles, /\.site-nav\s*\{[^}]*transition:[^;]*opacity\s+\.32s/s);
+  assert.match(experiencesPage, /const menuExitDuration = prefersReducedMotion \? 0 : 320/);
+});
+
+test('botão do menu móvel não muda de sistema de posicionamento durante o fechamento', () => {
+  const menuActionsRule = styles.match(/\.site-header\.menu-is-open \.header-actions,[\s\S]*?\.site-header\.menu-is-closing \.header-actions\s*\{([^}]*)\}/)?.[1] || '';
+
+  assert.match(menuActionsRule, /position:\s*relative/);
+  assert.doesNotMatch(menuActionsRule, /position:\s*fixed|top:|right:/);
+  assert.match(styles, /\.header-inner\s*\{[^}]*position:\s*relative;[^}]*z-index:\s*2;/s);
+  assert.match(styles, /@media\s*\(max-width:\s*900px\)[\s\S]*?html\s*\{[^}]*scrollbar-gutter:\s*stable;/s);
 });
