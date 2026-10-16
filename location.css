@@ -997,6 +997,44 @@
   }
 }
 
+@media (min-width: 1321px) and (max-width: 1500px) {
+  .loc-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(560px, 620px);
+    gap: clamp(32px, 3vw, 48px);
+  }
+
+  .loc-title {
+    font-size: clamp(43px, 3.4vw, 52px);
+  }
+
+  .loc-description {
+    max-width: 500px;
+  }
+
+  .loc-address {
+    white-space: normal;
+  }
+
+  .loc-facts {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "weather"
+      "center"
+      "park"
+      "car";
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .loc-fact {
+    white-space: normal;
+  }
+
+  .loc-map-shell {
+    height: clamp(430px, 34vw, 480px);
+  }
+}
+
 @media (max-width: 1320px) {
   .location-transition-art img {
     left: 0;

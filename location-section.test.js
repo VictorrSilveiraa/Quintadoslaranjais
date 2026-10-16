@@ -362,6 +362,14 @@ test('usa a geometria, os tokens e os breakpoints definidos', () => {
   assert.doesNotMatch(css, /\.loc-map-zoom/);
 });
 
+test('desktop compacto reorganiza os fatos antes que as colunas se sobreponham', () => {
+  assert.match(css, /@media\s*\(min-width:\s*1321px\)\s*and\s*\(max-width:\s*1500px\)/);
+  assert.match(css, /@media\s*\(min-width:\s*1321px\)\s*and\s*\(max-width:\s*1500px\)[\s\S]*?\.loc-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s+minmax\(560px,\s*620px\)[^}]*gap:\s*clamp\(32px,\s*3vw,\s*48px\)/s);
+  assert.match(css, /@media\s*\(min-width:\s*1321px\)\s*and\s*\(max-width:\s*1500px\)[\s\S]*?\.loc-facts\s*\{[^}]*grid-template-columns:\s*1fr[^}]*grid-template-areas:\s*"weather"\s*"center"\s*"park"\s*"car"/s);
+  assert.match(css, /@media\s*\(min-width:\s*1321px\)\s*and\s*\(max-width:\s*1500px\)[\s\S]*?\.loc-fact\s*\{[^}]*white-space:\s*normal/s);
+  assert.match(read('index.html'), /location\.css\?v=20261015-compact-desktop/g);
+});
+
 test('preserva a área renderizável do mapa quando o CSS do MapLibre chega depois', () => {
   assert.match(css, /\.loc-map\.maplibregl-map\s*\{[^}]*position:\s*absolute[^}]*inset:\s*0/s);
 });
