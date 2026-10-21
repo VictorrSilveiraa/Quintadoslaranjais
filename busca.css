@@ -3,6 +3,49 @@
   color: var(--color-ink);
 }
 
+.search-availability-loading, .search-freshness, .search-help-link {
+  font: 400 .875rem/1.6 var(--font-body);
+}
+.search-availability-loading, .search-freshness {
+  padding: 18px 22px;
+  background: var(--color-white);
+  color: var(--color-text-muted);
+}
+.search-availability-loading { min-height: 100px; animation: search-availability-pulse 1.4s ease-in-out infinite alternate; }
+.search-freshness { margin: 0 0 18px; border: 1px solid var(--color-line); }
+.search-help-link { display: inline-flex; align-items: center; min-height: 48px; margin-top: 12px; padding: 0 19px; border: 1px solid var(--color-primary); color: var(--color-primary); text-decoration: none; }
+.search-help-link:focus-visible, .search-combo-actions a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+@keyframes search-availability-pulse { to { opacity: .55; } }
+
+.search-combo {
+  display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  overflow: hidden; border: 1px solid var(--color-line); background: var(--color-white);
+  box-shadow: 0 7px 24px rgba(0,0,0,.055);
+  animation: search-card-arrival .42s cubic-bezier(.16,1,.3,1) both;
+  animation-delay: calc(var(--search-card-order, 0) * 60ms);
+}
+.search-combo-photos { display: grid; grid-template-columns: repeat(var(--combo-count), minmax(0,1fr)); min-height: 310px; }
+.search-combo-photos img { width: 100%; height: 100%; object-fit: cover; min-width: 0; }
+.search-combo-content { min-width: 0; padding: clamp(24px, 3vw, 36px); }
+.search-combo-kicker { margin: 0 0 10px; color: var(--color-accent); font: 500 .6875rem/1.4 var(--font-body); letter-spacing: .14em; text-transform: uppercase; }
+.search-combo-title { margin: 0; color: var(--color-primary); font: var(--font-weight-editorial) clamp(2rem,2.7vw,2.75rem)/1.1 var(--font-display); }
+.search-combo-description, .search-combo-note, .search-combo-allocation { color: var(--color-text-muted); font: 400 .875rem/1.55 var(--font-body); }
+.search-combo-description { margin: 10px 0 18px; }
+.search-combo-allocation { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-block: 14px; border-block: 1px solid var(--color-line); }
+.search-combo-allocation p { margin: 0; }
+.search-combo-note { margin: 16px 0; }
+.search-combo-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.search-combo-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 43px; padding: 0 15px; border: 1px solid var(--color-primary); color: var(--color-primary); font: 500 .6875rem/1.25 var(--font-body); letter-spacing: .1em; text-align: center; text-decoration: none; text-transform: uppercase; }
+.search-combo-actions .search-combo-whatsapp { background: var(--color-primary); color: var(--color-white); }
+.search-combo-actions a:hover { background: var(--color-primary-dark); color: var(--color-white); }
+@media (max-width: 767px) {
+  .search-combo { grid-template-columns: minmax(0,1fr); }
+  .search-combo-photos { height: 205px; min-height: 0; }
+  .search-combo-content { padding: 22px; }
+  .search-combo-actions a { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .search-availability-loading, .search-combo { animation: none; } }
+
 .search-page main { padding-top: 98px; }
 
 .search-page .site-header {

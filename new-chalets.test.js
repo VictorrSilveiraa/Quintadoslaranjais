@@ -13,7 +13,7 @@ const experiencesHtml = fs.readFileSync(path.join(root, 'experiencias.html'), 'u
 const contactHtml = fs.readFileSync(path.join(root, 'contato.html'), 'utf8');
 
 test('páginas versionam os assets alterados dos refinamentos dos chalés intimistas', () => {
-  const stylesheetRelease = '20261015-mobile-menu-exit-v2';
+  const stylesheetRelease = '20261020-reveillon-nav';
   const chaletDataRelease = '20261015-review-counts';
   const chaletGalleryRelease = '20261014-intimate-chalets-mobile-amenities';
   const reservationRelease = '20261014-reservation-choice';
@@ -27,8 +27,8 @@ test('páginas versionam os assets alterados dos refinamentos dos chalés intimi
     assert.match(html, new RegExp(`chalet-gallery-data\\.js\\?v=${chaletGalleryRelease}`));
   }
 
-  assert.match(searchHtml, new RegExp(`busca\\.css\\?v=${chaletGalleryRelease}`));
-  assert.match(searchHtml, new RegExp(`busca\\.js\\?v=${reservationRelease}`));
+  assert.match(searchHtml, /busca\.css\?v=20261020-ical-combos/);
+  assert.match(searchHtml, /busca\.js\?v=20261020-ical-combos/);
 });
 
 test('assets dos novos chalés usam caminhos normalizados e capas válidas', () => {
@@ -91,7 +91,7 @@ test('os novos chalés resumem a estadia em duas linhas e informam duas camas', 
 
 test('cópia institucional da home comunica o catálogo atual de cinco chalés', () => {
   assert.doesNotMatch(homeHtml, /Três chalés|3 chalés/);
-  assert.match(homeHtml, /Cinco chalés entre jardins/);
+  assert.match(homeHtml, /Cinco chalés cercados de verde/);
   assert.match(homeHtml, /<dt>5<\/dt><dd>chalés<\/dd>/);
   assert.doesNotMatch(homeHtml, /Cada chalé tem sua própria jacuzzi/);
 });

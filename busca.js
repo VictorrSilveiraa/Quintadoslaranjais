@@ -11,6 +11,8 @@
   form.querySelector('.booking-intro').remove();
   const results = window.BookingResults = { current: null };
   let renderedQuery = location.search;
+  let activeRequest = null;
+  let requestVersion = 0;
   const make = (tag, className, text) => {
     const element = document.createElement(tag);
     if (className) element.className = className;
@@ -223,7 +225,58 @@
     });
     return article;
   }
-  function render(state, error) {
+  function comboCard(result, index) {
+    const article = make('article', 'search-combo');
+    article.style.setProperty('--search-card-order', index);
+    const visual = make('div', 'search-combo-photos');
+    visual.style.setProperty('--combo-count', result.chalets.length);
+    const content = make('div', 'search-combo-content');
+    content.append(make('p', 'search-combo-kicker', `${result.chalets.length} chalés para o seu grupo`));
+    const names = result.chalets.map(item => item.nome).join(' + ');
+    content.append(make('h2', 'search-combo-title', names));
+    content.append(make('p', 'search-combo-description', 'Chalés separados que, juntos, acomodam o seu grupo durante toda a estadia.'));
+    const allocation = make('div', 'search-combo-allocation');
+    result.chalets.forEach((item, position) => {
+      const chalet = ChaletCatalog.chaletData[item.id];
+      const photo = make('img'); photo.src = chalet.cover; photo.alt = `Exterior de ${item.nome}`;
+      photo.width = 420; photo.height = 260; photo.loading = position ? 'lazy' : 'eager'; photo.decoding = 'async';
+      visual.append(photo);
+      const line = make('p', '', `${item.nome} · ${item.hospedesSugeridos} ${item.hospedesSugeridos === 1 ? 'hóspede' : 'hóspedes'}`);
+      allocation.append(line);
+    });
+    content.append(allocation);
+    const actions = make('div', 'search-combo-actions');
+    if (result.requiresAssistance) content.append(make('p', 'search-combo-note', 'Como cada chalé exige uma reserva separada com adulto, a equipe pode ajudar a organizar este grupo.'));
+    else {
+      content.append(make('p', 'search-combo-note', 'Cada chalé é reservado separadamente no Airbnb; confirme os valores e a disponibilidade final nos anúncios.'));
+      result.chalets.forEach((item, position) => {
+        const link = make('a', 'search-combo-airbnb', `Reservar ${item.nome}`);
+        link.href = result.deepLinks[position]; link.target = '_blank'; link.rel = 'noopener noreferrer';
+        link.setAttribute('aria-label', `Reservar ${item.nome} no Airbnb (abre em nova aba)`);
+        actions.append(link);
+      });
+    }
+    const message = [
+      'Olá! Gostaria de consultar uma combinação de chalés na Quinta dos Laranjais.',
+      `Check-in: ${results.current.checkin}`, `Check-out: ${results.current.checkout}`,
+      `Adultos: ${results.current.adults}; crianças: ${results.current.children}; bebês: ${results.current.babies}; animais: ${results.current.pets}.`,
+      ...result.chalets.map(item => `${item.nome}: ${item.adults} adultos, ${item.children} crianças, ${item.babies} bebês e ${item.pets} animais.`)
+    ].join('\n');
+    const whatsapp = make('a', 'search-combo-whatsapp', 'Pedir ajuda pelo WhatsApp');
+    whatsapp.href = `https://wa.me/5588999279960?text=${encodeURIComponent(message)}`;
+    whatsapp.target = '_blank'; whatsapp.rel = 'noopener noreferrer'; actions.append(whatsapp);
+    content.append(actions); article.append(visual, content); return article;
+  }
+  function helpLink(text = 'Consultar pelo WhatsApp') {
+    const link = make('a', 'search-help-link', text);
+    const state = results.current || {};
+    const message = `Olá! Gostaria de consultar a disponibilidade da Quinta dos Laranjais de ${state.checkin || 'data a combinar'} a ${state.checkout || 'data a combinar'} para ${state.adults || 1} adultos, ${state.children || 0} crianças, ${state.babies || 0} bebês e ${state.pets || 0} animais.`;
+    link.href = `https://wa.me/5588999279960?text=${encodeURIComponent(message)}`;
+    link.target = '_blank'; link.rel = 'noopener noreferrer'; return link;
+  }
+  async function render(state, error) {
+    const version = ++requestVersion;
+    activeRequest?.abort(); activeRequest = null;
     matches.replaceChildren();
     results.current = error ? null : { ...state };
     form.querySelector('.booking-message').textContent = error;
@@ -232,17 +285,41 @@
       summary.textContent = 'Escolha suas datas e quem vem com você para conhecer as opções.';
       return;
     }
-    const { compatible, incompatible } = BookingSearch.rank(state);
-    const view = SearchResultsModel.describe({ compatibleCount: compatible.length, incompatibleCount: incompatible.length });
-    setResultTitle(view.title);
     const nights = ChaletCatalog.stayNights(state.checkin, state.checkout);
     summary.textContent = `${BookingGuests.summarize(state).text} · ${BookingDates.shortDate(state.checkin)} a ${BookingDates.shortDate(state.checkout)} · ${nights} ${nights === 1 ? 'noite' : 'noites'}`;
-    if (!compatible.length) matches.append(make('p', 'search-empty', state.pets > 2
-      ? 'A quantidade de animais excede o limite de reserva dos chalés. Consulte o anfitrião antes de reservar ou ajuste sua busca.'
-      : 'Nossos chalés acomodam até 5 hóspedes, sem contar bebês. Você pode ajustar a busca acima e conhecer os detalhes abaixo.'));
+    title.textContent = 'Buscando sua estadia…';
+    const loading = make('div', 'search-availability-loading'); loading.setAttribute('role', 'status'); loading.textContent = 'Consultando os calendários dos chalés…'; matches.append(loading);
+    activeRequest = new AbortController();
+    let data;
+    try { data = await AvailabilityClient.findStay(state, activeRequest.signal); }
+    catch (failure) {
+      if (version !== requestVersion || failure.name === 'AbortError') return;
+      matches.replaceChildren(make('p', 'search-empty', failure.message || 'Não foi possível consultar os calendários agora.'));
+      matches.append(helpLink()); title.textContent = 'Disponibilidade a confirmar'; return;
+    }
+    if (version !== requestVersion) return;
+    matches.replaceChildren();
+    const singles = data.results.filter(item => item.type === 'single');
+    const combos = data.results.filter(item => item.type === 'combo');
+    const compatible = singles.map(item => ChaletCatalog.chaletData[item.chalets[0].id]);
+    const unknown = new Set(data.unknownChalets || []);
+    const occupied = new Set(data.occupiedChalets || []);
+    const unavailable = Object.values(ChaletCatalog.chaletData).filter(chalet => !compatible.includes(chalet)).map(chalet => ({ ...chalet, reason: unknown.has(chalet.key) ? 'Calendário temporariamente indisponível. Consulte a Quinta.' : occupied.has(chalet.key) ? 'O chalé está ocupado neste período.' : BookingSearch.reason(chalet, state) || 'Não atende esta busca.' }));
+    setResultTitle(data.reason === 'availability_unknown' && !data.results.length ? 'Disponibilidade a confirmar' : combos.length ? `${combos.length} ${combos.length === 1 ? 'combinação para o seu grupo' : 'combinações para o seu grupo'}` : SearchResultsModel.describe({ compatibleCount: compatible.length, incompatibleCount: unavailable.length }).title);
+    if (data.results.length && data.dataFreshness === 'stale') matches.append(make('p', 'search-freshness', 'Os calendários não foram atualizados recentemente. Confirme a disponibilidade final no Airbnb.'));
+    if (data.results.length && data.dataFreshness === 'unknown') matches.append(make('p', 'search-freshness', 'Não foi possível confirmar a disponibilidade de todos os chalés. As opções abaixo usam apenas calendários consultados; fale com a Quinta para conferir as demais.'));
+    if (!data.results.length) {
+      const reasons = { availability_unknown: 'A disponibilidade não pôde ser confirmada agora.', capacity: 'O grupo excede a capacidade total dos chalés.', insufficient_capacity: 'Os chalés livres não acomodam todo o grupo nessas datas.', no_availability: 'Não há chalés livres durante todo esse período.' };
+      matches.append(make('p', 'search-empty', `${reasons[data.reason] || 'Nenhuma opção encontrada.'} Tente outras datas ou fale com a Quinta.`), helpLink());
+    }
     if (compatible.length) {
       const list = make('div', 'search-results-list');
       compatible.forEach((chalet, index) => list.append(card(chalet, { recommended: index === 0, index })));
+      matches.append(list);
+    }
+    if (combos.length) {
+      const list = make('div', 'search-results-list');
+      combos.forEach((combo, index) => list.append(comboCard(combo, index)));
       matches.append(list);
     }
     function group(label, list, unavailable = false) {
@@ -254,8 +331,8 @@
       section.append(grid);
       matches.append(section);
     }
-    group('Indisponíveis para esta busca', incompatible, true);
-    if (compatible.length || incompatible.length) matches.append(make('p', 'search-results-note', 'Disponibilidade e valores são confirmados no Airbnb.'));
+    if (data.results.length && !combos.length) group('Outros chalés', unavailable, true);
+    if (data.results.length) matches.append(make('p', 'search-results-note', 'Calendários podem mudar entre atualizações. Disponibilidade e valores finais são confirmados no Airbnb.'));
   }
   function restore() {
     BookingBar.close();

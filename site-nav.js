@@ -21,7 +21,7 @@ const updateHeaderOnScroll = () => {
 };
 
 const updateActiveNav = () => {
-  if (document.body.classList.contains("search-page")) return;
+  if (document.body.classList.contains("search-page") || document.body.classList.contains('reveillon-page')) return;
   const threshold = siteHeader.offsetHeight + 36;
   const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
   let current = sectionNavLinks[0];

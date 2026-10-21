@@ -6,22 +6,24 @@
     <meta name="theme-color" content="#ffffff" />
     <meta name="description" content="Chalés aconchegantes e contato com a natureza para uma estadia inesquecível." />
     <script src="page-lifecycle.js?v=20261011-reload-lifecycle"></script>
+    <script src="reveillon-campaign.js?v=20261020-event"></script>
     <link rel="icon" type="image/png" sizes="48x48" href="assets/performance/favicon-48.png?v=20261012-performance" />
     <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=20261012-centered" />
     <link rel="preload" href="assets/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/cormorant-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="fonts.css?v=20261015-font-display" />
-    <link rel="stylesheet" href="styles.css?v=20261015-mobile-menu-exit-v2" />
-    <link rel="stylesheet" href="reservation-choice.css?v=20261015-reservation-reference-v2" />
-    <link rel="preload" as="style" href="chalet-details.css?v=20261013-five-chalets" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="stylesheet" href="styles.css?v=20261020-reveillon-nav" />
+    <link rel="stylesheet" href="reveillon.css?v=20261020-event-refined7" />
+    <link rel="stylesheet" href="reservation-choice.css?v=20261020-ical-unknown" />
+    <link rel="preload" as="style" href="chalet-details.css?v=20261020-ical" onload="this.onload=null;this.rel='stylesheet'" />
     <link rel="preload" as="style" href="chalet-gallery.css?v=20261009-mobile-gallery-gesture-v6" onload="this.onload=null;this.rel='stylesheet'" />
     <link rel="preload" as="style" href="assets/search-loading.css?v=20261011-reload-lifecycle" onload="this.onload=null;this.rel='stylesheet'" />
     <link rel="preload" as="style" href="assets/reviews.css?v=20261008-reviews-mobile-carousel" onload="this.onload=null;this.rel='stylesheet'" />
     <link rel="preload" as="style" href="location.css?v=20261015-compact-desktop" onload="this.onload=null;this.rel='stylesheet'" />
     <link rel="preload" as="style" href="faq.css?v=20261008-faq-mobile-type" onload="this.onload=null;this.rel='stylesheet'" />
     <link rel="preload" as="style" href="assets/footer/footer.css?v=20261008-mobile-accordions" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="chalet-details.css?v=20261013-five-chalets" /><link rel="stylesheet" href="chalet-gallery.css?v=20261009-mobile-gallery-gesture-v6" /><link rel="stylesheet" href="assets/search-loading.css?v=20261011-reload-lifecycle" /><link rel="stylesheet" href="assets/reviews.css?v=20261008-reviews-mobile-carousel" /><link rel="stylesheet" href="location.css?v=20261015-compact-desktop" /><link rel="stylesheet" href="faq.css?v=20261008-faq-mobile-type" /><link rel="stylesheet" href="assets/footer/footer.css?v=20261008-mobile-accordions" /></noscript>
+    <noscript><link rel="stylesheet" href="chalet-details.css?v=20261020-ical" /><link rel="stylesheet" href="chalet-gallery.css?v=20261009-mobile-gallery-gesture-v6" /><link rel="stylesheet" href="assets/search-loading.css?v=20261011-reload-lifecycle" /><link rel="stylesheet" href="assets/reviews.css?v=20261008-reviews-mobile-carousel" /><link rel="stylesheet" href="location.css?v=20261015-compact-desktop" /><link rel="stylesheet" href="faq.css?v=20261008-faq-mobile-type" /><link rel="stylesheet" href="assets/footer/footer.css?v=20261008-mobile-accordions" /></noscript>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -52,10 +54,11 @@
             <a class="nav-link is-active" href="#inicio" aria-current="location">Início</a>
             <a class="nav-link" href="#acomodacoes">Acomodações</a>
             <a class="nav-link" href="experiencias.html">Experiências</a>
-            <a class="nav-link" href="gastronomia.html">Gastronomia</a>
+            <a class="nav-link" href="gastronomia.html">Gastronomia</a><a class="nav-link" href="reveillon.html" data-reveillon-link>Réveillon</a>
             <a class="nav-link" href="contato.html">Contato</a>
           </div>
           <div class="site-nav-footer">
+            <p class="site-nav-tagline">Para uma experiência incrível</p>
             <a class="site-nav-book" href="#reservas">Reservar</a>
             <div class="site-nav-contact">
               <a href="tel:+5588999279960">+55 (88) 99927-9960</a>
@@ -86,7 +89,7 @@
         <div class="hero-content">
           <p class="eyebrow reveal"><span class="hero-eyebrow-desktop">Viçosa do Ceará · Sítio Tabatinga</span><span class="hero-eyebrow-mobile">Pousada &amp; hospedagem rural</span></p>
           <h1 class="reveal" id="hero-title"><span class="hero-title-line">Descanse em meio</span> <span class="hero-title-line">à <em>natureza</em></span></h1>
-          <p class="hero-description hero-description--desktop reveal">Cinco chalés entre jardins, café da manhã incluso e noites ao redor da fogueira.</p>
+          <p class="hero-description hero-description--desktop reveal">Para uma experiência incrível</p>
           <p class="hero-description hero-description--mobile reveal">Chalés aconchegantes, silêncio, rede e contato com a natureza para uma experiência inesquecível.</p>
           <div class="hero-actions reveal">
             <a class="button button-hero" href="#acomodacoes">Ver acomodações</a>
@@ -127,6 +130,7 @@
         <div class="about-quinta-inner">
           <figure class="about-quinta-visual" data-reveal>
             <figcaption>Viçosa do Ceará</figcaption>
+            <img class="about-quinta-brand-seal" src="assets/brand/quinta-dos-laranjais-selo-320.webp" srcset="assets/brand/quinta-dos-laranjais-selo-160.webp 160w, assets/brand/quinta-dos-laranjais-selo-320.webp 320w" sizes="(max-width: 760px) 88px, 132px" alt="Selo oficial Quinta dos Laranjais Chalés — Viçosa do Ceará" width="320" height="320" loading="lazy" decoding="async" />
             <picture>
               <source type="image/avif" srcset="assets/performance/about-quinta-640.avif 640w, assets/performance/about-quinta-960.avif 960w" sizes="(max-width: 900px) calc(100vw - 48px), 50vw" />
               <img src="assets/performance/about-quinta-960.webp" srcset="assets/performance/about-quinta-640.webp 640w, assets/performance/about-quinta-960.webp 960w" sizes="(max-width: 900px) calc(100vw - 48px), 50vw" alt="Chalé rústico da Quinta dos Laranjais entre jardim e redes" width="960" height="720" loading="lazy" decoding="async" />
@@ -505,7 +509,7 @@
         <div class="site-footer-lead" data-reveal data-reveal-repeat>
           <div class="site-footer-lead-copy">
             <img class="site-footer-logo" src="assets/performance/logo-quinta-336.webp" alt="Quinta dos Laranjais" width="336" height="112" loading="lazy" decoding="async" />
-            <h2 id="site-footer-title">Entre laranjeiras, o tempo aprende a desacelerar.</h2>
+            <h2 id="site-footer-title">Para uma experiência incrível</h2>
             <p>Um refúgio na serra para descansar com privacidade, natureza e o cuidado de uma hospedagem feita sem pressa.</p>
           </div>
           <a class="site-footer-cta" href="#reservas">
@@ -521,6 +525,7 @@
               <li><a class="site-footer-link" href="#inicio">Início</a></li>
               <li><a class="site-footer-link" href="#acomodacoes">Chalés</a></li>
               <li><a class="site-footer-link" href="experiencias.html">Experiências</a></li>
+              <li><a class="site-footer-link" href="reveillon.html" data-reveillon-link>Réveillon 2027</a></li>
               <li><a class="site-footer-link" href="#avaliacoes">Avaliações</a></li>
               <li><a class="site-footer-link" href="#localizacao">Localização</a></li>
               <li><a class="site-footer-link" href="#faq">Perguntas frequentes</a></li>
@@ -664,21 +669,22 @@
       </section>
     </div>
 
-    <script src="site-config.js?v=20261007-local-origin"></script>
+    <script src="site-config.js?v=20261020-reveillon"></script>
     <script src="booking-shell.js?v=20261015-reservation-reference"></script>
     <script src="booking-dates.js?v=20261001-airbnb-range"></script>
     <script src="booking-guests.js"></script>
     <script src="booking-mobile-model.js?v=20261008-mobile-panel"></script>
     <script src="chalet-data.js?v=20261015-review-counts"></script>
     <script src="reservation-choice-model.js?v=20261015-reservation-reference"></script>
-    <script src="reservation-choice.js?v=20261015-reservation-reference"></script>
+    <script src="reservation-choice.js?v=20261020-ical-unknown"></script>
     <script src="booking-search.js?v=20261013-five-chalets"></script>
     <script src="anchor-navigation.js?v=20261002-stable-anchor-2"></script>
     <script src="site-nav.js?v=20261015-mobile-menu-exit-v2"></script>
     <script src="assets/search-loading.js?v=20261011-reload-lifecycle"></script>
-    <script src="booking-controller.js?v=20261012-lazy-service-image"></script>
+    <script src="availability-client.js?v=20261020-ical"></script>
+    <script src="booking-controller.js?v=20261020-ical"></script>
     <script src="booking-morph.js?v=20261012-mobile-hero-curtain"></script>
-    <script src="booking-mobile-experience.js?v=20261014-reservation-choice"></script>
+    <script src="booking-mobile-experience.js?v=20261020-ical"></script>
     <script src="chalet-arrival.js?v=20261002-viewport-fix"></script>
     <script src="chalet-rail.js?v=20261014-desktop-rail"></script>
     <script src="assets/reviews-data.js?v=20261015-review-counts"></script>
@@ -692,7 +698,8 @@
     <script src="assets/footer/footer.js?v=20261008-mobile-accordions"></script>
     <script src="script.js?v=20261012-mobile-hero-curtain"></script>
     <script src="chalet-gallery-data.js?v=20261014-intimate-chalets-mobile-amenities"></script>
-    <script src="chalet-details.js?v=20261014-reservation-choice"></script>
+    <script src="chalet-details.js?v=20261020-ical"></script>
     <script src="chalet-gallery.js?v=20261009-mobile-gallery-gesture-v6"></script>
+      <script src="reveillon-promo.js?v=20261020-event-refined"></script>
   </body>
 </html>

@@ -46,6 +46,11 @@
   const calendarSelectButtons = Array.from(calendar.querySelectorAll('.chalet-modal-calendar-select'));
   const calendarRemoveButtons = Array.from(calendar.querySelectorAll('.chalet-modal-calendar-remove'));
   const calendarSummary = calendar.querySelector('.chalet-modal-calendar-summary');
+  const availabilityNotice = document.createElement('p');
+  availabilityNotice.className = 'availability-calendar-notice';
+  availabilityNotice.setAttribute('role', 'status');
+  availabilityNotice.setAttribute('aria-live', 'polite');
+  calendarSummary.after(availabilityNotice);
   const calendarClear = calendar.querySelector('.chalet-modal-calendar-clear');
   const calendarClose = calendar.querySelector('.chalet-modal-calendar-close');
   const calendarPrev = $('.chalet-modal-calendar-prev'), calendarNext = $('.chalet-modal-calendar-next');
@@ -54,6 +59,9 @@
   const guestLimit = $('.chalet-modal-guest-limit');
   const message = $('.chalet-modal-form-message'), defaultMessage = message.textContent;
   let active, activeKey, opener, guestCounts = { adults: 1, children: 0, babies: 0, pets: 0 };
+  let availability = { blocked: new Set(), status: 'loading' };
+  let availabilityRequest = 0;
+  const defaultBookLabel = form.querySelector('.chalet-modal-book').textContent;
   let calendarField = null, displayedMonth = new Date(), popupPositionFrame = 0;
   let previewCheckout = '', hoveredCheckout = '', focusedCheckout = '', previewInput = 'pointer';
   const fullDate = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -139,18 +147,22 @@
   }
   function updateCompatibility() {
     const conflict = BookingSearch.reason(active, guestCounts);
-    form.querySelector('.chalet-modal-book').disabled = Boolean(conflict);
-    message.textContent = conflict || defaultMessage;
-    message.classList.toggle('is-error', Boolean(conflict));
-    syncMobileAvailabilityAction(conflict);
+    const blocked = checkin.value && checkout.value && !AvailabilityClient.rangeIsClear(checkin.value, checkout.value, availability.blocked);
+    const issue = conflict || (blocked ? 'O período atravessa uma noite indisponível. Ajuste as datas.' : '');
+    const book = form.querySelector('.chalet-modal-book');
+    book.disabled = Boolean(issue) || availability.status === 'loading';
+    book.textContent = availability.status === 'unknown' ? 'Perguntar pelo WhatsApp' : defaultBookLabel;
+    message.textContent = issue || (availability.status === 'loading' ? 'Consultando o calendário…' : availability.status === 'unknown' ? 'Não foi possível confirmar a disponibilidade. Fale com a Quinta.' : availability.status === 'stale' ? 'Calendário desatualizado. Confirme a disponibilidade final.' : defaultMessage);
+    message.classList.toggle('is-error', Boolean(issue));
+    syncMobileAvailabilityAction(issue);
   }
   function syncMobileAvailabilityAction(conflict = '') {
     if (!mobileAvailability) return;
     const today = BookingDates.toISO(new Date());
-    const ready = Boolean(active?.airbnb) && !conflict && !validateReservationDates(checkin.value, checkout.value, today);
+    const ready = Boolean(active?.airbnb) && !conflict && availability.status !== 'loading' && !validateReservationDates(checkin.value, checkout.value, today);
     mobileAvailability.hidden = !active?.airbnb;
     mobileAvailability.dataset.ready = String(ready);
-    mobileAvailability.querySelector('span').textContent = ready ? 'Reservar' : 'Conferir disponibilidade';
+    mobileAvailability.querySelector('span').textContent = ready ? availability.status === 'unknown' ? 'Perguntar pelo WhatsApp' : 'Reservar' : 'Conferir disponibilidade';
     mobileAvailability.setAttribute('aria-label', ready ? `Reservar ${active?.name || 'chalé'}` : 'Conferir disponibilidade');
   }
   function syncOverlayAccessibility() {
@@ -248,7 +260,8 @@
         button.setAttribute('aria-label', button.dataset.label);
         button.dataset.date = day.iso;
         button.dataset.calendarMonth = BookingDates.toISO(month);
-        button.disabled = day.iso < minimum;
+        button.disabled = day.iso < minimum || (calendarField === 'checkin' && availability.blocked.has(day.iso)) || (calendarField === 'checkout' && checkin.value && !AvailabilityClient.rangeIsClear(checkin.value, day.iso, availability.blocked));
+        if (availability.blocked.has(day.iso)) button.setAttribute('aria-label', `${button.dataset.label}, noite indisponível`);
         button.addEventListener('click', () => selectDate(day.iso));
         grid.append(button);
       });
@@ -261,6 +274,7 @@
     calendarSummary.textContent = nights
       ? `${shortFullDate.format(BookingDates.fromISO(checkin.value))} – ${shortFullDate.format(BookingDates.fromISO(checkout.value))}`
       : checkin.value ? 'Escolha a data de saída da sua estadia.' : 'Adicione suas datas de viagem para ver os preços exatos.';
+    availabilityNotice.textContent = availability.status === 'loading' ? 'Consultando os calendários…' : availability.status === 'unknown' ? 'Bloqueios indisponíveis no momento. Consulte a Quinta.' : availability.status === 'stale' ? 'Calendário desatualizado. Confirme no Airbnb.' : '';
     calendarSelections.forEach((selection) => {
       const field = selection.dataset.field, value = form.elements[field].value;
       selection.classList.toggle('is-active', field === calendarField);
@@ -333,6 +347,8 @@
   }
   function open(key, button, state) {
     active = data[key]; activeKey = key; if (!active) return;
+    const request = ++availabilityRequest;
+    availability = { blocked: new Set(), status: 'loading' };
     window.BookingBar.close();
     opener = button; render(); syncBooking(state);
     window.ChaletGallery.mount(key, active.name);
@@ -341,9 +357,18 @@
     document.querySelector('.site-footer')?.setAttribute('inert', '');
     document.querySelector('.search-footer')?.setAttribute('inert', '');
     modal.scrollTop = 0; closeButton.focus({ preventScroll: true });
+    AvailabilityClient.getBlocked(key).then(value => {
+      if (request !== availabilityRequest || activeKey !== key) return;
+      availability = value;
+      if (checkin.value && availability.blocked.has(checkin.value)) { checkin.value = ''; checkout.value = ''; refreshDateLabels(); }
+      else if (checkin.value && checkout.value && !AvailabilityClient.rangeIsClear(checkin.value, checkout.value, availability.blocked)) { checkout.value = ''; refreshDateLabels(); }
+      updateCompatibility();
+      if (!calendar.hidden) renderCalendar();
+    });
   }
   function close() {
     if (backdrop.hidden) return;
+    availabilityRequest++;
     backdrop.hidden = true; document.body.classList.remove('has-chalet-modal');
     document.querySelector('main').inert = false; document.querySelector('.site-header').inert = false;
     document.querySelector('.site-footer')?.removeAttribute('inert');
@@ -358,6 +383,9 @@
     if (!chalet?.airbnb) return { error: 'Não foi possível abrir a reserva deste chalé.' };
     const conflict = BookingSearch.reason(chalet, state);
     if (conflict) return { error: conflict };
+    if (availability.status === 'loading') return { error: 'Aguarde a consulta do calendário.' };
+    if (state.checkin && state.checkout && !AvailabilityClient.rangeIsClear(state.checkin, state.checkout, availability.blocked)) return { error: 'O período atravessa uma noite indisponível. Ajuste as datas.' };
+    if (availability.status === 'unknown') return { ok: true, reservation: { chalet, state, onlyWhatsApp: true } };
     const url = buildReservationUrl(chalet.airbnb, state.checkin, state.checkout, state);
     return { ok: true, reservation: { chalet, state, airbnbUrl: url } };
   }
@@ -519,6 +547,17 @@
     if (error) {
       message.textContent = error; message.classList.add('is-error');
       dateTriggers[checkin.value && checkin.value >= today ? 1 : 0].focus();
+      return;
+    }
+    if (availability.status === 'loading') { message.textContent = 'Aguarde a consulta do calendário.'; return; }
+    if (!AvailabilityClient.rangeIsClear(checkin.value, checkout.value, availability.blocked)) { message.textContent = 'O período atravessa uma noite indisponível. Ajuste as datas.'; return; }
+    if (availability.status === 'unknown') {
+      window.ReservationChoice.open({
+        chalet: active,
+        state: { checkin: checkin.value, checkout: checkout.value, ...guestCounts },
+        onlyWhatsApp: true,
+        returnFocus: form.querySelector('.chalet-modal-book')
+      });
       return;
     }
     const url = buildReservationUrl(active.airbnb, checkin.value, checkout.value, guestCounts);

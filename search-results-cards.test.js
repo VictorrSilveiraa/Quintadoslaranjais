@@ -101,8 +101,8 @@ test('fatos usam aquarelas menores sem descrições secundárias', () => {
 
 test('resultados exibem uma única nota de disponibilidade após as listas', () => {
   assert.match(search, /search-results-note/);
-  assert.equal((search.match(/Disponibilidade e valores são confirmados no Airbnb\./g) || []).length, 1);
-  assert.match(search, /Indisponíveis para esta busca/);
+  assert.equal((search.match(/Calendários podem mudar entre atualizações\. Disponibilidade e valores finais são confirmados no Airbnb\./g) || []).length, 1);
+  assert.match(search, /Outros chalés/);
 });
 
 test('modal padroniza hóspedes e permite títulos de ambientes em duas linhas', () => {

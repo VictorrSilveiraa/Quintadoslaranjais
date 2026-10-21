@@ -52,6 +52,8 @@ body.has-chalet-modal { overflow: hidden; }
 .chalet-modal-calendar-top { display: grid; grid-template-columns: minmax(0,1fr) minmax(286px,1.1fr); align-items: start; gap: 14px; }
 .chalet-modal-calendar-title { display: block; color: var(--color-forest); font-size: var(--type-subheading); font-weight: 400; line-height: 1.2; }
 .chalet-modal-calendar-summary { margin: 7px 0 0; color: var(--color-muted); font-size: var(--type-body-small); line-height: 1.4; }
+.availability-calendar-notice { min-height: 1.3em; margin: 5px 0 0; color: var(--color-text-muted); font: 400 .75rem/1.35 var(--font-body); }
+.availability-calendar-notice:empty { display: none; }
 .chalet-modal-calendar-selections { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
 .chalet-modal-calendar-selection { position: relative; min-width: 0; border: 1px solid #c5bdb5; border-radius: 0; }
 .chalet-modal-calendar-selection.is-active { border: 2px solid var(--color-forest); }

@@ -1,0 +1,14 @@
+{
+  "name": "quinta-dos-laranjais",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Site da Quinta dos Laranjais e API de disponibilidade",
+  "scripts": {
+    "test": "node --test *.test.js",
+    "dev": "node serve-lan.cjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.8.2",
+    "node-ical": "^0.27.3"
+  }
+}

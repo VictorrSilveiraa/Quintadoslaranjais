@@ -21,6 +21,16 @@ test('detalhes desktop e mobile entregam a reserva ao componente compartilhado',
   assert.match(mobile, /closePanel\(false, true, \(\) =>[\s\S]*?ReservationChoice\.open/);
 });
 
+test('calendário indeterminado oferece somente contato no diálogo existente', () => {
+  const details = read('chalet-details.js');
+  const choice = read('reservation-choice.js');
+  const css = read('reservation-choice.css');
+  assert.match(details, /availability\.status === 'unknown'[\s\S]*?onlyWhatsApp: true/);
+  assert.match(choice, /airbnb\.hidden = Boolean\(onlyWhatsApp\)/);
+  assert.match(choice, /!airbnbUrl && !onlyWhatsApp/);
+  assert.match(css, /\.reservation-choice-airbnb\[hidden\]\s*\{\s*display:\s*none/);
+});
+
 test('ações de reserva usam o rótulo curto e a comunicação explica os dois canais', () => {
   const shell = read('booking-shell.js');
   assert.match(shell, /class=\\"chalet-modal-book\\"[^>]*>[\s\S]*?<span>Reservar<\/span>/);
@@ -43,9 +53,10 @@ test('páginas de reserva invalidam o cache dos controladores alterados', () => 
   for (const file of ['index.html', 'busca.html']) {
     const html = read(file);
     assert.match(html, /booking-shell\.js\?v=20261015-reservation-reference/);
-    assert.match(html, /chalet-details\.js\?v=20261014-reservation-choice/);
+    assert.match(html, /chalet-details\.js\?v=20261020-ical/);
+    assert.match(html, /reservation-choice\.js\?v=20261020-ical-unknown/);
   }
-  assert.match(read('index.html'), /booking-mobile-experience\.js\?v=20261014-reservation-choice/);
-  assert.match(read('busca.html'), /busca\.js\?v=20261014-reservation-choice/);
+  assert.match(read('index.html'), /booking-mobile-experience\.js\?v=20261020-ical/);
+  assert.match(read('busca.html'), /busca\.js\?v=20261020-ical-combos/);
 });
 

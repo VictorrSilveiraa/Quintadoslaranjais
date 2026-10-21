@@ -33,6 +33,8 @@ test('mantém os principais assets otimizados dentro do orçamento de transferê
     'assets/performance/animal-de-servico-640.webp': 130_000,
     'assets/performance/favicon-48.png': 8_000,
     'assets/performance/guest-favorite-trophy-24.webp': 3_000,
+    'assets/brand/quinta-dos-laranjais-selo-160.webp': 24_000,
+    'assets/brand/quinta-dos-laranjais-selo-320.webp': 55_000,
   };
 
   for (const [file, budget] of Object.entries(budgets)) {

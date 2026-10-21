@@ -12,6 +12,14 @@ const calendarLoadMore = calendar.querySelector('.booking-calendar-load-more');
 const calendarSelections = [...calendar.querySelectorAll('.chalet-modal-calendar-selection')];
 const calendarSelectButtons = [...calendar.querySelectorAll('.chalet-modal-calendar-select')];
 const calendarSummary = calendar.querySelector('.chalet-modal-calendar-summary');
+const availabilityNotice = document.createElement('p');
+availabilityNotice.className = 'availability-calendar-notice';
+availabilityNotice.setAttribute('role', 'status');
+availabilityNotice.setAttribute('aria-live', 'polite');
+calendarSummary.after(availabilityNotice);
+let availability = { blocked: new Set(), status: 'loading' };
+let availabilityRequest = 0;
+let availabilityChalet = '';
 const calendarClear = calendar.querySelector('.chalet-modal-calendar-clear');
 const previousMonthButton = calendar.querySelector('[data-month-step="-1"]');
 const guestTrigger = form.querySelector('.guest-trigger');
@@ -46,7 +54,8 @@ const minimumDate = () => activeField === 'checkout' ? (checkin.value ? BookingD
 function updateBookingReadiness() {
   const ready = BookingSearch.isRealDate(checkin.value)
     && BookingSearch.isRealDate(checkout.value)
-    && checkout.value > checkin.value;
+    && checkout.value > checkin.value
+    && AvailabilityClient.rangeIsClear(checkin.value, checkout.value, availability.blocked);
   form.classList.toggle('is-ready', ready);
   submitButton.disabled = !ready;
   submitButton.setAttribute('aria-disabled', String(!ready));
@@ -148,6 +157,7 @@ function updateCalendarHeader() {
   const nights = stayNights(checkin.value, checkout.value);
   calendar.querySelector('.chalet-modal-calendar-title').textContent = nights ? `${nights} ${nights === 1 ? 'noite' : 'noites'}` : checkin.value ? 'Selecione o check-out' : 'Selecionar datas';
   calendarSummary.textContent = nights ? `${BookingDates.shortDate(checkin.value)} — ${BookingDates.shortDate(checkout.value)}` : checkin.value ? 'Escolha a data de saída da sua estadia.' : 'Adicione suas datas de viagem para ver os preços exatos.';
+  availabilityNotice.textContent = availability.status === 'loading' ? 'Consultando os calendários…' : availability.status === 'unknown' ? 'Não foi possível confirmar os bloqueios agora. Consulte a disponibilidade final.' : availability.status === 'stale' ? 'Calendário desatualizado. Confirme a disponibilidade final no Airbnb.' : '';
   calendarSelections.forEach((selection) => {
     const field = selection.dataset.field, value = form.elements[field].value;
     selection.classList.toggle('is-active', field === activeField);
@@ -211,7 +221,8 @@ function renderMonth(grid, heading, offset) {
     const label = fullDate.format(BookingDates.fromISO(day.iso));
     button.dataset.label = label;
     button.setAttribute('aria-label', label);
-    button.disabled = day.iso < minimumDate();
+    button.disabled = day.iso < minimumDate() || (activeField === 'checkin' && availability.blocked.has(day.iso)) || (activeField === 'checkout' && checkin.value && !AvailabilityClient.rangeIsClear(checkin.value, day.iso, availability.blocked));
+    if (availability.blocked.has(day.iso)) button.setAttribute('aria-label', `${label}, noite indisponível`);
     if (day.iso === localToday) button.setAttribute('aria-current', 'date');
     fragment.append(button);
   });
@@ -290,6 +301,16 @@ function openCalendar(field) {
   resetSheetTransform(calendar); calendar.hidden = false; document.body.classList.add('has-booking-popover'); setBookingModal(calendar); activateField(field, !isMobilePicker());
   if (isMobilePicker()) calendar.focus({ preventScroll: true });
   animatePopoverOpening(calendar);
+  const request = ++availabilityRequest;
+  availability.status = 'loading'; updateCalendarHeader();
+  AvailabilityClient.getBlocked(availabilityChalet).then(value => {
+    if (request !== availabilityRequest) return;
+    availability = value;
+    if (checkin.value && availability.blocked.has(checkin.value)) { resetDate('checkin'); resetDate('checkout'); }
+    else if (checkout.value && !AvailabilityClient.rangeIsClear(checkin.value, checkout.value, availability.blocked)) resetDate('checkout');
+    updateBookingReadiness();
+    if (!calendar.hidden) renderCalendar();
+  });
 }
 Object.entries(triggers).forEach(([field, trigger]) => trigger.addEventListener('click', () => openCalendar(field)));
 
@@ -518,6 +539,7 @@ function setState(state) {
 }
 window.BookingBar = {
   getState, setState,
+  setAvailabilityChalet: (key = '') => { availabilityChalet = key; availability = { blocked: new Set(), status: 'loading' }; availabilityRequest++; },
   setSubmitOverride: (handler) => { bookingSubmitOverride = typeof handler === 'function' ? handler : null; },
   clearSubmitOverride: () => { bookingSubmitOverride = null; },
   close: () => { closeCalendar(); closeGuestMenu(); closeServiceModal(); }
@@ -525,6 +547,7 @@ window.BookingBar = {
 form.addEventListener('submit', (event) => {
   event.preventDefault(); const state = getState(), error = BookingSearch.validate(state, localToday); message.textContent = error;
   if (error) return openCalendar(!BookingSearch.isRealDate(state.checkin) || state.checkin < localToday ? 'checkin' : 'checkout');
+  if (!AvailabilityClient.rangeIsClear(state.checkin, state.checkout, availability.blocked)) { message.textContent = 'O período atravessa uma noite indisponível. Ajuste as datas.'; return openCalendar('checkout'); }
   closeCalendar(); closeGuestMenu();
   if (bookingSubmitOverride) {
     const result = bookingSubmitOverride(state);

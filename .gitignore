@@ -2,6 +2,10 @@
 artifacts/
 .impeccable/
 .superpowers/
+node_modules/
+.env
+.env.*
+!.env.example
 
 # Fotografias-fonte locais; o site usa somente derivados otimizados em assets/
 Foto dos pratos/

@@ -28,12 +28,13 @@ test('a landing page termina com um rodapé editorial completo e acessível', ()
 });
 
 test('todas as páginas usam o rodapé editorial como padrão', () => {
-  for (const page of ['index.html', 'busca.html', 'experiencias.html', 'contato.html']) {
+  for (const page of ['index.html', 'busca.html', 'experiencias.html', 'contato.html', 'gastronomia.html']) {
     const html = read(page);
     assert.match(html, /assets\/footer\/footer\.css\?v=/, `${page} precisa carregar o CSS do rodapé`);
     assert.match(html, /<footer class="site-footer"[^>]*id="rodape"[^>]*data-site-footer/, `${page} precisa renderizar o rodapé padrão`);
     assert.match(html, /assets\/footer\/footer\.js\?v=/, `${page} precisa carregar o comportamento compartilhado`);
-    assert.match(html, /Entre laranjeiras, o tempo aprende a desacelerar\./);
+    assert.match(html, /<h2 id="site-footer-title">Para uma experiência incrível<\/h2>/);
+    assert.doesNotMatch(html, /Entre laranjeiras, o tempo aprende a desacelerar\./);
     assert.match(html, /site-footer-grid/);
     assert.match(html, />\+55 \(88\) 99927-9960<\/a>/, `${page} deve exibir o número de WhatsApp no rodapé`);
     assert.match(html, /href="https:\/\/www\.instagram\.com\/quintadoslaranjaischales"/, `${page} deve usar o perfil oficial do Instagram`);

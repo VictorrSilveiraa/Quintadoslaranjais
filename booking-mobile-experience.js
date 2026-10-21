@@ -84,6 +84,7 @@
     const closingContext = chaletContext;
     if (closingContext) window.ChaletDetails?.syncMobileBooking?.(closingContext.key, window.BookingBar.getState());
     window.BookingBar.clearSubmitOverride();
+    window.BookingBar.setAvailabilityChalet('');
     chaletContext = null;
     submitButton.textContent = defaultSubmitLabel;
     bookingHome.append(bookingForm);
@@ -122,6 +123,7 @@
     const options = arguments[0] || {};
     if (!mobileQuery.matches || isOpen) return false;
     chaletContext = options.chalet || null;
+    window.BookingBar.setAvailabilityChalet(chaletContext?.key || '');
     returnFocusTarget = options.returnFocus || null;
     if (options.state) window.BookingBar.setState(options.state);
     if (chaletContext) {

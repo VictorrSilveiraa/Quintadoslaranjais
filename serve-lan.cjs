@@ -2,6 +2,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const SiteConfig = require('./site-config.js');
+if (fs.existsSync(path.join(__dirname, '.env.local')) && typeof process.loadEnvFile === 'function') process.loadEnvFile(path.join(__dirname, '.env.local'));
 
 const root = __dirname;
 const port = SiteConfig.local.port;
@@ -14,6 +15,10 @@ const files = new Set([
   'gastronomia.html',
   'gastronomia.css',
   'gastronomia-page.js',
+  'reveillon.html',
+  'reveillon.css',
+  'reveillon-campaign.js',
+  'reveillon-promo.js',
   'busca.html',
   'contato.html',
   'contato.css',
@@ -49,6 +54,7 @@ const files = new Set([
   'booking-controller.js',
   'booking-morph.js',
   'booking-search.js',
+  'availability-client.js',
   'search-results-model.js',
   'chalet-data.js',
   'chalet-arrival.js',
@@ -82,6 +88,11 @@ const types = {
 };
 
 function handleRequest(request, response) {
+  if (request.url?.startsWith('/api/availability?') || request.url === '/api/availability' || request.url?.startsWith('/api/blocked-dates?') || request.url === '/api/blocked-dates') {
+    const kind = request.url.startsWith('/api/availability') ? 'availability' : 'blockedDates';
+    require('./availability-api.js').handle(kind, request, response);
+    return;
+  }
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     response.writeHead(405, { Allow: 'GET, HEAD' }).end();
     return;

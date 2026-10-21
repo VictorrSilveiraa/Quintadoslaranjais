@@ -64,8 +64,8 @@
   }
 
   function open(options = {}) {
-    const { chalet, state, airbnbUrl, returnFocus, onClose } = options;
-    if (!chalet || !airbnbUrl) return false;
+    const { chalet, state, airbnbUrl, onlyWhatsApp = false, returnFocus, onClose } = options;
+    if (!chalet || (!airbnbUrl && !onlyWhatsApp)) return false;
     window.clearTimeout(closeTimer);
     returnFocusTarget = returnFocus || document.activeElement;
     closeCallback = typeof onClose === 'function' ? onClose : null;
@@ -75,7 +75,9 @@
     choiceGuests.textContent = details.guests;
     whatsapp.href = model.buildWhatsAppUrl('5588999279960', chalet, state);
     whatsapp.setAttribute('aria-label', `Reservar ${chalet.name} pelo WhatsApp (abre em nova aba)`);
-    airbnb.href = airbnbUrl;
+    airbnb.hidden = Boolean(onlyWhatsApp);
+    if (airbnbUrl) airbnb.href = airbnbUrl;
+    else airbnb.removeAttribute('href');
     airbnb.setAttribute('aria-label', `Continuar a reserva de ${chalet.name} no Airbnb (abre em nova aba)`);
 
     const siblings = Array.from(document.body.children).filter((element) => element !== backdrop && element.tagName !== 'SCRIPT');

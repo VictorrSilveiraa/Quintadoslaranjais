@@ -10,6 +10,8 @@ const experiencesStyles = fs.readFileSync('./experiencias-page.css', 'utf8');
 const experiencesPage = fs.readFileSync('./experiencias-page.js', 'utf8');
 const officialPages = ['index.html', 'busca.html', 'experiencias.html', 'contato.html']
   .map((file) => fs.readFileSync(file, 'utf8'));
+const brandPages = ['index.html', 'busca.html', 'experiencias.html', 'contato.html', 'gastronomia.html']
+  .map((file) => [file, fs.readFileSync(file, 'utf8')]);
 
 test('na página inicial o cabeçalho só fica branco quando a folha cobre toda a hero visível', () => {
   assert.match(nav, /const curtainSection = document\.body\.classList\.contains\('home-page'\)\s*\?\s*document\.querySelector\('\.highlights'\)/);
@@ -51,6 +53,19 @@ test('menu móvel usa ícone sem caixa e navegação editorial em tela inteira',
     assert.match(page, /\+55 \(88\) 99927-9960/);
     assert.match(page, /instagram\.com\/quintadoslaranjaischales/);
   }
+});
+
+test('slogan assina a hero desktop sem substituir a mensagem específica do mobile', () => {
+  assert.match(home, /<p class="hero-description hero-description--desktop reveal">Para uma experiência incrível<\/p>/);
+  assert.match(home, /<p class="hero-description hero-description--mobile reveal">Chalés aconchegantes, silêncio, rede e contato com a natureza para uma experiência inesquecível\.<\/p>/);
+});
+
+test('slogan aparece como assinatura discreta no menu móvel de todas as páginas oficiais', () => {
+  for (const [file, page] of brandPages) {
+    assert.match(page, /<p class="site-nav-tagline">Para uma experiência incrível<\/p>/, `${file} precisa exibir o slogan no menu móvel`);
+  }
+
+  assert.match(styles, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.site-nav-tagline\s*\{[\s\S]*?font-family:\s*var\(--font-body\);[\s\S]*?text-align:\s*center/);
 });
 
 test('menu móvel mantém o fechamento visível e anima a composição na entrada e saída', () => {

@@ -13,6 +13,7 @@
 }
 
 .reservation-choice-backdrop[hidden] { display: none; }
+.reservation-choice-airbnb[hidden] { display: none; }
 .reservation-choice-backdrop.is-open { opacity: 1; visibility: visible; }
 body.has-reservation-choice { overflow: hidden; }
 

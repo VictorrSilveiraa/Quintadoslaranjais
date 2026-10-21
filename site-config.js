@@ -15,6 +15,7 @@
     search: 'busca.html',
     experiences: 'experiencias.html',
     gastronomy: 'gastronomia.html',
+    reveillon: 'reveillon.html',
     contact: 'contato.html'
   });
 
