@@ -30,3 +30,17 @@ test('rejects untrusted feed hosts', async () => {
   const service = createAvailabilityService({ urlFor: () => 'https://example.com/calendar.ics', store: { read: async () => null, write: async () => {} }, retries: 0 });
   assert.equal((await service.get('lima')).status, 'unknown');
 });
+
+test('refreshes a legacy snapshot immediately after a calendar parser correction', async () => {
+  const now = Date.UTC(2026, 9, 21);
+  let saved = { syncedAt: now, periods: [{ start: '2026-10-23', end: '2026-10-26' }] };
+  const service = createAvailabilityService({
+    now: () => now, urlFor: () => 'https://www.airbnb.com/calendar/ical/1.ics?t=secret',
+    store: { read: async () => saved, write: async (_key, value) => { saved = value; } },
+    fetcher: async () => calendar.replaceAll('20261114', '20261024').replaceAll('20261117', '20261027'),
+    retries: 0
+  });
+  const result = await service.get('lima');
+  assert.deepEqual(result.periods, [{ start: '2026-10-24', end: '2026-10-27' }]);
+  assert.equal(saved.periods[0].start, '2026-10-24');
+});

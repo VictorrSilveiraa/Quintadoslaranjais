@@ -41,15 +41,19 @@
   function search(chalets, state, snapshots) {
     const guests = state.adults + state.children;
     const available = [], unknown = [], occupied = [];
-    let stale = false;
+    let stale = false, missing = false;
     for (const chalet of chalets) {
       const snapshot = snapshots[chalet.key];
-      if (!snapshot || snapshot.status === 'unknown' || !Array.isArray(snapshot.periods)) { unknown.push(chalet.key); continue; }
-      if (snapshot.status === 'stale') stale = true;
+      if (!snapshot || snapshot.status !== 'fresh' || !Array.isArray(snapshot.periods)) {
+        if (snapshot?.status === 'stale') stale = true;
+        else missing = true;
+        unknown.push(chalet.key);
+        continue;
+      }
       if (conflicts(snapshot.periods, state.checkin, state.checkout)) occupied.push(chalet.key);
       else if (!chalet.minStay || (isoDay(state.checkout) - isoDay(state.checkin)) / dayMs >= chalet.minStay) available.push(chalet);
     }
-    const freshness = unknown.length ? 'unknown' : stale ? 'stale' : 'fresh';
+    const freshness = missing ? 'unknown' : stale ? 'stale' : 'fresh';
     const singles = available.filter(chalet => chalet.capacity >= guests && chalet.petCapacity >= state.pets);
     const results = singles.sort((a, b) => a.capacity - b.capacity || chalets.indexOf(a) - chalets.indexOf(b)).map(chalet => {
       const allocation = allocate([chalet], state);

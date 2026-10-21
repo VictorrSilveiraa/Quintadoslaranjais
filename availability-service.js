@@ -2,6 +2,7 @@ const { get: blobGet, put: blobPut } = require('@vercel/blob');
 const { parseCalendar } = require('./ical-parser.js');
 const ttlMs = 15 * 60 * 1000;
 const staleMs = 6 * 60 * 60 * 1000;
+const snapshotVersion = 2;
 const maxBytes = 1024 * 1024;
 const envNames = Object.freeze({ lima: 'ICAL_URL_LIMA', terra: 'ICAL_URL_TERRA', tangerina: 'ICAL_URL_TANGERINA', 'beija-flor': 'ICAL_URL_BEIJA_FLOR', bromelia: 'ICAL_URL_BROMELIA' });
 const pending = new Map();
@@ -60,7 +61,7 @@ function createAvailabilityService(options = {}) {
         const response = await fetcher(url);
         const source = typeof response === 'string' ? response : response.ok && /text\/calendar|text\/plain|application\/octet-stream/i.test(response.headers.get('content-type') || '') ? await response.text() : '';
         const periods = parseCalendar(source);
-        const value = { periods, syncedAt: now() };
+        const value = { version: snapshotVersion, periods, syncedAt: now() };
         await store.write(key, value);
         console.info('iCal sync ok', { chalet: key, durationMs: now() - started, periods: periods.length });
         return value;
@@ -76,7 +77,7 @@ function createAvailabilityService(options = {}) {
     if (!Object.hasOwn(envNames, key) || !store) return { status: 'unknown', periods: [] };
     let snapshot = null;
     try { snapshot = await store.read(key); } catch { /* Storage failure is indeterminate. */ }
-    if (!snapshot || !Array.isArray(snapshot.periods) || !Number.isFinite(snapshot.syncedAt)) snapshot = null;
+    if (!snapshot || snapshot.version !== snapshotVersion || !Array.isArray(snapshot.periods) || !Number.isFinite(snapshot.syncedAt)) snapshot = null;
     if (!snapshot || now() - snapshot.syncedAt >= ttlMs) {
       if (!pending.has(key)) pending.set(key, refresh(key).finally(() => pending.delete(key)));
       const updated = await pending.get(key);

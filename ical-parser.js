@@ -2,6 +2,9 @@ const ical = require('node-ical');
 const { addDays, validDate } = require('./availability-core.js');
 const formatter = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Fortaleza', year: 'numeric', month: '2-digit', day: '2-digit' });
 function civilDate(date) {
+  if (date.dateOnly) {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  }
   const parts = Object.fromEntries(formatter.formatToParts(date).map(part => [part.type, part.value]));
   return `${parts.year}-${parts.month}-${parts.day}`;
 }

@@ -12,7 +12,7 @@ Para desenvolvimento, copie `.env.example` para `.env.local`, preencha os links 
 
 ## Atualização e falhas
 
-Um snapshot válido é reutilizado por 15 minutos. A primeira visita após esse prazo tenta atualizar o feed; se o Airbnb falhar, o snapshot anterior permanece. Depois de 6 horas sem sincronização bem-sucedida, a API marca dados desatualizados. Sem qualquer snapshot válido, o estado é indeterminado e a interface orienta a falar pelo WhatsApp.
+Um snapshot válido é reutilizado por 15 minutos. A primeira visita após esse prazo tenta atualizar o feed; se o Airbnb falhar, o snapshot anterior permanece. Depois de 6 horas sem sincronização bem-sucedida, a API marca dados desatualizados e deixa de apresentar o chalé como livre; a interface orienta a confirmar pelo WhatsApp. Sem qualquer snapshot válido, o estado também é indeterminado. Correções no formato dos snapshots invalidam automaticamente as versões anteriores e forçam uma nova leitura.
 
 Para forçar uma nova leitura antes dos 15 minutos, exclua `availability/<id>.json` da loja Blob privada no painel da Vercel; a próxima consulta busca o feed novamente. Para trocar um calendário, atualize apenas sua variável de ambiente, implante novamente e exclua o snapshot desse chalé. Os IDs são `lima`, `terra`, `tangerina`, `beija-flor` e `bromelia`.
 

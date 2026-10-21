@@ -27,7 +27,8 @@
       const response = await fetch(`/api/blocked-dates?${params}`, { signal: options.signal, cache: 'no-store' });
       if (!response.ok) throw new Error('Calendário indisponível');
       const data = await response.json();
-      const value = { blocked: new Set(chalet ? data.blockedNights : data.allBlockedNights), status: chalet ? data.chaletFreshness : data.dataFreshness };
+      const freshness = chalet ? data.chaletFreshness : data.dataFreshness;
+      const value = { blocked: new Set(chalet ? data.blockedNights : data.allBlockedNights), status: freshness === 'fresh' ? 'fresh' : 'unknown' };
       cache.set(key, { at: Date.now(), value });
       return value;
     } catch (error) {
