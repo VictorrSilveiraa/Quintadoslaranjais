@@ -21,6 +21,7 @@
   const data = {
     lima: {
       name: 'Laranja Lima', capacity: 5, petCapacity: 2,
+      calendarFeedVerified: false,
       description: familyChaletDescription,
       facts: familyChaletFacts,
       amenities: familyChaletAmenities,
@@ -35,6 +36,7 @@
     },
     terra: {
       name: 'Laranja da Terra', capacity: 3, petCapacity: 2,
+      calendarFeedVerified: false,
       description: 'Um chalé acolhedor em contato com a natureza e o canto dos pássaros, a 4 km do centro de Viçosa do Ceará. Acorde com café da manhã incluso e aproveite a fogueira à noite.',
       facts: [['guest', 'Até 3 pessoas', 'Para família ou amigos'], ['bed', '2 camas', 'Queen e solteiro'], ['leaf', 'Vista para o jardim', 'E para as montanhas']],
       amenities: [['wifi', 'Wi-Fi'], ['hammock', 'Varanda com rede'], ['coffee', 'Café da manhã incluso'], ['snow', 'Ar-condicionado'], ['bath', 'Banheiro interno'], ['fire', 'Lareira externa'], ['bed', 'Cama queen e de solteiro'], ['bath', 'Jacuzzi rústica externa'], ['tv', 'Smart TV'], ...sharedAmenities],
@@ -52,6 +54,7 @@
     },
     tangerina: {
       name: 'Chalé Tangerina', capacity: 5, petCapacity: 2,
+      calendarFeedVerified: false,
       description: familyChaletDescription,
       facts: familyChaletFacts,
       amenities: familyChaletAmenities,

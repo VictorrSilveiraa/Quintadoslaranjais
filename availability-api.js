@@ -22,6 +22,17 @@ function createApi(options = {}) {
   const chalets = options.catalog || defaultChalets;
   const getAll = options.getAll || (keys => service.getAll(keys));
   const now = options.now || (() => new Date());
+  async function trustedSnapshots() {
+    const snapshots = await getAll(chalets.map(chalet => chalet.key));
+    return Object.fromEntries(chalets.map(chalet => {
+      const snapshot = snapshots[chalet.key];
+      // A recent feed is not proof of complete coverage. Preserve known blocks,
+      // but never advertise free nights for a feed that missed Airbnb blocks.
+      return [chalet.key, chalet.calendarFeedVerified === false && snapshot?.status === 'fresh'
+        ? { ...snapshot, status: 'unverified' }
+        : snapshot];
+    }));
+  }
   async function availability(params) {
     const checkin = one(params, 'checkin'), checkout = one(params, 'checkout');
     const adults = count(params, 'adults', 1), children = count(params, 'children', 0), babies = count(params, 'babies', 0), pets = count(params, 'pets', 0);
@@ -29,7 +40,7 @@ function createApi(options = {}) {
     if (![adults, children, babies, pets].every(value => Number.isInteger(value) && value >= 0 && value <= 99) || adults < 1) return error(400, 'Confira a quantidade de adultos, crianças, bebês e animais.');
     const guests = one(params, 'guests');
     if (guests !== null && (!/^\d+$/.test(guests) || Number(guests) !== adults + children)) return error(400, 'A quantidade de hóspedes não corresponde aos adultos e crianças.');
-    const snapshots = await getAll(chalets.map(chalet => chalet.key));
+    const snapshots = await trustedSnapshots();
     const result = core.search(chalets, { checkin, checkout, adults, children, babies, pets }, snapshots);
     return { status: 200, body: result };
   }
@@ -38,9 +49,9 @@ function createApi(options = {}) {
     if (chalet !== null && !chalets.some(item => item.key === chalet)) return error(400, 'Chalé inválido.');
     const from = one(params, 'from'), to = one(params, 'to');
     if (!withinWindow(from, to, todayInFortaleza(now()), 470)) return error(400, 'Confira o período do calendário.');
-    const snapshots = await getAll(chalets.map(item => item.key));
+    const snapshots = await trustedSnapshots();
     const ranges = chalets.map(item => snapshots[item.key]);
-    const unknownChalets = chalets.filter(item => !Array.isArray(snapshots[item.key]?.periods) || snapshots[item.key]?.status === 'unknown').map(item => item.key);
+    const unknownChalets = chalets.filter(item => !Array.isArray(snapshots[item.key]?.periods) || !['fresh', 'stale'].includes(snapshots[item.key]?.status)).map(item => item.key);
     const stale = ranges.some(item => item?.status === 'stale');
     const allBlockedNights = [];
     if (!unknownChalets.length) {
@@ -50,7 +61,7 @@ function createApi(options = {}) {
     }
     const selected = chalet ? snapshots[chalet] : null;
     return { status: 200, body: {
-      blockedNights: selected && selected.status !== 'unknown' ? core.nights(selected.periods, from, to) : [],
+      blockedNights: selected && Array.isArray(selected.periods) ? core.nights(selected.periods, from, to) : [],
       allBlockedNights, dataFreshness: unknownChalets.length ? 'unknown' : stale ? 'stale' : 'fresh',
       chaletFreshness: selected?.status || 'unknown', unknownChalets
     } };
