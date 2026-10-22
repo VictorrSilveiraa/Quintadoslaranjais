@@ -64,12 +64,13 @@ test('o painel de experiências e seus elementos usam cantos retos', () => {
   assert.match(css, /\.experience-card-image\s*\{[^}]*border-radius:\s*0/s);
 });
 
-test('a animação da seção é rearmada sempre que ela sai da tela', () => {
+test('a composição de experiências reanima como um conjunto sem atrasar cada card', () => {
   const experiencesMarkup = html.slice(
     html.indexOf('<section class="experiences"'),
     html.indexOf('</section>', html.indexOf('<section class="experiences"')) + '</section>'.length,
   );
-  assert.equal((experiencesMarkup.match(/data-reveal-repeat/g) || []).length, 5);
+  assert.equal((experiencesMarkup.match(/data-reveal-repeat/g) || []).length, 2);
+  assert.equal((experiencesMarkup.match(/class="experience-card" data-reveal/g) || []).length, 0);
   assert.match(script, /const repeatReveal = entry\.target\.hasAttribute\('data-reveal-repeat'\)/);
   assert.match(script, /if \(!repeatReveal\) revealObserver\.unobserve\(entry\.target\)/);
   assert.match(script, /else if \(repeatReveal\)\s*\{\s*entry\.target\.classList\.remove\('is-visible'\)/s);

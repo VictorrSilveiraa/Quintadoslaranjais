@@ -152,6 +152,9 @@
   function render() {
     cards.forEach((card, index) => {
       const position = model.cardPosition(index, offset, geometry, total, reducedMotion.matches);
+      const visible = model.isCardInViewport(position, geometry);
+      if (card.style.visibility !== (visible ? 'visible' : 'hidden')) card.style.visibility = visible ? 'visible' : 'hidden';
+      if (!visible) return;
       card.classList.toggle('rv-is-pinned', position.natural <= 0);
       card.style.zIndex = String(position.zIndex);
       card.style.transform = `translate3d(${position.x}px, ${position.y}px, 0) rotate(${position.rotation}deg)`;
@@ -161,7 +164,7 @@
   }
 
   function framesAllowed() {
-    return !pauseReasons.has('offscreen') && !pauseReasons.has('hidden') && !reducedMotion.matches;
+    return model.shouldRunFrames(pauseReasons, reducedMotion.matches, slideAnimation);
   }
 
   function stopFrames() {
@@ -203,16 +206,18 @@
     }
 
     render();
-    if (framesAllowed()) frameId = requestAnimationFrame(tick);
+    if (framesAllowed() && !frameId) frameId = requestAnimationFrame(tick);
   }
 
   function pause(reason) {
     pauseReasons.add(reason);
+    syncFrames();
   }
 
   function resume(reason, delay = 0) {
     pauseReasons.delete(reason);
     if (delay) resumeAt = Math.max(resumeAt, performance.now() + delay);
+    syncFrames();
   }
 
   function go(direction) {

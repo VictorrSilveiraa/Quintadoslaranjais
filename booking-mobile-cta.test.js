@@ -36,7 +36,7 @@ test('o CTA aparece depois da barra original e o morph mobile fica desativado', 
   assert.match(experience, /window\.scrollY >= floatingThreshold\(\)/);
   assert.match(experience, /floatingButton\.classList\.toggle\('is-visible', visible\)/);
   assert.match(script, /const isMobileBookingViewport = \(\) => window\.matchMedia\('\(max-width: 600px\)'\)\.matches/);
-  assert.match(script, /if \(isMobileBookingViewport\(\)\) \{[\s\S]*?document\.body\.classList\.remove\('booking-is-morphing', 'booking-is-docked'\);[\s\S]*?return;/);
+  assert.match(script, /const isMobile = isMobileBookingViewport\(\);[\s\S]*?if \(isMobile\) \{[\s\S]*?document\.body\.classList\.remove\('booking-is-morphing', 'booking-is-docked'\);[\s\S]*?return;/);
 });
 
 test('a barra da hero no mobile mantém os textos das datas e hóspedes alinhados', () => {

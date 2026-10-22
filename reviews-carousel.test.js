@@ -151,6 +151,21 @@ test('prende o card à esquerda, sobrepõe os próximos e limita a inclinação'
   assert.equal(model.cardPosition(1, 40, geometry, total, true).rotation, 0);
 });
 
+test('limita atualizações aos cards visíveis e pausa frames quando não há movimento', () => {
+  for (const reviewModel of [model, require('./reviews-carousel-model.js')]) {
+    const geometry = reviewModel.layout(390);
+    const pinned = reviewModel.cardPosition(0, 20, geometry, geometry.step * 12);
+    const farAway = reviewModel.cardPosition(8, 20, geometry, geometry.step * 12);
+    assert.equal(reviewModel.isCardInViewport(pinned, geometry), true);
+    assert.equal(reviewModel.isCardInViewport(farAway, geometry), false);
+    assert.equal(reviewModel.shouldRunFrames(new Set(), false, false), true);
+    assert.equal(reviewModel.shouldRunFrames(new Set(['hover']), false, false), false);
+    assert.equal(reviewModel.shouldRunFrames(new Set(['modal']), false, false), false);
+    assert.equal(reviewModel.shouldRunFrames(new Set(['arrow']), false, true), true);
+    assert.equal(reviewModel.shouldRunFrames(new Set(), true, true), false);
+  }
+});
+
 test('reserva espaço vertical para a sombra suave sem perder o recorte lateral', () => {
   assert.match(css, /\.rv-stage\s*\{[^}]*--rv-shadow-space-top:\s*40px;[^}]*--rv-shadow-space-bottom:\s*50px;/s);
   assert.match(css, /\.rv-stage\s*\{[^}]*padding:\s*var\(--rv-shadow-space-top\)\s+0\s+var\(--rv-shadow-space-bottom\);[^}]*overflow:\s*hidden;/s);

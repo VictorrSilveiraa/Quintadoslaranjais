@@ -49,6 +49,18 @@
     };
   }
 
+  function isCardInViewport(position, geometry) {
+    return position.x < geometry.width && position.x + geometry.cardWidth > 0;
+  }
+
+  function shouldRunFrames(pauseReasons, reducedMotion, slideAnimation) {
+    if (reducedMotion) return false;
+    for (const reason of pauseReasons) {
+      if (reason !== 'arrow') return false;
+    }
+    return !pauseReasons.has('arrow') || Boolean(slideAnimation);
+  }
+
   function fillLoop(items, step, stageWidth) {
     if (!Array.isArray(items) || !items.length) return [];
     const list = items.slice();
@@ -61,7 +73,7 @@
     return value ? Array.from(value)[0].toLocaleUpperCase('pt-BR') : '?';
   }
 
-  const api = { DEFAULTS, mod, layout, cardPosition, fillLoop, avatarInitial };
+  const api = { DEFAULTS, mod, layout, cardPosition, isCardInViewport, shouldRunFrames, fillLoop, avatarInitial };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.ReviewsCarouselModel = api;
 })(typeof window !== 'undefined' ? window : globalThis);

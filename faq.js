@@ -77,7 +77,7 @@
     window.setTimeout(() => {
       current.classList.remove('is-active', 'is-leaving');
       isTransitioning = false;
-    }, 900);
+    }, 650);
   }
 
   function clearAutoplay() {
@@ -105,7 +105,7 @@
       carouselHasRevealed = true;
       revealTimer = 0;
       syncAutoplay();
-    }, reduceMotion.matches ? 0 : 1280);
+    }, reduceMotion.matches ? 0 : 700);
   }
 
   function resetReveal() {

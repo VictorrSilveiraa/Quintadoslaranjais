@@ -67,12 +67,24 @@ test('a composição da FAQ segue a tipografia, imagem e movimentos editoriais',
   assert.match(html, /<path d="M12 4v16M7 9l5-5 5 5"/);
   assert.match(faqCss, /\.faq-is-enhanced \.faq-carousel\s*\{[\s\S]*?clip-path:\s*inset\(0 100% 0 0\)/);
   assert.match(faqCss, /\.faq-is-enhanced\.is-revealed \.faq-carousel\s*\{[\s\S]*?clip-path:\s*inset\(0 0 0 0\)/);
-  assert.match(faqCss, /\.faq-is-enhanced\.is-revealed \.faq-item\s*\{[\s\S]*?transition-delay:\s*calc\(420ms \+ var\(--faq-delay/);
+  assert.match(faqCss, /\.faq-is-enhanced\.is-revealed \.faq-item\s*\{[\s\S]*?transition-delay:\s*calc\(150ms \+ var\(--faq-delay/);
   assert.match(faqCss, /\.faq-is-enhanced \.faq-item::after\s*\{[\s\S]*?transform:\s*scaleX\(0\)/);
   assert.match(faqCss, /\.faq-is-enhanced\.is-revealed \.faq-item::after\s*\{[\s\S]*?transform:\s*scaleX\(1\)/);
   assert.match(read('faq.js'), /threshold:\s*\.2/);
   assert.match(read('faq.js'), /function resetReveal\(\)[\s\S]*?section\.classList\.remove\('is-revealed'\)/);
   assert.match(read('faq.js'), /if \(isInView\) reveal\(\);[\s\S]*?else resetReveal\(\);/);
+});
+
+test('a FAQ conclui a entrada e a troca de fotos sem alongar a espera', () => {
+  const css = read('faq.css');
+  const js = read('faq.js');
+  const html = read('index.html');
+  assert.match(css, /\.faq-slide\s*\{[^}]*transition:\s*transform 650ms/s);
+  assert.match(css, /\.faq-is-enhanced\.is-revealed \.faq-carousel\s*\{[^}]*clip-path 650ms/s);
+  assert.match(js, /}, 650\);/);
+  assert.match(js, /reduceMotion\.matches \? 0 : 700/);
+  assert.match(html, /--faq-delay: 240ms/);
+  assert.doesNotMatch(html, /--faq-delay: 600ms/);
 });
 
 test('a primeira pergunta começa alinhada à imagem e as divisórias têm presença', () => {

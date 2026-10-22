@@ -203,13 +203,21 @@ function applyBookingMorph(progress) {
 
 if (curtainHero) {
   let curtainFrame = 0;
+  let heroCoverStart = highlights?.getBoundingClientRect().top + window.scrollY || curtainHero.offsetHeight;
+  let heroResumeScroll = heroCoverStart + window.innerHeight;
+  let heroIsSettled = false;
+
+  const measureHeroRange = () => {
+    heroCoverStart = highlights?.getBoundingClientRect().top + window.scrollY || curtainHero.offsetHeight;
+    heroResumeScroll = heroCoverStart + window.innerHeight;
+    heroIsSettled = false;
+  };
 
   const updateHeroCurtain = () => {
     curtainFrame = 0;
     const isMobile = isMobileBookingViewport();
-    const coverStart = highlights
-      ? highlights.getBoundingClientRect().top + window.scrollY
-      : curtainHero.offsetHeight;
+    const coverStart = heroCoverStart;
+    heroIsSettled = window.scrollY > heroResumeScroll;
     curtainHero.classList.toggle(
       'is-render-suspended',
       shouldSuspendStickyHero?.({ scrollY: window.scrollY, coverStart, isMobile }) ?? false,
@@ -222,15 +230,17 @@ if (curtainHero) {
     }
 
     if (bookingDock && bookingHome && bookingSentinel && bookingForm && highlights && getMorphProgress) {
-      if (isMobileBookingViewport()) {
-        clearTimeout(bookingDockTimer);
-        bookingPhase = 'home';
-        bookingMorphGeometry = null;
-        document.body.classList.remove('booking-is-morphing', 'booking-is-docked');
-        bookingDock.classList.remove('is-active', 'is-leaving', 'is-collapsed');
-        bookingDock.setAttribute('aria-hidden', 'true');
+      if (isMobile) {
+        if (bookingPhase !== 'home' || bookingMorphGeometry || document.body.classList.contains('booking-is-docked')) {
+          clearTimeout(bookingDockTimer);
+          bookingPhase = 'home';
+          bookingMorphGeometry = null;
+          document.body.classList.remove('booking-is-morphing', 'booking-is-docked');
+          bookingDock.classList.remove('is-active', 'is-leaving', 'is-collapsed');
+          bookingDock.setAttribute('aria-hidden', 'true');
+          resetBookingRelocation();
+        }
         if (!document.body.classList.contains('has-booking-mobile-panel') && bookingForm.parentElement !== bookingHome) bookingHome.append(bookingForm);
-        resetBookingRelocation();
         return;
       }
       if (!bookingMorphGeometry) bookingMorphGeometry = measureBookingMorph();
@@ -258,12 +268,13 @@ if (curtainHero) {
   };
 
   const scheduleHeroCurtain = () => {
+    if (heroIsSettled && window.scrollY > heroResumeScroll) return;
     if (!curtainFrame) curtainFrame = requestAnimationFrame(updateHeroCurtain);
   };
 
   window.addEventListener('scroll', scheduleHeroCurtain, { passive: true });
-  window.addEventListener('resize', () => { bookingMorphGeometry = null; updateHeaderHeight(); scheduleHeroCurtain(); });
-  window.addEventListener('load', () => { bookingMorphGeometry = null; updateHeaderHeight(); scheduleHeroCurtain(); });
+  window.addEventListener('resize', () => { bookingMorphGeometry = null; measureHeroRange(); updateHeaderHeight(); scheduleHeroCurtain(); });
+  window.addEventListener('load', () => { bookingMorphGeometry = null; measureHeroRange(); updateHeaderHeight(); scheduleHeroCurtain(); });
   document.addEventListener('site:scrollrestored', scheduleHeroCurtain);
   updateHeaderHeight();
   updateHeroCurtain();
@@ -284,7 +295,9 @@ if ('IntersectionObserver' in window && !prefersReducedMotion && !isRestoredNavi
   }, { threshold: 0.15, rootMargin: '0px 0px -4% 0px' });
 
   revealItems.forEach((item, index) => {
-    item.style.setProperty('--reveal-delay', `${(index % 4) * 90}ms`);
+    if (!item.style.getPropertyValue('--reveal-delay')) {
+      item.style.setProperty('--reveal-delay', item.classList.contains('highlight') ? `${index * 70}ms` : '0ms');
+    }
     revealObserver.observe(item);
   });
 }
@@ -309,7 +322,20 @@ if (chaletArrivalCards.length) {
     if (!arrivalFrame) arrivalFrame = requestAnimationFrame(updateChaletArrival);
   };
 
-  window.addEventListener('scroll', scheduleChaletArrival, { passive: true });
+  const chaletSection = document.querySelector('.chalets');
+  if ('IntersectionObserver' in window && chaletSection) {
+    const proximityObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        window.addEventListener('scroll', scheduleChaletArrival, { passive: true });
+      } else {
+        window.removeEventListener('scroll', scheduleChaletArrival);
+      }
+      scheduleChaletArrival();
+    }, { rootMargin: '800px 0px 800px 0px' });
+    proximityObserver.observe(chaletSection);
+  } else {
+    window.addEventListener('scroll', scheduleChaletArrival, { passive: true });
+  }
   window.addEventListener('resize', scheduleChaletArrival);
   window.addEventListener('load', scheduleChaletArrival);
   document.addEventListener('site:scrollrestored', scheduleChaletArrival);
@@ -317,7 +343,7 @@ if (chaletArrivalCards.length) {
 }
 
 const aboutFacts = document.querySelector('.about-quinta-facts');
-if ('IntersectionObserver' in window && aboutFacts) {
+if ('IntersectionObserver' in window && aboutFacts && !prefersReducedMotion) {
   document.documentElement.classList.add('about-facts-reveal');
   const aboutFigure = aboutFacts.closest('.about-quinta-visual');
   const factsObserver = new IntersectionObserver((entries) => {
