@@ -64,6 +64,29 @@ test('links do rodapé reutilizam os destinos e os diálogos existentes', () => 
   assert.match(footer, /https:\/\/wa\.me\/5588999279960/);
 });
 
+test('todos os rodapés apresentam a jornada completa de experiências', () => {
+  const experienceLinks = [
+    ['experiencias.html#cafe-da-manha', 'Café da manhã'],
+    ['experiencias.html#fogueira', 'Fogueira ao ar livre'],
+    ['experiencias.html#jacuzzi-rustica', 'Banheira natural de imersão'],
+    ['gastronomia.html', 'Restaurante Flor de Laranjeira'],
+    ['experiencias.html#vicosa-do-ceara', 'Roteiro em Viçosa'],
+    ['experiencias.html#serra-da-ibiapaba', 'Serra da Ibiapaba'],
+    ['experiencias.html#parque-ubajara', 'Parque Nacional de Ubajara'],
+  ];
+
+  for (const page of ['index.html', 'busca.html', 'experiencias.html', 'contato.html', 'gastronomia.html', 'reveillon.html']) {
+    const html = read(page);
+    const footerStart = html.indexOf('data-site-footer');
+    const footerEnd = html.indexOf('</footer>', footerStart);
+    const footer = html.slice(footerStart, footerEnd);
+
+    for (const [href, label] of experienceLinks) {
+      assert.match(footer, new RegExp(`href="${href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}">${label}<\\/a>`), `${page} deve listar ${label}`);
+    }
+  }
+});
+
 test('o rodapé usa a imagem em tela cheia, sobreposições quentes e composição responsiva', () => {
   const css = read('assets/footer/footer.css');
 
