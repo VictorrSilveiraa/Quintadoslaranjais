@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 
 const RouteModel = require('./location-route-model.js');
 
-const destination = { lat: -3.602882262809031, lng: -41.07245478836064 };
+const destination = { lat: -3.6013724855798226, lng: -41.07232604232787 };
 
 test('monta autocomplete em português, limitado ao Brasil e próximo da Quinta', () => {
   const url = new URL(RouteModel.buildAutocompleteUrl({

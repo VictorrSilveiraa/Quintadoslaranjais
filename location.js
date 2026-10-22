@@ -1,5 +1,5 @@
 const CONFIG = {
-  local: { nome: "Quinta dos Laranjais", lng: -41.07245478836064, lat: -3.602882262809031 },
+  local: { nome: "Quinta dos Laranjais", lng: -41.07232604232787, lat: -3.6013724855798226 },
   zoomInicialDesktop: 10,
   zoomInicialMobile: 10,
   minZoom: 2.5,
@@ -33,7 +33,7 @@ const LOCAL = {
   const MAPLIBRE_LOCAL_CSS = 'assets/vendor/quinta-map-5.24.0.css';
   const MAPLIBRE_LOCAL_JS = 'assets/vendor/quinta-map-5.24.0.js';
   const MAP_STYLE = 'https://tiles.openfreemap.org/styles/liberty';
-  const GOOGLE_ROUTE = 'https://www.google.com/maps/dir/?api=1&destination=-3.602882262809031,-41.07245478836064';
+  const GOOGLE_ROUTE = 'https://www.google.com/maps/dir/?api=1&destination=-3.6013724855798226,-41.07232604232787';
   const CENTER = [CONFIG.local.lng, CONFIG.local.lat];
   const DESTINATION = { lng: CONFIG.local.lng, lat: CONFIG.local.lat };
   const ROUTE_MODEL = window.QuintaLocationRouteModel;

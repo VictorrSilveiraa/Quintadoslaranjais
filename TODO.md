@@ -34,7 +34,7 @@ A suíte atual está em **191/193**.
 ## P0 — Finalizar dados de localização
 
 - [ ] Substituir o item `"[PREENCHER]"` em `location.js` por dado real ou remover o item se ele não tiver utilidade.
-- [ ] Validar coordenadas finais da Quinta: `-3.602882262809031, -41.07245478836064`.
+- [x] Coordenadas finais confirmadas: `-3.6013724855798226, -41.07232604232787`.
 - [ ] Validar texto “4 km do centro” e “Parque Nacional de Ubajara · cerca de 1h”.
 - [ ] Validar links Google Maps e Waze no dispositivo móvel.
 

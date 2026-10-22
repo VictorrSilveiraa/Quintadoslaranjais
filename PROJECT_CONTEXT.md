@@ -204,8 +204,8 @@ A seção atual usa:
 
 Coordenadas atuais codificadas:
 
-- latitude: `-3.602882262809031`
-- longitude: `-41.07245478836064`
+- latitude: `-3.6013724855798226`
+- longitude: `-41.07232604232787`
 
 Texto editorial atual:
 

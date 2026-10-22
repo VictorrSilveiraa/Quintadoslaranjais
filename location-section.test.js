@@ -207,8 +207,8 @@ test('declara os dados editáveis sem inventar a terceira distância', () => {
   assert.match(controller, /const LOCAL\s*=\s*\{/);
   assert.match(controller, /nome:\s*["']Quinta dos Laranjais["']/);
   assert.match(controller, /cidade:\s*["']Viçosa do Ceará, Ceará["']/);
-  assert.match(controller, /lng:\s*-41\.07245478836064/);
-  assert.match(controller, /lat:\s*-3\.602882262809031/);
+  assert.match(controller, /lng:\s*-41\.07232604232787/);
+  assert.match(controller, /lat:\s*-3\.6013724855798226/);
   assert.match(controller, /Centro de Viçosa do Ceará["'],\s*tempo:\s*["']4 km/);
   assert.match(controller, /Parque Nacional de Ubajara["'],\s*tempo:\s*["']Cerca de 1h/);
   assert.match(controller, /lugar:\s*["']\[PREENCHER\]["'],\s*tempo:\s*["']\[PREENCHER\]/);
@@ -225,7 +225,7 @@ test('mantém somente o pin da Quinta centralizado no enquadramento regional', (
 
 test('centraliza toda a configuração visual e geográfica no topo do controlador', () => {
   assert.match(controller, /const CONFIG\s*=\s*\{/);
-  assert.match(controller, /local:\s*\{\s*nome:\s*["']Quinta dos Laranjais["'],\s*lng:\s*-41\.07245478836064,\s*lat:\s*-3\.602882262809031\s*\}/s);
+  assert.match(controller, /local:\s*\{\s*nome:\s*["']Quinta dos Laranjais["'],\s*lng:\s*-41\.07232604232787,\s*lat:\s*-3\.6013724855798226\s*\}/s);
   assert.match(controller, /zoomInicialDesktop:\s*10/);
   assert.match(controller, /zoomInicialMobile:\s*10/);
   assert.match(controller, /minZoom:\s*2\.5/);
@@ -336,8 +336,8 @@ test('implementa marcador visual sem popup, fallback e redimensionamento', () =>
   assert.match(controller, /requestAnimationFrame\(\(\)\s*=>\s*\{[\s\S]*map\.resize\(\)/);
   assert.match(controller, /Escape/);
   assert.match(controller, /showFallback/);
-  assert.match(controller, /https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=-3\.602882262809031,-41\.07245478836064/);
-  assert.match(html, /https:\/\/waze\.com\/ul\?ll=-3\.602882262809031,-41\.07245478836064&amp;navigate=yes/);
+  assert.match(controller, /https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=-3\.6013724855798226,-41\.07232604232787/);
+  assert.match(html, /https:\/\/waze\.com\/ul\?ll=-3\.6013724855798226,-41\.07232604232787&amp;navigate=yes/);
   assert.match(html, /noopener noreferrer/);
   assert.match(css, /\.loc-marker:hover\s+\.loc-marker-visual\s*\{[^}]*transform:\s*scale\(1\.08\)/s);
   assert.doesNotMatch(css, /\.loc-marker:hover\s*\{[^}]*transform:/s);
