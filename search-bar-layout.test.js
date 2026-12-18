@@ -5,9 +5,10 @@ const fs = require('node:fs');
 const css = fs.readFileSync('busca.css', 'utf8');
 const script = fs.readFileSync('busca.js', 'utf8');
 
-test('a hero da busca usa a fotografia da home com degradê e versões responsivas', () => {
+test('a hero da busca usa o Laranja Lima no celular e a foto da home no desktop', () => {
   const html = fs.readFileSync('busca.html', 'utf8');
-  assert.match(html, /<div class="search-hero">[\s\S]*?<picture class="search-hero-media" aria-hidden="true">[\s\S]*?hero-mobile-480\.avif[\s\S]*?hero-desktop-1672\.webp/);
+  assert.match(html, /<div class="search-hero">[\s\S]*?<picture class="search-hero-media" aria-hidden="true">[\s\S]*?media="\(max-width: 600px\)" type="image\/avif" srcset="assets\/performance\/chalet-lima-480\.avif 480w[^"]*chalet-lima-960\.avif 960w" sizes="480px"[\s\S]*?media="\(max-width: 600px\)" type="image\/webp" srcset="assets\/performance\/chalet-lima-480\.webp[\s\S]*?hero-desktop-1672\.webp/);
+  assert.doesNotMatch(html.slice(html.indexOf('search-hero-media'), html.indexOf('search-hero-copy')), /hero-mobile/);
   assert.match(html, /class="search-hero-eyebrow">Viçosa do Ceará · Sítio Tabatinga</);
   assert.match(html, /class="search-hero-title">Encontre o seu chalé</);
   assert.ok(html.indexOf('search-hero') < html.indexOf('class="search-controls"'));
@@ -69,4 +70,12 @@ test('em até 760px a barra permanece visível e ocupa três linhas', () => {
   assert.match(css, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.booking-field\s*\+\s*\.booking-field::before,\s*\.search-page\s+\.booking-field--guests::after\s*\{\s*display:\s*none/);
   assert.doesNotMatch(css, /search-controls:not\(\.is-mobile-expanded\)[\s\S]*?booking-field/);
   assert.match(css, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.search-page\s+\.button-search\s*\{[\s\S]*?min-height:\s*52px;[\s\S]*?margin:\s*4px\s+0\s+0;[\s\S]*?border-color:\s*var\(--color-primary\)\s*!important/);
+});
+
+test('calendários não mostram aviso de carregamento que faz o conteúdo pular', () => {
+  for (const file of ['booking-controller.js', 'chalet-details.js']) {
+    const source = fs.readFileSync(file, 'utf8');
+    assert.doesNotMatch(source, /Consultando o(s)? calendário/, file);
+    assert.match(source, /availabilityNotice\.textContent = availability\.status === 'unknown'/, file);
+  }
 });

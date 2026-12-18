@@ -985,7 +985,7 @@
     background:
       linear-gradient(180deg, rgba(9,29,21,.62) 0%, rgba(9,29,21,.34) 48%, rgba(9,29,21,.12) 74%, rgba(9,29,21,.3) 100%);
   }
-  .search-hero-media img { object-position: center 70%; }
+  .search-hero-media img { object-position: 42% 60%; }
   .search-hero-copy { width: calc(100% - 32px); padding-top: 44px; }
   .search-hero-eyebrow { margin-bottom: 12px; font-size: .625rem; letter-spacing: .26em; }
   .search-hero-title { font-size: 2.5rem; line-height: 1.04; }

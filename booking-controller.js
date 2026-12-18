@@ -170,7 +170,8 @@ function updateCalendarHeader() {
   CalendarMotion.setText(calendar.querySelector('.chalet-modal-calendar-title'), nights ? `${nights} ${nights === 1 ? 'noite' : 'noites'}` : checkin.value ? 'Selecione o check-out' : 'Selecionar datas');
   CalendarMotion.setText(calendarSummary, nights ? `${BookingDates.shortDate(checkin.value)} — ${BookingDates.shortDate(checkout.value)}` : checkin.value ? 'Escolha a data de saída da sua estadia.' : 'Adicione suas datas de viagem para ver os preços exatos.');
   calendarSelections[0].parentElement.dataset.active = activeField || '';
-  availabilityNotice.textContent = availability.status === 'loading' ? 'Consultando os calendários…' : availability.status === 'unknown' ? 'Não foi possível confirmar os bloqueios agora. Consulte a disponibilidade final.' : availability.status === 'stale' ? 'Calendário desatualizado. Confirme a disponibilidade final na reserva online.' : '';
+  // Sem aviso durante a consulta: ele piscava e empurrava o calendário.
+  availabilityNotice.textContent = availability.status === 'unknown' ? 'Não foi possível confirmar os bloqueios agora. Consulte a disponibilidade final.' : availability.status === 'stale' ? 'Calendário desatualizado. Confirme a disponibilidade final na reserva online.' : '';
   calendarSelections.forEach((selection) => {
     const field = selection.dataset.field, value = form.elements[field].value;
     selection.classList.toggle('is-active', field === activeField);

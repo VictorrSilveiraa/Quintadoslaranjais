@@ -152,7 +152,7 @@
     const book = form.querySelector('.chalet-modal-book');
     book.disabled = Boolean(issue) || availability.status === 'loading';
     book.textContent = availability.status === 'unknown' ? 'Perguntar pelo WhatsApp' : defaultBookLabel;
-    message.textContent = issue || (availability.status === 'loading' ? 'Consultando o calendário…' : availability.status === 'unknown' ? 'Não foi possível confirmar a disponibilidade. Fale com a Quinta.' : availability.status === 'stale' ? 'Calendário desatualizado. Confirme a disponibilidade final.' : defaultMessage);
+    message.textContent = issue || (availability.status === 'unknown' ? 'Não foi possível confirmar a disponibilidade. Fale com a Quinta.' : availability.status === 'stale' ? 'Calendário desatualizado. Confirme a disponibilidade final.' : defaultMessage);
     message.classList.toggle('is-error', Boolean(issue));
     syncMobileAvailabilityAction(issue);
   }
@@ -280,7 +280,8 @@
       ? `${shortFullDate.format(BookingDates.fromISO(checkin.value))} – ${shortFullDate.format(BookingDates.fromISO(checkout.value))}`
       : checkin.value ? 'Escolha a data de saída da sua estadia.' : 'Adicione suas datas de viagem para ver os preços exatos.');
     calendarSelections[0].parentElement.dataset.active = calendarField || '';
-    availabilityNotice.textContent = availability.status === 'loading' ? 'Consultando os calendários…' : availability.status === 'unknown' ? 'Bloqueios indisponíveis no momento. Consulte a Quinta.' : availability.status === 'stale' ? 'Calendário desatualizado. Confirme na reserva online.' : '';
+    // Sem aviso durante a consulta: ele piscava e empurrava o calendário.
+    availabilityNotice.textContent = availability.status === 'unknown' ? 'Bloqueios indisponíveis no momento. Consulte a Quinta.' : availability.status === 'stale' ? 'Calendário desatualizado. Confirme na reserva online.' : '';
     calendarSelections.forEach((selection) => {
       const field = selection.dataset.field, value = form.elements[field].value;
       selection.classList.toggle('is-active', field === calendarField);
