@@ -162,3 +162,30 @@ test('monta a prévia com a primeira foto de cada ambiente e preserva o total', 
     ]
   });
 });
+
+test('formata a diária de referência em reais, sem centavos', () => {
+  assert.equal(ResultsModel.formatNightly(60000), 'R$ 600');
+  assert.equal(ResultsModel.formatNightly(120000), 'R$ 1.200');
+  assert.equal(ResultsModel.formatNightly(null), '');
+});
+
+const slot = (id, nome) => ({ id, nome });
+test('explica a combinação recomendada quando nenhum chalé recebe o grupo sozinho', () => {
+  const result = { type: 'combo', chalets: [slot('beija-flor', 'Chalé Beija-flor'), slot('bromelia', 'Chalé Bromélia')], requiresAssistance: false };
+  assert.equal(ResultsModel.recommendationText(result, { adults: 6, children: 0 }),
+    'Nenhum chalé recebe 6 pessoas sozinho, mas Beija-flor e Bromélia, lado a lado, acomodam todo o grupo pelo menor valor.');
+  const three = { ...result, chalets: [slot('terra', 'Laranja da Terra'), ...result.chalets] };
+  assert.match(ResultsModel.recommendationText(three, { adults: 7, children: 2 }), /recebe 9 pessoas sozinho, mas Laranja da Terra, Beija-flor e Bromélia, lado a lado/);
+});
+
+test('combinação que precisa de ajuda indica a equipe em vez do menor valor', () => {
+  const result = { type: 'combo', chalets: [slot('beija-flor', 'Chalé Beija-flor'), slot('bromelia', 'Chalé Bromélia')], requiresAssistance: true };
+  assert.equal(ResultsModel.recommendationText(result, { adults: 1, children: 5 }),
+    'Nenhum chalé recebe 6 pessoas sozinho. Beija-flor e Bromélia, lado a lado, acomodam o grupo — a equipe ajuda a organizar a reserva.');
+});
+
+test('explica o chalé único de menor valor, no singular e no plural', () => {
+  const result = { type: 'single', chalets: [slot('bromelia', 'Chalé Bromélia')] };
+  assert.equal(ResultsModel.recommendationText(result, { adults: 2, children: 0 }), 'Para 2 pessoas, o Chalé Bromélia é a opção de menor valor livre nessas datas.');
+  assert.equal(ResultsModel.recommendationText(result, { adults: 1, children: 0 }), 'Para 1 pessoa, o Chalé Bromélia é a opção de menor valor livre nessas datas.');
+});

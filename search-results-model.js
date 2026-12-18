@@ -99,7 +99,30 @@
     return { total: gallery?.photos?.length || 0, photos };
   }
 
-  const api = { describe, cardDescription, shortConflict, bedSummary, cardFacts, cardAmenities, galleryPreview };
+  // Diária de referência em reais inteiros, com milhar por ponto (sem depender do ICU).
+  function formatNightly(cents) {
+    if (!Number.isFinite(cents)) return '';
+    return `R$ ${String(Math.round(cents / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+  }
+
+  function nameList(slots) {
+    const names = slots.map((slot) => String(slot.nome).replace(/^Chalé\s+/, ''));
+    return names.length > 1 ? `${names.slice(0, -1).join(', ')} e ${names.at(-1)}` : names[0] || '';
+  }
+
+  function recommendationText(result, state) {
+    const people = (state?.adults || 0) + (state?.children || 0);
+    const peopleLabel = `${people} ${people === 1 ? 'pessoa' : 'pessoas'}`;
+    if (result?.type === 'combo') {
+      const list = nameList(result.chalets || []);
+      return result.requiresAssistance
+        ? `Nenhum chalé recebe ${peopleLabel} sozinho. ${list}, lado a lado, acomodam o grupo — a equipe ajuda a organizar a reserva.`
+        : `Nenhum chalé recebe ${peopleLabel} sozinho, mas ${list}, lado a lado, acomodam todo o grupo pelo menor valor.`;
+    }
+    return `Para ${peopleLabel}, o ${result?.chalets?.[0]?.nome || 'chalé'} é a opção de menor valor livre nessas datas.`;
+  }
+
+  const api = { describe, cardDescription, shortConflict, bedSummary, cardFacts, cardAmenities, galleryPreview, formatNightly, nameList, recommendationText };
   global.SearchResultsModel = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
