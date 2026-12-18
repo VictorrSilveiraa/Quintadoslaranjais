@@ -196,7 +196,8 @@
   .restaurant-atmosphere-intro { margin-bottom: 40px; }
   .restaurant-atmosphere-intro p { font-size: 14px; line-height: 1.75; }
   .restaurant-atmosphere-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .restaurant-atmosphere-grid figure { min-height: 0; aspect-ratio: 4 / 5; }
+  .restaurant-atmosphere-grid figure { position: relative; min-height: 0; aspect-ratio: 4 / 5; }
+  .restaurant-atmosphere-grid img { position: absolute; inset: 0; }
   .restaurant-atmosphere-main { grid-column: 1 / -1; min-height: 0 !important; aspect-ratio: 4 / 3 !important; }
   .restaurant-menu { padding-block: 82px; }
   .restaurant-menu-copy { margin-bottom: 44px; }

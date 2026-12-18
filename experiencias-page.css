@@ -458,7 +458,7 @@
 }
 
 .experience-page-cta-image { position: absolute; z-index: -2; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.experience-page-cta::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(15, 30, 23, .88), rgba(15, 30, 23, .76) 45%, rgba(15, 30, 23, .58) 70%, rgba(15, 30, 23, .45)); pointer-events: none; }
+.experience-page-cta::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .64), rgba(0, 0, 0, .5) 45%, rgba(0, 0, 0, .36) 70%, rgba(0, 0, 0, .28)); pointer-events: none; }
 
 .experience-page-cta h2 {
   max-width: 17ch;
@@ -476,7 +476,7 @@
   min-height: 58px;
   padding: 0 28px;
   border: 1px solid rgba(255, 255, 255, .8);
-  background: rgba(15, 30, 23, .55);
+  background: rgba(0, 0, 0, .28);
   color: #fff;
   font-size: 12px;
   font-weight: 500;
@@ -485,7 +485,7 @@
 }
 
 .experience-page-cta-link:hover svg { transform: translateX(5px); }
-.experience-page-cta-link:hover { background: rgba(15, 30, 23, .85); }
+.experience-page-cta-link:hover { background: rgba(0, 0, 0, .55); }
 .experience-page-cta-link:focus-visible { outline-color: #fff; }
 
 .experience-page-footer {
@@ -570,7 +570,7 @@
   .fire-story-inner { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .fire-story-content h2 { max-width: none; }
   .experience-page-cta { grid-template-columns: 1fr; align-items: start; gap: 38px; }
-  .experience-page-cta::before { background: linear-gradient(180deg, rgba(15, 30, 23, .85), rgba(15, 30, 23, .75) 60%, rgba(15, 30, 23, .58)); }
+  .experience-page-cta::before { background: linear-gradient(180deg, rgba(0, 0, 0, .44), rgba(0, 0, 0, .56) 55%, rgba(0, 0, 0, .64)); }
   .experience-page-cta-link { justify-self: start; }
   .experience-page-footer { grid-template-columns: 1fr auto; }
   .experience-page-footer p { display: none; }
@@ -593,8 +593,8 @@
   }
   .fire-story-text p { font-size: 16px; line-height: 1.7; }
   .experience-story--cinematic h2 { font-size: clamp(1.75rem, 8.6vw, 2.75rem); }
-  .experience-page-cta { min-height: 440px; padding: 80px 20px; }
-  .experience-page-cta h2 { font-size: clamp(2.25rem, 10vw, 3rem); line-height: 1.1; }
+  .experience-page-cta { min-height: 420px; align-content: center; gap: 30px; padding: 72px 24px; }
+  .experience-page-cta h2 { max-width: 15ch; font-size: clamp(1.85rem, 8.2vw, 2.4rem); line-height: 1.14; letter-spacing: -.01em; }
   .experience-page-cta-link { width: 100%; padding: 0 20px; }
   .experience-page-footer { grid-template-columns: 1fr; justify-items: start; padding: 34px 20px; }
   .experience-page-footer > a:last-child { justify-self: start; }
@@ -975,7 +975,7 @@
   .experience-story--destination .destination-cave { order: 6; }
   .experience-story--destination .destination-text > p:last-child { order: 7; }
 
-  .experience-page-cta { padding-right: 20px; padding-left: 20px; }
+  .experience-page-cta { padding-right: 24px; padding-left: 24px; }
   .experience-page-cta-link { background: transparent; }
 }
 
