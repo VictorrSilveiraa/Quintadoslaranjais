@@ -1,29 +1,50 @@
-# Calendários e disponibilidade
+# Calendários e disponibilidade (Hospedin)
 
-O site continua estático. As rotas `/api/availability` e `/api/blocked-dates` são funções Node da Vercel; os calendários são lidos somente no servidor. Os links iCal contêm tokens privados e **não devem ser adicionados ao Git, ao HTML ou aos logs**.
+O site continua estático. As rotas `/api/availability` e `/api/blocked-dates` são funções Node da Vercel que consultam o PMS **Hospedin**. O Hospedin centraliza Airbnb, Booking e o motor de reservas próprio, então uma reserva feita em qualquer canal bloqueia a data no site.
 
-## Configuração
+O navegador nunca fala com o Hospedin. Ele recebe apenas as noites ocupadas de cada chalé, sem nenhum dado de hóspede.
 
-1. Na Vercel, crie uma loja **Blob privada** e conecte-a ao projeto. Isso fornece `BLOB_READ_WRITE_TOKEN` para os ambientes escolhidos.
-2. Em *Project Settings → Environment Variables*, configure os cinco `ICAL_URL_*` de `.env.example`, cada um com o link de exportação do anúncio correspondente. Configure produção e preview separadamente.
-3. Faça uma nova implantação para disponibilizar as variáveis às funções. Na primeira consulta, cada feed será lido e seu snapshot ficará na loja privada.
+## Como funciona
 
-Para desenvolvimento, copie `.env.example` para `.env.local`, preencha os links e execute `npm install` e `npm run dev`. O servidor local usa um snapshot em memória quando não há token Blob. `.env.local` e `node_modules/` estão ignorados pelo Git. Abrir páginas por `file://` ainda funciona, mas a disponibilidade aparece como indeterminada porque não há API local nessa origem.
+1. `hospedin-client.js` troca `HOSPEDIN_CLIENT_ID` e `HOSPEDIN_CLIENT_SECRET` por um token Bearer (`POST /api/v3/authentication/access_tokens`, válido por 1 hora). O token fica só na memória do servidor e é renovado 5 minutos antes de vencer ou após um `401`.
+2. `availability-service.js` consulta `GET /api/v3/availabilities?place_id=…` para cada chalé: de hoje até 15 meses à frente, mais 7 dias de margem, em janelas de até 365 noites.
+3. As noites com `availability: 0`, ou ausentes na resposta, viram períodos ocupados. O snapshot fica na loja **Vercel Blob privada** (`availability/<chalé>.json`). Em desenvolvimento, fica na memória.
+4. `availability-core.js` e `availability-api.js` usam esses períodos na busca e no calendário, como antes.
+
+O vínculo entre chalé e UH do Hospedin fica em `hospedin-places.js`. Esses IDs não são segredos, mas um chalé sem UH fica sempre como **não confirmado**.
 
 ## Atualização e falhas
 
-Um snapshot válido é reutilizado por 15 minutos. A primeira visita após esse prazo tenta atualizar o feed; se o Airbnb falhar, o snapshot anterior permanece. Depois de 6 horas sem sincronização bem-sucedida, a API marca dados desatualizados e deixa de apresentar o chalé como livre; a interface orienta a confirmar pelo WhatsApp. Sem qualquer snapshot válido, o estado também é indeterminado. Correções no formato dos snapshots invalidam automaticamente as versões anteriores e forçam uma nova leitura.
+- Um snapshot é reutilizado por **5 minutos**. A primeira consulta depois disso busca o Hospedin de novo; se ele falhar, o snapshot anterior continua valendo.
+- Depois de **1 hora** sem sincronização bem-sucedida, o chalé deixa de ser apresentado como livre e a interface orienta a confirmar pelo WhatsApp.
+- Sem snapshot válido, ou com snapshot de outra UH, de outra versão ou que não cubra os 15 meses, o estado é indeterminado. Snapshots antigos do iCal são descartados automaticamente.
+- Falhas de rede e tempo esgotado são repetidas uma vez. `401`/`403`/`429` não são repetidos, para não gastar a cota da conta (120 consultas por minuto, compartilhada com todas as integrações do Hospedin).
+- Os logs registram só o chalé, a duração e o código do erro. Nunca registram token, credenciais ou dados de reserva.
 
-Para forçar uma nova leitura antes dos 15 minutos, exclua `availability/<id>.json` da loja Blob privada no painel da Vercel; a próxima consulta busca o feed novamente. Para trocar um calendário, atualize apenas sua variável de ambiente, implante novamente e exclua o snapshot desse chalé. Os IDs são `lima`, `terra`, `tangerina`, `beija-flor` e `bromelia`.
+## Configuração
 
-O iCal é atualizado pelo Airbnb com atraso; preços e disponibilidade final são confirmados no anúncio. Cada chalé de uma combinação exige uma reserva separada.
+### 1. Credenciais no Hospedin
 
-## Cobertura dos calendários
+No painel do Hospedin: **Minha conta › Integrações › Nova integração**, com permissão **Somente leitura**. O `client_id` e o `client_secret` aparecem uma única vez. Se a secret vazar, use **Regenerar credenciais**: a anterior deixa de valer na hora.
 
-Em 21/10/2026, a comparação dos anúncios públicos com a API do site encontrou noites bloqueadas no Airbnb e ausentes dos snapshots de Laranja Lima (30/10–01/11), Laranja da Terra (20/11–21/11) e Tangerina (31/10–01/11). Os snapshots constavam como recentes. A causa exata da diferença ainda precisa ser conferida na origem de cada calendário. Esses três chalés estão marcados com `calendarFeedVerified: false` no catálogo. A API ainda usa os bloqueios que chegam, mas trata as demais datas como **não confirmadas** e não cria uma opção de reserva direta com base nelas. Beija-flor e Bromélia continuam com o fluxo normal.
+### 2. Teste local
 
-Para restaurar a indicação de disponibilidade, confira no painel do Airbnb de cada um dos três anúncios a origem desses bloqueios, a URL de exportação associada à variável correta e se a exportação passou a incluir os intervalos divergentes. Faça nova implantação e remova o snapshot antigo do chalé. Só altere `calendarFeedVerified` para `true` após comparar o feed atualizado com o calendário do anúncio, incluindo as datas acima e outras datas futuras. Um feed recente, por si só, não prova que a cobertura está completa.
+1. Crie `.env.local` na raiz do projeto, a partir de `.env.example`, com `HOSPEDIN_CLIENT_ID` e `HOSPEDIN_CLIENT_SECRET`. O arquivo é ignorado pelo Git.
+2. Rode `node scripts/hospedin-check.cjs`. O script lista as UHs e mostra as noites ocupadas dos próximos 60 dias (`node scripts/hospedin-check.cjs 120` para mais). Compare com o calendário do painel do Hospedin.
+3. Preencha `hospedin-places.js` com o `place_id` de cada chalé e rode o script de novo: a coluna "chalé no site" deve mostrar o vínculo.
+4. Rode `npm test` e `npm run dev`. Em `http://localhost:8765/`, confira o calendário de cada chalé e uma busca em datas que você sabe estarem ocupadas.
 
-## Verificação local
+### 3. Produção (Vercel)
 
-Execute `npm test` e visite `http://localhost:8765/`. Consulte, por exemplo, `/api/blocked-dates?from=2026-11-14&to=2026-11-20` com datas futuras válidas. As respostas nunca incluem o link iCal nem seu token.
+1. Em *Project Settings → Environment Variables*, crie `HOSPEDIN_CLIENT_ID` e `HOSPEDIN_CLIENT_SECRET` (Production e Preview), marcadas como **Sensitive**.
+2. Apague as variáveis antigas `ICAL_URL_*`.
+3. Confirme que a loja **Blob privada** continua conectada (`BLOB_READ_WRITE_TOKEN`). Sem ela, a produção fica com disponibilidade indeterminada.
+4. Faça a implantação. Os snapshots antigos do iCal são substituídos na primeira consulta.
+
+Para forçar uma nova leitura antes dos 5 minutos, exclua `availability/<id>.json` da loja Blob. Os IDs são `lima`, `terra`, `tangerina`, `beija-flor` e `bromelia`.
+
+## Próximo passo opcional: webhooks
+
+O Hospedin pode avisar por `POST` quando uma reserva é criada, alterada, cancelada ou excluída, com assinatura HMAC no header `X-Hospedin-Signature`. O recurso precisa ser liberado pelo suporte do Hospedin. Com ele, o site poderia apagar o snapshot na hora em vez de esperar até 5 minutos. A documentação está em https://pms.hospedin.com/api/v3/docs/webhooks.
+
+O preço final continua sendo confirmado no Airbnb ou pelo WhatsApp. Cada chalé de uma combinação exige uma reserva separada.

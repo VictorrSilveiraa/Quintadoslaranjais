@@ -28,7 +28,7 @@ Consequência: evitar prometer disponibilidade real. Manter aviso de que disponi
 
 ## D004 — Disponibilidade futura deve vir de iCal/ICS, não de scraping
 
-**Status:** planejado.
+**Status:** substituída pela D026.
 
 A arquitetura prevista usa um calendário `.ics` por chalé. O anfitrião ainda precisa fornecer os links.
 
@@ -207,3 +207,11 @@ Consequência: não remover como “latência artificial” sem solicitação; h
 `http://localhost:8765` é a única origem local oficial. `site-config.js` centraliza a origem, as páginas e os domínios externos; os links internos continuam relativos para permanecerem portáveis. A chave pública do Geoapify deve aceitar essa origem no painel do provedor.
 
 Consequência: não usar outra porta, `127.0.0.1` ou `file://` para validar APIs. Novas páginas e novos domínios externos devem entrar no catálogo central e passar por `site-links.test.js`.
+
+## D026 — A disponibilidade vem da API v3 do Hospedin
+
+**Status:** vigente desde 2026-12-17.
+
+O proprietário centralizou Airbnb, Booking e o motor de reservas no PMS Hospedin. Os feeds iCal do Airbnb não traziam os bloqueios vindos do Booking, então foram removidos (`ical-parser.js`, `node-ical`, `ICAL_URL_*`). O servidor consulta `GET /api/v3/availabilities` por UH (`hospedin-client.js`), guarda só as noites ocupadas num snapshot na loja Blob privada (`availability-service.js`) e mantém a mesma API do site (`/api/availability`, `/api/blocked-dates`).
+
+Consequência: credenciais só em `HOSPEDIN_CLIENT_ID`/`HOSPEDIN_CLIENT_SECRET` no servidor, com integração "Somente leitura". O vínculo chalé → UH fica em `hospedin-places.js` e só é preenchido depois de conferido com `scripts/hospedin-check.cjs`; chalé sem UH continua "não confirmado". Webhooks do Hospedin são uma melhoria futura, para invalidar o cache, e dependem de liberação do suporte. Detalhes em `AVAILABILITY_README.md`.

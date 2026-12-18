@@ -8,7 +8,6 @@
     "dev": "node serve-lan.cjs"
   },
   "dependencies": {
-    "@vercel/blob": "^2.8.2",
-    "node-ical": "^0.27.3"
+    "@vercel/blob": "^2.8.2"
   }
 }

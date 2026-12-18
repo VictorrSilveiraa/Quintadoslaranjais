@@ -47,7 +47,16 @@ A suíte atual está em **191/193**.
 - [ ] Verificar quota/plano antes de publicação.
 - [ ] Confirmar que ausência/erro de chave mantém o fallback e não quebra a seção.
 
-## P1 — Disponibilidade real dos chalés via Airbnb/iCal
+## P1 — Disponibilidade real dos chalés via Hospedin
+
+Substitui o plano iCal abaixo (histórico). Ver D026 em `DECISIONS.md` e `AVAILABILITY_README.md`.
+
+- [ ] Configurar `HOSPEDIN_CLIENT_ID`/`HOSPEDIN_CLIENT_SECRET` em `.env.local` e rodar `node scripts/hospedin-check.cjs`.
+- [ ] Preencher `hospedin-places.js` com a UH de cada chalé, depois de comparar com o painel.
+- [ ] Configurar as mesmas variáveis na Vercel e apagar `ICAL_URL_*`.
+- [ ] Pedir ao suporte do Hospedin a liberação dos webhooks de reserva (melhoria futura).
+
+## Histórico — Disponibilidade real dos chalés via Airbnb/iCal
 
 **Bloqueio externo:** receber do anfitrião o link `.ics` de cada anúncio.
 

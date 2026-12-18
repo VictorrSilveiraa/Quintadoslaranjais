@@ -168,7 +168,7 @@ Fluxo atual:
 
 Não afirmar no código que uma data está realmente livre enquanto a integração de calendário não existir.
 
-Integração planejada: um feed `.ics`/iCal por chalé para bloquear datas ocupadas e avaliar o intervalo completo. Os links dos calendários ainda não estavam disponíveis no momento deste handoff.
+Atualização (2026-12-17): a disponibilidade vem da API v3 do Hospedin (PMS que centraliza Airbnb, Booking e motor próprio). O iCal foi removido. Ver D026 em `DECISIONS.md` e `AVAILABILITY_README.md`.
 
 ## Dados atuais dos chalés — fonte: `chalet-data.js`
 

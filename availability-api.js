@@ -22,17 +22,8 @@ function createApi(options = {}) {
   const chalets = options.catalog || defaultChalets;
   const getAll = options.getAll || (keys => service.getAll(keys));
   const now = options.now || (() => new Date());
-  async function trustedSnapshots() {
-    const snapshots = await getAll(chalets.map(chalet => chalet.key));
-    return Object.fromEntries(chalets.map(chalet => {
-      const snapshot = snapshots[chalet.key];
-      // A recent feed is not proof of complete coverage. Preserve known blocks,
-      // but never advertise free nights for a feed that missed Airbnb blocks.
-      return [chalet.key, chalet.calendarFeedVerified === false && snapshot?.status === 'fresh'
-        ? { ...snapshot, status: 'unverified' }
-        : snapshot];
-    }));
-  }
+  // Chalés sem UH do Hospedin ou sem snapshot válido chegam como 'unknown'.
+  const trustedSnapshots = () => getAll(chalets.map(chalet => chalet.key));
   async function availability(params) {
     const checkin = one(params, 'checkin'), checkout = one(params, 'checkout');
     const adults = count(params, 'adults', 1), children = count(params, 'children', 0), babies = count(params, 'babies', 0), pets = count(params, 'pets', 0);

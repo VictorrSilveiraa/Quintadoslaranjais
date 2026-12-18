@@ -26,6 +26,7 @@
     googleFontsCss: 'https://fonts.googleapis.com',
     googleFontsFiles: 'https://fonts.gstatic.com',
     googleMaps: 'https://www.google.com',
+    hospedinApi: 'https://pms-api.hospedin.com',
     instagram: 'https://www.instagram.com',
     mapLibreCdn: 'https://unpkg.com',
     openFreeMap: 'https://tiles.openfreemap.org',
