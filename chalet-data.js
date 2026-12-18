@@ -118,6 +118,25 @@
     if (counts.pets) url.searchParams.set('pets', String(counts.pets));
     return url.toString();
   }
+  // Motor de reservas próprio (HotelLink, integrado ao Hospedin). Não permite
+  // pré-selecionar o chalé: abre com datas e hóspedes e lista os chalés livres.
+  const bookingEngine = Object.freeze({ url: 'https://book.securebookings.net/roomrate', id: 'c3976656-ec5c-1793557467-467d-83cc-fd8a140be930', lang: 'br' });
+  const engineMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  // O motor ignora datas ISO; aceita "15 Jan 2027".
+  function formatEngineDate(iso) {
+    return `${Number(iso.slice(8, 10))} ${engineMonths[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+  }
+  function buildBookingEngineUrl({ checkin, checkout, adults, children = 0, rooms = 1 }) {
+    const url = new URL(bookingEngine.url);
+    url.searchParams.set('id', bookingEngine.id);
+    url.searchParams.set('lang', bookingEngine.lang);
+    url.searchParams.set('check_in', formatEngineDate(checkin));
+    url.searchParams.set('check_out', formatEngineDate(checkout));
+    url.searchParams.set('filter_adult', String(adults));
+    url.searchParams.set('filter_child', String(children));
+    url.searchParams.set('filter_room', String(rooms));
+    return url.toString();
+  }
   function stayNights(arrival, departure) {
     if (!arrival || !departure || departure <= arrival) return 0;
     const utc = (iso) => Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)));
@@ -132,12 +151,16 @@
       label: `${chalet.rating} · ${chalet.reviews} avaliações`
     };
   }
+  // Diária de referência (centavos) para 2 adultos com café, lida no motor em 2026-12-18.
+  // Ordena a busca e aparece como "a partir de"; o valor final é o do motor.
+  const referenceNightly = { lima: 75000, terra: 68000, tangerina: 75000, 'beija-flor': 60000, bromelia: 60000 };
+  for (const [key, cents] of Object.entries(referenceNightly)) data[key].referenceNightly = cents;
   Object.assign(data.lima, { key: 'lima', rating: '5,0', reviews: 14, cover: 'assets/laranja-lima/exterior/01.webp' });
   Object.assign(data.terra, { key: 'terra', rating: '5,0', reviews: 21, cover: 'assets/laranja-da-terra/quintal/chale-fogueira-noite.webp' });
   Object.assign(data.tangerina, { key: 'tangerina', statusLabel: 'Novo', cover: 'assets/chale-tangerina/exterior/01.webp' });
   Object.assign(data['beija-flor'], { key: 'beija-flor', statusLabel: 'Novo', cover: 'assets/chale-beija-flor/exterior/capa.webp' });
   Object.assign(data.bromelia, { key: 'bromelia', statusLabel: 'Novo', cover: 'assets/chale-bromelia/exterior/capa.webp' });
-  const api = { chaletData: data, paths, validateReservationDates, buildReservationUrl, stayNights, getListingMeta };
+  const api = { chaletData: data, paths, validateReservationDates, buildReservationUrl, bookingEngine, formatEngineDate, buildBookingEngineUrl, stayNights, getListingMeta };
   global.ChaletCatalog = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
