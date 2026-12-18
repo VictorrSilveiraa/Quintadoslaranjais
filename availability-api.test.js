@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { createApi } = require('./availability-api.js');
 const realCatalog = require('./chalet-data.js');
 const snapshots = { lima: { status: 'fresh', periods: [{ start: '2026-11-14', end: '2026-11-17' }] } };
-const chalets = [{ key: 'lima', name: 'Laranja Lima', capacity: 5, petCapacity: 2, airbnb: 'https://www.airbnb.com.br/rooms/1' }];
+const chalets = [{ key: 'lima', name: 'Laranja Lima', capacity: 5, petCapacity: 2, referenceNightly: 75000 }];
 const api = createApi({ catalog: chalets, getAll: async () => snapshots, now: () => new Date('2026-10-20T12:00:00-03:00') });
 test('validates availability inputs and reports blocked chalets', async () => {
   assert.equal((await api.availability(new URLSearchParams('checkin=2026-10-19&checkout=2026-10-20&adults=2'))).status, 400);

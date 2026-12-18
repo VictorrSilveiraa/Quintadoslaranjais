@@ -54,31 +54,38 @@
       else if (!chalet.minStay || (isoDay(state.checkout) - isoDay(state.checkin)) / dayMs >= chalet.minStay) available.push(chalet);
     }
     const freshness = missing ? 'unknown' : stale ? 'stale' : 'fresh';
-    const singles = available.filter(chalet => chalet.capacity >= guests && chalet.petCapacity >= state.pets);
-    const results = singles.sort((a, b) => a.capacity - b.capacity || chalets.indexOf(a) - chalets.indexOf(b)).map(chalet => {
-      const allocation = allocate([chalet], state);
+    // Opções que acomodam o grupo: chalés sozinhos e combinações mínimas de 2 ou 3.
+    const nightly = list => list.every(chalet => Number.isFinite(chalet.referenceNightly)) ? list.reduce((sum, chalet) => sum + chalet.referenceNightly, 0) : null;
+    const link = rooms => catalog.buildBookingEngineUrl({ checkin: state.checkin, checkout: state.checkout, adults: state.adults, children: state.children, rooms });
+    const options = available.filter(chalet => chalet.capacity >= guests && chalet.petCapacity >= state.pets).map(chalet => ({
+      subset: [chalet], capacity: chalet.capacity, nightly: nightly([chalet]), allocation: allocate([chalet], state)
+    }));
+    const cheapestSingle = Math.min(...options.map(option => option.nightly ?? Infinity));
+    const combos = [];
+    for (const size of [2, 3]) for (const subset of subsets(available, size)) {
+      const capacity = subset.reduce((sum, chalet) => sum + chalet.capacity, 0);
+      const petCapacity = subset.reduce((sum, chalet) => sum + chalet.petCapacity, 0);
+      if (capacity < guests || petCapacity < state.pets) continue;
+      if (subset.some(chalet => capacity - chalet.capacity >= guests && petCapacity - chalet.petCapacity >= state.pets)) continue;
+      const allocation = allocate(subset, state); if (!allocation) continue;
+      const price = nightly(subset);
+      // Com chalé único disponível, a combinação só entra se sair mais barata.
+      if (options.length && !(price !== null && price < cheapestSingle)) continue;
+      combos.push({ subset, capacity, nightly: price, allocation });
+    }
+    const order = list => list.map(chalet => chalets.indexOf(chalet)).join(',');
+    const byValue = (a, b) => (a.nightly ?? Infinity) - (b.nightly ?? Infinity) || a.subset.length - b.subset.length
+      || a.capacity - b.capacity || order(a.subset).localeCompare(order(b.subset));
+    combos.sort(byValue);
+    const results = [...options, ...combos.slice(0, 3)].sort(byValue).map(option => {
+      const single = option.subset.length === 1;
+      const direct = option.allocation.directBooking;
       return {
-        type: 'single', totalCapacity: chalet.capacity, chalets: allocation.slots,
-        deepLinks: [catalog.buildReservationUrl(chalet.airbnb, state.checkin, state.checkout, state)]
+        type: single ? 'single' : 'combo', totalCapacity: option.capacity, chalets: option.allocation.slots,
+        nightlyFrom: option.nightly, bookingUrl: single || direct ? link(option.subset.length) : null,
+        ...(single ? {} : { requiresAssistance: !direct })
       };
     });
-    if (!results.length) {
-      const combos = [];
-      for (const size of [2, 3]) for (const subset of subsets(available, size)) {
-        const capacity = subset.reduce((sum, chalet) => sum + chalet.capacity, 0);
-        const petCapacity = subset.reduce((sum, chalet) => sum + chalet.petCapacity, 0);
-        if (capacity < guests || petCapacity < state.pets) continue;
-        if (subset.some(chalet => capacity - chalet.capacity >= guests && petCapacity - chalet.petCapacity >= state.pets)) continue;
-        const allocation = allocate(subset, state); if (!allocation) continue;
-        combos.push({ subset, capacity, allocation });
-      }
-      combos.sort((a, b) => a.subset.length - b.subset.length || a.capacity - b.capacity || a.subset.map(chalet => chalets.indexOf(chalet)).join(',').localeCompare(b.subset.map(chalet => chalets.indexOf(chalet)).join(',')));
-      for (const combo of combos.slice(0, 3)) results.push({
-        type: 'combo', totalCapacity: combo.capacity, chalets: combo.allocation.slots,
-        requiresAssistance: !combo.allocation.directBooking,
-        deepLinks: combo.allocation.directBooking ? combo.subset.map((chalet, index) => catalog.buildReservationUrl(chalet.airbnb, state.checkin, state.checkout, combo.allocation.slots[index])) : []
-      });
-    }
     const totalCapacity = chalets.reduce((sum, chalet) => sum + chalet.capacity, 0);
     const reason = results.length ? undefined : unknown.length ? 'availability_unknown' : guests > totalCapacity ? 'capacity' : available.length ? 'insufficient_capacity' : 'no_availability';
     return { results, dataFreshness: freshness, unknownChalets: unknown, occupiedChalets: occupied, reason };
