@@ -13,8 +13,9 @@
     <link rel="preload" href="assets/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="fonts.css?v=20261015-font-display" />
-    <link rel="stylesheet" href="styles.css?v=20261218-mobile-sheet" />
-    <link rel="stylesheet" href="experiencias-page.css?v=20261015-mobile-performance" />
+    <link rel="stylesheet" href="styles.css?v=20261218-site-menu" />
+    <link rel="stylesheet" href="site-menu.css?v=20261218-site-menu" />
+    <link rel="stylesheet" href="experiencias-page.css?v=20261218-site-menu" />
     <link rel="preload" as="style" href="assets/footer/footer.css?v=20261008-mobile-accordions" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="assets/footer/footer.css?v=20261008-mobile-accordions" /></noscript>
     <title>Experiências — Quinta dos Laranjais</title>
@@ -22,43 +23,52 @@
   <body class="experiences-page">
     <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
-    <header class="site-header is-scrolled">
-      <div class="header-inner">
-        <a class="brand" href="index.html#inicio" aria-label="Quinta dos Laranjais, início">
-          <img src="assets/performance/logo-quinta-336.webp" alt="" width="336" height="112" fetchpriority="high" decoding="async" />
-        </a>
-
-        <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
-          <p class="site-nav-place">Sítio Tabatinga · Viçosa do Ceará</p>
-          <div class="site-nav-links">
+    <header class="site-header">
+      <div class="site-menu" id="site-menu" data-state="closed">
+        <div class="site-menu-backdrop" aria-hidden="true" data-menu-backdrop></div>
+        <div class="site-menu-panel" role="dialog" aria-modal="true" aria-label="Menu do site">
+          <div class="site-menu-body">
+          <nav class="site-nav site-menu-primary" id="site-nav" aria-label="Navegação principal">
             <a class="nav-link" href="index.html#inicio">Início</a>
             <a class="nav-link" href="index.html#acomodacoes">Acomodações</a>
             <a class="nav-link is-active" href="experiencias.html" aria-current="page">Experiências</a>
             <a class="nav-link" href="gastronomia.html">Gastronomia</a>
             <a class="nav-link" href="contato.html">Contato</a>
-          </div>
-          <div class="site-nav-footer">
+          </nav>
+          <nav class="site-menu-secondary" aria-label="Mais">
+            <a href="index.html#avaliacoes">Avaliações</a>
+            <a href="index.html#localizacao">Localização</a>
+            <a href="index.html#faq">Perguntas frequentes</a>
+            <span><a class="site-nav-book" href="index.html#reservas">Reservar</a></span>
+          </nav>
+          <div class="site-menu-signature">
+            <p class="site-nav-place">Sítio Tabatinga · Viçosa do Ceará</p>
             <p class="site-nav-tagline">Para uma experiência incrível</p>
-            <a class="site-nav-book" href="index.html#reservas">Reservar</a>
-            <div class="site-nav-contact">
-              <a href="tel:+5588999279960">+55 (88) 99927-9960</a>
-              <span>Atendimento diário · 8h às 22h</span>
-              <a href="https://www.instagram.com/quintadoslaranjaischales" target="_blank" rel="noopener noreferrer">Instagram</a>
-            </div>
+            <p class="site-nav-contact"><a href="tel:+5588999279960">+55 (88) 99927-9960</a><span>Atendimento diário · 8h às 22h</span><a href="https://www.instagram.com/quintadoslaranjaischales" target="_blank" rel="noopener noreferrer">Instagram</a></p>
           </div>
-        </nav>
-
+          </div>
+          <ul class="site-menu-features" aria-label="Fotos da Quinta">
+            <li class="site-menu-feature" style="--p:0"><a href="index.html#acomodacoes"><span class="site-menu-photo"><img src="assets/performance/chalet-terra-640.webp" alt="Chalé Laranja da Terra entre o jardim" width="640" height="800" loading="lazy" decoding="async" /></span><span class="site-menu-caption">Acomodações</span></a></li>
+            <li class="site-menu-feature" style="--p:1"><a href="experiencias.html"><span class="site-menu-photo"><img src="assets/performance/experiencias-fogueira-768.webp" alt="Fogueira acesa no jardim da Quinta ao anoitecer" width="768" height="512" loading="lazy" decoding="async" /></span><span class="site-menu-caption">Experiências</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="header-inner">
+        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="site-menu" aria-expanded="false">
+          <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span></span>
+          <span class="menu-toggle-text" aria-hidden="true"><span class="menu-toggle-open">Menu</span><span class="menu-toggle-close">Fechar</span></span>
+        </button>
+        <a class="brand" href="index.html#inicio" aria-label="Quinta dos Laranjais, início">
+          <img src="assets/performance/logo-quinta-336.webp" alt="" width="336" height="112" fetchpriority="high" decoding="async" />
+        </a>
         <div class="header-actions">
           <a class="button button-header" href="index.html#reservas">Reservar</a>
-          <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="site-nav" aria-expanded="false">
-            <span></span><span></span><span></span>
-          </button>
         </div>
       </div>
     </header>
 
     <main id="conteudo">
-      <section class="experience-page-hero" aria-labelledby="experience-page-title">
+      <section class="experience-page-hero" data-site-hero aria-labelledby="experience-page-title">
         <picture class="experience-page-hero-media">
           <source media="(max-width: 900px)" type="image/avif" srcset="assets/performance/experiencias-hero-480.avif 480w, assets/performance/experiencias-hero-768.avif 768w" sizes="100vw" />
           <source media="(max-width: 900px)" type="image/webp" srcset="assets/performance/experiencias-hero-480.webp 480w, assets/performance/experiencias-hero-768.webp 768w" sizes="100vw" />
@@ -410,7 +420,8 @@
 
     <script src="site-config.js?v=20261218-motor"></script>
     <script src="section-navigation.js?v=20261002-active-sections"></script>
-    <script src="experiencias-page.js?v=20261015-mobile-menu-exit-v2"></script>
+    <script src="site-nav.js?v=20261218-site-menu"></script>
+    <script src="experiencias-page.js?v=20261218-site-menu"></script>
     <script src="assets/footer/footer.js?v=20261008-mobile-accordions"></script>
   </body>
 </html>

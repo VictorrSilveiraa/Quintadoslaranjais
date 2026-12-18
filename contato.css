@@ -11,9 +11,6 @@
   background: var(--color-paper);
 }
 
-.contact-page .site-nav .nav-link.is-active::after {
-  transform: scaleX(1);
-}
 
 .contact-page .skip-link {
   position: fixed;

@@ -1,8 +1,21 @@
 (() => {
+/*
+ * Cabeçalho e menu do site (18/12/2026) — portado da Casa PraiaMar; estilos em site-menu.css.
+ * Barra transparente sobre a hero e papel depois dela; ao descer além da hero ela sai pelo topo e volta
+ * com qualquer rolagem para cima, com foco dentro dela ou ao retornar à hero.
+ * Estados do menu (data-state em .site-menu):
+ *   closed   → fora da tela (display: none); as fotos só carregam na primeira abertura.
+ *   entering → painel dobrado no canto superior esquerdo por um quadro.
+ *   open     → o painel desdobra, as fotos entram em foco, os links sobem um a um.
+ *   leaving  → links saem de baixo para cima, fotos desfocam, o painel dobra de volta para o canto.
+ */
 const menuToggle = document.querySelector('.menu-toggle');
 const siteNav = document.querySelector('.site-nav');
 const siteHeader = document.querySelector('.site-header');
+const siteMenu = siteHeader.querySelector('.site-menu');
+const menuPanel = siteMenu?.querySelector('.site-menu-panel');
 const brand = siteHeader.querySelector('.brand');
+const siteHero = document.querySelector('[data-site-hero]');
 const curtainSection = document.body.classList.contains('home-page') ? document.querySelector('.highlights') : null;
 const bookingDock = document.querySelector('[data-booking-dock]');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -40,6 +53,117 @@ const updateActiveNav = () => {
   });
 };
 
+/* Menu: fechamento acompanha a coreografia de site-menu.css (links, fotos e a dobra do painel). */
+const menuCloseDuration = prefersReducedMotion ? 160 : 1080;
+let menuState = 'closed';
+let menuCloseTimer = 0;
+let menuEnterFrame = 0;
+let inertSurfaces = [];
+
+const isMenuOpen = () => menuState === 'entering' || menuState === 'open';
+
+const setMenuState = (state) => {
+  menuState = state;
+  if (siteMenu) siteMenu.dataset.state = state;
+  const open = isMenuOpen();
+  siteHeader.classList.toggle('menu-is-open', open);
+  siteHeader.classList.toggle('menu-is-closing', state === 'leaving');
+  // A rolagem volta já no fechamento: um link de âncora do menu rola a página enquanto o painel dobra.
+  document.body.classList.toggle('menu-is-open', open);
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  if (open) showHeader();
+};
+
+/* Enquanto o menu está aberto, a página atrás fica inerte (leitores de tela e Tab não a alcançam). */
+const setBackgroundInert = (inert) => {
+  if (inert) {
+    inertSurfaces = Array.from(document.body.children)
+      .filter((element) => element !== siteHeader && !['SCRIPT', 'TEMPLATE', 'NOSCRIPT'].includes(element.tagName) && !element.inert);
+    inertSurfaces.forEach((element) => { element.inert = true; });
+  } else {
+    inertSurfaces.forEach((element) => { element.inert = false; });
+    inertSurfaces = [];
+  }
+};
+
+const openMenu = () => {
+  if (!siteMenu) return;
+  window.clearTimeout(menuCloseTimer);
+  cancelAnimationFrame(menuEnterFrame);
+  setMenuState('entering');
+  setBackgroundInert(true);
+  // "entering" pinta o painel dobrado por um quadro, para que o desdobrar seja uma transição de verdade.
+  menuEnterFrame = requestAnimationFrame(() => {
+    menuEnterFrame = requestAnimationFrame(() => { if (menuState === 'entering') setMenuState('open'); });
+  });
+  requestAnimationFrame(() => menuPanel?.querySelector('a[href]')?.focus({ preventScroll: true }));
+};
+
+function closeMenu(returnFocus = false) {
+  if (menuState === 'closed') return;
+  window.clearTimeout(menuCloseTimer);
+  cancelAnimationFrame(menuEnterFrame);
+  setMenuState('leaving');
+  setBackgroundInert(false);
+  menuCloseTimer = window.setTimeout(() => setMenuState('closed'), menuCloseDuration);
+  if (returnFocus) menuToggle.focus({ preventScroll: true });
+}
+
+const getMenuFocusable = () => [menuToggle, ...(menuPanel?.querySelectorAll('a[href], button') ?? [])]
+  .filter((element) => element && element.getClientRects().length);
+
+menuToggle.addEventListener('click', () => {
+  if (isMenuOpen()) closeMenu();
+  else openMenu();
+});
+
+siteMenu?.querySelector('[data-menu-backdrop]')?.addEventListener('click', () => closeMenu(true));
+
+menuPanel?.addEventListener('click', (event) => {
+  if (event.target.closest('a[href]')) closeMenu(false);
+});
+
+brand.addEventListener('click', () => closeMenu(false));
+siteHeader.querySelector('.button-header')?.addEventListener('click', () => closeMenu(false));
+
+/* Some ao descer depois da hero; volta com qualquer rolagem para cima, com foco dentro dela ou na hero. */
+let lastScrollY = window.scrollY;
+let headerHidden = false;
+
+const isPastHero = () => {
+  if (curtainSection) return curtainSection.getBoundingClientRect().top <= 0;
+  if (siteHero) return siteHero.getBoundingClientRect().bottom <= 0;
+  return window.scrollY > window.innerHeight;
+};
+
+function setHeaderHidden(hidden) {
+  if (hidden === headerHidden) return;
+  headerHidden = hidden;
+  siteHeader.classList.toggle('is-hidden', hidden);
+}
+
+function showHeader() { setHeaderHidden(false); }
+
+let lastPageHeight = document.documentElement.scrollHeight;
+
+const updateHeaderVisibility = () => {
+  const y = window.scrollY;
+  const delta = y - lastScrollY;
+  const pageHeight = document.documentElement.scrollHeight;
+  const layoutShifted = pageHeight !== lastPageHeight;
+  lastScrollY = y;
+  lastPageHeight = pageHeight;
+  if (menuState !== 'closed' || !isPastHero()) return showHeader();
+  // A barra de reserva que recolhe muda a altura da página e o navegador corrige a rolagem: não é o visitante subindo.
+  if (layoutShifted) return;
+  if (delta < -8) showHeader();
+  // Só o foco de teclado segura a barra; um clique deixa o foco no botão sem impedir que ela saia.
+  else if (delta > 4 && !siteHeader.querySelector(':focus-visible')) setHeaderHidden(true);
+};
+
+siteHeader.addEventListener('focusin', showHeader);
+
 let navUpdateQueued = false;
 const scheduleNavUpdate = () => {
   if (navUpdateQueued) return;
@@ -48,56 +172,19 @@ const scheduleNavUpdate = () => {
     navUpdateQueued = false;
     updateActiveNav();
     updateHeaderOnScroll();
+    updateHeaderVisibility();
   });
 };
 
 window.addEventListener('scroll', scheduleNavUpdate, { passive: true });
 window.addEventListener('resize', scheduleNavUpdate, { passive: true });
+document.addEventListener('site:scrollrestored', () => {
+  lastScrollY = window.scrollY;
+  showHeader();
+});
 document.addEventListener('site:scrollrestored', scheduleNavUpdate);
 updateHeaderOnScroll();
 updateActiveNav();
-
-const menuExitDuration = prefersReducedMotion ? 0 : 320;
-let menuCloseTimer = 0;
-
-const finishMenuClose = () => {
-  siteNav.classList.remove('is-closing');
-  siteHeader.classList.remove('menu-is-open', 'menu-is-closing');
-  document.body.classList.remove('menu-is-open');
-};
-
-const setMenuOpen = (open) => {
-  window.clearTimeout(menuCloseTimer);
-  if (open) {
-    siteNav.classList.remove('is-closing');
-    siteNav.classList.add('is-open');
-    siteHeader.classList.remove('menu-is-closing');
-    siteHeader.classList.add('menu-is-open');
-    document.body.classList.add('menu-is-open');
-  } else {
-    siteNav.classList.remove('is-open');
-    siteNav.classList.add('is-closing');
-    siteHeader.classList.remove('menu-is-open');
-    siteHeader.classList.add('menu-is-closing');
-    menuCloseTimer = window.setTimeout(finishMenuClose, menuExitDuration);
-  }
-  menuToggle.setAttribute('aria-expanded', String(open));
-  menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-};
-
-const getMenuFocusable = () => [brand, ...siteNav.querySelectorAll('a[href]'), menuToggle];
-
-menuToggle.addEventListener('click', () => {
-  setMenuOpen(!siteNav.classList.contains('is-open'));
-});
-
-siteNav.addEventListener('click', (event) => {
-  const link = event.target.closest('a');
-  if (!link) return;
-  setMenuOpen(false);
-});
-
-brand.addEventListener('click', () => setMenuOpen(false));
 
 document.addEventListener('click', (event) => {
   const link = event.target.closest('a');
@@ -145,31 +232,24 @@ window.addEventListener('load', () => {
   requestAnimationFrame(() => scrollToStableAnchor(target));
 }, { once: true });
 
-document.addEventListener('pointerdown', (event) => {
-  if (siteNav.classList.contains('is-open') && !siteHeader.contains(event.target)) setMenuOpen(false);
-});
-
+/* Aberto: Escape fecha e devolve o foco ao botão; Tab circula entre MENU/FECHAR e os links do painel. */
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Tab' && siteNav.classList.contains('is-open')) {
-    const focusable = getMenuFocusable();
-    const first = focusable[0];
-    const last = focusable.at(-1);
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
+  if (!isMenuOpen()) return;
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    closeMenu(true);
+    return;
   }
-  if (event.key === 'Escape' && siteNav.classList.contains('is-open')) {
-    setMenuOpen(false);
-    menuToggle.focus();
+  if (event.key !== 'Tab') return;
+  const focusable = getMenuFocusable();
+  const current = focusable.indexOf(document.activeElement);
+  if (event.shiftKey && current <= 0) {
+    event.preventDefault();
+    focusable.at(-1)?.focus();
+  } else if (!event.shiftKey && current === focusable.length - 1) {
+    event.preventDefault();
+    focusable[0]?.focus();
   }
 });
-
-window.addEventListener('resize', () => {
-  if (window.innerWidth > 900 && siteNav.classList.contains('is-open')) setMenuOpen(false);
-}, { passive: true });
 
 })();

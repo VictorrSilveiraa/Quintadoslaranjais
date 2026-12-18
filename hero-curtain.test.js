@@ -23,8 +23,9 @@ test('mobile preserva a cortina sticky e suspende sua pintura após a transiçã
 
 test('folha de conteúdo cobre a hero sem esconder o cabeçalho', () => {
   assert.match(html, /<body class="home-page">/);
-  assert.match(css, /\.site-header\s*\{[\s\S]*?z-index:\s*10;/);
-  assert.match(css, /\.home-page \.site-header\s*\{\s*z-index:\s*20;\s*\}/);
+  const headerCss = fs.readFileSync('./site-menu.css', 'utf8');
+  assert.match(headerCss, /\.site-header\s*\{[\s\S]*?z-index:\s*10;/);
+  assert.match(headerCss, /\.home-page \.site-header\s*\{\s*z-index:\s*20;\s*\}/);
   assert.match(css, /\.hero\s*~\s*section\s*\{[\s\S]*?position:\s*relative;[\s\S]*?z-index:\s*10;/);
   assert.match(css, /\.highlights\s*\{[^}]*border-radius:\s*24px 24px 0 0;[^}]*background:\s*var\(--color-paper\);/);
 });

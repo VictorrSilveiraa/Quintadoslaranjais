@@ -54,7 +54,9 @@ test('controladores recalculam o estado depois que a rolagem é restaurada', () 
   assert.match(home, /addEventListener\('site:scrollrestored',\s*scheduleHeroCurtain/);
   assert.match(home, /addEventListener\('site:scrollrestored',\s*scheduleChaletArrival/);
   assert.match(mobileBooking, /addEventListener\('site:scrollrestored',\s*scheduleFloatingButton/);
-  assert.match(experiences, /addEventListener\('site:scrollrestored',\s*schedulePageUpdate/);
+  // Em Experiências o cabeçalho é recalculado pelo site-nav.js compartilhado.
+  assert.match(fs.readFileSync('./experiencias.html', 'utf8'), /<script src="site-nav\.js[^"]*"><\/script>\s*<script src="experiencias-page\.js/);
+  assert.doesNotMatch(experiences, /setMenuOpen|menuToggle/);
 });
 
 test('recarregamentos não reinstalam animações de entrada sobre o conteúdo restaurado', () => {

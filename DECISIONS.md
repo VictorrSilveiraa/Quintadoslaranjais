@@ -239,3 +239,13 @@ Consequência: `recommendationText` continua no modelo e testado, mas sem uso na
 Com o Réveillon 2027 todo reservado, o Victor pediu a remoção completa da campanha. Saíram a página `reveillon.html`, o pop-up de convite (`reveillon-promo.js`), o controle de datas da campanha (`reveillon-campaign.js` e seu teste), os estilos (`reveillon.css`), as imagens de `assets/reveillon/`, o item “Réveillon” do menu e “Réveillon 2027” do rodapé em todas as páginas, além das entradas em `site-config.js` e `serve-lan.cjs`.
 
 Consequência: quem abrir um link antigo para `reveillon.html` recebe 404. Uma campanha futura deve voltar como página nova, cadastrada no catálogo de `site-config.js`.
+
+## D030 — Cabeçalho central e menu em painel, como na Casa PraiaMar
+
+**Status:** vigente desde 2026-12-18.
+
+A pedido do Victor, o cabeçalho de todas as páginas passou a seguir o da Casa PraiaMar (repositório `VictorrSilveiraa/Casa-Mar`, `components/Header` e `SiteMenu`): MENU à esquerda, logo no centro e Reservar à direita, em todas as larguras. A barra fica transparente sobre a fotografia da hero (marcada com `data-site-hero`), vira papel depois dela, sai pelo topo ao descer além da hero e volta com qualquer rolagem para cima, com foco de teclado ou ao retornar à hero. O menu abre um painel que desdobra do canto superior esquerdo, com as seções em Cormorant, atalhos, assinatura e contato, e duas fotos à direita; no celular vira folha em tela cheia com as seções e as fotos lado a lado. Tempos, curvas e ordem de entrada/saída foram copiados da Casa; cores e tipografia seguem `DESIGN.md`.
+
+Arquivos: `site-menu.css` (barra e menu; cadastrado em `serve-lan.cjs`) e `site-nav.js` (estados `closed/entering/open/leaving`, página inerte com o menu aberto, Tab contido, Escape). Experiências deixou de ter código de menu próprio e carrega `site-nav.js`. As heroes de busca e Experiências agora começam sob a barra.
+
+Consequência: a barra de navegação horizontal do desktop deixou de existir; toda navegação passa pelo menu. Ao criar uma página nova, gerar o mesmo cabeçalho, marcar a hero com `data-site-hero` e carregar `site-menu.css` e `site-nav.js`.

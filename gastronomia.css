@@ -14,21 +14,7 @@
 
 .gastronomy-page .skip-link:focus { transform: translateY(0); }
 
-.gastronomy-page .site-header:not(.is-scrolled):not(.menu-is-open) {
-  background: transparent;
-  border-bottom-color: transparent;
-  box-shadow: none;
-}
-
-.gastronomy-page .site-header:not(.is-scrolled):not(.menu-is-open) .nav-link,
-.gastronomy-page .site-header:not(.is-scrolled):not(.menu-is-open) .button-header,
-.gastronomy-page .site-header:not(.is-scrolled):not(.menu-is-open) .menu-toggle {
-  color: var(--color-white);
-}
-
-.gastronomy-page .site-header:not(.is-scrolled):not(.menu-is-open) .brand img {
-  filter: brightness(0) invert(1);
-}
+/* Cabeçalho transparente sobre a fotografia: site-menu.css. */
 
 .restaurant-section {
   width: min(1240px, calc(100% - 80px));
@@ -189,7 +175,6 @@
 
 @media (max-width: 760px) {
   .gastronomy-page { overflow-x: clip; padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
-  .gastronomy-page .site-header:not(.is-scrolled):not(.menu-is-open) .brand img { filter: brightness(0) invert(1); }
   .restaurant-section,
   .restaurant-atmosphere-intro,
   .restaurant-atmosphere-grid,

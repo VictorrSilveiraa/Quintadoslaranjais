@@ -12,11 +12,12 @@
     <link rel="preload" href="assets/fonts/cormorant-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="fonts.css?v=20261015-font-display" />
-    <link rel="stylesheet" href="styles.css?v=20261218-mobile-sheet" />
+    <link rel="stylesheet" href="styles.css?v=20261218-site-menu" />
+    <link rel="stylesheet" href="site-menu.css?v=20261218-site-menu" />
     <link rel="stylesheet" href="reservation-choice.css?v=20261218-escolha" />
     <link rel="preload" as="style" href="chalet-details.css?v=20261218-smooth" onload="this.onload=null;this.rel='stylesheet'" />
     <link rel="preload" as="style" href="chalet-gallery.css?v=20261009-mobile-gallery-track-v4" onload="this.onload=null;this.rel='stylesheet'" />
-    <link rel="stylesheet" href="busca.css?v=20261218-lima" />
+    <link rel="stylesheet" href="busca.css?v=20261218-site-menu" />
     <link rel="preload" as="style" href="assets/search-loading.css?v=20261011-reload-lifecycle" onload="this.onload=null;this.rel='stylesheet'" />
     <meta name="robots" content="noindex" />
     <link rel="preload" as="style" href="assets/footer/footer.css?v=20261008-mobile-accordions" onload="this.onload=null;this.rel='stylesheet'" />
@@ -33,42 +34,51 @@
       </div>
     </div>
     <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="index.html#inicio" aria-label="Quinta dos Laranjais, início">
-          <img src="assets/logo-quinta-dos-laranjais.png" alt="" width="2172" height="724" />
-        </a>
-
-        <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
-          <p class="site-nav-place">Sítio Tabatinga · Viçosa do Ceará</p>
-          <div class="site-nav-links">
+      <div class="site-menu" id="site-menu" data-state="closed">
+        <div class="site-menu-backdrop" aria-hidden="true" data-menu-backdrop></div>
+        <div class="site-menu-panel" role="dialog" aria-modal="true" aria-label="Menu do site">
+          <div class="site-menu-body">
+          <nav class="site-nav site-menu-primary" id="site-nav" aria-label="Navegação principal">
             <a class="nav-link" href="index.html#inicio">Início</a>
-            <a class="nav-link is-active" aria-current="page" href="index.html#acomodacoes">Acomodações</a>
+            <a class="nav-link is-active" href="index.html#acomodacoes" aria-current="page">Acomodações</a>
             <a class="nav-link" href="experiencias.html">Experiências</a>
             <a class="nav-link" href="gastronomia.html">Gastronomia</a>
             <a class="nav-link" href="contato.html">Contato</a>
-          </div>
-          <div class="site-nav-footer">
+          </nav>
+          <nav class="site-menu-secondary" aria-label="Mais">
+            <a href="index.html#avaliacoes">Avaliações</a>
+            <a href="index.html#localizacao">Localização</a>
+            <a href="index.html#faq">Perguntas frequentes</a>
+            <span><a class="site-nav-book" href="index.html#reservas">Reservar</a></span>
+          </nav>
+          <div class="site-menu-signature">
+            <p class="site-nav-place">Sítio Tabatinga · Viçosa do Ceará</p>
             <p class="site-nav-tagline">Para uma experiência incrível</p>
-            <a class="site-nav-book" href="index.html#reservas">Reservar</a>
-            <div class="site-nav-contact">
-              <a href="tel:+5588999279960">+55 (88) 99927-9960</a>
-              <span>Atendimento diário · 8h às 22h</span>
-              <a href="https://www.instagram.com/quintadoslaranjaischales" target="_blank" rel="noopener noreferrer">Instagram</a>
-            </div>
+            <p class="site-nav-contact"><a href="tel:+5588999279960">+55 (88) 99927-9960</a><span>Atendimento diário · 8h às 22h</span><a href="https://www.instagram.com/quintadoslaranjaischales" target="_blank" rel="noopener noreferrer">Instagram</a></p>
           </div>
-        </nav>
-
+          </div>
+          <ul class="site-menu-features" aria-label="Fotos da Quinta">
+            <li class="site-menu-feature" style="--p:0"><a href="index.html#acomodacoes"><span class="site-menu-photo"><img src="assets/performance/chalet-terra-640.webp" alt="Chalé Laranja da Terra entre o jardim" width="640" height="800" loading="lazy" decoding="async" /></span><span class="site-menu-caption">Acomodações</span></a></li>
+            <li class="site-menu-feature" style="--p:1"><a href="experiencias.html"><span class="site-menu-photo"><img src="assets/performance/experiencias-fogueira-768.webp" alt="Fogueira acesa no jardim da Quinta ao anoitecer" width="768" height="512" loading="lazy" decoding="async" /></span><span class="site-menu-caption">Experiências</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="header-inner">
+        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="site-menu" aria-expanded="false">
+          <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span></span>
+          <span class="menu-toggle-text" aria-hidden="true"><span class="menu-toggle-open">Menu</span><span class="menu-toggle-close">Fechar</span></span>
+        </button>
+        <a class="brand" href="index.html#inicio" aria-label="Quinta dos Laranjais, início">
+          <img src="assets/performance/logo-quinta-336.webp" alt="" width="336" height="112" decoding="async" />
+        </a>
         <div class="header-actions">
           <a class="button button-header" href="index.html#reservas">Reservar</a>
-          <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="site-nav" aria-expanded="false">
-            <span></span><span></span><span></span>
-          </button>
         </div>
       </div>
     </header>
 
     <main>
-      <div class="search-hero">
+      <div class="search-hero" data-site-hero>
         <picture class="search-hero-media" aria-hidden="true">
           <source media="(max-width: 600px)" type="image/avif" srcset="assets/performance/chalet-lima-480.avif 480w, assets/performance/chalet-lima-640.avif 640w, assets/performance/chalet-lima-960.avif 960w" sizes="480px" />
           <source media="(max-width: 600px)" type="image/webp" srcset="assets/performance/chalet-lima-480.webp 480w, assets/performance/chalet-lima-640.webp 640w, assets/performance/chalet-lima-960.webp 960w" sizes="480px" />
@@ -193,7 +203,7 @@
     <script src="reservation-choice.js?v=20261218-escolha"></script>
     <script src="booking-search.js?v=20261013-five-chalets"></script>
     <script src="search-results-model.js?v=20261218-motor"></script>
-    <script src="site-nav.js?v=20261015-mobile-menu-exit-v2"></script>
+    <script src="site-nav.js?v=20261218-site-menu"></script>
     <script src="assets/search-loading.js?v=20261011-reload-lifecycle"></script>
     <script src="availability-client.js?v=20261218-checkout-only"></script>
     <script src="calendar-motion.js?v=20261218-smooth"></script>

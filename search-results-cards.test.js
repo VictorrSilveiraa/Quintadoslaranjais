@@ -92,8 +92,9 @@ test('galeria usa rótulo curto e preserva a contagem no nome acessível', () =>
   assert.match(search, /`Ver todas as \$\{total\} fotos de \$\{chalet\.name\}`/);
 });
 
-test('estado inicial da busca mantém o botão Reservar contornado', () => {
-  assert.match(searchCss, /search-page\s+\.button-header\s*\{[\s\S]*?border-color:\s*rgba\(77,\s*53,\s*40,/);
+test('a busca usa o cabeçalho transparente sobre a hero e o Reservar do cabeçalho compartilhado', () => {
+  assert.doesNotMatch(searchCss, /search-page\s+\.button-header\s*\{/);
+  assert.match(searchCss, /\.search-hero\s*\{[^}]*height:\s*calc\(clamp\(260px, 26vw, 340px\) \+ var\(--header-h\)\)/);
   assert.match(searchCss, /search-unavailable-section\s*>\s*h2\s*\{[\s\S]*?var\(--font-display\)/);
 });
 

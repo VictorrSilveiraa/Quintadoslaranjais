@@ -60,6 +60,7 @@ const files = new Set([
   'section-navigation.js',
   'site-nav.js',
   'styles.css',
+  'site-menu.css',
   'experiencias-page.css',
   'chalet-details.css',
   'chalet-gallery.css',

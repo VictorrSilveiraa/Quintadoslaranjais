@@ -1,0 +1,208 @@
+/*
+ * Cabeçalho e menu do site (18/12/2026) — portado da Casa PraiaMar (components/Header + SiteMenu).
+ *
+ * Barra: MENU à esquerda, logo no centro, Reservar à direita, em todas as larguras.
+ * Transparente sobre a fotografia da hero; papel depois dela. Ao descer além da hero a barra sai pelo topo;
+ * qualquer rolagem para cima, foco dentro dela ou a volta à hero a traz de volta (site-nav.js).
+ *
+ * Menu: um painel que desdobra do canto superior esquerdo, fotos que entram em foco e links que sobem um a um;
+ * o fechamento toca a coreografia de trás para frente.
+ * Abertura ≈ 1,2s: fundo 0–600ms · painel 0–760ms · fotos 360ms+ · links 480ms + 65ms cada.
+ * Fechamento ≈ 1,06s: links 0–540ms (de baixo para cima) · fotos 200–560ms · painel dobra para o canto 340–1060ms
+ * numa curva que desacelera no fim (--settle) enquanto some 680–1060ms · fundo 480–1040ms.
+ * site-nav.js (menuCloseDuration) acompanha a duração do fechamento.
+ * Quebras: 900px (painel em tela cheia, logo visível sobre ele) e 480px (Reservar perde a caixa).
+ */
+:root {
+  --header-h: 96px;
+  --header-edge: clamp(20px, 3.9vw, 56px);
+  --ease-out-strong: cubic-bezier(.23, 1, .32, 1);
+  --ease-out-soft: cubic-bezier(.22, .61, .36, 1);
+}
+@media (max-width: 900px) { :root { --header-h: 72px; --header-edge: 20px; } }
+
+html { scrollbar-gutter: stable; }
+body.menu-is-open { overflow: hidden; }
+
+/* ---- barra ---- */
+.site-header {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  right: 0;
+  left: 0;
+  color: var(--color-white);
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  transition: background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .4s var(--ease-out-strong);
+}
+.home-page .site-header { z-index: 20; }
+.site-header.is-scrolled { color: var(--color-primary); border-color: rgba(77,53,40,.16); background: var(--color-surface); box-shadow: 0 8px 24px rgba(77,53,40,.08); }
+.site-header.is-hidden { transform: translateY(calc(-100% - 2px)); box-shadow: none; }
+/* Aberto, o menu fica acima de calendários, botões flutuantes e da barra de reserva. */
+.site-header:is(.menu-is-open, .menu-is-closing) { z-index: 120; }
+
+.header-inner { position: relative; z-index: 2; height: var(--header-h); padding-inline: var(--header-edge); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 16px; }
+
+/* MENU / FECHAR — dois fios que se cruzam em X e um rótulo que troca no lugar */
+.menu-toggle { justify-self: start; display: inline-flex; align-items: center; gap: 14px; min-height: 48px; margin-left: -4px; padding: 0 4px; border: 0; background: transparent; color: inherit; font: 500 var(--type-label)/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+.menu-toggle-lines { position: relative; width: 24px; height: 10px; flex: 0 0 auto; }
+.menu-toggle-lines span { position: absolute; left: 0; width: 100%; height: 1px; background: currentColor; transition: transform 500ms var(--ease-out-strong), width 500ms var(--ease-out-strong); }
+.menu-toggle-lines span:first-child { top: 0; }
+.menu-toggle-lines span:last-child { bottom: 0; width: 68%; }
+.menu-toggle[aria-expanded="true"] .menu-toggle-lines span:first-child { transform: translateY(4.5px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-toggle-lines span:last-child { width: 100%; transform: translateY(-4.5px) rotate(-45deg); }
+.menu-toggle-text { position: relative; display: inline-grid; overflow: hidden; padding-block: .2em; }
+.menu-toggle-text > span { grid-area: 1 / 1; transition: transform 520ms var(--ease-out-strong), opacity 520ms var(--ease-out-strong); }
+.menu-toggle-close { transform: translateY(105%); opacity: 0; }
+.menu-toggle[aria-expanded="true"] .menu-toggle-open { transform: translateY(-105%); opacity: 0; }
+.menu-toggle[aria-expanded="true"] .menu-toggle-close { transform: none; opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .menu-toggle:hover .menu-toggle-lines span:last-child { width: 100%; }
+}
+
+.brand { justify-self: center; display: inline-flex; align-items: center; width: clamp(168px, 13.5vw, 204px); min-height: 48px; line-height: 0; transition: opacity 400ms var(--ease-out-soft); }
+.brand img { display: block; width: 100%; height: auto; transition: filter .25s ease; }
+.site-header:not(.is-scrolled) .brand img { filter: brightness(0) invert(1); }
+
+/* Reservar: contorno na cor da barra; no hover a caixa enche de baixo para cima e o rótulo inverte. */
+.header-actions { justify-self: end; display: flex; align-items: center; gap: 10px; }
+.button-header { --fill: var(--color-white); --fill-ink: var(--color-primary); position: relative; isolation: isolate; overflow: hidden; min-height: 46px; padding: 0 24px; border: 1px solid currentColor; border-radius: 0; background: transparent; color: inherit; box-shadow: none; font: 500 var(--type-label)/1.2 var(--font-body); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+.button-header::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--fill); clip-path: inset(100% 0 0 0); transition: clip-path 200ms var(--ease-out-strong); pointer-events: none; }
+.button-header:hover { transform: none; }
+.site-header.is-scrolled .button-header { --fill: var(--color-primary); --fill-ink: var(--color-white); }
+@media (hover: hover) and (pointer: fine) {
+  .button-header:is(:hover, :focus-visible) { color: var(--fill-ink); border-color: var(--fill); }
+  .button-header:is(:hover, :focus-visible)::before { clip-path: inset(0); transition-duration: 320ms; }
+}
+.button-header:active { scale: .98; }
+.site-header :focus-visible { outline-color: currentColor; }
+
+/* Menu aberto: a barra fica clara; MENU/FECHAR sobre o painel claro, Reservar sobre a página escurecida. */
+.site-header:is(.menu-is-open, .menu-is-closing) { background: transparent; border-color: transparent; box-shadow: none; }
+.site-header:is(.menu-is-open, .menu-is-closing) .menu-toggle { color: var(--color-primary); }
+.site-header:is(.menu-is-open, .menu-is-closing) .button-header { --fill: var(--color-white); --fill-ink: var(--color-primary); color: var(--color-white); }
+.site-header:is(.menu-is-open, .menu-is-closing) .brand { opacity: 0; pointer-events: none; }
+
+/* ---- menu ---- */
+.site-menu { --fold: cubic-bezier(.77, 0, .175, 1); --settle: cubic-bezier(.5, 0, .15, 1); display: none; position: fixed; z-index: 0; inset: 0; }
+.site-menu:not([data-state="closed"]) { display: block; }
+
+.site-menu-backdrop { position: absolute; inset: 0; background: rgba(40, 25, 15, .52); opacity: 0; transition: opacity 560ms var(--ease-out-soft) 480ms; }
+.site-menu[data-state="open"] .site-menu-backdrop { opacity: 1; transition: opacity 600ms var(--ease-out-soft) 0ms; }
+
+.site-menu-panel { position: absolute; inset: 0 auto 0 0; width: min(62vw, 66rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, .74fr); gap: clamp(2rem, 4vw, 4.5rem); padding: 0 clamp(1rem, 1.4vw, 1.25rem) 0 var(--header-edge); background: var(--color-surface); color: var(--color-primary); overflow: hidden;
+  clip-path: inset(0 calc(100% - 8rem) calc(100% - var(--header-h)) 0); transition: clip-path 560ms var(--fold) 400ms; }
+.site-menu[data-state="open"] .site-menu-panel { clip-path: inset(0); transition: clip-path 760ms var(--fold) 0ms; }
+/* O fechamento dobra até o canto enquanto some, para nunca terminar num quadrado que pisca. */
+.site-menu[data-state="leaving"] .site-menu-panel { clip-path: inset(0 100% 100% 0); opacity: 0; transition: clip-path 720ms var(--settle) 340ms, opacity 380ms ease-in 680ms; }
+
+/* coluna da esquerda */
+.site-menu-body { display: flex; flex-direction: column; min-height: 0; padding: calc(var(--header-h) + clamp(1.5rem, 5vh, 3.75rem)) 0 clamp(1.5rem, 4vh, 2.75rem); overflow-y: auto; scrollbar-width: none; }
+.site-menu-body::-webkit-scrollbar { display: none; }
+.site-menu-primary { display: grid; justify-items: start; }
+.site-menu-primary .nav-link { display: block; padding-block: .08em; color: var(--color-primary); font: 300 clamp(2.25rem, 1.9rem + 1.45vw, 3.25rem)/1.1 var(--font-display); letter-spacing: -.02em; text-decoration: none; transition: color 320ms var(--ease-out-soft); }
+.site-menu-secondary { display: grid; justify-items: start; margin-top: clamp(1.75rem, 4vh, 2.75rem); }
+.site-menu-secondary a { min-height: 40px; display: inline-flex; align-items: center; color: var(--color-primary); font: 400 var(--type-control)/1.3 var(--font-body); letter-spacing: .03em; text-decoration: none; transition: color 320ms var(--ease-out-soft); }
+.site-menu-secondary .site-nav-book { font-size: var(--type-label); font-weight: 500; letter-spacing: .16em; text-transform: uppercase; text-decoration: underline; text-decoration-color: rgba(166,76,48,.55); text-underline-offset: 6px; }
+.site-menu-signature { margin-top: auto; padding-top: clamp(1.25rem, 3vh, 1.75rem); border-top: 1px solid var(--color-line); }
+.site-nav-place { margin: 0; color: var(--color-accent); font: 500 .6875rem/1.4 var(--font-body); letter-spacing: .3em; text-transform: uppercase; }
+.site-nav-tagline { margin: .5rem 0 0; color: var(--color-primary); font: 300 clamp(1.5rem, 1.3rem + .6vw, 1.875rem)/1.2 var(--font-display); letter-spacing: -.005em; }
+.site-nav-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: .875rem 0 0; color: var(--color-text-muted); font: 400 var(--type-caption)/1.5 var(--font-body); letter-spacing: .02em; }
+.site-nav-contact a { color: var(--color-primary); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color 200ms ease; }
+.site-nav-contact a:hover { text-decoration-color: currentColor; }
+
+/* Página atual e seção ativa: terracota, discreto. */
+.site-menu-primary .nav-link.is-active { color: var(--color-accent); }
+/* Passar o cursor por um link aquieta os outros. */
+@media (hover: hover) and (pointer: fine) {
+  :is(.site-menu-primary, .site-menu-secondary):has(a:hover) a:not(:hover) { color: rgba(77,53,40,.38); }
+}
+.site-menu a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+
+/* coluna da direita: duas fotos da Quinta */
+.site-menu-features { display: grid; grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.25rem; min-height: 0; margin: 0; padding: clamp(.75rem, 1.2vw, 1.25rem) 0; list-style: none; }
+.site-menu-feature { --p: 0; min-height: 0; }
+.site-menu-feature a { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .625rem; height: 100%; color: var(--color-primary); text-decoration: none; }
+.site-menu-photo { display: block; min-height: 0; overflow: hidden; background: var(--color-line); }
+.site-menu-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.site-menu-caption { font: 400 var(--type-control)/1.4 var(--font-body); letter-spacing: .03em; }
+
+/* ---- coreografia ---- */
+/* Ordem de entrada (--i) e de saída (--r, de baixo para cima): 5 seções, 3 atalhos, Reservar e a assinatura. */
+.site-menu-primary > :nth-child(1) { --i: 0; --r: 9; }
+.site-menu-primary > :nth-child(2) { --i: 1; --r: 8; }
+.site-menu-primary > :nth-child(3) { --i: 2; --r: 7; }
+.site-menu-primary > :nth-child(4) { --i: 3; --r: 6; }
+.site-menu-primary > :nth-child(5) { --i: 4; --r: 5; }
+.site-menu-secondary > :nth-child(1) { --i: 5; --r: 4; }
+.site-menu-secondary > :nth-child(2) { --i: 6; --r: 3; }
+.site-menu-secondary > :nth-child(3) { --i: 7; --r: 2; }
+.site-menu-secondary > :nth-child(4) { --i: 8; --r: 1; }
+.site-menu-signature { --i: 9; --r: 0; }
+.site-menu-primary > *, .site-menu-secondary > *, .site-menu-signature, .site-menu-caption { opacity: 0; transform: translateY(14px); filter: blur(6px);
+  transition: opacity 260ms ease-in calc(var(--r, 0) * 28ms), transform 260ms ease-in calc(var(--r, 0) * 28ms), filter 260ms ease-in calc(var(--r, 0) * 28ms), color 320ms var(--ease-out-soft); }
+.site-menu[data-state="open"] :is(.site-menu-primary > *, .site-menu-secondary > *, .site-menu-signature) { opacity: 1; transform: none; filter: none;
+  transition: opacity 700ms var(--ease-out-strong) calc(480ms + var(--i) * 65ms), transform 900ms var(--ease-out-strong) calc(480ms + var(--i) * 65ms), filter 700ms var(--ease-out-strong) calc(480ms + var(--i) * 65ms), color 320ms var(--ease-out-soft); }
+/* A moldura (com o fundo de espera) aparece; a foto dentro dela sai do desfoque e assenta. */
+.site-menu-photo { opacity: 0; transition: opacity 320ms ease-in calc(200ms + (1 - var(--p)) * 60ms); }
+.site-menu-photo img { filter: blur(18px); transform: scale(1.06); transition: filter 320ms ease-in calc(200ms + (1 - var(--p)) * 60ms), transform 320ms ease-in 200ms; }
+.site-menu[data-state="open"] .site-menu-photo { opacity: 1; transition: opacity 800ms var(--ease-out-strong) calc(360ms + var(--p) * 120ms); }
+.site-menu[data-state="open"] .site-menu-photo img { filter: none; transform: none;
+  transition: filter 1000ms var(--ease-out-strong) calc(360ms + var(--p) * 120ms), transform 1400ms var(--ease-out-strong) calc(360ms + var(--p) * 120ms); }
+.site-menu[data-state="open"] .site-menu-caption { opacity: 1; transform: none; filter: none;
+  transition: opacity 700ms var(--ease-out-strong) calc(720ms + var(--p) * 120ms), transform 900ms var(--ease-out-strong) calc(720ms + var(--p) * 120ms), filter 700ms var(--ease-out-strong) calc(720ms + var(--p) * 120ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition: background .25s ease, color .25s ease, border-color .25s ease; }
+  .site-header.is-hidden { transform: none; }
+  .site-menu, .site-menu * { transition-delay: 0s !important; }
+  .site-menu-primary > *, .site-menu-secondary > *, .site-menu-signature, .site-menu-caption, .site-menu-photo img { transform: none; filter: none; }
+  .site-menu-panel { clip-path: none; }
+  .menu-toggle-lines span, .menu-toggle-text > span { transition: none; }
+}
+
+/* ---- painel mais largo em desktops pequenos ---- */
+@media (max-width: 1200px) { .site-menu-panel { width: min(82vw, 60rem); } }
+
+/* ---- celulares e tablets: folha em tela cheia, fotos lado a lado embaixo ---- */
+@media (max-width: 900px) {
+  .brand { width: clamp(132px, 38vw, 160px); }
+  .button-header { min-height: 44px; padding-inline: 16px; }
+  /* Tela cheia: tudo na barra fica sobre a folha clara, inclusive a logo. */
+  .site-header:is(.menu-is-open, .menu-is-closing) .button-header { --fill: var(--color-primary); --fill-ink: var(--color-white); color: var(--color-primary); }
+  .site-header:is(.menu-is-open, .menu-is-closing) .brand { opacity: 1; pointer-events: auto; }
+  .site-header:is(.menu-is-open, .menu-is-closing) .brand img { filter: none; }
+
+  /* Fluxo vertical simples: em celulares baixos o conteúdo passa da tela e a folha rola. */
+  .site-menu-panel { width: 100%; display: block; padding: 0 var(--header-edge); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+    clip-path: inset(0 calc(100% - 7rem) calc(100% - var(--header-h)) 0); }
+  .site-menu-body { min-height: auto; overflow: visible; padding: calc(var(--header-h) + 1.5rem) 0 0; }
+  .site-menu-primary .nav-link { padding-block: .12em; }
+  /* No celular o menu fica só com as seções principais; Reservar segue na barra. */
+  .site-menu-secondary, .site-menu-signature { display: none; }
+  .site-menu-features { min-height: auto; grid-template-rows: none; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: .75rem; padding: 2.25rem 0 calc(1.5rem + env(safe-area-inset-bottom)); }
+  .site-menu-feature, .site-menu-feature a { height: auto; min-height: auto; }
+  .site-menu-feature a { grid-template-rows: auto auto; }
+  .site-menu-photo { aspect-ratio: 1 / 1; }
+}
+/* Celulares baixos: menos ar para o menu caber ou rolar só um pouco. */
+@media (max-width: 900px) and (max-height: 720px) {
+  .site-menu-body { padding-top: calc(var(--header-h) + 1rem); }
+  .site-menu-features { padding-top: 1.5rem; }
+  .site-menu-photo { aspect-ratio: 4 / 3; }
+}
+/* Tablets: fotos mais largas cresceriam demais em quadrado. */
+@media (min-width: 600px) and (max-width: 900px) {
+  .site-menu-photo { aspect-ratio: 4 / 3; }
+}
+/* Celulares: rótulos menores para MENU, a logo e RESERVAR manterem espaço entre si. */
+@media (max-width: 480px) {
+  .header-inner { column-gap: 8px; }
+  .menu-toggle, .button-header { font-size: .6875rem; }
+  .menu-toggle { gap: 10px; }
+  .menu-toggle-lines { width: 20px; }
+  .brand { width: 124px; }
+  .button-header { border-color: transparent; padding-inline: 0; }
+  .button-header::before { display: none; }
+}

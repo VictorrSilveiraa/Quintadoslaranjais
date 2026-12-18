@@ -12,8 +12,9 @@
     <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" as="image" href="assets/gastronomia/hero-desktop-1600.webp" imagesrcset="assets/gastronomia/hero-desktop-960.webp 960w, assets/gastronomia/hero-desktop-1600.webp 1600w" imagesizes="100vw" />
     <link rel="stylesheet" href="fonts.css?v=20261015-font-display" />
-    <link rel="stylesheet" href="styles.css?v=20261218-mobile-sheet" />
-    <link rel="stylesheet" href="gastronomia.css?v=20261014-gastronomia-page-v2" />
+    <link rel="stylesheet" href="styles.css?v=20261218-site-menu" />
+    <link rel="stylesheet" href="site-menu.css?v=20261218-site-menu" />
+    <link rel="stylesheet" href="gastronomia.css?v=20261218-site-menu" />
     <link rel="preload" as="style" href="assets/footer/footer.css?v=20261008-mobile-accordions" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="assets/footer/footer.css?v=20261008-mobile-accordions" /></noscript>
     <script type="application/ld+json">
@@ -53,20 +54,50 @@
   <body class="gastronomy-page">
     <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
     <header class="site-header" data-gastronomy-header>
-      <div class="header-inner">
-        <a class="brand" href="index.html#inicio" aria-label="Quinta dos Laranjais, início"><img src="assets/performance/logo-quinta-336.webp" alt="" width="336" height="112" decoding="async" /></a>
-        <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
-          <p class="site-nav-place">Sítio Tabatinga · Viçosa do Ceará</p>
-          <div class="site-nav-links">
-            <a class="nav-link" href="index.html#inicio">Início</a><a class="nav-link" href="index.html#acomodacoes">Acomodações</a><a class="nav-link" href="experiencias.html">Experiências</a><a class="nav-link is-active" href="gastronomia.html" aria-current="page">Gastronomia</a><a class="nav-link" href="contato.html">Contato</a>
+      <div class="site-menu" id="site-menu" data-state="closed">
+        <div class="site-menu-backdrop" aria-hidden="true" data-menu-backdrop></div>
+        <div class="site-menu-panel" role="dialog" aria-modal="true" aria-label="Menu do site">
+          <div class="site-menu-body">
+          <nav class="site-nav site-menu-primary" id="site-nav" aria-label="Navegação principal">
+            <a class="nav-link" href="index.html#inicio">Início</a>
+            <a class="nav-link" href="index.html#acomodacoes">Acomodações</a>
+            <a class="nav-link" href="experiencias.html">Experiências</a>
+            <a class="nav-link is-active" href="gastronomia.html" aria-current="page">Gastronomia</a>
+            <a class="nav-link" href="contato.html">Contato</a>
+          </nav>
+          <nav class="site-menu-secondary" aria-label="Mais">
+            <a href="index.html#avaliacoes">Avaliações</a>
+            <a href="index.html#localizacao">Localização</a>
+            <a href="index.html#faq">Perguntas frequentes</a>
+            <span><a class="site-nav-book" href="#reservas-restaurante">Reservar uma mesa</a></span>
+          </nav>
+          <div class="site-menu-signature">
+            <p class="site-nav-place">Sítio Tabatinga · Viçosa do Ceará</p>
+            <p class="site-nav-tagline">Para uma experiência incrível</p>
+            <p class="site-nav-contact"><a href="tel:+5588999279960">+55 (88) 99927-9960</a><span>Terça a domingo e feriados</span><a href="https://www.instagram.com/quintadoslaranjaischales" target="_blank" rel="noopener noreferrer">Instagram</a></p>
           </div>
-          <div class="site-nav-footer"><p class="site-nav-tagline">Para uma experiência incrível</p><a class="site-nav-book" href="#reservas-restaurante">Reservar uma mesa</a><div class="site-nav-contact"><a href="tel:+5588999279960">+55 (88) 99927-9960</a><span>Terça a domingo e feriados</span><a href="https://www.instagram.com/quintadoslaranjaischales" target="_blank" rel="noopener noreferrer">Instagram</a></div></div>
-        </nav>
-        <div class="header-actions"><a class="button button-header" href="#reservas-restaurante">Reservar</a><button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span></span></button></div>
+          </div>
+          <ul class="site-menu-features" aria-label="Fotos da Quinta">
+            <li class="site-menu-feature" style="--p:0"><a href="index.html#acomodacoes"><span class="site-menu-photo"><img src="assets/performance/chalet-terra-640.webp" alt="Chalé Laranja da Terra entre o jardim" width="640" height="800" loading="lazy" decoding="async" /></span><span class="site-menu-caption">Acomodações</span></a></li>
+            <li class="site-menu-feature" style="--p:1"><a href="experiencias.html"><span class="site-menu-photo"><img src="assets/performance/experiencias-fogueira-768.webp" alt="Fogueira acesa no jardim da Quinta ao anoitecer" width="768" height="512" loading="lazy" decoding="async" /></span><span class="site-menu-caption">Experiências</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="header-inner">
+        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="site-menu" aria-expanded="false">
+          <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span></span>
+          <span class="menu-toggle-text" aria-hidden="true"><span class="menu-toggle-open">Menu</span><span class="menu-toggle-close">Fechar</span></span>
+        </button>
+        <a class="brand" href="index.html#inicio" aria-label="Quinta dos Laranjais, início">
+          <img src="assets/performance/logo-quinta-336.webp" alt="" width="336" height="112" decoding="async" />
+        </a>
+        <div class="header-actions">
+          <a class="button button-header" href="#reservas-restaurante">Reservar</a>
+        </div>
       </div>
     </header>
     <main id="conteudo">
-      <section class="restaurant-hero" aria-labelledby="restaurant-title" data-restaurant-hero>
+      <section class="restaurant-hero" aria-labelledby="restaurant-title" data-restaurant-hero data-site-hero>
         <picture class="restaurant-hero-media"><source media="(max-width: 700px)" srcset="assets/gastronomia/hero-mobile-480.webp 480w, assets/gastronomia/hero-mobile-828.webp 828w" sizes="100vw" /><img src="assets/gastronomia/hero-desktop-1600.webp" srcset="assets/gastronomia/hero-desktop-960.webp 960w, assets/gastronomia/hero-desktop-1600.webp 1600w" sizes="100vw" alt="Salão do Flor de Laranjeira iluminado por luminárias artesanais em uma noite acolhedora" width="1600" height="1000" fetchpriority="high" decoding="async" /></picture>
         <span class="restaurant-hero-shade" aria-hidden="true"></span>
         <div class="restaurant-hero-content">
@@ -220,7 +251,7 @@
     </footer>
 
     <script src="site-config.js?v=20261218-motor"></script>
-    <script src="site-nav.js?v=20261015-mobile-menu-exit-v2"></script>
+    <script src="site-nav.js?v=20261218-site-menu"></script>
     <script src="gastronomia-page.js?v=20261014-gastronomia-page-v1"></script>
     <script src="assets/footer/footer.js?v=20261008-mobile-accordions"></script>
   </body>

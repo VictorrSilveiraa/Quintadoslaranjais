@@ -109,7 +109,9 @@ test('hero mantém título e logo legíveis sem exibir o atalho de conteúdo', (
   assert.match(css, /\.gastronomy-page\s+\.skip-link\s*\{[^}]*position:\s*fixed[^}]*transform:\s*translateY\(-200%\)/s);
   assert.match(css, /\.restaurant-brandmark\s*\{[^}]*filter:\s*none/s);
   assert.match(css, /\.restaurant-hero h1\s*\{[^}]*color:\s*var\(--color-white\)/s);
-  assert.match(css, /\.gastronomy-page \.site-header:not\(\.is-scrolled\):not\(\.menu-is-open\) \.brand img/);
+  // A logo clara sobre a fotografia vem do cabeçalho compartilhado (site-menu.css).
+  assert.match(read('site-menu.css'), /\.site-header:not\(\.is-scrolled\) \.brand img\s*\{\s*filter:\s*brightness\(0\) invert\(1\)/);
+  assert.match(read('gastronomia.html'), /data-restaurant-hero data-site-hero/);
 });
 
 test('refinamento editorial usa as fotografias nomeadas e ancora a hero à esquerda', () => {

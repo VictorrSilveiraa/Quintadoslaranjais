@@ -7,7 +7,7 @@ const script = fs.readFileSync('busca.js', 'utf8');
 
 test('a hero da busca usa o Laranja Lima no celular e a foto da home no desktop', () => {
   const html = fs.readFileSync('busca.html', 'utf8');
-  assert.match(html, /<div class="search-hero">[\s\S]*?<picture class="search-hero-media" aria-hidden="true">[\s\S]*?media="\(max-width: 600px\)" type="image\/avif" srcset="assets\/performance\/chalet-lima-480\.avif 480w[^"]*chalet-lima-960\.avif 960w" sizes="480px"[\s\S]*?media="\(max-width: 600px\)" type="image\/webp" srcset="assets\/performance\/chalet-lima-480\.webp[\s\S]*?hero-desktop-1672\.webp/);
+  assert.match(html, /<div class="search-hero" data-site-hero>[\s\S]*?<picture class="search-hero-media" aria-hidden="true">[\s\S]*?media="\(max-width: 600px\)" type="image\/avif" srcset="assets\/performance\/chalet-lima-480\.avif 480w[^"]*chalet-lima-960\.avif 960w" sizes="480px"[\s\S]*?media="\(max-width: 600px\)" type="image\/webp" srcset="assets\/performance\/chalet-lima-480\.webp[\s\S]*?hero-desktop-1672\.webp/);
   assert.doesNotMatch(html.slice(html.indexOf('search-hero-media'), html.indexOf('search-hero-copy')), /hero-mobile/);
   assert.match(html, /class="search-hero-eyebrow">Viçosa do Ceará · Sítio Tabatinga</);
   assert.match(html, /class="search-hero-title">Encontre o seu chalé</);

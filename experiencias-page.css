@@ -3,14 +3,7 @@
   background: #f4f1ea;
 }
 
-.experiences-page .site-header {
-  border-bottom: 1px solid rgba(77,53,40, .16);
-  background: rgba(249,248,246, .94);
-  box-shadow: 0 8px 24px rgba(77,53,40, .06);
-}
-
-.experiences-page .site-header .header-inner { padding-top: 0; }
-.experiences-page .nav-link.is-active::after { transform: scaleX(1); }
+/* Cabeçalho transparente sobre a abertura fotográfica: site-menu.css. */
 
 .skip-link {
   position: fixed;
@@ -32,9 +25,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 85svh;
-  margin-top: 98px;
-  padding: clamp(72px, 8vw, 120px) var(--space-page);
+  min-height: calc(85svh + var(--header-h));
+  padding: calc(var(--header-h) + clamp(72px, 8vw, 120px)) var(--space-page) clamp(72px, 8vw, 120px);
   background: var(--color-primary-dark);
 }
 
@@ -596,9 +588,6 @@
 }
 
 @media (max-width: 900px) {
-  .experience-page-hero {
-    margin-top: 84px;
-  }
   .experience-page-hero-image { object-position: 66% center; }
   .experience-page-hero::before { background: linear-gradient(0deg, rgba(9, 27, 20, .58), rgba(9, 27, 20, .5)); }
   .experience-story,
