@@ -21,6 +21,8 @@ test('a seção fica imediatamente depois das experiências e mantém o carrosse
   assert.ok(experiences >= 0 && reviews > experiences);
   assert.ok(reviews < html.indexOf('</main>'));
   assert.match(html, /aria-roledescription="carrossel"/);
+  // O palco nasce vazio (os cards são montados perto da tela): sem role, o aria-label seria proibido.
+  assert.match(html, /data-rv-stage role="region" aria-label="Avaliações de hóspedes" aria-roledescription="carrossel"/);
   assert.match(html, /reviews\.css/);
   assert.ok(html.indexOf('reviews-data.js') < html.indexOf('reviews-carousel.js'));
   assert.equal((html.match(/class="rv-nav-button"/g) || []).length, 2);
