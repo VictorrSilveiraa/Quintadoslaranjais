@@ -267,7 +267,7 @@
       reserve.setAttribute('aria-haspopup', 'dialog');
       reserve.setAttribute('aria-controls', 'reservation-choice-modal');
       reserve.addEventListener('click', () => window.ReservationChoice.open({
-        chalet: { name: names.join(' + '), combo: true, names },
+        chalet: { name: names.join(' + '), combo: true, names, covers: result.chalets.map(item => ChaletCatalog.chaletData[item.id]?.cover) },
         state: results.current,
         bookingUrl: result.bookingUrl,
         returnFocus: reserve

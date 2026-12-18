@@ -7,26 +7,35 @@
       <section class="reservation-choice-modal" id="reservation-choice-modal" role="dialog" aria-modal="true" aria-labelledby="reservation-choice-title" aria-describedby="reservation-choice-summary" tabindex="-1">
         <span class="reservation-choice-handle" aria-hidden="true"></span>
         <header class="reservation-choice-header">
-          <h2 id="reservation-choice-title">Como prefere reservar?</h2>
+          <div class="reservation-choice-heading">
+            <p class="reservation-choice-eyebrow">Sua reserva</p>
+            <h2 id="reservation-choice-title">Como prefere reservar?</h2>
+          </div>
           <button class="reservation-choice-close" type="button" aria-label="Fechar opções de reserva">
             <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" /></svg>
           </button>
         </header>
         <div class="reservation-choice-summary" id="reservation-choice-summary">
-          <span class="reservation-choice-summary-item"><small>Chalé</small><strong data-reservation-choice-chalet></strong></span>
-          <span class="reservation-choice-summary-item"><small>Datas</small><strong data-reservation-choice-dates></strong></span>
-          <span class="reservation-choice-summary-item"><small>Hóspedes</small><strong data-reservation-choice-guests></strong></span>
+          <span class="reservation-choice-thumbs" data-reservation-choice-thumbs aria-hidden="true" hidden></span>
+          <span class="reservation-choice-trip">
+            <span class="reservation-choice-summary-item reservation-choice-chalet"><small class="sr-only">Chalé: </small><strong data-reservation-choice-chalet></strong></span>
+            <span class="reservation-choice-meta">
+              <span class="reservation-choice-summary-item"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1" /><path d="M5.5 2v3M10.5 2v3M2.5 7h11" /></svg><small class="sr-only">Datas: </small><span data-reservation-choice-dates></span></span>
+              <span class="reservation-choice-summary-item"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="5.25" r="2.5" /><path d="M3.5 13.5v-1.2c0-2 1.8-3.3 4.5-3.3s4.5 1.3 4.5 3.3v1.2" /></svg><small class="sr-only">Hóspedes: </small><span data-reservation-choice-guests></span></span>
+            </span>
+          </span>
         </div>
         <div class="reservation-choice-options">
-          <a class="reservation-choice-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
-            <span class="reservation-choice-option-copy"><strong>Reservar pelo WhatsApp</strong><small>Fale direto com a Quinta e garanta um desconto especial na reserva.</small></span>
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" /></svg>
+          <a class="reservation-choice-option reservation-choice-whatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-describedby="reservation-choice-whatsapp-hint">
+            <span class="reservation-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3.6 20.4 4.9 16A8.6 8.6 0 1 1 8.1 19.2Z" /><path d="M9.1 7.9c.3-.4.6-.4.9-.4h.5c.2 0 .4.1.5.4l.8 1.8c.1.2 0 .5-.1.7l-.6.7c-.1.2-.1.4 0 .6.7 1.1 1.6 2 2.7 2.7.2.1.4.1.6 0l.7-.6c.2-.2.5-.2.7-.1l1.8.8c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.9-.7.5-1.6.7-2.5.4-2.6-1-4.6-3-5.6-5.6-.3-.9-.1-1.8.4-2.5Z" /></svg></span>
+            <span class="reservation-choice-option-copy"><span class="reservation-choice-option-title"><strong>Reservar pelo WhatsApp</strong><span class="reservation-choice-tag">Desconto</span></span><small id="reservation-choice-whatsapp-hint">Fale direto com a Quinta e garanta um desconto especial na reserva.</small></span>
           </a>
-          <a class="reservation-choice-online" href="#" target="_blank" rel="noopener noreferrer" aria-describedby="reservation-choice-online-hint">
-            <span class="reservation-choice-option-copy"><strong>Reservar online</strong><small id="reservation-choice-online-hint" data-reservation-choice-online-hint>Confira os valores e conclua no sistema de reservas da Quinta.</small></span>
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" /></svg>
+          <a class="reservation-choice-option reservation-choice-online" href="#" target="_blank" rel="noopener noreferrer" aria-describedby="reservation-choice-online-hint">
+            <span class="reservation-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5" /><path d="M8 3v4M16 3v4M3.5 10h17M9 15.2l2.1 2 3.9-4" /></svg></span>
+            <span class="reservation-choice-option-copy"><span class="reservation-choice-option-title"><strong>Reservar online</strong></span><small id="reservation-choice-online-hint" data-reservation-choice-online-hint>Confira os valores e conclua no sistema de reservas da Quinta.</small></span>
           </a>
         </div>
+        <p class="reservation-choice-note">Valores e disponibilidade são confirmados na próxima etapa.</p>
       </section>
     </div>`;
 

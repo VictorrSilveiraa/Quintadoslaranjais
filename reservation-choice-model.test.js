@@ -8,7 +8,8 @@ const {
   formatSummary,
   buildWhatsAppMessage,
   onlineHint,
-  buildWhatsAppUrl
+  buildWhatsAppUrl,
+  choiceCovers
 } = require('./reservation-choice-model.js');
 
 const chalet = { name: 'Chalé Laranja da Terra' };
@@ -91,4 +92,11 @@ test('a mensagem de uma combinação cita todos os chalés', () => {
 test('o texto da reserva online diz qual chalé escolher no motor', () => {
   assert.equal(onlineHint({ name: 'Chalé Bromélia' }), 'Confira os valores e conclua no sistema de reservas da Quinta. Na próxima tela, escolha o Chalé Bromélia.');
   assert.equal(onlineHint({ name: 'Beija-flor + Bromélia', combo: true, names: ['Beija-flor', 'Bromélia'] }), 'Confira os valores e conclua no sistema de reservas da Quinta. Na próxima tela, escolha os chalés Beija-flor e Bromélia.');
+});
+
+test('resume as capas do chalé ou da combinação, no máximo três', () => {
+  assert.deepEqual(choiceCovers({ cover: 'a.webp' }), ['a.webp']);
+  assert.deepEqual(choiceCovers({ covers: ['a.webp', undefined, 'b.webp', 'c.webp', 'd.webp'] }), ['a.webp', 'b.webp', 'c.webp']);
+  assert.deepEqual(choiceCovers({ name: 'Sem foto' }), []);
+  assert.deepEqual(choiceCovers(), []);
 });

@@ -30,6 +30,7 @@
   const choiceChalet = backdrop.querySelector('[data-reservation-choice-chalet]');
   const choiceDates = backdrop.querySelector('[data-reservation-choice-dates]');
   const choiceGuests = backdrop.querySelector('[data-reservation-choice-guests]');
+  const choiceThumbs = backdrop.querySelector('[data-reservation-choice-thumbs]');
   const whatsapp = backdrop.querySelector('.reservation-choice-whatsapp');
   const online = backdrop.querySelector('.reservation-choice-online');
   const onlineHint = backdrop.querySelector('[data-reservation-choice-online-hint]');
@@ -74,6 +75,18 @@
     choiceChalet.textContent = details.chalet;
     choiceDates.textContent = details.dates;
     choiceGuests.textContent = details.guests;
+    const covers = model.choiceCovers(chalet);
+    choiceThumbs.replaceChildren(...covers.map((src) => {
+      const image = document.createElement('img');
+      image.src = src;
+      image.alt = '';
+      image.width = 144;
+      image.height = 144;
+      image.decoding = 'async';
+      return image;
+    }));
+    choiceThumbs.hidden = covers.length === 0;
+    choiceThumbs.dataset.count = String(covers.length);
     whatsapp.href = model.buildWhatsAppUrl('5588999279960', chalet, state);
     whatsapp.setAttribute('aria-label', `Reservar ${chalet.name} pelo WhatsApp (abre em nova aba)`);
     online.hidden = Boolean(onlyWhatsApp);

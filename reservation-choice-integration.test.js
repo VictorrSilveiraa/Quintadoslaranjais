@@ -9,6 +9,7 @@ test('resultados abrem a escolha de canal com chalé, estado e URL próprios', (
   assert.match(search, /make\('button', 'search-reserve', 'Reservar'\)/);
   assert.match(search, /ReservationChoice\.open\(\{[\s\S]*?chalet,[\s\S]*?state: results\.current,[\s\S]*?bookingUrl/);
   assert.match(search, /buildBookingEngineUrl\(\{[^}]*rooms: 1/);
+  assert.match(search, /combo: true, names, covers: result\.chalets\.map/);
   assert.doesNotMatch(search, /chalet\.airbnb/);
   assert.doesNotMatch(search, /reserve\.target\s*=\s*'_blank'/);
 });
@@ -58,11 +59,11 @@ test('links editoriais das avaliações continuam apontando aos anúncios public
 test('páginas de reserva invalidam o cache dos controladores alterados', () => {
   for (const file of ['index.html', 'busca.html']) {
     const html = read(file);
-    assert.match(html, /booking-shell\.js\?v=20261218-motor/);
+    assert.match(html, /booking-shell\.js\?v=20261218-escolha/);
     assert.match(html, /chalet-details\.js\?v=20261218-motor/);
-    assert.match(html, /reservation-choice\.js\?v=20261218-motor/);
+    assert.match(html, /reservation-choice\.js\?v=20261218-escolha/);
   }
   assert.match(read('index.html'), /booking-mobile-experience\.js\?v=20261020-ical/);
-  assert.match(read('busca.html'), /busca\.js\?v=20261218-motor/);
+  assert.match(read('busca.html'), /busca\.js\?v=20261218-escolha/);
 });
 

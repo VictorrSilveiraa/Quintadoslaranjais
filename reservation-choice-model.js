@@ -81,6 +81,12 @@
     };
   }
 
+  // Fotos de capa para o resumo: uma por chalé, no máximo três.
+  function choiceCovers(chalet = {}) {
+    const list = Array.isArray(chalet.covers) ? chalet.covers : [chalet.cover];
+    return list.filter((src) => typeof src === 'string' && src.trim()).slice(0, 3);
+  }
+
   function joinNames(names) {
     return names.length > 1 ? `${names.slice(0, -1).join(', ')} e ${names[names.length - 1]}` : names[0] || '';
   }
@@ -115,7 +121,7 @@
     return url.toString();
   }
 
-  const api = { normalizeState, formatDate, formatChoiceDetails, formatSummary, buildWhatsAppMessage, onlineHint, buildWhatsAppUrl };
+  const api = { normalizeState, formatDate, formatChoiceDetails, formatSummary, choiceCovers, buildWhatsAppMessage, onlineHint, buildWhatsAppUrl };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (globalScope) globalScope.ReservationChoiceModel = api;
 })(typeof window !== 'undefined' ? window : globalThis);
