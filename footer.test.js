@@ -75,7 +75,7 @@ test('todos os rodapés apresentam a jornada completa de experiências', () => {
     ['experiencias.html#parque-ubajara', 'Parque Nacional de Ubajara'],
   ];
 
-  for (const page of ['index.html', 'busca.html', 'experiencias.html', 'contato.html', 'gastronomia.html', 'reveillon.html']) {
+  for (const page of ['index.html', 'busca.html', 'experiencias.html', 'contato.html', 'gastronomia.html']) {
     const html = read(page);
     const footerStart = html.indexOf('data-site-footer');
     const footerEnd = html.indexOf('</footer>', footerStart);

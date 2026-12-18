@@ -231,3 +231,11 @@ Consequência: atualizar `referenceNightly` à mão quando o tarifário mudar. C
 A pedido do Victor, a página de busca ganhou uma hero com a fotografia da home (mesmas versões responsivas e degradê aprovado), com a barra de busca como cartão branco sobre a borda inferior. A frase “Para 1 pessoa, o Chalé X é a opção de menor valor…” saiu da página. Nos cartões, o preço fica empilhado (“a partir de” / valor / noite); no celular, preço e Reservar dividem uma faixa própria, sem “Ver detalhes” nos chalés livres — o nome do chalé virou botão que abre os detalhes, para manter o acesso por teclado e leitor de tela. Chalés ocupados mostram o aviso com ícone e “Ver detalhes”. No celular, datas e hóspedes viraram blocos separados.
 
 Consequência: `recommendationText` continua no modelo e testado, mas sem uso na página; remover se a frase não voltar.
+
+## D029 — Réveillon 2027 removido do site
+
+**Status:** vigente desde 2026-12-18.
+
+Com o Réveillon 2027 todo reservado, o Victor pediu a remoção completa da campanha. Saíram a página `reveillon.html`, o pop-up de convite (`reveillon-promo.js`), o controle de datas da campanha (`reveillon-campaign.js` e seu teste), os estilos (`reveillon.css`), as imagens de `assets/reveillon/`, o item “Réveillon” do menu e “Réveillon 2027” do rodapé em todas as páginas, além das entradas em `site-config.js` e `serve-lan.cjs`.
+
+Consequência: quem abrir um link antigo para `reveillon.html` recebe 404. Uma campanha futura deve voltar como página nova, cadastrada no catálogo de `site-config.js`.
