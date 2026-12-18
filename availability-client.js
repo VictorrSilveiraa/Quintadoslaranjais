@@ -9,6 +9,22 @@
     for (let day = start; day < end; day = addDays(day, 1)) if (blocked.has(day)) return false;
     return true;
   }
+  // Situação de um dia no calendário. Uma noite ocupada cuja noite anterior está
+  // livre (e pode ser reservada a partir de hoje) ainda serve como dia de saída.
+  function dayStatus(iso, blocked, today) {
+    if (iso < today) return 'past';
+    if (!blocked.has(iso)) return 'free';
+    const previous = addDays(iso, -1);
+    return previous >= today && !blocked.has(previous) ? 'checkout-only' : 'blocked';
+  }
+  // Marca o botão do dia com a situação, para o estilo e para leitores de tela.
+  function markDay(button, status) {
+    button.classList.toggle('is-past', status === 'past');
+    button.classList.toggle('is-blocked', status === 'blocked');
+    button.classList.toggle('is-checkout-only', status === 'checkout-only');
+    const suffix = status === 'blocked' ? ', indisponível' : status === 'checkout-only' ? ', disponível somente para check-out' : '';
+    if (suffix) button.dataset.label += suffix;
+  }
   function endOfWindow(today) {
     const value = new Date(`${today}T12:00:00Z`);
     value.setUTCMonth(value.getUTCMonth() + 15);
@@ -44,7 +60,7 @@
     if (!response.ok) throw new Error(data.error || 'Não foi possível consultar a disponibilidade.');
     return data;
   }
-  const api = { addDays, rangeIsClear, getBlocked, findStay };
+  const api = { addDays, rangeIsClear, dayStatus, markDay, getBlocked, findStay };
   global.AvailabilityClient = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -220,9 +220,9 @@ function renderMonth(grid, heading, offset) {
     number.className = 'chalet-modal-day-number'; number.textContent = day.day; button.append(number);
     const label = fullDate.format(BookingDates.fromISO(day.iso));
     button.dataset.label = label;
-    button.setAttribute('aria-label', label);
     button.disabled = day.iso < minimumDate() || (activeField === 'checkin' && availability.blocked.has(day.iso)) || (activeField === 'checkout' && checkin.value && !AvailabilityClient.rangeIsClear(checkin.value, day.iso, availability.blocked));
-    if (availability.blocked.has(day.iso)) button.setAttribute('aria-label', `${label}, noite indisponível`);
+    AvailabilityClient.markDay(button, AvailabilityClient.dayStatus(day.iso, availability.blocked, localToday));
+    button.setAttribute('aria-label', button.dataset.label);
     if (day.iso === localToday) button.setAttribute('aria-current', 'date');
     fragment.append(button);
   });

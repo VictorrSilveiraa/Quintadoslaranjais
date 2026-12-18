@@ -257,11 +257,11 @@
         number.textContent = String(day.day);
         button.append(number);
         button.dataset.label = fullDate.format(BookingDates.fromISO(day.iso));
-        button.setAttribute('aria-label', button.dataset.label);
         button.dataset.date = day.iso;
         button.dataset.calendarMonth = BookingDates.toISO(month);
         button.disabled = day.iso < minimum || (calendarField === 'checkin' && availability.blocked.has(day.iso)) || (calendarField === 'checkout' && checkin.value && !AvailabilityClient.rangeIsClear(checkin.value, day.iso, availability.blocked));
-        if (availability.blocked.has(day.iso)) button.setAttribute('aria-label', `${button.dataset.label}, noite indisponível`);
+        AvailabilityClient.markDay(button, AvailabilityClient.dayStatus(day.iso, availability.blocked, today));
+        button.setAttribute('aria-label', button.dataset.label);
         button.addEventListener('click', () => selectDate(day.iso));
         grid.append(button);
       });
