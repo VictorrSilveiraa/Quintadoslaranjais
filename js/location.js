@@ -16,12 +16,7 @@ const LOCAL = {
   nome: CONFIG.local.nome,
   cidade: "Viçosa do Ceará, Ceará",
   lng: CONFIG.local.lng,
-  lat: CONFIG.local.lat,
-  distancias: [
-    { lugar: "Centro de Viçosa do Ceará", tempo: "4 km" },
-    { lugar: "[PREENCHER]", tempo: "[PREENCHER]" },
-    { lugar: "Parque Nacional de Ubajara", tempo: "Cerca de 1h" }
-  ]
+  lat: CONFIG.local.lat
 };
 
 (() => {

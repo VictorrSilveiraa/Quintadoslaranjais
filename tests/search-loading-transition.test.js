@@ -69,3 +69,10 @@ test('um F5 renderiza imediatamente sem repetir a transição artificial', () =>
   );
   assert.doesNotMatch(samePageTransition, /sessionStorage\.setItem\(STORAGE_KEY/);
 });
+
+test('na busca o estilo da tela de carregamento chega antes da primeira pintura', () => {
+  // A tela já vem no HTML: sem o CSS ela ocupa o fluxo da página e empurra o conteúdo (CLS).
+  assert.match(searchPage, /<link rel="stylesheet" href="css\/search-loading\.css[^"]*" \/>/);
+  assert.doesNotMatch(searchPage, /rel="preload" as="style" href="css\/search-loading\.css/);
+  assert.ok(searchPage.indexOf('css/search-loading.css') < searchPage.indexOf('</head>'));
+});

@@ -58,6 +58,12 @@ const avifJobs = [
   ['assets/chale-tangerina/exterior/01.webp', 'chalet-tangerina-960.avif', 960, 48],
   ['assets/chale-tangerina/exterior/01.webp', 'chalet-tangerina-640.avif', 640, 48],
   ['assets/experiencias/fogueira/fogueira-original.jpg', 'experiencias-fogueira-1440.avif', 1440, 52],
+  ['assets/experiencias/cafe-da-manha/buffet.webp', 'experiencias-buffet-1440.avif', 1440, 58],
+  ['assets/experiencias/cafe-da-manha/buffet.webp', 'experiencias-buffet-640.avif', 640, 58],
+  ['assets/experiencias/cafe-da-manha/frutas.webp', 'experiencias-frutas-900.avif', 900, 58],
+  ['assets/experiencias/cafe-da-manha/frutas.webp', 'experiencias-frutas-640.avif', 640, 58],
+  ['assets/experiencias/cafe-da-manha/bebidas.webp', 'experiencias-bebidas-900.avif', 900, 58],
+  ['assets/experiencias/cafe-da-manha/bebidas.webp', 'experiencias-bebidas-640.avif', 640, 58],
 ];
 
 (async () => {
