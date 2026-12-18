@@ -233,6 +233,8 @@ Em todas as páginas (home, Experiências, Gastronomia e Contato), o movimento s
 - **Leve.** Só `transform`, `opacity` e `clip-path` animam; um único observador para a página, sem ouvir a rolagem; ao terminar, o elemento perde as transições. A barra de reserva mantém o próprio movimento (encolher e encaixar) e não ganha entrada.
 - **Movimento reduzido** vira só esmaecimento de 300 ms; sem JavaScript, tudo aparece pronto.
 
+**Modal do chalé, tour e lightbox** (`chalet-details.js`, `chalet-gallery.js`, D034): o fundo escurece enquanto a foto principal decodifica (no máximo 140 ms); então o painel sobe 28px trazendo todo o conteúdo junto (no celular, entra como folha de baixo para cima) e a foto assenta de 1,05 para 1. A saída é mais curta (220 ms; 260 ms no celular) e tudo sai junto. O tour sobe 18px no computador e entra pela direita no celular; a foto ampliada cresce da miniatura clicada e, ao fechar, volta para a miniatura da última foto vista. Trocas de foto deslizam a atual para um lado enquanto a nova chega do outro; no celular a foto segue o dedo e arrastar para baixo fecha. Fotos só aparecem decodificadas, com fade curto, nunca "pipocando"; capas usam a versão de 480px e o mosaico escolhe 480/960/original pela largura do bloco.
+
 Cada página só marca as próprias seções com `data-motion`; não existe mais sistema de entrada por página (`[data-reveal]`, keyframes de chegada). A busca não tem entradas: o carregamento e os resultados têm a própria transição.
 
 ## Do's and Don'ts

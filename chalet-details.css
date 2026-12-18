@@ -184,12 +184,7 @@ body.has-chalet-modal { overflow: hidden; }
 .chalet-modal-story details { padding: 13px 0; border-bottom: 1px solid var(--color-line); }
 .chalet-modal-story summary { color: var(--color-forest); font-size: var(--type-control); font-weight: 500; cursor: pointer; }
 .chalet-modal-story details p:last-child { margin-bottom: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .chalet-modal-backdrop { animation: chalet-backdrop-in .28s ease-out both; }
-  .chalet-modal { animation: chalet-modal-in .38s cubic-bezier(.16,1,.3,1) both; }
-}
-@keyframes chalet-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes chalet-modal-in { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+/* Entrada e saída do modal ficam em chalet-details.js (Web Animations), coordenadas com a foto. */
 @media (max-width: 960px) {
   .chalet-modal { width: min(760px,100%); }
   .chalet-modal-top { grid-template-columns: 1fr; }

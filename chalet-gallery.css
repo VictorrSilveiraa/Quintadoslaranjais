@@ -251,3 +251,25 @@ body.has-gal-tour, body.has-gal-lightbox { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) and (max-width: 600px) {
   .gal-main-open.is-settling .chalet-gallery-track { transition: none; }
 }
+
+/* Carregamento e transições da galeria (entrada ordenada, sem fotos "pipocando"). */
+.chalet-gallery-track { position: relative; z-index: 1; }
+.gal-main-open .chalet-gallery-underlay { position: absolute; z-index: 0; inset: 0; }
+.gal-main-open.is-pending .chalet-gallery-slide--current { opacity: 0; }
+.gal-lightbox { background: transparent; isolation: isolate; }
+.gal-lightbox-shade { position: absolute; z-index: -1; inset: 0; background: var(--color-primary-dark); pointer-events: none; }
+.gal-lightbox-media { width: 100%; }
+.gal-lightbox-media > * { grid-area: 1 / 1; }
+.gal-lightbox-ghost { pointer-events: none; }
+.gal-lightbox-ghost[hidden] { display: none !important; }
+.gal-lightbox-image.is-pending { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .gal-fade-media,
+  .gal-room-card .gal-fade-media,
+  .gal-mosaic .gal-fade-media { opacity: 0; transition: opacity .36s ease, transform .35s cubic-bezier(.16,1,.3,1), filter .25s ease; }
+  .gal-room-card .gal-fade-media.is-loaded,
+  .gal-mosaic .gal-fade-media.is-loaded,
+  .gal-fade-media.is-loaded { opacity: 1; }
+  .gal-main-open .chalet-gallery-slide--current { transition: opacity .36s ease, transform .35s cubic-bezier(.16,1,.3,1); }
+  .gal-lightbox-image { transition: opacity .3s ease; }
+}

@@ -17,11 +17,13 @@
       ...(state && typeof state === 'object' ? state : {})
     };
   }
+  // Versões de 160px (scripts/generate-gallery-variants.cjs): os PNGs originais têm ~1,5 MB
+  // cada e eram baixados a cada abertura do modal para ocupar 54px.
   const factArtwork = Object.freeze({
-    guest: 'assets/chalet-details/guests-watercolor.png',
-    bed: 'assets/chalet-details/bed-watercolor.png',
-    mountain: 'assets/chalet-details/mountains-watercolor.png',
-    leaf: 'assets/chalet-details/leaf-watercolor.png'
+    guest: 'assets/chalet-details/guests-watercolor-160.webp',
+    bed: 'assets/chalet-details/bed-watercolor-160.webp',
+    mountain: 'assets/chalet-details/mountains-watercolor-160.webp',
+    leaf: 'assets/chalet-details/leaf-watercolor-160.webp'
   });
   function factArtworkFor(name) {
     return factArtwork[name] || '';
@@ -102,6 +104,8 @@
       image.alt = '';
       image.setAttribute('aria-hidden', 'true');
       image.setAttribute('decoding', 'async');
+      image.width = 54;
+      image.height = 54;
       image.dataset.icon = glyph;
       item.append(image, heading, description); facts.append(item);
     });
@@ -364,15 +368,56 @@
     refreshDateLabels(); closeCalendar();
     updateCompatibility();
   }
+  // Entrada em uma só gesto, com hierarquia:
+  // 1. o fundo escurece (280ms) enquanto a foto principal termina de decodificar (no máx. 140ms);
+  // 2. o painel sobe trazendo todo o conteúdo junto — no celular, como uma folha nativa;
+  // 3. a foto, já presente, assenta de 1.05 para 1 (lead) e o botão fixo do celular chega por último.
+  // Só transform/opacity via Web Animations: roda no compositor e pode ser interrompida.
+  const entranceEase = 'cubic-bezier(.23, 1, .32, 1)';
+  const sheetEase = 'cubic-bezier(.32, .72, 0, 1)';
+  let entrance = [];
+  function stopEntrance() {
+    entrance.forEach((animation) => animation.cancel());
+    entrance = [];
+  }
+  function playEntrance(photoReady) {
+    stopEntrance();
+    if (typeof modal.animate !== 'function') return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const phone = matchMedia('(max-width: 600px)').matches;
+    const run = (element, frames, options) => {
+      if (!element || typeof element.animate !== 'function') return null;
+      const animation = element.animate(frames, { easing: entranceEase, fill: 'backwards', ...options });
+      entrance.push(animation);
+      return animation;
+    };
+    run(backdrop, [{ opacity: 0 }, { opacity: 1 }], { duration: reduce ? 160 : 280, easing: 'ease-out' });
+    if (reduce) return;
+    const stage = backdrop.querySelector('.gal-main-open');
+    const cta = phone && !mobileAvailability.hidden ? mobileAvailability : null;
+    const parts = [
+      run(modal, phone
+        ? [{ transform: 'translate3d(0, 100%, 0)' }, { transform: 'none' }]
+        : [{ opacity: 0, transform: 'translate3d(0, 28px, 0) scale(.975)' }, { opacity: 1, transform: 'none' }],
+      { duration: phone ? 540 : 520, easing: phone ? sheetEase : entranceEase }),
+      run(stage, [{ transform: 'scale(1.05)' }, { transform: 'none' }], { duration: 1200 }),
+      run(cta, [{ opacity: 0, transform: 'translateX(50%) translateY(18px)' }, { opacity: 1, transform: 'translateX(50%)' }], { duration: 420, delay: 300 })
+    ].filter(Boolean);
+    // Painel parado no primeiro quadro até a foto estar pronta: nada entra pela metade.
+    parts.forEach((animation) => animation.pause());
+    const start = () => parts.forEach((animation) => { if (entrance.includes(animation)) animation.play(); });
+    Promise.race([photoReady, new Promise((resolve) => setTimeout(resolve, 140))]).then(start, start);
+  }
   function open(key, button, state) {
     active = data[key]; activeKey = key; if (!active) return;
     const request = ++availabilityRequest;
     availability = { blocked: new Set(), status: 'loading' };
     window.BookingBar.close();
     opener = button; render(); syncBooking(state);
-    window.ChaletGallery.mount(key, active.name);
+    const photoReady = window.ChaletGallery.mount(key, active.name);
     CalendarMotion.cancelLeave(backdrop);
     backdrop.hidden = false; document.body.classList.add('has-chalet-modal');
+    playEntrance(photoReady);
     document.querySelector('main').inert = true; document.querySelector('.site-header').inert = true;
     document.querySelector('.site-footer')?.setAttribute('inert', '');
     document.querySelector('.search-footer')?.setAttribute('inert', '');
@@ -389,8 +434,11 @@
   function close() {
     if (backdrop.hidden) return;
     availabilityRequest++;
-    // O modal desce e some enquanto o fundo clareia; só então sai da página.
-    CalendarMotion.leave(backdrop, () => { backdrop.hidden = true; }, { fade: true, duration: 240, together: [[modal, { offset: 18, duration: 240 }]] });
+    // Saída mais curta que a entrada, tudo junto: o painel desce e some enquanto o fundo
+    // clareia; só então sai da página. No celular a folha desce mais, como ao dispensar.
+    stopEntrance();
+    const phone = matchMedia('(max-width: 600px)').matches;
+    CalendarMotion.leave(backdrop, () => { backdrop.hidden = true; }, { fade: true, duration: phone ? 260 : 220, together: [[modal, { offset: phone ? 96 : 16, duration: phone ? 260 : 220 }]] });
     document.body.classList.remove('has-chalet-modal');
     document.querySelector('main').inert = false; document.querySelector('.site-header').inert = false;
     document.querySelector('.site-footer')?.removeAttribute('inert');
@@ -412,6 +460,15 @@
     return { ok: true, reservation: { chalet, state, bookingUrl: url } };
   }
   window.ChaletDetails = { open, close, syncMobileBooking, reserveFromMobileBooking };
+  // Intenção de abrir (cursor sobre o card, foco ou toque): fotos começam a baixar antes do clique.
+  const prefetchFrom = (event) => {
+    const target = event.target instanceof Element ? event.target.closest('[data-chalet], .chalet-card') : null;
+    const chaletKey = target?.dataset.chalet || target?.querySelector?.('.chalet-details-button')?.dataset.chalet;
+    if (chaletKey && data[chaletKey]) window.ChaletGallery?.prefetch?.(chaletKey);
+  };
+  document.addEventListener('pointerover', prefetchFrom, { passive: true });
+  document.addEventListener('focusin', prefetchFrom);
+  document.addEventListener('touchstart', prefetchFrom, { passive: true });
   document.querySelectorAll('.chalet-details-button').forEach((button) => button.addEventListener('click', () => open(button.dataset.chalet, button)));
   document.querySelectorAll('.chalets-grid .chalet-card').forEach((card) => {
     const button = card.querySelector('.chalet-details-button');

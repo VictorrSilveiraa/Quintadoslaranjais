@@ -60,7 +60,7 @@ test('páginas de reserva invalidam o cache dos controladores alterados', () => 
   for (const file of ['index.html', 'busca.html']) {
     const html = read(file);
     assert.match(html, /booking-shell\.js\?v=20261218-escolha/);
-    assert.match(html, /chalet-details\.js\?v=20261218-calendario/);
+    assert.match(html, /chalet-details\.js\?v=20261218-modal-motion/);
     assert.match(html, /booking-controller\.js\?v=20261218-calendario/);
     assert.match(html, /reservation-choice\.js\?v=20261218-escolha/);
   }

@@ -287,3 +287,9 @@ Ajustes no sistema compartilhado: a foto da hero (`photo`) e as durações longa
 Correções do mesmo dia: (1) a foto da apresentação da Gastronomia só aparecia no fim da animação, de uma vez — o `<picture>` era uma linha de 19 px e a cortina recortava esse retângulo; agora é bloco do tamanho da moldura; (2) a regra `.fire-story-content h2 span` pegava também as máscaras das palavras e quebrava cada palavra numa linha; virou `h2 > span`; (3) no celular os blocos de texto das histórias são `display: contents`, onde o esmaecimento não vale; a entrada passou para cada parágrafo; (4) as molduras mostravam o fundo cinza de espera enquanto a foto estava escondida; agora ficam transparentes até a entrada terminar, e a cortina espera a foto principal carregar (no máximo 1,2 s).
 
 Consequência: seção nova em qualquer página ganha `data-motion-scope` e os elementos ganham `data-motion` (e, se precisar, `data-motion-delay`), sem animação própria em CSS ou JS da página. Testes em `site-motion-pages.test.js`.
+
+## D034 — Modal do chalé, tour e lightbox com entrada coordenada e fotos leves
+
+- **Data:** 2026-12-18
+- **Problema:** ao abrir "Ver detalhes" tudo aparecia fora de ordem. Cada abertura baixava ~6 MB de aquarelas PNG (exibidas a 54px) e fotos originais (~300 KB cada) para miniaturas de 200px, além de pré-carregar 8 fotos vizinhas ao mesmo tempo que a principal. Tour e lightbox surgiam secos, sem transição.
+- **Decisão:** variantes WebP de 480px e 960px para todas as fotos da galeria e aquarelas de 160px, geradas por `scripts/generate-gallery-variants.cjs` (rodar de novo ao adicionar fotos; um teste falha se faltar alguma). O modal só entra com a foto principal decodificada; vizinhas baixam depois (±1 na hora, o resto com o navegador ocioso); passar o cursor ou tocar no card já começa a baixar. Coreografia descrita em DESIGN.md > Motion; tudo em Web Animations, interrompível, e "reduzir movimento" vira esmaecimento.

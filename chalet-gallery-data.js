@@ -330,10 +330,15 @@
       const startIndex = nextIndex;
       nextIndex += photos.length;
       return { ...room, fotos: photos.map((item, index) => ({
-        ...item, alt: item.alt || `Foto de ${room.titulo}`, roomId: room.id, roomTitle: room.titulo, index: startIndex + index
+        ...item, thumb: variantSrc(item.src, 480), medium: variantSrc(item.src, 960), alt: item.alt || `Foto de ${room.titulo}`, roomId: room.id, roomTitle: room.titulo, index: startIndex + index
       })), startIndex, isPlaceholder: !room.fotos.length };
     }).filter((room) => room.fotos.length > 0);
     return { rooms, photos: rooms.flatMap((room) => room.fotos) };
+  }
+
+  // Versões leves geradas por scripts/generate-gallery-variants.cjs ao lado do original.
+  function variantSrc(src, size) {
+    return src ? src.replace(/\.(webp|avif|jpe?g|png)$/i, `-${size}.webp`) : src;
   }
 
   function getGallery(key) {
@@ -377,7 +382,7 @@
     return blocks;
   }
 
-  const api = { DEV_PLACEHOLDERS, galleries, buildGallery, getGallery, layoutMosaicBlocks };
+  const api = { DEV_PLACEHOLDERS, galleries, buildGallery, getGallery, layoutMosaicBlocks, variantSrc };
   global.ChaletGalleryData = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -83,15 +83,17 @@ test('detalhes abertos diretamente começam sem datas e resultados preservam a b
 
 test('os destaques dos cinco chalés usam as aquarelas correspondentes', () => {
   const expected = {
-    guest: 'assets/chalet-details/guests-watercolor.png',
-    bed: 'assets/chalet-details/bed-watercolor.png',
-    mountain: 'assets/chalet-details/mountains-watercolor.png',
-    leaf: 'assets/chalet-details/leaf-watercolor.png'
+    guest: 'assets/chalet-details/guests-watercolor-160.webp',
+    bed: 'assets/chalet-details/bed-watercolor-160.webp',
+    mountain: 'assets/chalet-details/mountains-watercolor-160.webp',
+    leaf: 'assets/chalet-details/leaf-watercolor-160.webp'
   };
 
   for (const [glyph, source] of Object.entries(expected)) {
     assert.equal(factArtworkFor(glyph), source);
     assert.equal(fs.existsSync(path.join(__dirname, source)), true, `${source} deve existir`);
+    // Exibidas com até 62px: nada de PNG de 1,5 MB a cada abertura do modal.
+    assert.ok(fs.statSync(path.join(__dirname, source)).size < 20_000, `${source} deve ser leve`);
   }
 
   assert.deepEqual(chaletData.lima.facts.map(([glyph]) => factArtworkFor(glyph)), [expected.guest, expected.bed, expected.mountain]);
@@ -207,7 +209,8 @@ test('a foto móvel usa uma trilha contínua de três quadros e só recicla apó
   assert.match(gallery, /mainTrack\.addEventListener\('transitionend', complete\)/);
   assert.match(gallery, /function renderMainSlides\(\)/);
   assert.match(gallery, /image\.decode\?\.\(\)\.catch/);
-  assert.match(gallery, /\[-4, -3, -2, -1, 1, 2, 3, 4\]/);
+  assert.match(gallery, /warmAt\(\[-1, 1\]\)/);
+  assert.match(gallery, /idle\(\(\) => \{ if \(key\) warmAt\(isPhone\(\) \? \[-2, 2\] : \[-3, -2, 2, 3\]\)/);
 });
 
 test('no desktop a trilha mantém somente a foto atual visível ao abrir os detalhes', () => {
