@@ -117,7 +117,6 @@
 
 .restaurant-menu { padding-block: 150px; }
 .restaurant-menu-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; margin-bottom: 70px; }
-.restaurant-menu-copy .restaurant-eyebrow { grid-column: 1 / -1; margin-bottom: -42px; }
 .restaurant-menu-copy > p:not(.restaurant-eyebrow) { margin: 0; }
 .restaurant-dishes { display: grid; grid-template-columns: 1.55fr 1fr 1fr; gap: 24px; }
 .restaurant-dish { margin: 0; aspect-ratio: 1 / 1; overflow: hidden; }
@@ -163,7 +162,6 @@
   .restaurant-atmosphere-grid { grid-template-columns: 1fr 1fr; }
   .restaurant-atmosphere-main { grid-column: 1 / -1; min-height: 420px !important; }
   .restaurant-menu-copy { grid-template-columns: 1fr; gap: 28px; }
-  .restaurant-menu-copy .restaurant-eyebrow { grid-column: auto; margin: 0; }
   .restaurant-dishes { grid-template-columns: 1.2fr .8fr; }
   .restaurant-dish:last-child { display: none; }
   .restaurant-reservations { height: auto; min-height: 680px; grid-template-columns: .8fr 1.2fr; }

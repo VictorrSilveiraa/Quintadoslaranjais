@@ -93,7 +93,7 @@ test('títulos editoriais em superfícies claras usam o peso leve padronizado', 
   }
 
   assert.match(read('styles.css'), /\.hero h1\s*\{[^}]*color:\s*#fffaf1/s);
-  assert.match(read('experiencias-page.css'), /\.experience-page-cta h2\s*\{[^}]*font:\s*500/s);
+  assert.match(read('experiencias-page.css'), /\.experience-page-cta h2\s*\{[^}]*font:\s*300/s);
   assert.match(read('contato.css'), /\.contact-panel h1\s*\{[^}]*font:\s*400/s);
   assert.match(read('assets/search-loading.css'), /\.search-loading-copy\s*\{[^}]*font-weight:\s*var\(--font-weight-editorial\)/s);
 });
