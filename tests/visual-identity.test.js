@@ -22,7 +22,7 @@ test('as quatro páginas carregam Cormorant e Montserrat localmente sem troca de
 
   for (const file of ['index.html', 'busca.html', 'experiencias.html', 'contato.html']) {
     const html = read(file);
-    assert.match(html, /css\/fonts\.css\?v=20261015-font-display/);
+    assert.match(html, /css\/fonts\.css\?v=20261218-pastas/);
     assert.match(html, /rel="preload" href="assets\/fonts\/cormorant-latin\.woff2" as="font" type="font\/woff2" crossorigin/);
     assert.match(html, /rel="preload" href="assets\/fonts\/montserrat-latin\.woff2" as="font" type="font\/woff2" crossorigin/);
     assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com|display=swap/);

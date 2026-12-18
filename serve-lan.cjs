@@ -14,6 +14,7 @@ const files = new Set([
   'experiencias.html',
   'gastronomia.html',
   'contato.html',
+  '404.html',
   'favicon.ico',
   'robots.txt',
   'sitemap.xml',
@@ -44,6 +45,18 @@ const types = {
   '.xml': 'application/xml; charset=utf-8',
 };
 
+// Como na Vercel: endereço inexistente recebe a página 404.html, com status 404.
+function sendNotFound(request, response) {
+  fs.readFile(path.join(root, '404.html'), (error, body) => {
+    if (error) {
+      response.writeHead(404).end();
+      return;
+    }
+    response.writeHead(404, { 'Content-Type': types['.html'], 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+    response.end(request.method === 'HEAD' ? undefined : body);
+  });
+}
+
 function handleRequest(request, response) {
   if (request.url?.startsWith('/api/availability?') || request.url === '/api/availability' || request.url?.startsWith('/api/blocked-dates?') || request.url === '/api/blocked-dates') {
     const kind = request.url.startsWith('/api/availability') ? 'availability' : 'blockedDates';
@@ -68,13 +81,13 @@ function handleRequest(request, response) {
   const portableRelative = relative.split(path.sep).join('/');
   const allowed = isPublicPath(portableRelative);
   if (!allowed || relative.startsWith('..') || path.isAbsolute(relative)) {
-    response.writeHead(404).end();
+    sendNotFound(request, response);
     return;
   }
 
   fs.stat(filePath, (error, stat) => {
     if (error || !stat.isFile()) {
-      response.writeHead(404).end();
+      sendNotFound(request, response);
       return;
     }
     response.writeHead(200, {

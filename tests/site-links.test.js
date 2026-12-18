@@ -62,7 +62,7 @@ test('o servidor usa a origem canônica e entrega todas as páginas cadastradas'
 });
 
 test('todo domínio externo usado pelo site pertence ao inventário central', () => {
-  const registeredOrigins = new Set(Object.values(SiteConfig.externalOrigins));
+  const registeredOrigins = new Set([...Object.values(SiteConfig.externalOrigins), SiteConfig.publicOrigin]);
   const missing = new Map();
 
   for (const filePath of collectSiteSourceFiles(root)) {

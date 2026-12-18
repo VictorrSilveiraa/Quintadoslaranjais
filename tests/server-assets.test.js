@@ -26,7 +26,7 @@ test('código de servidor, testes, documentação e segredos nunca são entregue
 });
 
 test('a raiz do projeto guarda só as páginas e arquivos de configuração', () => {
-  const allowed = new Set([...pages, 'AGENTS.md', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'package.json', 'package-lock.json', 'serve-lan.cjs', 'vercel.json', '.vercelignore', '.gitignore', '.env.example']);
+  const allowed = new Set([...pages, '404.html', 'AGENTS.md', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'package.json', 'package-lock.json', 'serve-lan.cjs', 'vercel.json', '.vercelignore', '.gitignore', '.env.example']);
   const tracked = require('node:child_process').execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).trim().split('\n');
   const rootFiles = tracked.filter((file) => !file.includes('/'));
   assert.deepEqual(rootFiles.filter((file) => !allowed.has(file)), []);

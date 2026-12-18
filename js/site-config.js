@@ -10,6 +10,10 @@
     origin: 'http://localhost:8765'
   });
 
+  // Endereço público do site: canônicas, Open Graph, sitemap.xml e robots.txt usam esta origem.
+  // Ao ligar um domínio próprio, troque aqui — o teste site-seo aponta o que precisa acompanhar.
+  const publicOrigin = 'https://quintadoslaranjais.vercel.app';
+
   const pages = Object.freeze({
     home: 'index.html',
     search: 'busca.html',
@@ -78,6 +82,7 @@
 
   return Object.freeze({
     local,
+    publicOrigin,
     pages,
     externalOrigins,
     services,
