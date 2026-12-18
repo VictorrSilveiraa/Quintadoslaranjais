@@ -41,7 +41,7 @@ function openTag(html, selector) {
 test('as três páginas carregam o movimento do site e nada do sistema antigo', () => {
   for (const [file, html] of Object.entries(pages)) {
     assert.match(html, /<link rel="stylesheet" href="home-motion\.css\?v=20261218-site-motion-2" \/>/, `${file} carrega o CSS`);
-    assert.match(html, /<script src="home-motion\.js\?v=20261218-site-motion-2"><\/script>/, `${file} carrega o JS`);
+    assert.match(html, /<script src="home-motion\.js\?v=20261218-site-motion-3"><\/script>/, `${file} carrega o JS`);
     assert.doesNotMatch(html, /data-reveal|--reveal-delay|is-visible/, `${file} sem reveal antigo`);
   }
   assert.ok(!fs.existsSync('experiencias-page.js'), 'o reveal com repetição de Experiências saiu');
@@ -148,6 +148,6 @@ test('títulos, textos e fotos animados não brigam com o layout da página', ()
   // A moldura não mostra o fundo cinza de espera enquanto a foto está escondida, e a cortina espera a foto.
   assert.match(read('home-motion.css'), /:not\(\[data-motion-state="done"\]\) \{ background-color: transparent; \}/);
   const motion = require('./home-motion.js');
-  assert.deepEqual([...motion.PHOTO_KINDS], ['image', 'image-x', 'window']);
+  assert.deepEqual([...motion.PHOTO_KINDS], ['image', 'image-x', 'window', 'photo']);
   assert.ok(motion.PHOTO_WAIT <= 1200);
 });

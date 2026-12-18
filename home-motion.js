@@ -16,6 +16,10 @@
  *      sozinho, entra na hora — a coreografia nunca faz o hóspede esperar;
  *   7. só transform, opacity e clip-path animam; sem JavaScript ou sem IntersectionObserver, tudo visível;
  *      movimento reduzido vira só esmaecimento (no CSS).
+ *   8. foto nenhuma anima vazia: as fotos baixam com folga antes de chegar à tela (um segundo observador,
+ *      só para isso — a cortina recorta a moldura e o "lazy" do navegador não baixaria a foto escondida);
+ *      a seção espera junta pela foto decodificada (PHOTO_WAIT) e, se ela demorar, o texto entra e a
+ *      foto abre sozinha quando chegar.
  */
 (function attachHomeMotion(root, factory) {
   const api = factory(root);
@@ -31,9 +35,20 @@
   /** Quanto tempo depois do início um elemento passa a "done" (maior duração do CSS + folga). */
   const SETTLE = Object.freeze({ photo: 2700, lines: 1900, default: 1700 });
   const OBSERVER_OPTIONS = Object.freeze({ rootMargin: '0px 0px -10% 0px', threshold: 0 });
-  /** Primitivas de foto em moldura: a cortina espera a foto carregar, no máximo PHOTO_WAIT ms. */
-  const PHOTO_KINDS = Object.freeze(['image', 'image-x', 'window']);
-  const PHOTO_WAIT = 1200;
+  /** Primitivas de foto: a entrada só começa com a foto baixada e decodificada. */
+  const PHOTO_KINDS = Object.freeze(['image', 'image-x', 'window', 'photo']);
+  /**
+   * Quanto a seção inteira (título, texto e fotos) espera junto pela foto: a coreografia acontece toda de uma vez.
+   * Passado esse tempo, o texto entra e a foto segue esperando sozinha (no máximo PHOTO_GIVE_UP ms):
+   * a cortina nunca abre sobre a moldura vazia.
+   */
+  const PHOTO_WAIT = 700;
+  const PHOTO_GIVE_UP = 8000;
+  /**
+   * As fotos começam a baixar bem antes de chegar à tela. Necessário porque a cortina recorta a moldura
+   * inteira (clip-path) e o navegador não baixa uma imagem "lazy" totalmente recortada.
+   */
+  const WARM_MARGIN = '100% 0px 180% 0px';
 
   function lineDelay(index) {
     if (index < LINE_STEPS.length) return LINE_STEPS[index];
@@ -78,7 +93,7 @@
     return SETTLE[kind] || SETTLE.default;
   }
 
-  const api = { MAX_DELAY, LINE_STEPS, SETTLE, OBSERVER_OPTIONS, PHOTO_KINDS, PHOTO_WAIT, lineDelay, groupLines, revealDelay, initialState, settleFor };
+  const api = { MAX_DELAY, LINE_STEPS, SETTLE, OBSERVER_OPTIONS, PHOTO_KINDS, PHOTO_WAIT, PHOTO_GIVE_UP, WARM_MARGIN, lineDelay, groupLines, revealDelay, initialState, settleFor };
 
   if (!root || !root.document) return api;
 
@@ -187,26 +202,67 @@
     });
   }
 
-  /** Fotos da moldura ainda não carregadas (carregamento preguiçoso, conexão lenta). */
-  function unloadedImages(element) {
-    if (!PHOTO_KINDS.includes(element.dataset.motion)) return [];
-    // Só a foto principal da moldura (a primeira, visível): slides escondidos de um carrossel não seguram a cortina.
+  /** Foto principal da moldura (a primeira, visível): slides escondidos de um carrossel não seguram a cortina. */
+  function framePhoto(element) {
+    if (!PHOTO_KINDS.includes(element.dataset.motion)) return null;
     const img = element.querySelector('img');
-    return img && img.offsetWidth && (!img.complete || !img.naturalWidth) ? [img] : [];
+    return img && img.offsetWidth ? img : null;
+  }
+
+  const readyPhotos = new WeakMap();
+  const photoDone = new WeakSet();
+  /**
+   * Pede a foto agora (tira o "lazy") e resolve quando ela está baixada e decodificada, pronta para o
+   * primeiro quadro da cortina. Erro também resolve: a página nunca fica refém de uma foto.
+   */
+  function warm(img) {
+    if (readyPhotos.has(img)) return readyPhotos.get(img);
+    if (img.loading === 'lazy') img.loading = 'eager';
+    const loaded = img.complete && img.naturalWidth
+      ? Promise.resolve()
+      : new Promise((resolve) => {
+        img.addEventListener('load', resolve, { once: true });
+        img.addEventListener('error', resolve, { once: true });
+      });
+    const ready = loaded
+      .then(() => (img.naturalWidth && img.decode ? img.decode() : undefined))
+      .catch(() => undefined)
+      .then(() => { photoDone.add(img); });
+    readyPhotos.set(img, ready);
+    return ready;
+  }
+
+  function photoPending(element) {
+    const img = framePhoto(element);
+    if (!img || photoDone.has(img)) return null;
+    if (img.complete && img.naturalWidth) { warm(img); return null; }
+    return warm(img);
+  }
+
+  const delay = (ms) => new Promise((resolve) => root.setTimeout(resolve, ms));
+  /** Seções segurando a entrada enquanto a foto chega: quem entra na tela nesse meio-tempo junta-se a elas. */
+  const holds = new Map();
+
+  function enter(element) {
+    if (!element.dataset.motionState) reveal([element]);
   }
 
   /**
-   * A cortina só abre sobre a foto pronta: sem isso, ela abriria sobre a moldura vazia e a foto
-   * "pularia" depois. A espera tem teto (PHOTO_WAIT); a foto entra sozinha, na hora, quando chega.
+   * A seção espera junta pela foto (até PHOTO_WAIT): foto, título e texto entram na mesma coreografia.
+   * Se a foto demorar mais, o texto entra e a foto segue esperando sozinha até chegar (teto PHOTO_GIVE_UP);
+   * a cortina só abre sobre a foto pronta.
    */
-  function revealWhenLoaded(element, images) {
-    const loaded = Promise.all(images.map((img) => new Promise((resolve) => {
-      img.addEventListener('load', resolve, { once: true });
-      img.addEventListener('error', resolve, { once: true });
-    })));
-    const ceiling = new Promise((resolve) => root.setTimeout(resolve, PHOTO_WAIT));
-    Promise.race([loaded, ceiling]).then(() => {
-      if (!element.dataset.motionState) reveal([element]);
+  function holdScope(scope, elements, pending) {
+    const hold = { elements, pending };
+    holds.set(scope, hold);
+    Promise.race([Promise.all(pending), delay(PHOTO_WAIT)]).then(() => {
+      holds.delete(scope);
+      // Quem ainda não tem a foto pronta (inclusive quem se juntou à espera depois) segue esperando sozinho.
+      const late = hold.elements.filter((element) => photoPending(element));
+      reveal(hold.elements.filter((element) => !late.includes(element) && !element.dataset.motionState));
+      late.forEach((element) => {
+        Promise.race([photoPending(element) || Promise.resolve(), delay(PHOTO_GIVE_UP)]).then(() => enter(element));
+      });
     });
   }
 
@@ -217,15 +273,46 @@
       release(entry.target);
       const children = groupChildren.get(entry.target);
       (children || [entry.target]).forEach((element) => {
-        if (element.dataset.motionState) return;
-        const images = unloadedImages(element);
-        if (images.length) revealWhenLoaded(element, images);
-        else entering.push(element);
+        if (!element.dataset.motionState) entering.push(element);
       });
     });
-    reveal(entering);
+
+    const byScope = new Map();
+    entering.forEach((element) => {
+      const scope = scopeOf(element);
+      if (!byScope.has(scope)) byScope.set(scope, []);
+      byScope.get(scope).push(element);
+    });
+    const now = [];
+    byScope.forEach((elements, scope) => {
+      const pending = elements.map(photoPending).filter(Boolean);
+      const hold = holds.get(scope);
+      if (hold) { hold.elements.push(...elements); hold.pending.push(...pending); return; }
+      if (pending.length) holdScope(scope, elements, pending);
+      else now.push(...elements);
+    });
+    reveal(now);
     settlePassed();
     if (!waiting.size) observer.disconnect();
+  }
+
+  /** Baixa as fotos com folga, antes de a seção chegar à tela. */
+  function warmAhead() {
+    const frames = Array.from(doc.querySelectorAll('[data-motion]'))
+      .filter((element) => !element.dataset.motionState && element.querySelector('img[loading="lazy"]'));
+    if (!frames.length) return;
+    const warmFrame = (frame) => frame.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+      // Só a foto que aparece: slides escondidos de carrossel e fotos da versão de outra tela ficam lazy.
+      if (img.offsetWidth) warm(img);
+    });
+    const warmer = new root.IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        warmer.unobserve(entry.target);
+        warmFrame(entry.target);
+      });
+    }, { rootMargin: WARM_MARGIN });
+    frames.forEach((frame) => warmer.observe(frame));
   }
 
   function start() {
@@ -268,6 +355,9 @@
     observer = new root.IntersectionObserver(onIntersect, OBSERVER_OPTIONS);
     targets.forEach((target) => { waiting.add(target); observer.observe(target); });
   }
+
+  // Já durante a abertura: as fotos das primeiras seções baixam enquanto a cortina está na tela.
+  warmAhead();
 
   let started = false;
   const begin = (frames) => {

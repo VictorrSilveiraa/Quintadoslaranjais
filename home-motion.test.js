@@ -50,7 +50,26 @@ test('anima uma vez só: deixa de observar ao entrar e nunca volta a esconder', 
   assert.match(js, /function settlePassed\(\)[\s\S]*?getBoundingClientRect\(\)\.bottom <= 0/);
   assert.doesNotMatch(js, /removeAttribute\('data-motion-state'\)|delete [^;]*motionState/);
   assert.doesNotMatch(js, /addEventListener\('scroll'/);
-  assert.equal((js.match(/new root\.IntersectionObserver/g) || []).length, 1);
+  // Um observador para as entradas e outro só para baixar as fotos com folga.
+  assert.equal((js.match(/new root\.IntersectionObserver/g) || []).length, 2);
+});
+
+test('foto nenhuma anima vazia: baixa antes de chegar e a seção espera junta pela foto decodificada', () => {
+  // A cortina recorta a moldura inteira; o "lazy" do navegador não baixaria a foto escondida.
+  assert.match(js, /if \(img\.loading === 'lazy'\) img\.loading = 'eager'/);
+  assert.match(js, /img\.decode\(\)/);
+  assert.match(js, /rootMargin: WARM_MARGIN/);
+  assert.match(motion.WARM_MARGIN, /^\d+% 0px \d+% 0px$/);
+  assert.ok(Number(motion.WARM_MARGIN.split(' ')[2].replace('%', '')) >= 150, 'baixa com pelo menos 1,5 tela de folga');
+  // A espera junta é curta; depois o texto entra e a foto abre sozinha quando chegar.
+  assert.ok(motion.PHOTO_WAIT > 0 && motion.PHOTO_WAIT <= 1000);
+  assert.ok(motion.PHOTO_GIVE_UP >= 5000);
+  ['image', 'image-x', 'window', 'photo'].forEach((kind) => assert.ok(motion.PHOTO_KINDS.includes(kind)));
+  assert.match(js, /warmAhead\(\);\s*\n\s*let started = false;/);
+  // A foto de abertura da home é pedida já no <head>.
+  const head = html.slice(0, html.indexOf('</head>'));
+  assert.match(head, /rel="preload" as="image"[^>]+hero-mobile-828\.avif[^>]+media="\(max-width: 600px\)"/);
+  assert.match(head, /rel="preload" as="image"[^>]+hero-desktop-1672\.webp[^>]+media="\(min-width: 601px\)"/);
 });
 
 test('a entrada espera a cortina da abertura subir', () => {
@@ -117,6 +136,6 @@ test('o código antigo de entrada da home saiu do script e do CSS principal', ()
   assert.doesNotMatch(styles, /chalet-motion|about-facts-reveal|@keyframes rise-in|chalet-settle/);
   assert.ok(!fs.existsSync('./chalet-arrival.js'));
   assert.match(html, /<link rel="stylesheet" href="home-motion\.css\?v=20261218-site-motion-2" \/>/);
-  assert.match(html, /<script src="home-motion\.js\?v=20261218-site-motion-2"><\/script>\s*<script src="script\.js/);
+  assert.match(html, /<script src="home-motion\.js\?v=20261218-site-motion-3"><\/script>\s*<script src="script\.js/);
   assert.match(fs.readFileSync('./serve-lan.cjs', 'utf8'), /'home-motion\.css',\s*'home-motion\.js',/);
 });
