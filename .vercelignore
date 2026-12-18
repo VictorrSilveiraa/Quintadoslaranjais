@@ -1,8 +1,8 @@
 # Arquivos de desenvolvimento: ficam no repositório, mas não vão para o site publicado.
-# As funções em api/ importam módulos da raiz (availability-*.js, hospedin-*.js); esses continuam.
-*.test.js
-*.md
+# server/ e js/ continuam: as funções em api/ importam módulos dessas pastas.
+tests/
 docs/
 scripts/
+*.md
 serve-lan.cjs
 .env.example

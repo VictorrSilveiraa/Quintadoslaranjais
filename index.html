@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#ffffff" />
     <meta name="description" content="Chalés aconchegantes e contato com a natureza para uma estadia inesquecível." />
-    <script src="page-lifecycle.js?v=20261011-reload-lifecycle"></script>
-    <script src="page-loader.js?v=20261218-loader-sync"></script>
+    <script src="js/page-lifecycle.js?v=20261011-reload-lifecycle"></script>
+    <script src="js/page-loader.js?v=20261218-loader-sync"></script>
     <link rel="icon" type="image/png" sizes="48x48" href="assets/performance/favicon-48.png?v=20261012-performance" />
     <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=20261012-centered" />
     <link rel="preload" as="image" href="assets/performance/hero-mobile-828.avif" imagesrcset="assets/performance/hero-mobile-480.avif 480w, assets/performance/hero-mobile-828.avif 828w" imagesizes="100vw" type="image/avif" media="(max-width: 600px)" fetchpriority="high" />
@@ -14,19 +14,19 @@
     <link rel="preload" href="assets/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/cormorant-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="fonts.css?v=20261015-font-display" />
-    <link rel="stylesheet" href="styles.css?v=20261218-home-motion" />
-    <link rel="stylesheet" href="home-motion.css?v=20261218-about-static" />
-    <link rel="stylesheet" href="site-menu.css?v=20261218-menu-foto" />
-    <link rel="stylesheet" href="reservation-choice.css?v=20261218-escolha" />
-    <link rel="preload" as="style" href="chalet-details.css?v=20261218-modal-motion" onload="this.onload=null;this.rel='stylesheet'" />
-    <link rel="preload" as="style" href="chalet-gallery.css?v=20261218-modal-motion" onload="this.onload=null;this.rel='stylesheet'" />
-    <link rel="preload" as="style" href="assets/search-loading.css?v=20261011-reload-lifecycle" onload="this.onload=null;this.rel='stylesheet'" />
-    <link rel="preload" as="style" href="assets/reviews.css?v=20261008-reviews-mobile-carousel" onload="this.onload=null;this.rel='stylesheet'" />
-    <link rel="preload" as="style" href="location.css?v=20261218-home-motion" onload="this.onload=null;this.rel='stylesheet'" />
-    <link rel="preload" as="style" href="faq.css?v=20261218-home-motion" onload="this.onload=null;this.rel='stylesheet'" />
-    <link rel="preload" as="style" href="assets/footer/footer.css?v=20261218-footer-mobile" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="chalet-details.css?v=20261218-modal-motion" /><link rel="stylesheet" href="chalet-gallery.css?v=20261218-modal-motion" /><link rel="stylesheet" href="assets/search-loading.css?v=20261011-reload-lifecycle" /><link rel="stylesheet" href="assets/reviews.css?v=20261008-reviews-mobile-carousel" /><link rel="stylesheet" href="location.css?v=20261218-home-motion" /><link rel="stylesheet" href="faq.css?v=20261218-home-motion" /><link rel="stylesheet" href="assets/footer/footer.css?v=20261218-footer-mobile" /></noscript>
+    <link rel="stylesheet" href="css/fonts.css?v=20261015-font-display" />
+    <link rel="stylesheet" href="css/styles.css?v=20261218-home-motion" />
+    <link rel="stylesheet" href="css/home-motion.css?v=20261218-about-static" />
+    <link rel="stylesheet" href="css/site-menu.css?v=20261218-menu-foto" />
+    <link rel="stylesheet" href="css/reservation-choice.css?v=20261218-escolha" />
+    <link rel="preload" as="style" href="css/chalet-details.css?v=20261218-modal-motion" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" as="style" href="css/chalet-gallery.css?v=20261218-modal-motion" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" as="style" href="css/search-loading.css?v=20261011-reload-lifecycle" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" as="style" href="css/reviews.css?v=20261008-reviews-mobile-carousel" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" as="style" href="css/location.css?v=20261218-home-motion" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" as="style" href="css/faq.css?v=20261218-home-motion" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" as="style" href="css/footer.css?v=20261218-footer-mobile" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="css/chalet-details.css?v=20261218-modal-motion" /><link rel="stylesheet" href="css/chalet-gallery.css?v=20261218-modal-motion" /><link rel="stylesheet" href="css/search-loading.css?v=20261011-reload-lifecycle" /><link rel="stylesheet" href="css/reviews.css?v=20261008-reviews-mobile-carousel" /><link rel="stylesheet" href="css/location.css?v=20261218-home-motion" /><link rel="stylesheet" href="css/faq.css?v=20261218-home-motion" /><link rel="stylesheet" href="css/footer.css?v=20261218-footer-mobile" /></noscript>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -465,7 +465,7 @@
                 <span>Preparando o mapa</span>
               </div>
               <article class="loc-fallback" data-loc-fallback hidden>
-                <img src="img/localizacao-chale.webp" loading="lazy" alt="Chalé da Quinta dos Laranjais ao pôr do sol" width="800" height="450" decoding="async" />
+                <img src="assets/location/localizacao-chale.webp" loading="lazy" alt="Chalé da Quinta dos Laranjais ao pôr do sol" width="800" height="450" decoding="async" />
                 <div class="loc-fallback-body">
                   <p class="loc-fallback-label">LOCALIZAÇÃO</p>
                   <h3>Quinta dos Laranjais</h3>
@@ -711,37 +711,37 @@
       </section>
     </div>
 
-    <script src="site-config.js?v=20261218-motor"></script>
-    <script src="booking-shell.js?v=20261218-escolha"></script>
-    <script src="booking-dates.js?v=20261001-airbnb-range"></script>
-    <script src="booking-guests.js?v=20260929-guests"></script>
-    <script src="booking-mobile-model.js?v=20261008-mobile-panel"></script>
-    <script src="chalet-data.js?v=20261218-motor"></script>
-    <script src="reservation-choice-model.js?v=20261218-escolha"></script>
-    <script src="reservation-choice.js?v=20261218-escolha"></script>
-    <script src="booking-search.js?v=20261013-five-chalets"></script>
-    <script src="anchor-navigation.js?v=20261002-stable-anchor-2"></script>
-    <script src="site-nav.js?v=20261218-site-menu"></script>
-    <script src="assets/search-loading.js?v=20261218-aquarela-leve"></script>
-    <script src="availability-client.js?v=20261218-checkout-only"></script>
-    <script src="calendar-motion.js?v=20261218-smooth"></script>
-    <script src="booking-controller.js?v=20261218-calendario"></script>
-    <script src="booking-morph.js?v=20261012-mobile-hero-curtain"></script>
-    <script src="booking-mobile-experience.js?v=20261218-footer-hide"></script>
-    <script src="chalet-rail.js?v=20261014-desktop-rail"></script>
-    <script src="assets/reviews-data.js?v=20261015-review-counts"></script>
-    <script src="assets/reviews-carousel-model.js?v=20261022-home-motion"></script>
-    <script src="assets/reviews-carousel.js?v=20261218-montagem-adiada"></script>
-    <script src="location-config.js?v=20261007-local-origin"></script>
-    <script src="location-route-model.js?v=20261005-route-clearance"></script>
-    <script src="location.js?v=20261022-coordinates"></script>
-    <script src="faq-model.js?v=20261006-faq-3"></script>
-    <script src="faq.js?v=20261218-home-motion"></script>
-    <script src="assets/footer/footer.js?v=20261008-mobile-accordions"></script>
-    <script src="home-motion.js?v=20261218-probe-picture"></script>
-    <script src="script.js?v=20261218-home-motion"></script>
-    <script src="chalet-gallery-data.js?v=20261218-modal-motion"></script>
-    <script src="chalet-details.js?v=20261218-modal-motion"></script>
-    <script src="chalet-gallery.js?v=20261218-modal-motion"></script>
+    <script src="js/site-config.js?v=20261218-motor"></script>
+    <script src="js/booking-shell.js?v=20261218-escolha"></script>
+    <script src="js/booking-dates.js?v=20261001-airbnb-range"></script>
+    <script src="js/booking-guests.js?v=20260929-guests"></script>
+    <script src="js/booking-mobile-model.js?v=20261008-mobile-panel"></script>
+    <script src="js/chalet-data.js?v=20261218-motor"></script>
+    <script src="js/reservation-choice-model.js?v=20261218-escolha"></script>
+    <script src="js/reservation-choice.js?v=20261218-escolha"></script>
+    <script src="js/booking-search.js?v=20261013-five-chalets"></script>
+    <script src="js/anchor-navigation.js?v=20261002-stable-anchor-2"></script>
+    <script src="js/site-nav.js?v=20261218-site-menu"></script>
+    <script src="js/search-loading.js?v=20261218-aquarela-leve"></script>
+    <script src="js/availability-client.js?v=20261218-checkout-only"></script>
+    <script src="js/calendar-motion.js?v=20261218-smooth"></script>
+    <script src="js/booking-controller.js?v=20261218-calendario"></script>
+    <script src="js/booking-morph.js?v=20261012-mobile-hero-curtain"></script>
+    <script src="js/booking-mobile-experience.js?v=20261218-footer-hide"></script>
+    <script src="js/chalet-rail.js?v=20261014-desktop-rail"></script>
+    <script src="js/reviews-data.js?v=20261015-review-counts"></script>
+    <script src="js/reviews-carousel-model.js?v=20261022-home-motion"></script>
+    <script src="js/reviews-carousel.js?v=20261218-montagem-adiada"></script>
+    <script src="js/location-config.js?v=20261007-local-origin"></script>
+    <script src="js/location-route-model.js?v=20261005-route-clearance"></script>
+    <script src="js/location.js?v=20261022-coordinates"></script>
+    <script src="js/faq-model.js?v=20261006-faq-3"></script>
+    <script src="js/faq.js?v=20261218-home-motion"></script>
+    <script src="js/footer.js?v=20261008-mobile-accordions"></script>
+    <script src="js/home-motion.js?v=20261218-probe-picture"></script>
+    <script src="js/script.js?v=20261218-home-motion"></script>
+    <script src="js/chalet-gallery-data.js?v=20261218-modal-motion"></script>
+    <script src="js/chalet-details.js?v=20261218-modal-motion"></script>
+    <script src="js/chalet-gallery.js?v=20261218-modal-motion"></script>
   </body>
 </html>

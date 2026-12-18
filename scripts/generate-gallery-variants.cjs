@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const { execFileSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
-const { galleries, variantSrc } = require(path.join(root, 'chalet-gallery-data.js'));
+const { galleries, variantSrc } = require(path.join(root, 'js', 'chalet-gallery-data.js'));
 
 function encode(input, output, width, quality, extra = []) {
   execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-i', input,

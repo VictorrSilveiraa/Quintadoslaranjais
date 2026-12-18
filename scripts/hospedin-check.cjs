@@ -9,8 +9,8 @@ const root = path.join(__dirname, '..');
 const envFile = path.join(root, '.env.local');
 if (fs.existsSync(envFile) && typeof process.loadEnvFile === 'function') process.loadEnvFile(envFile);
 
-const { createHospedinClient } = require(path.join(root, 'hospedin-client.js'));
-const { placeIds } = require(path.join(root, 'hospedin-places.js'));
+const { createHospedinClient } = require(path.join(root, 'server', 'hospedin-client.js'));
+const { placeIds } = require(path.join(root, 'server', 'hospedin-places.js'));
 
 const days = Math.min(Math.max(Number(process.argv[2]) || 60, 1), 365);
 const explain = {

@@ -1,75 +1,33 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const SiteConfig = require('./site-config.js');
+const SiteConfig = require('./js/site-config.js');
 if (fs.existsSync(path.join(__dirname, '.env.local')) && typeof process.loadEnvFile === 'function') process.loadEnvFile(path.join(__dirname, '.env.local'));
 
 const root = __dirname;
 const port = SiteConfig.local.port;
+// Na raiz só as páginas e arquivos públicos; o resto vem das pastas públicas.
+// server/, tests/, docs/, scripts/ e .env* nunca são servidos.
 const files = new Set([
-  'site-config.js',
-  'page-lifecycle.js',
-  'page-loader.js',
-  'fonts.css',
   'index.html',
+  'busca.html',
   'experiencias.html',
   'gastronomia.html',
-  'gastronomia.css',
-  'gastronomia-page.js',
-  'busca.html',
   'contato.html',
-  'contato.css',
-  'busca.css',
-  'busca.js',
-  'reservation-choice.css',
-  'reservation-choice-model.js',
-  'reservation-choice.js',
-  'assets/search-loading.css',
-  'assets/search-loading.js',
-  'assets/reviews.css',
-  'assets/reviews-data.js',
-  'assets/reviews-carousel-model.js',
-  'assets/reviews-carousel.js',
-  'assets/footer/footer.css',
-  'assets/footer/footer.js',
-  'assets/vendor/quinta-map-5.24.0.css',
-  'assets/vendor/quinta-map-5.24.0.js',
-  'location.css',
-  'location-config.js',
-  'location-route-model.js',
-  'location.js',
-  'faq.css',
-  'faq-model.js',
-  'faq.js',
-  'img/localizacao-chale.webp',
-  'booking-shell.js',
-  'booking-mobile-model.js',
-  'booking-mobile-experience.js',
-  'booking-controller.js',
-  'booking-morph.js',
-  'booking-search.js',
-  'availability-client.js',
-  'calendar-motion.js',
-  'search-results-model.js',
-  'chalet-data.js',
-  'home-motion.css',
-  'home-motion.js',
-  'chalet-rail.js',
-  'anchor-navigation.js',
-  'section-navigation.js',
-  'site-nav.js',
-  'styles.css',
-  'site-menu.css',
-  'experiencias-page.css',
-  'chalet-details.css',
-  'chalet-gallery.css',
-  'booking-dates.js',
-  'booking-guests.js',
-  'script.js',
-  'chalet-gallery-data.js',
-  'chalet-details.js',
-  'chalet-gallery.js',
+  'favicon.ico',
+  'robots.txt',
+  'sitemap.xml',
 ]);
+const publicFolders = ['assets', 'css', 'js'];
+
+/** Caminho relativo com barras normais (ex.: 'js/busca.js'): pode ser entregue pelo servidor local? */
+function isPublicPath(relativePath) {
+  const portable = String(relativePath).split(path.sep).join('/');
+  if (portable.split('/').includes('..')) return false;
+  if (files.has(portable)) return true;
+  const [folder] = portable.split('/');
+  return publicFolders.includes(folder) && portable.includes('/') && Boolean(types[path.extname(portable).toLowerCase()]);
+}
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -81,12 +39,15 @@ const types = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
 };
 
 function handleRequest(request, response) {
   if (request.url?.startsWith('/api/availability?') || request.url === '/api/availability' || request.url?.startsWith('/api/blocked-dates?') || request.url === '/api/blocked-dates') {
     const kind = request.url.startsWith('/api/availability') ? 'availability' : 'blockedDates';
-    require('./availability-api.js').handle(kind, request, response);
+    require('./server/availability-api.js').handle(kind, request, response);
     return;
   }
   if (request.method !== 'GET' && request.method !== 'HEAD') {
@@ -105,7 +66,7 @@ function handleRequest(request, response) {
   const filePath = path.resolve(root, requested);
   const relative = path.relative(root, filePath);
   const portableRelative = relative.split(path.sep).join('/');
-  const allowed = files.has(relative) || files.has(portableRelative) || (relative.startsWith(`assets${path.sep}`) && types[path.extname(relative).toLowerCase()]);
+  const allowed = isPublicPath(portableRelative);
   if (!allowed || relative.startsWith('..') || path.isAbsolute(relative)) {
     response.writeHead(404).end();
     return;
@@ -141,4 +102,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = Object.freeze({ createSiteServer, getStartupMessage });
+module.exports = Object.freeze({ createSiteServer, getStartupMessage, isPublicPath });
