@@ -252,39 +252,72 @@
       </section>
 
       <section class="experiences" id="experiencias" aria-labelledby="experiences-title" data-motion-scope>
-        <img class="experiences-background" data-motion="settle" src="assets/experiencias/jardim-spa-principal.webp" alt="" width="1916" height="821" loading="lazy" decoding="async" aria-hidden="true" />
-        <picture class="experiences-background experiences-background--mobile" aria-hidden="true" data-motion="settle"><source type="image/avif" srcset="assets/performance/experiencias-mobile-480.avif 480w, assets/performance/experiencias-mobile-768.avif 768w" sizes="100vw" /><img src="assets/performance/experiencias-mobile-768.webp" srcset="assets/performance/experiencias-mobile-480.webp 480w, assets/performance/experiencias-mobile-768.webp 768w" sizes="100vw" alt="" width="768" height="768" loading="lazy" decoding="async" /></picture>
-        <div class="experiences-layout">
-          <div class="experiences-intro">
-            <h2 id="experiences-title" data-motion="lines" data-motion-delay="60"><span>Experiências que</span> <span>fazem o tempo</span> <span>desacelerar.</span></h2>
-            <p data-motion="fade" data-motion-delay="400">Entre o verde, sabores servidos com cuidado e noites ao redor do fogo, cada momento convida você a viver a Quinta com calma.</p>
-          </div>
-
-          <article class="experiences-panel" aria-labelledby="experiences-panel-title" data-motion="rise" data-motion-delay="240">
-            <div class="experiences-panel-heading">
-              <h3 id="experiences-panel-title">Momentos para guardar</h3>
+        <div class="experiences-inner">
+          <header class="experiences-header">
+            <div class="experiences-intro">
+              <h2 id="experiences-title" data-motion="lines" data-motion-delay="100"><span>Experiências que</span> <span>fazem o tempo</span> <span>desacelerar.</span></h2>
             </div>
-
-            <div class="experiences-list">
-              <article class="experience-card">
-                <img class="experience-card-image" src="assets/chale-tangerina/quintal/05.webp" alt="Jacuzzi rústica e cadeiras de descanso em meio ao jardim" width="1920" height="1282" loading="lazy" decoding="async" />
-                <div><h4>Banho entre o verde</h4><p>Jacuzzi rústica ao ar livre</p></div>
-              </article>
-              <article class="experience-card">
-                <img class="experience-card-image" src="assets/laranja-da-terra/area-de-jantar/mesa-principal.webp" alt="Mesa para dois preparada sob luminárias de fibras naturais" width="1448" height="1086" loading="lazy" decoding="async" />
-                <div><h4>Sabores da Quinta</h4><p>Mesa posta e momentos compartilhados</p></div>
-              </article>
-              <article class="experience-card">
-                <img class="experience-card-image" src="assets/laranja-da-terra/quintal/chale-fogueira-noite.webp" alt="Chalé iluminado e fogueira acesa sob o céu da serra" width="1672" height="941" loading="lazy" decoding="async" />
-                <div><h4>Noites ao redor do fogo</h4><p>Fogueira sob o céu da serra</p></div>
-              </article>
+            <div class="experiences-aside">
+              <a class="experiences-button" href="experiencias.html" data-motion="fade" data-motion-delay="400">Ver todas as experiências</a>
             </div>
-
-            <div class="experiences-panel-footer">
-              <a class="experiences-button" href="experiencias.html">Ver todas as experiências</a>
-            </div>
-          </article>
+          </header>
         </div>
+
+        <ul class="experiences-list" role="list">
+          <li class="experience-item" data-motion="image" data-motion-delay="100">
+            <a class="experience-link" href="experiencias.html#cafe-da-manha">
+              <span class="experience-media"><img class="experience-card-image" src="assets/experiencias/cafe-da-manha/buffet-640.webp" srcset="assets/experiencias/cafe-da-manha/buffet-640.webp 640w, assets/experiencias/cafe-da-manha/buffet.webp 1440w" sizes="(max-width: 900px) 82vw, 48vw" alt="Mesa de café da manhã com frutas, bolos e pães" width="640" height="480" loading="lazy" decoding="async" /></span>
+              <span class="experience-caption">
+                <span class="experience-name">Café da manhã</span>
+                <span class="experience-more">
+                  <span class="experience-kicker">Incluso na estadia</span>
+                  <span class="experience-note">Mesa farta, frutas frescas e pães quentes para começar o dia sem pressa.</span>
+                  <span class="experience-cta">Conhecer</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="experience-item" data-motion="image" data-motion-delay="190">
+            <a class="experience-link" href="experiencias.html#jacuzzi-rustica">
+              <span class="experience-media"><img class="experience-card-image" src="assets/experiencias/jacuzzi/banheira-natural-640.webp" srcset="assets/experiencias/jacuzzi/banheira-natural-640.webp 640w, assets/experiencias/jacuzzi/banheira-natural-960.webp 960w" sizes="(max-width: 900px) 82vw, 48vw" alt="Banheira natural de imersão cercada de jardim" width="640" height="853" loading="lazy" decoding="async" /></span>
+              <span class="experience-caption">
+                <span class="experience-name">Banheira natural</span>
+                <span class="experience-more">
+                  <span class="experience-kicker">No quintal do chalé</span>
+                  <span class="experience-note">Imersão em água quente entre o jardim, só você e o silêncio do campo.</span>
+                  <span class="experience-cta">Conhecer</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="experience-item" data-motion="image" data-motion-delay="270">
+            <a class="experience-link" href="experiencias.html#fogueira">
+              <span class="experience-media"><img class="experience-card-image" src="assets/experiencias/fogueira/fogueira-640.webp" srcset="assets/experiencias/fogueira/fogueira-640.webp 640w, assets/experiencias/fogueira/fogueira-960.webp 960w, assets/experiencias/fogueira/fogueira-1448.webp 1448w" sizes="(max-width: 900px) 82vw, 48vw" alt="Fogueira acesa ao ar livre sob o céu da serra" width="640" height="480" loading="lazy" decoding="async" /></span>
+              <span class="experience-caption">
+                <span class="experience-name">Fogueira ao ar livre</span>
+                <span class="experience-more">
+                  <span class="experience-kicker">Noites na serra</span>
+                  <span class="experience-note">Fogo aceso, céu aberto e boa conversa até a madrugada chegar.</span>
+                  <span class="experience-cta">Conhecer</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="experience-item" data-motion="image" data-motion-delay="340">
+            <a class="experience-link" href="experiencias.html#serra-da-ibiapaba">
+              <span class="experience-media"><img class="experience-card-image" src="assets/experiencias/ubajara/teleferico-640.webp" srcset="assets/experiencias/ubajara/teleferico-640.webp 640w, assets/experiencias/ubajara/teleferico-1440.webp 1440w" sizes="(max-width: 900px) 82vw, 48vw" alt="Teleférico do Parque Nacional de Ubajara sobre a mata" width="640" height="427" loading="lazy" decoding="async" /></span>
+              <span class="experience-caption">
+                <span class="experience-name">Serra da Ibiapaba</span>
+                <span class="experience-more">
+                  <span class="experience-kicker">Roteiros</span>
+                  <span class="experience-note">O teleférico de Ubajara, grutas e cenários da serra para um dia de passeio.</span>
+                  <span class="experience-cta">Conhecer</span>
+                </span>
+              </span>
+            </a>
+          </li>
+        </ul>
+        <a class="experiences-button experiences-button--end" href="experiencias.html">Ver todas as experiências</a>
       </section>
 
       <section class="restaurant-home" aria-labelledby="restaurant-home-title" data-motion-scope>

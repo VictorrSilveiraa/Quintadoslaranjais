@@ -88,15 +88,18 @@ test('cada seção da home tem a própria coreografia e nenhum resquício do sis
     assert.match(html, new RegExp(`id="${id}"[^>]*data-motion="lines"`), `${id} entra linha a linha`);
   }
   assert.match(html, /<picture class="hero-media" aria-hidden="true" data-motion="photo">/);
-  assert.equal((html.match(/data-motion="rise" data-motion-delay="\d+"/g) || []).length, 6);
+  assert.equal((html.match(/data-motion="rise" data-motion-delay="\d+"/g) || []).length, 5);
 });
 
 test('uma entrada por contêiner: nenhum elemento animado dentro de outro', () => {
   const opens = [...html.matchAll(/<(\w+)\b[^>]*\sdata-motion="[^"]+"[^>]*>/g)];
   assert.ok(opens.length > 50);
-  // Os cards de experiência e os cards dos chalés não têm filhos animados.
-  const panel = html.slice(html.indexOf('<article class="experiences-panel"'), html.indexOf('</article>\n        </div>\n      </section>', html.indexOf('<article class="experiences-panel"')));
-  assert.equal((panel.match(/data-motion=/g) || []).length, 1);
+  // Cada painel de experiência é uma moldura de foto (cortina); o conteúdo dele vem junto, sem animação própria.
+  const experiences = html.slice(html.indexOf('<section class="experiences"'), html.indexOf('</section>', html.indexOf('<section class="experiences"')));
+  const items = [...experiences.matchAll(/<li class="experience-item"[\s\S]*?<\/li>/g)].map(([item]) => item);
+  assert.equal(items.length, 4);
+  items.forEach((item) => assert.equal((item.match(/data-motion=/g) || []).length, 1));
+  // Os cards dos chalés não têm filhos animados.
   const card = html.slice(html.indexOf('<article class="chalet-card"'), html.indexOf('</article>', html.indexOf('<article class="chalet-card"')));
   assert.equal((card.match(/data-motion=/g) || []).length, 1);
 });

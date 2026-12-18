@@ -8,83 +8,66 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
 const script = fs.readFileSync(path.join(root, 'script.js'), 'utf8');
 
+const start = html.indexOf('<section class="experiences" id="experiencias"');
+const markup = html.slice(start, html.indexOf('</section>', start) + '</section>'.length);
+
 test('a seção de experiências fica após os chalés e o menu abre a página editorial', () => {
   const chaletsStart = html.indexOf('<section class="chalets"');
-  const experiencesStart = html.indexOf('<section class="experiences" id="experiencias"');
-
   assert.ok(chaletsStart >= 0, 'a seção de chalés precisa existir');
-  assert.ok(experiencesStart > chaletsStart, 'experiências deve vir depois dos chalés');
-  assert.match(html, /href="experiencias\.html"/);
+  assert.ok(start > chaletsStart, 'experiências deve vir depois dos chalés');
+  assert.match(html, /<a class="nav-link" href="experiencias\.html">Experiências<\/a>/);
   assert.match(html, /aria-labelledby="experiences-title"/);
 });
 
-test('apresenta os três momentos com imagens otimizadas e carregamento adiado', () => {
-  assert.match(html, /<h2 id="experiences-title"[^>]*>\s*<span>Experiências que<\/span>\s*<span>fazem o tempo<\/span>\s*<span>desacelerar\.<\/span>\s*<\/h2>/);
-  assert.match(html, /Banho entre o verde/);
-  assert.match(html, /Sabores da Quinta/);
-  assert.match(html, /Noites ao redor do fogo/);
-
-  const experienceImages = [...html.matchAll(/<img class="experience-card-image"[^>]+>/g)].map(([tag]) => tag);
-  assert.equal(experienceImages.length, 3);
-  for (const tag of experienceImages) {
+test('apresenta quatro experiências como painéis de foto que levam à página de cada uma', () => {
+  assert.match(markup, /<h2 id="experiences-title"[^>]*>\s*<span>Experiências que<\/span>\s*<span>fazem o tempo<\/span>\s*<span>desacelerar\.<\/span>\s*<\/h2>/);
+  for (const name of ['Café da manhã', 'Banheira natural', 'Fogueira ao ar livre', 'Serra da Ibiapaba']) assert.match(markup, new RegExp(name));
+  const links = [...markup.matchAll(/<a class="experience-link" href="(experiencias\.html#[a-z-]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(links, ['experiencias.html#cafe-da-manha', 'experiencias.html#jacuzzi-rustica', 'experiencias.html#fogueira', 'experiencias.html#serra-da-ibiapaba']);
+  const images = [...markup.matchAll(/<img class="experience-card-image"[^>]+>/g)].map(([tag]) => tag);
+  assert.equal(images.length, 4);
+  for (const tag of images) {
     assert.match(tag, /src="[^"]+\.webp"/);
+    assert.match(tag, /srcset="/);
+    assert.match(tag, /alt="[^"]+"/);
     assert.match(tag, /loading="lazy"/);
     assert.match(tag, /decoding="async"/);
     assert.match(tag, /width="\d+" height="\d+"/);
   }
+  assert.equal((markup.match(/class="experience-cta"/g) || []).length, 4);
 });
 
-test('organiza o título do banner em três linhas no desktop e mantém a leitura fluida no mobile', () => {
-  assert.match(css, /@media\s*\(min-width:\s*761px\)[\s\S]*?\.experiences-intro h2 > span\s*\{[\s\S]*?display:\s*block;[\s\S]*?white-space:\s*nowrap;/);
+test('o CTA geral abre a página completa de experiências', () => {
+  assert.match(markup, /<a class="experiences-button" href="experiencias\.html"[^>]*>Ver todas as experiências<\/a>/);
 });
 
-test('o banner quadrado cria hierarquia tipográfica e ritmo editorial somente no mobile', () => {
-  assert.match(css, /@media\s*\(max-width:\s*600px\)[\s\S]*?\.experiences-layout\s*\{[\s\S]*?padding:\s*clamp\(34px,\s*10vw,\s*48px\)\s+22px\s+18px/);
-  assert.match(css, /@media\s*\(max-width:\s*600px\)[\s\S]*?\.experiences-intro\s*\{[\s\S]*?width:\s*min\(100%,\s*390px\)/);
-  assert.match(css, /@media\s*\(max-width:\s*600px\)[\s\S]*?\.experiences-intro h2\s*\{[\s\S]*?font-size:\s*clamp\(2\.35rem,\s*10\.5vw,\s*2\.85rem\);[\s\S]*?line-height:\s*\.98/);
-  assert.match(css, /@media\s*\(max-width:\s*600px\)[\s\S]*?\.experiences-intro > p:last-child\s*\{[\s\S]*?max-width:\s*29ch;[\s\S]*?margin-top:\s*16px;[\s\S]*?font-size:\s*\.875rem;[\s\S]*?line-height:\s*1\.55/);
+test('o título é centralizado: balanceado no desktop e em duas linhas no mobile', () => {
+  assert.match(css, /\.experiences-intro h2\s*\{[^}]*margin:\s*0 auto[^}]*text-wrap:\s*balance/s);
+  assert.match(css, /@media\s*\(max-width:\s*600px\)[\s\S]*?\.experiences-intro h2\s*\{[^}]*text-wrap:\s*balance/);
+  assert.doesNotMatch(markup, /experiences-eyebrow|experience-index|experience-note"[^>]*>[^<]*Entre o verde/);
 });
 
-test('usa a nova imagem panorâmica otimizada como cenário principal', () => {
-  assert.match(html, /<img class="experiences-background"(?: data-motion="settle")? src="assets\/experiencias\/jardim-spa-principal\.webp" alt="" width="1916" height="821" loading="lazy" decoding="async" aria-hidden="true" \/>/);
-  assert.match(html, /<picture class="experiences-background experiences-background--mobile"[\s\S]*?<source type="image\/avif"[\s\S]*?<img src="assets\/performance\/experiencias-mobile-768\.webp"/);
-});
-
-test('o menu e o painel abrem a página completa de experiências', () => {
-  assert.match(html, /<a class="nav-link" href="experiencias\.html">Experiências<\/a>/);
-  assert.match(html, /<a class="experiences-button" href="experiencias\.html">/);
-  assert.match(html, /Ver todas as experiências/);
-  assert.doesNotMatch(html, /<button class="experiences-button"[^>]+disabled/);
-});
-
-test('o painel de experiências e seus elementos usam cantos retos', () => {
-  assert.match(css, /\.experiences-panel\s*\{[^}]*border-radius:\s*0/s);
-  assert.match(css, /\.experiences-panel::before\s*\{[^}]*border-radius:\s*0/s);
-  assert.match(css, /\.experience-card\s*\{[^}]*border-radius:\s*0/s);
-  assert.match(css, /\.experience-card-image\s*\{[^}]*border-radius:\s*0/s);
-});
-
-test('a composição de experiências entra uma vez, como um conjunto, sem animar cada card', () => {
-  const experiencesMarkup = html.slice(
-    html.indexOf('<section class="experiences"'),
-    html.indexOf('</section>', html.indexOf('<section class="experiences"')) + '</section>'.length,
-  );
-  assert.doesNotMatch(experiencesMarkup, /data-reveal/);
-  assert.match(experiencesMarkup, /<h2 id="experiences-title" data-motion="lines"/);
-  assert.match(experiencesMarkup, /<article class="experiences-panel"[^>]*data-motion="rise"/);
-  assert.match(experiencesMarkup, /<img class="experiences-background" data-motion="settle"/);
-  // Uma entrada por contêiner: o painel sobe e os cards vêm junto.
-  assert.doesNotMatch(experiencesMarkup, /class="experience-card"[^>]*data-motion/);
+test('a coreografia segue o sistema do site: título em linhas, fotos em cortina, sem animação dentro dos painéis', () => {
+  assert.doesNotMatch(markup, /data-reveal/);
+  assert.match(markup, /<h2 id="experiences-title" data-motion="lines"/);
+  assert.equal((markup.match(/<li class="experience-item" data-motion="image"/g) || []).length, 4);
+  assert.equal((markup.match(/data-motion=/g) || []).length, 6);
   assert.doesNotMatch(script, /data-reveal-repeat|revealObserver/);
 });
 
-test('o layout é imersivo, responsivo e possui fallback para o vidro', () => {
-  assert.match(css, /\.experiences\s*\{[^}]*min-height:\s*max\(640px,\s*82svh\)/s);
-  assert.match(css, /\.experiences-layout\s*\{[^}]*grid-template-columns:/s);
-  assert.match(css, /\.experiences-panel\s*\{[^}]*backdrop-filter:\s*blur\(/s);
-  assert.match(css, /@supports\s+not\s+\(backdrop-filter:\s*blur\(1px\)\)/);
-  assert.match(css, /@media\s+\(max-width:\s*900px\)[\s\S]*?\.experiences-layout\s*\{[^}]*grid-template-columns:\s*1fr/s);
-  assert.match(css, /@media\s+\(max-width:\s*900px\)[\s\S]*?\.experiences\s*\{[^}]*min-height:\s*100svh/s);
-  assert.match(css, /@media\s+\(max-width:\s*600px\)[\s\S]*?\.experiences-background--mobile\s*\{[^}]*display:\s*block[^}]*object-position:\s*center center/s);
+test('o desktop usa painéis em largura total que se expandem sem redimensionar a foto', () => {
+  assert.match(css, /\.experiences-list\s*\{[^}]*display:\s*flex[^}]*container-type:\s*inline-size/s);
+  assert.match(css, /\.experience-item\s*\{[^}]*flex:\s*1 1 0[^}]*transition:\s*flex-grow/s);
+  assert.match(css, /\.experience-item:hover,\s*\.experience-item:focus-within\s*\{\s*flex-grow:/);
+  assert.match(css, /\.experience-card-image\s*\{[^}]*width:\s*46cqw/s);
+  assert.match(css, /\.experience-more\s*\{[^}]*max-height:\s*0/s);
+  assert.doesNotMatch(css, /\.experience-(?:item|link|media)\s*\{[^}]*border-radius:\s*[1-9]/s);
+});
+
+test('até 900px os painéis viram carrossel com o próximo cartão à vista e texto sempre aberto', () => {
+  assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.experiences-list\s*\{[^}]*overflow-x:\s*auto[^}]*scroll-snap-type:\s*x mandatory/s);
+  assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.experience-item\s*\{[^}]*aspect-ratio:\s*3 \/ 4\.4/s);
+  assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.experience-more\s*\{[^}]*max-height:\s*none/s);
+  assert.match(css, /@media\s*\(max-width:\s*600px\)[\s\S]*?\.experience-item\s*\{[^}]*flex-basis:\s*82%/s);
   assert.match(css, /\.experiences\s*\{[^}]*scroll-margin-top:/s);
 });
