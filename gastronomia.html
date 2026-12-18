@@ -15,7 +15,8 @@
     <link rel="stylesheet" href="fonts.css?v=20261015-font-display" />
     <link rel="stylesheet" href="styles.css?v=20261218-home-motion" />
     <link rel="stylesheet" href="site-menu.css?v=20261218-menu-foto" />
-    <link rel="stylesheet" href="gastronomia.css?v=20261218-site-menu" />
+    <link rel="stylesheet" href="gastronomia.css?v=20261218-site-motion" />
+    <link rel="stylesheet" href="home-motion.css?v=20261218-site-motion" />
     <link rel="preload" as="style" href="assets/footer/footer.css?v=20261008-mobile-accordions" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="assets/footer/footer.css?v=20261008-mobile-accordions" /></noscript>
     <script type="application/ld+json">
@@ -98,48 +99,48 @@
       </div>
     </header>
     <main id="conteudo">
-      <section class="restaurant-hero" aria-labelledby="restaurant-title" data-restaurant-hero data-site-hero>
-        <picture class="restaurant-hero-media"><source media="(max-width: 700px)" srcset="assets/gastronomia/hero-mobile-480.webp 480w, assets/gastronomia/hero-mobile-828.webp 828w" sizes="100vw" /><img src="assets/gastronomia/hero-desktop-1600.webp" srcset="assets/gastronomia/hero-desktop-960.webp 960w, assets/gastronomia/hero-desktop-1600.webp 1600w" sizes="100vw" alt="Salão do Flor de Laranjeira iluminado por luminárias artesanais em uma noite acolhedora" width="1600" height="1000" fetchpriority="high" decoding="async" /></picture>
+      <section class="restaurant-hero" aria-labelledby="restaurant-title" data-restaurant-hero data-site-hero data-motion-scope>
+        <picture class="restaurant-hero-media" data-motion="photo"><source media="(max-width: 700px)" srcset="assets/gastronomia/hero-mobile-480.webp 480w, assets/gastronomia/hero-mobile-828.webp 828w" sizes="100vw" /><img src="assets/gastronomia/hero-desktop-1600.webp" srcset="assets/gastronomia/hero-desktop-960.webp 960w, assets/gastronomia/hero-desktop-1600.webp 1600w" sizes="100vw" alt="Salão do Flor de Laranjeira iluminado por luminárias artesanais em uma noite acolhedora" width="1600" height="1000" fetchpriority="high" decoding="async" /></picture>
         <span class="restaurant-hero-shade" aria-hidden="true"></span>
         <div class="restaurant-hero-content">
-          <p class="restaurant-kicker">RESTAURANTE DA QUINTA</p>
-          <img class="restaurant-brandmark" src="assets/experiencias/gastronomia/flor-de-laranjeira-logo.webp" alt="Flor de Laranjeira" width="480" height="368" />
-          <h1 id="restaurant-title">Uma noite para saborear <em>sem pressa.</em></h1>
-          <a class="restaurant-button restaurant-button--light" data-restaurant-reservation href="https://wa.me/5588999279960?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20uma%20mesa%20no%20restaurante%20Flor%20de%20Laranjeira.%0AData%3A%20%0AHor%C3%A1rio%3A%20%0AQuantidade%20de%20pessoas%3A%20" target="_blank" rel="noopener noreferrer" aria-label="Reservar uma mesa no Flor de Laranjeira pelo WhatsApp (abre em nova aba)"><span>Reservar uma mesa</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg></a>
+          <p class="restaurant-kicker" data-motion="wipe" data-motion-delay="280">RESTAURANTE DA QUINTA</p>
+          <img class="restaurant-brandmark" data-motion="soft" data-motion-delay="380" src="assets/experiencias/gastronomia/flor-de-laranjeira-logo.webp" alt="Flor de Laranjeira" width="480" height="368" />
+          <h1 id="restaurant-title" data-motion="lines" data-motion-delay="460">Uma noite para saborear <em>sem pressa.</em></h1>
+          <a class="restaurant-button restaurant-button--light" data-restaurant-reservation data-motion="fade" data-motion-delay="900" href="https://wa.me/5588999279960?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20uma%20mesa%20no%20restaurante%20Flor%20de%20Laranjeira.%0AData%3A%20%0AHor%C3%A1rio%3A%20%0AQuantidade%20de%20pessoas%3A%20" target="_blank" rel="noopener noreferrer" aria-label="Reservar uma mesa no Flor de Laranjeira pelo WhatsApp (abre em nova aba)"><span>Reservar uma mesa</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg></a>
         </div>
       </section>
 
-      <section class="restaurant-intro restaurant-section" aria-labelledby="restaurant-intro-title">
-        <div class="restaurant-intro-copy" data-reveal>
-          <p class="restaurant-eyebrow">FLOR DE LARANJEIRA</p>
-          <h2 id="restaurant-intro-title">Um encontro entre aconchego e sabor.</h2>
-          <p>O Flor de Laranjeira é um restaurante intimista e romântico, com luz baixa, lareira, vinhos e gastronomia artesanal. Um espaço pensado para conversas longas, celebrações discretas e momentos inesquecíveis.</p>
-          <p>A atmosfera da serra continua à mesa, com cuidado em cada detalhe e o ritmo tranquilo que faz parte da Quinta.</p>
+      <section class="restaurant-intro restaurant-section" aria-labelledby="restaurant-intro-title" data-motion-scope>
+        <div class="restaurant-intro-copy">
+          <p class="restaurant-eyebrow" data-motion="wipe" data-motion-delay="120">FLOR DE LARANJEIRA</p>
+          <h2 id="restaurant-intro-title" data-motion="lines" data-motion-delay="200">Um encontro entre aconchego e sabor.</h2>
+          <p data-motion="fade" data-motion-delay="400">O Flor de Laranjeira é um restaurante intimista e romântico, com luz baixa, lareira, vinhos e gastronomia artesanal. Um espaço pensado para conversas longas, celebrações discretas e momentos inesquecíveis.</p>
+          <p data-motion="fade" data-motion-delay="480">A atmosfera da serra continua à mesa, com cuidado em cada detalhe e o ritmo tranquilo que faz parte da Quinta.</p>
         </div>
-        <figure class="restaurant-intro-photo" data-reveal><picture><source srcset="assets/gastronomia/intro-mesa-640.webp 640w, assets/gastronomia/intro-mesa-1000.webp 1000w" sizes="(max-width: 760px) 88vw, 35vw" /><img src="assets/gastronomia/intro-mesa-1000.webp" alt="Mesa preparada sob luminárias artesanais no Flor de Laranjeira" width="1000" height="1498" loading="lazy" decoding="async" /></picture></figure>
+        <figure class="restaurant-intro-photo" data-motion="window"><picture><source srcset="assets/gastronomia/intro-mesa-640.webp 640w, assets/gastronomia/intro-mesa-1000.webp 1000w" sizes="(max-width: 760px) 88vw, 35vw" /><img src="assets/gastronomia/intro-mesa-1000.webp" alt="Mesa preparada sob luminárias artesanais no Flor de Laranjeira" width="1000" height="1498" loading="lazy" decoding="async" /></picture></figure>
       </section>
 
-      <section class="restaurant-atmosphere" aria-labelledby="atmosphere-title">
-        <div class="restaurant-section restaurant-atmosphere-intro" data-reveal><h2 id="atmosphere-title">Luz suave, fogo aceso e tempo de sobra.</h2><p>Mesas acolhedoras, vinhos e uma lareira que convida a prolongar a conversa.</p></div>
+      <section class="restaurant-atmosphere" aria-labelledby="atmosphere-title" data-motion-scope>
+        <div class="restaurant-section restaurant-atmosphere-intro"><h2 id="atmosphere-title" data-motion="lines">Luz suave, fogo aceso e tempo de sobra.</h2><p data-motion="fade" data-motion-delay="200">Mesas acolhedoras, vinhos e uma lareira que convida a prolongar a conversa.</p></div>
         <div class="restaurant-atmosphere-grid">
-          <figure class="restaurant-atmosphere-main" data-reveal><img src="assets/gastronomia/ambiente-sala.webp" alt="Lareira acesa e poltronas no salão noturno do restaurante" width="1200" height="800" loading="lazy" decoding="async" /></figure>
-          <figure class="restaurant-atmosphere-fire" data-reveal><img src="assets/gastronomia/atmosfera-fogo.webp" alt="Lareira acesa no Flor de Laranjeira durante a noite" width="900" height="1346" loading="lazy" decoding="async" /></figure>
-          <figure class="restaurant-atmosphere-wines" data-reveal><img src="assets/gastronomia/atmosfera-vinhos.webp" alt="Adega com seleção de vinhos do Flor de Laranjeira" width="900" height="1600" loading="lazy" decoding="async" /></figure>
+          <figure class="restaurant-atmosphere-main" data-motion="image" data-motion-delay="260"><img src="assets/gastronomia/ambiente-sala.webp" alt="Lareira acesa e poltronas no salão noturno do restaurante" width="1200" height="800" loading="lazy" decoding="async" /></figure>
+          <figure class="restaurant-atmosphere-fire" data-motion="image" data-motion-delay="380"><img src="assets/gastronomia/atmosfera-fogo.webp" alt="Lareira acesa no Flor de Laranjeira durante a noite" width="900" height="1346" loading="lazy" decoding="async" /></figure>
+          <figure class="restaurant-atmosphere-wines" data-motion="image" data-motion-delay="470"><img src="assets/gastronomia/atmosfera-vinhos.webp" alt="Adega com seleção de vinhos do Flor de Laranjeira" width="900" height="1600" loading="lazy" decoding="async" /></figure>
         </div>
       </section>
 
-      <section class="restaurant-menu restaurant-section" aria-labelledby="menu-title">
-        <div class="restaurant-menu-copy" data-reveal><p class="restaurant-eyebrow">GASTRONOMIA ARTESANAL</p><h2 id="menu-title">Sabores preparados com intenção.</h2><p>Uma cozinha artesanal, feita para ser apreciada com calma. A apresentação cuidadosa e a luz da mesa transformam cada refeição em parte da experiência.</p></div>
+      <section class="restaurant-menu restaurant-section" aria-labelledby="menu-title" data-motion-scope>
+        <div class="restaurant-menu-copy"><p class="restaurant-eyebrow" data-motion="wipe">GASTRONOMIA ARTESANAL</p><h2 id="menu-title" data-motion="lines" data-motion-delay="90">Sabores preparados com intenção.</h2><p data-motion="fade" data-motion-delay="280">Uma cozinha artesanal, feita para ser apreciada com calma. A apresentação cuidadosa e a luz da mesa transformam cada refeição em parte da experiência.</p></div>
         <div class="restaurant-dishes">
-          <figure class="restaurant-dish restaurant-dish--wide" data-reveal><img src="assets/gastronomia/prato-vela.webp" alt="Prato servido à luz de vela em uma mesa do restaurante" width="1200" height="900" loading="lazy" decoding="async" /></figure>
-          <figure class="restaurant-dish" data-reveal><img src="assets/gastronomia/prato-salmao.webp" alt="Prato artesanal servido sobre louça clara" width="900" height="900" loading="lazy" decoding="async" /></figure>
-          <figure class="restaurant-dish" data-reveal><img src="assets/gastronomia/prato-risoto.webp" alt="Risoto artesanal apresentado em prato escuro" width="900" height="900" loading="lazy" decoding="async" /></figure>
+          <figure class="restaurant-dish restaurant-dish--wide" data-motion="image" data-motion-delay="200"><img src="assets/gastronomia/prato-vela.webp" alt="Prato servido à luz de vela em uma mesa do restaurante" width="1200" height="900" loading="lazy" decoding="async" /></figure>
+          <figure class="restaurant-dish" data-motion="image" data-motion-delay="320"><img src="assets/gastronomia/prato-salmao.webp" alt="Prato artesanal servido sobre louça clara" width="900" height="900" loading="lazy" decoding="async" /></figure>
+          <figure class="restaurant-dish" data-motion="image" data-motion-delay="410"><img src="assets/gastronomia/prato-risoto.webp" alt="Risoto artesanal apresentado em prato escuro" width="900" height="900" loading="lazy" decoding="async" /></figure>
         </div>
       </section>
 
-      <section class="restaurant-reservations" id="reservas-restaurante" aria-labelledby="reservations-title">
-        <div class="restaurant-reservations-media"><picture><source srcset="assets/gastronomia/reservas-sala-640.webp 640w, assets/gastronomia/reservas-sala-1000.webp 1000w" sizes="(max-width: 760px) 100vw, 45vw" /><img src="assets/gastronomia/reservas-sala-1000.webp" alt="Salão do Flor de Laranjeira iluminado para o jantar" width="1000" height="1496" loading="lazy" decoding="async" /></picture></div>
-        <div class="restaurant-reservations-panel" data-reveal>
+      <section class="restaurant-reservations" id="reservas-restaurante" aria-labelledby="reservations-title" data-motion-scope>
+        <div class="restaurant-reservations-media" data-motion="image-x"><picture><source srcset="assets/gastronomia/reservas-sala-640.webp 640w, assets/gastronomia/reservas-sala-1000.webp 1000w" sizes="(max-width: 760px) 100vw, 45vw" /><img src="assets/gastronomia/reservas-sala-1000.webp" alt="Salão do Flor de Laranjeira iluminado para o jantar" width="1000" height="1496" loading="lazy" decoding="async" /></picture></div>
+        <div class="restaurant-reservations-panel" data-motion="rise" data-motion-delay="200">
           <p class="restaurant-eyebrow">FUNCIONAMENTO E RESERVAS</p><h2 id="reservations-title">Planeje sua experiência à mesa.</h2>
           <dl class="restaurant-hours"><div><dt>Dias</dt><dd>Terça-feira a domingo e feriados</dd></div><div><dt>Almoço</dt><dd><time datetime="12:00">12h</time> às <time datetime="15:00">15h</time></dd></div><div><dt>Jantar</dt><dd><time datetime="18:00">18h</time> às <time datetime="22:00">22h</time></dd></div></dl>
           <div class="restaurant-reservation-copy"><p>O restaurante funciona mediante reserva, exceto para hóspedes da pousada.</p><p>Para solicitar sua mesa, informe data, horário e quantidade de pessoas. É necessário o pagamento de um valor antecipado, que varia conforme a quantidade de pessoas e será informado durante o atendimento.</p></div>
@@ -147,29 +148,29 @@
         </div>
       </section>
 
-      <section class="restaurant-closing" aria-labelledby="closing-title">
-        <img src="assets/gastronomia/hero-desktop-1600.webp" alt="Salão iluminado do Flor de Laranjeira" width="1600" height="1000" loading="lazy" decoding="async" />
-        <span aria-hidden="true"></span><div data-reveal><p class="restaurant-eyebrow">FLOR DE LARANJEIRA</p><h2 id="closing-title">Reserve uma noite para lembrar.</h2><a class="restaurant-button restaurant-button--light" data-restaurant-reservation href="https://wa.me/5588999279960?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20uma%20mesa%20no%20restaurante%20Flor%20de%20Laranjeira.%0AData%3A%20%0AHor%C3%A1rio%3A%20%0AQuantidade%20de%20pessoas%3A%20" target="_blank" rel="noopener noreferrer" aria-label="Reservar uma mesa no Flor de Laranjeira pelo WhatsApp (abre em nova aba)"><span>Reservar pelo WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg></a></div>
+      <section class="restaurant-closing" aria-labelledby="closing-title" data-motion-scope>
+        <img data-motion="settle" src="assets/gastronomia/hero-desktop-1600.webp" alt="Salão iluminado do Flor de Laranjeira" width="1600" height="1000" loading="lazy" decoding="async" />
+        <span aria-hidden="true"></span><div><p class="restaurant-eyebrow" data-motion="wipe" data-motion-delay="120">FLOR DE LARANJEIRA</p><h2 id="closing-title" data-motion="lines" data-motion-delay="200">Reserve uma noite para lembrar.</h2><a class="restaurant-button restaurant-button--light" data-restaurant-reservation data-motion="fade" data-motion-delay="440" href="https://wa.me/5588999279960?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20uma%20mesa%20no%20restaurante%20Flor%20de%20Laranjeira.%0AData%3A%20%0AHor%C3%A1rio%3A%20%0AQuantidade%20de%20pessoas%3A%20" target="_blank" rel="noopener noreferrer" aria-label="Reservar uma mesa no Flor de Laranjeira pelo WhatsApp (abre em nova aba)"><span>Reservar pelo WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg></a></div>
       </section>
     </main>
     <a class="restaurant-floating-cta" data-restaurant-floating href="#reservas-restaurante" aria-label="Ir para reservas do restaurante"><span>Reservar uma mesa</span></a>
-    <footer class="site-footer" id="rodape" aria-labelledby="site-footer-title" data-site-footer>
+    <footer class="site-footer" id="rodape" aria-labelledby="site-footer-title" data-site-footer data-motion-scope>
       <img class="site-footer-backdrop" src="assets/footer/moldura-botanica-chale.png" alt="" width="1674" height="937" loading="lazy" decoding="async" />
       <div class="site-footer-inner">
-        <div class="site-footer-lead" data-reveal data-reveal-repeat>
+        <div class="site-footer-lead">
           <div class="site-footer-lead-copy">
-            <img class="site-footer-logo" src="assets/logo-quinta-dos-laranjais.png" alt="Quinta dos Laranjais" width="2172" height="724" loading="lazy" decoding="async" />
-            <h2 id="site-footer-title">Para uma experiência incrível</h2>
-            <p>Um refúgio na serra para descansar com privacidade, natureza e o cuidado de uma hospedagem feita sem pressa.</p>
+            <img class="site-footer-logo" data-motion="soft" src="assets/logo-quinta-dos-laranjais.png" alt="Quinta dos Laranjais" width="2172" height="724" loading="lazy" decoding="async" />
+            <h2 id="site-footer-title" data-motion="lines" data-motion-delay="90">Para uma experiência incrível</h2>
+            <p data-motion="fade" data-motion-delay="240">Um refúgio na serra para descansar com privacidade, natureza e o cuidado de uma hospedagem feita sem pressa.</p>
           </div>
-          <a class="site-footer-cta" href="index.html#reservas">
+          <a class="site-footer-cta" href="index.html#reservas" data-motion="fade" data-motion-delay="340">
             <span>Reservar</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
           </a>
         </div>
 
-        <div class="site-footer-grid" data-reveal data-reveal-repeat>
-          <nav class="site-footer-column" aria-label="Navegação do rodapé">
+        <div class="site-footer-grid">
+          <nav class="site-footer-column" data-motion="fade" data-motion-delay="0" aria-label="Navegação do rodapé">
             <h3>Navegação</h3>
             <ul>
               <li><a class="site-footer-link" href="index.html#inicio">Início</a></li>
@@ -182,7 +183,7 @@
             </ul>
           </nav>
 
-          <nav class="site-footer-column" aria-label="Chalés">
+          <nav class="site-footer-column" data-motion="fade" data-motion-delay="80" aria-label="Chalés">
             <h3>Chalés</h3>
             <ul>
               <li><a class="site-footer-link" href="index.html#acomodacoes">Laranja Lima</a></li>
@@ -191,7 +192,7 @@
             </ul>
           </nav>
 
-          <nav class="site-footer-column site-footer-column--experiences" aria-label="Experiências">
+          <nav class="site-footer-column site-footer-column--experiences" data-motion="fade" data-motion-delay="140" aria-label="Experiências">
             <h3>Experiências</h3>
             <ul>
               <li><a class="site-footer-link" href="experiencias.html#cafe-da-manha">Café da manhã</a></li>
@@ -204,7 +205,7 @@
             </ul>
           </nav>
 
-          <section class="site-footer-column site-footer-contact" aria-labelledby="site-footer-contact-title">
+          <section class="site-footer-column site-footer-contact" data-motion="fade" data-motion-delay="190" aria-labelledby="site-footer-contact-title">
             <h3 id="site-footer-contact-title">Contato e localização</h3>
             <address>
               <span>Sítio Tabatinga · Viçosa do Ceará</span>
@@ -219,7 +220,7 @@
           </section>
         </div>
 
-        <div class="site-footer-meta" data-reveal data-reveal-repeat>
+        <div class="site-footer-meta" data-motion="fade">
           <div class="site-footer-stay">
             <span><small>Check-in</small>14:00 às 17:00</span>
             <span><small>Check-out</small>Antes das 11:00</span>
@@ -253,7 +254,8 @@
 
     <script src="site-config.js?v=20261218-motor"></script>
     <script src="site-nav.js?v=20261218-site-menu"></script>
-    <script src="gastronomia-page.js?v=20261014-gastronomia-page-v1"></script>
+    <script src="home-motion.js?v=20261218-site-motion"></script>
+    <script src="gastronomia-page.js?v=20261218-site-motion"></script>
     <script src="assets/footer/footer.js?v=20261008-mobile-accordions"></script>
   </body>
 </html>

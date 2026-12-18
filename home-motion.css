@@ -1,5 +1,6 @@
 /*
- * Movimento da home (2026-12-18) — par com home-motion.js; mesma lógica e curvas da Casa PraiaMar.
+ * Movimento do site (2026-12-18) — par com home-motion.js; mesma lógica e curvas da Casa PraiaMar.
+ * Vale para a home, Experiências, Gastronomia e Contato: cada página só marca as seções com data-motion.
  *
  * Estados de cada [data-motion] (só com html.home-motion; sem JavaScript tudo fica visível):
  *   sem data-motion-state  → escondido, esperando aparecer na tela;
@@ -18,7 +19,7 @@
  *   image-x foto em moldura: cortina da esquerda para a direita
  *   window  foto que se abre como uma janela (mapa)
  *   settle  fundo fotográfico: só assenta a escala
- *   photo   foto da hero: assenta e clareia enquanto a cortina da abertura sobe
+ *   photo   foto da hero de cada página: assenta e clareia enquanto a cortina da abertura sobe
  *   rule    pergunta do FAQ: o filete se desenha e a pergunta aparece
  */
 
@@ -62,7 +63,8 @@ html.home-motion [data-motion="lines"][data-motion-state="in"] .m-word-inner {
   transition: transform 1000ms var(--m-ease-out);
   transition-delay: calc(var(--motion-delay, 0ms) + var(--m-line, 0ms));
 }
-html.home-motion [data-motion="wipe"][data-motion-state="in"] { transition: clip-path 1100ms var(--m-ease-out) var(--motion-delay, 0ms); }
+/* Recorte final explícito: de inset() para "none" o navegador não interpola e a cortina saltaria. */
+html.home-motion [data-motion="wipe"][data-motion-state="in"] { clip-path: inset(0); transition: clip-path 1100ms var(--m-ease-out) var(--motion-delay, 0ms); }
 html.home-motion [data-motion="fade"][data-motion-state="in"] {
   transition: opacity 760ms var(--m-ease-out), transform var(--m-reveal) var(--m-ease-out);
   transition-delay: var(--motion-delay, 0ms);
@@ -77,19 +79,40 @@ html.home-motion [data-motion="slide"][data-motion-state="in"] {
   transition-delay: var(--motion-delay, 0ms);
 }
 html.home-motion [data-motion="soft"][data-motion-state="in"] { transition: opacity 900ms var(--m-ease-out) var(--motion-delay, 0ms); }
+html.home-motion :is([data-motion="image"], [data-motion="image-x"], [data-motion="window"])[data-motion-state="in"] > * { clip-path: inset(0); }
 html.home-motion :is([data-motion="image"], [data-motion="image-x"])[data-motion-state="in"] > * { transition: clip-path 1000ms var(--m-ease-in-out) var(--motion-delay, 0ms); }
 html.home-motion [data-motion="window"][data-motion-state="in"] > * { transition: clip-path 1200ms var(--m-ease-in-out) var(--motion-delay, 0ms); }
 html.home-motion :is([data-motion="image"], [data-motion="image-x"], [data-motion="window"])[data-motion-state="in"] img { transition: transform var(--m-settle) var(--m-ease-out) var(--motion-delay, 0ms); }
+/* Foto direto na moldura (sem <picture>): a cortina e o assentamento correm juntos na mesma imagem. */
+html.home-motion :is([data-motion="image"], [data-motion="image-x"])[data-motion-state="in"] > img {
+  transition: clip-path 1000ms var(--m-ease-in-out), transform var(--m-settle) var(--m-ease-out);
+  transition-delay: var(--motion-delay, 0ms);
+}
 html.home-motion [data-motion="settle"][data-motion-state="in"] { transition: transform 1800ms var(--m-ease-out) var(--motion-delay, 0ms); }
 
-/* ---------- Hero: a foto assenta e clareia enquanto a cortina sobe; o título nasce das máscaras ---------- */
-.hero-media::after { content: ""; position: absolute; inset: 0; background: #2E160F; opacity: 0; pointer-events: none; }
-html.home-motion .hero-media[data-motion="photo"]:not([data-motion-state]) img { transform: scale(1.1); }
-html.home-motion .hero-media[data-motion="photo"]:not([data-motion-state])::after { opacity: .5; }
-html.home-motion .hero-media[data-motion="photo"][data-motion-state="in"] img { transition: transform 2400ms cubic-bezier(.16, 1, .3, 1) var(--motion-delay, 0ms); }
-html.home-motion .hero-media[data-motion="photo"][data-motion-state="in"]::after { transition: opacity 1600ms var(--m-ease-out) var(--motion-delay, 0ms); }
-html.home-motion .hero [data-motion="lines"][data-motion-state="in"] .m-word-inner { transition-duration: 1300ms; }
-html.home-motion .hero [data-motion="wipe"][data-motion-state="in"] { transition-duration: 1400ms; }
+/* ---------- Hero de cada página: a foto assenta e clareia enquanto a cortina sobe; o título nasce das máscaras ---------- */
+/* A moldura da foto (.hero-media, .experience-page-hero-media…) já é absoluta e recorta; o véu só existe na entrada. */
+[data-motion="photo"]::after { content: ""; position: absolute; inset: 0; background: #2E160F; opacity: 0; pointer-events: none; }
+html.home-motion [data-motion="photo"]:not([data-motion-state]) img { transform: scale(1.1); }
+html.home-motion [data-motion="photo"]:not([data-motion-state])::after { opacity: .5; }
+html.home-motion [data-motion="photo"][data-motion-state="in"] img { transition: transform 2400ms cubic-bezier(.16, 1, .3, 1) var(--motion-delay, 0ms); }
+html.home-motion [data-motion="photo"][data-motion-state="in"]::after { transition: opacity 1600ms var(--m-ease-out) var(--motion-delay, 0ms); }
+html.home-motion [data-site-hero] [data-motion="lines"][data-motion-state="in"] .m-word-inner { transition-duration: 1300ms; }
+html.home-motion [data-site-hero] [data-motion="wipe"][data-motion-state="in"] { transition-duration: 1400ms; }
+
+/* ---------- Contato: o painel sobe e o conteúdo assenta dentro dele, em onda (uma entrada só) ---------- */
+.contact-panel > .contact-eyebrow { --m-step: 140ms; }
+.contact-panel > h1 { --m-step: 210ms; }
+.contact-panel > .contact-intro { --m-step: 290ms; }
+.contact-details > div:nth-child(1) { --m-step: 370ms; }
+.contact-details > div:nth-child(2) { --m-step: 430ms; }
+.contact-details > div:nth-child(3) { --m-step: 480ms; }
+.contact-panel > .contact-action { --m-step: 540ms; }
+html.home-motion .contact-panel[data-motion="rise"]:not([data-motion-state]) :is(.contact-eyebrow, h1, .contact-intro, .contact-details > div, .contact-action) { opacity: 0; transform: translateY(var(--m-rise-sm)); }
+html.home-motion .contact-panel[data-motion="rise"][data-motion-state="in"] :is(.contact-eyebrow, h1, .contact-intro, .contact-details > div, .contact-action) {
+  transition: opacity 700ms var(--m-ease-out), transform var(--m-reveal) var(--m-ease-out);
+  transition-delay: calc(var(--motion-delay, 0ms) + var(--m-step, 0ms));
+}
 
 /* ---------- Sobre: a foto se abre; legenda, selo e números assentam sobre ela ---------- */
 html.home-motion .about-quinta-visual[data-motion="window"] > :is(figcaption, .about-quinta-brand-seal, .about-quinta-facts) { clip-path: none; }
@@ -125,12 +148,13 @@ html.home-motion .faq-item[data-motion="rule"][data-motion-state="in"] .faq-trig
   html.home-motion [data-motion] .m-word-inner,
   html.home-motion [data-motion] .faq-trigger,
   html.home-motion [data-motion] .about-quinta-facts > div,
+  html.home-motion .contact-panel[data-motion] *,
   html.home-motion [data-motion]::after {
     transform: none !important;
     clip-path: none !important;
   }
   html.home-motion [data-motion]:not([data-motion="settle"]):not([data-motion="photo"]):not([data-motion-state]) { opacity: 0; }
-  html.home-motion .hero-media[data-motion="photo"]::after { opacity: 0 !important; }
+  html.home-motion [data-motion="photo"]::after { opacity: 0 !important; }
   html.home-motion [data-motion][data-motion-state="in"] { transition: opacity 300ms ease-out !important; }
   html.home-motion [data-motion][data-motion-state="in"] *,
   html.home-motion [data-motion][data-motion-state="in"]::after { transition: none !important; }

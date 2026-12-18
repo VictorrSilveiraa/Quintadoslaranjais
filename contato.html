@@ -15,7 +15,8 @@
     <link rel="stylesheet" href="fonts.css?v=20261015-font-display" />
     <link rel="stylesheet" href="styles.css?v=20261218-home-motion" />
     <link rel="stylesheet" href="site-menu.css?v=20261218-menu-foto" />
-    <link rel="stylesheet" href="contato.css?v=20261218-site-menu" />
+    <link rel="stylesheet" href="contato.css?v=20261218-site-motion" />
+    <link rel="stylesheet" href="home-motion.css?v=20261218-site-motion" />
     <link rel="preload" as="style" href="assets/footer/footer.css?v=20261008-mobile-accordions" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="assets/footer/footer.css?v=20261008-mobile-accordions" /></noscript>
     <title>Contato — Quinta dos Laranjais</title>
@@ -68,15 +69,15 @@
     </header>
 
     <main id="conteudo">
-      <section class="contact-hero" data-site-hero aria-labelledby="contact-title">
-        <picture class="contact-hero-media">
+      <section class="contact-hero" data-site-hero aria-labelledby="contact-title" data-motion-scope>
+        <picture class="contact-hero-media" data-motion="photo">
           <source media="(max-width: 700px)" srcset="assets/contato/refugio-tropical-mobile.webp" />
           <img src="assets/contato/refugio-tropical.webp" srcset="assets/contato/refugio-tropical-mobile.webp 960w, assets/contato/refugio-tropical.webp 1672w" sizes="100vw" alt="Chalé da Quinta dos Laranjais entre árvores e jardim ao pôr do sol" width="1672" height="941" decoding="async" fetchpriority="high" />
         </picture>
         <span class="contact-hero-shade" aria-hidden="true"></span>
 
         <div class="contact-inner">
-          <article class="contact-panel">
+          <article class="contact-panel" data-motion="rise" data-motion-delay="320">
             <p class="contact-eyebrow">CONTATO</p>
             <h1 id="contact-title">Entre em contato</h1>
             <p class="contact-intro">Tire dúvidas sobre datas, chalés e experiências. Estamos aqui para ajudar você a planejar sua estadia na Quinta.</p>
@@ -105,23 +106,23 @@
       </section>
     </main>
 
-    <footer class="site-footer" id="rodape" aria-labelledby="site-footer-title" data-site-footer>
+    <footer class="site-footer" id="rodape" aria-labelledby="site-footer-title" data-site-footer data-motion-scope>
       <img class="site-footer-backdrop" src="assets/footer/moldura-botanica-chale.png" alt="" width="1674" height="937" loading="lazy" decoding="async" />
       <div class="site-footer-inner">
-        <div class="site-footer-lead" data-reveal data-reveal-repeat>
+        <div class="site-footer-lead">
           <div class="site-footer-lead-copy">
-            <img class="site-footer-logo" src="assets/logo-quinta-dos-laranjais.png" alt="Quinta dos Laranjais" width="2172" height="724" loading="lazy" decoding="async" />
-            <h2 id="site-footer-title">Para uma experiência incrível</h2>
-            <p>Um refúgio na serra para descansar com privacidade, natureza e o cuidado de uma hospedagem feita sem pressa.</p>
+            <img class="site-footer-logo" data-motion="soft" src="assets/logo-quinta-dos-laranjais.png" alt="Quinta dos Laranjais" width="2172" height="724" loading="lazy" decoding="async" />
+            <h2 id="site-footer-title" data-motion="lines" data-motion-delay="90">Para uma experiência incrível</h2>
+            <p data-motion="fade" data-motion-delay="240">Um refúgio na serra para descansar com privacidade, natureza e o cuidado de uma hospedagem feita sem pressa.</p>
           </div>
-          <a class="site-footer-cta" href="index.html#reservas">
+          <a class="site-footer-cta" href="index.html#reservas" data-motion="fade" data-motion-delay="340">
             <span>Reservar</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
           </a>
         </div>
 
-        <div class="site-footer-grid" data-reveal data-reveal-repeat>
-          <nav class="site-footer-column" aria-label="Navegação do rodapé">
+        <div class="site-footer-grid">
+          <nav class="site-footer-column" data-motion="fade" data-motion-delay="0" aria-label="Navegação do rodapé">
             <h3>Navegação</h3>
             <ul>
               <li><a class="site-footer-link" href="index.html#inicio">Início</a></li>
@@ -134,7 +135,7 @@
             </ul>
           </nav>
 
-          <nav class="site-footer-column" aria-label="Chalés">
+          <nav class="site-footer-column" data-motion="fade" data-motion-delay="80" aria-label="Chalés">
             <h3>Chalés</h3>
             <ul>
               <li><a class="site-footer-link" href="index.html#acomodacoes">Laranja Lima</a></li>
@@ -143,7 +144,7 @@
             </ul>
           </nav>
 
-          <nav class="site-footer-column site-footer-column--experiences" aria-label="Experiências">
+          <nav class="site-footer-column site-footer-column--experiences" data-motion="fade" data-motion-delay="140" aria-label="Experiências">
             <h3>Experiências</h3>
             <ul>
               <li><a class="site-footer-link" href="experiencias.html#cafe-da-manha">Café da manhã</a></li>
@@ -156,7 +157,7 @@
             </ul>
           </nav>
 
-          <section class="site-footer-column site-footer-contact" aria-labelledby="site-footer-contact-title">
+          <section class="site-footer-column site-footer-contact" data-motion="fade" data-motion-delay="190" aria-labelledby="site-footer-contact-title">
             <h3 id="site-footer-contact-title">Contato e localização</h3>
             <address>
               <span>Sítio Tabatinga · Viçosa do Ceará</span>
@@ -171,7 +172,7 @@
           </section>
         </div>
 
-        <div class="site-footer-meta" data-reveal data-reveal-repeat>
+        <div class="site-footer-meta" data-motion="fade">
           <div class="site-footer-stay">
             <span><small>Check-in</small>14:00 às 17:00</span>
             <span><small>Check-out</small>Antes das 11:00</span>
@@ -206,6 +207,7 @@
     <script src="site-config.js?v=20261218-motor"></script>
     <script src="anchor-navigation.js?v=20261002-stable-anchor-2"></script>
     <script src="site-nav.js?v=20261218-site-menu"></script>
+    <script src="home-motion.js?v=20261218-site-motion"></script>
     <script src="assets/footer/footer.js?v=20261008-mobile-accordions"></script>
   </body>
 </html>

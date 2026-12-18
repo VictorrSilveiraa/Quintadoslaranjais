@@ -510,44 +510,7 @@
   .experience-story-gallery:hover img { transform: scale(1.025); }
 }
 
-.experiences-page.motion-ready [data-reveal] {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity .78s cubic-bezier(.2, .75, .2, 1), transform .82s cubic-bezier(.2, .75, .2, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.experiences-page.motion-ready [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
-
-/* Observe the stable text container; animate each line of content in sequence. */
-.experiences-page.motion-ready .experience-page-hero-copy[data-reveal] {
-  opacity: 1;
-  transform: none;
-  transition: none;
-}
-
-.experiences-page.motion-ready .experience-page-hero-copy > * {
-  opacity: 0;
-  transform: translateY(-100px) scale(.96);
-  transition: opacity .18s ease;
-}
-
-.experiences-page.motion-ready .experience-page-hero-copy.is-visible > * {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  animation: experience-text-drop 1.25s both;
-}
-
-.experiences-page.motion-ready .experience-page-hero-copy.is-visible > h1 { animation-delay: 80ms; }
-.experiences-page.motion-ready .experience-page-hero-copy.is-visible > p { animation-delay: 340ms; }
-.experiences-page.motion-ready .experience-page-hero-copy.is-visible > a { animation-delay: 600ms; }
-
-@keyframes experience-text-drop {
-  0% { opacity: 0; transform: translateY(-100px) scale(.96); animation-timing-function: cubic-bezier(.22, .65, .3, 1); }
-  65% { opacity: 1; transform: translateY(7px) scale(1); animation-timing-function: ease-out; }
-  82% { opacity: 1; transform: translateY(-3px) scale(1); animation-timing-function: ease-in-out; }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
+/* Entradas: home-motion.css (data-motion), as mesmas da home — D033. */
 
 @media (max-width: 1100px) {
   .experience-story { gap: 60px; }
@@ -1150,7 +1113,4 @@
   .route-stop-photo img,
   .day-trip-photo img,
   .route-help-link { transition: none; }
-  .experiences-page [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .experiences-page.motion-ready .experience-page-hero-copy > *,
-  .experiences-page.motion-ready .experience-page-hero-copy.is-visible > * { opacity: 1; transform: none; transition: none; animation: none; }
 }

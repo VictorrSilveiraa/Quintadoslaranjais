@@ -6,7 +6,6 @@ const path = require('node:path');
 const root = __dirname;
 const pagePath = path.join(root, 'experiencias.html');
 const cssPath = path.join(root, 'experiencias-page.css');
-const scriptPath = path.join(root, 'experiencias-page.js');
 const serverPath = path.join(root, 'serve-lan.cjs');
 
 const read = (file) => fs.readFileSync(file, 'utf8');
@@ -30,8 +29,6 @@ test('a página de experiências não duplica o convite do restaurante independe
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
   assert.doesNotMatch(main, /id="gastronomia"/);
   assert.doesNotMatch(main, /restaurant-teaser|Flor de Laranjeira/);
-  const script = read(scriptPath);
-  assert.doesNotMatch(script, /gastronomyIsActive|gastronomyNavLink|key: 'gastronomia'/);
 });
 
 test('a navegação mantém Experiências ativa e retorna às seções da página inicial', () => {
@@ -79,19 +76,14 @@ test('a experiência de imersão usa a nova linguagem e a fotografia tropical ot
   assert.doesNotMatch(jacuzzi, /Sua jacuzzi entre o verde/);
 });
 
-test('a página carrega somente o script próprio e oferece animações recorrentes', () => {
+test('a página usa o movimento do site (uma vez só por seção), sem script próprio de reveal', () => {
   const html = read(pagePath);
   assert.match(html, /<link rel="stylesheet" href="styles\.css/);
   assert.match(html, /<link rel="stylesheet" href="experiencias-page\.css/);
-  assert.match(html, /<script src="experiencias-page\.js/);
-  assert.doesNotMatch(html, /<script src="script\.js/);
-  assert.ok(fs.existsSync(scriptPath), 'experiencias-page.js precisa existir');
-
-  const script = read(scriptPath);
-  assert.match(script, /IntersectionObserver/);
-  assert.match(script, /data-reveal-repeat/);
-  assert.match(script, /classList\.remove\('is-visible'\)/);
-  assert.match(script, /prefers-reduced-motion: reduce/);
+  assert.match(html, /<link rel="stylesheet" href="home-motion\.css/);
+  assert.match(html, /<script src="home-motion\.js/);
+  assert.doesNotMatch(html, /<script src="script\.js|experiencias-page\.js|data-reveal/);
+  assert.ok(!fs.existsSync(path.join(root, 'experiencias-page.js')));
 });
 
 test('o layout alterna composições, adapta-se ao mobile e evita rolagem horizontal', () => {
@@ -123,5 +115,6 @@ test('o servidor local disponibiliza a página e seus arquivos específicos', ()
   const server = read(serverPath);
   assert.match(server, /'experiencias\.html'/);
   assert.match(server, /'experiencias-page\.css'/);
-  assert.match(server, /'experiencias-page\.js'/);
+  assert.match(server, /'home-motion\.js'/);
+  assert.doesNotMatch(server, /'experiencias-page\.js'/);
 });

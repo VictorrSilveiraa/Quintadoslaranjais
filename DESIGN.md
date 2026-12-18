@@ -223,7 +223,7 @@ A barra usa papel creme, cantos retos, sombra ambiental, labels terracota e valo
 
 ### Motion
 
-Na home, o movimento segue a lógica da Casa PraiaMar (`home-motion.js` + `home-motion.css`, D032). Curvas: `cubic-bezier(.23, 1, .32, 1)` para entradas e `cubic-bezier(.77, 0, .175, 1)` para cortinas de foto; 900 ms para texto e cortinas, 1,4 s para a foto assentar.
+Em todas as páginas (home, Experiências, Gastronomia e Contato), o movimento segue a lógica da Casa PraiaMar (`home-motion.js` + `home-motion.css`, D032 e D033). Curvas: `cubic-bezier(.23, 1, .32, 1)` para entradas e `cubic-bezier(.77, 0, .175, 1)` para cortinas de foto; 900 ms para texto e cortinas, 1,4 s para a foto assentar.
 
 - **Uma vez só.** Cada elemento entra na primeira vez que aparece na tela e nunca mais: não some ao sair, não reanima ao voltar o scroll. O que ficou para trás sem ser visto (salto para âncora, página recarregada no meio) aparece pronto.
 - **Junto com a cortina.** A entrada da hero e do que estiver na tela acontece enquanto a cortina da abertura sobe.
@@ -233,7 +233,7 @@ Na home, o movimento segue a lógica da Casa PraiaMar (`home-motion.js` + `home-
 - **Leve.** Só `transform`, `opacity` e `clip-path` animam; um único observador para a página, sem ouvir a rolagem; ao terminar, o elemento perde as transições. A barra de reserva mantém o próprio movimento (encolher e encaixar) e não ganha entrada.
 - **Movimento reduzido** vira só esmaecimento de 300 ms; sem JavaScript, tudo aparece pronto.
 
-As outras páginas ainda usam `[data-reveal]` com fade curto (`cubic-bezier(.2,.75,.2,1)`) até receberem a mesma coreografia.
+Cada página só marca as próprias seções com `data-motion`; não existe mais sistema de entrada por página (`[data-reveal]`, keyframes de chegada). A busca não tem entradas: o carregamento e os resultados têm a própria transição.
 
 ## Do's and Don'ts
 

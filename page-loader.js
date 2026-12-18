@@ -123,7 +123,6 @@ html[data-intro="exiting"] .pl-mark{opacity:0;transform:translateY(-6vh);transit
 html[data-intro="leaving"] .page-loader{animation:pl-cover 560ms ${EASE_IN_OUT} both}
 html[data-intro="leaving"] .pl-mark{display:none}
 html:not([data-intro]) body *{animation-play-state:paused!important}
-html:not([data-intro]) [data-reveal].is-visible{opacity:0!important;transform:translateY(18px)!important;transition:none!important}
 @keyframes pl-stroke{to{stroke-dashoffset:0}}
 @keyframes pl-draw{to{clip-path:inset(0)}}
 @keyframes pl-bloom{from{opacity:0;transform:scale(.15) rotate(-28deg)}to{opacity:1;transform:none}}

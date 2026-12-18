@@ -69,7 +69,6 @@ const files = new Set([
   'booking-dates.js',
   'booking-guests.js',
   'script.js',
-  'experiencias-page.js',
   'chalet-gallery-data.js',
   'chalet-details.js',
   'chalet-gallery.js',

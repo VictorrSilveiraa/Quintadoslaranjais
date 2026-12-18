@@ -18,7 +18,6 @@
     const heroCta = hero?.querySelector('[data-restaurant-reservation]');
     const finalSection = document.querySelector('.restaurant-closing');
     const floatingCta = document.querySelector('[data-restaurant-floating]');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const state = { heroVisible: true, finalVisible: false, menuOpen: body.classList.contains('menu-is-open') };
 
     const renderFloatingCta = () => {
@@ -45,20 +44,7 @@
       if (finalSection) new IntersectionObserver(([entry]) => { state.finalVisible = entry.isIntersecting; renderFloatingCta(); }, { threshold: 0.08 }).observe(finalSection);
     }
 
-    const revealItems = [...document.querySelectorAll('[data-reveal]')];
-    if (reducedMotion || !('IntersectionObserver' in window)) {
-      revealItems.forEach((item) => item.classList.add('is-visible'));
-    } else {
-      body.classList.add('gastronomy-motion');
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      revealItems.forEach((item) => revealObserver.observe(item));
-    }
+    // Entradas das seções: home-motion.js (data-motion), o mesmo sistema da home.
     renderFloatingCta();
   }
 

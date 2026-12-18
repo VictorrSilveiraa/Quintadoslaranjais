@@ -12,7 +12,6 @@ const menuCss = fs.readFileSync('./site-menu.css', 'utf8');
 const styles = fs.readFileSync('./styles.css', 'utf8');
 const searchStyles = fs.readFileSync('./busca.css', 'utf8');
 const experiencesStyles = fs.readFileSync('./experiencias-page.css', 'utf8');
-const experiencesPage = fs.readFileSync('./experiencias-page.js', 'utf8');
 const server = fs.readFileSync('./serve-lan.cjs', 'utf8');
 const brandPages = ['index.html', 'busca.html', 'experiencias.html', 'contato.html', 'gastronomia.html']
   .map((file) => [file, fs.readFileSync(file, 'utf8')]);
@@ -118,5 +117,4 @@ test('menu aberto preserva acessibilidade: página inerte, Tab contido, Escape e
   assert.match(nav, /focusable\.at\(-1\)\?\.focus\(\)/);
   assert.match(nav, /document\.body\.classList\.toggle\('menu-is-open', open\)/);
   assert.match(menuCss, /\.site-menu a:focus-visible\s*\{\s*outline:\s*2px solid var\(--color-accent\)/);
-  assert.doesNotMatch(experiencesPage, /setMenuOpen|menuToggle/);
 });

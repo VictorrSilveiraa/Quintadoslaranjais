@@ -1,6 +1,7 @@
 /*
- * Movimento da home (2026-12-18) — mesma lógica da Casa PraiaMar, com a coreografia de cada seção da Quinta.
- * Par com home-motion.css. Decisões em DECISIONS.md (D032) e regras em DESIGN.md > Motion.
+ * Movimento do site (2026-12-18) — mesma lógica da Casa PraiaMar, com a coreografia de cada seção da Quinta.
+ * Par com home-motion.css; usado na home, em Experiências, Gastronomia e Contato. Decisões em DECISIONS.md (D032, D033)
+ * e regras em DESIGN.md > Motion.
  *
  * Regras:
  *   1. cada elemento [data-motion] entra UMA vez por visita, na primeira vez que aparece na tela;

@@ -171,48 +171,11 @@
 }
 
 .contact-action:focus-visible {
-  animation: none;
   outline: 3px solid var(--color-earth);
   outline-offset: 4px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .contact-panel {
-    animation: contact-panel-arrive .65s cubic-bezier(.2, .75, .2, 1) both;
-  }
-
-  .contact-panel > :is(.contact-eyebrow, h1, .contact-intro),
-  .contact-details > div {
-    animation: contact-copy-arrive .85s cubic-bezier(.2, .75, .2, 1) both;
-    animation-delay: var(--contact-arrival-delay);
-  }
-
-  .contact-eyebrow { --contact-arrival-delay: .18s; }
-  .contact-panel h1 { --contact-arrival-delay: .4s; }
-  .contact-intro { --contact-arrival-delay: .62s; }
-  .contact-details > div:nth-child(1) { --contact-arrival-delay: .88s; }
-  .contact-details > div:nth-child(2) { --contact-arrival-delay: 1.04s; }
-  .contact-details > div:nth-child(3) { --contact-arrival-delay: 1.2s; }
-
-  .contact-action {
-    animation: contact-action-arrive .85s ease-out 1.4s both;
-  }
-
-  @keyframes contact-panel-arrive {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes contact-copy-arrive {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes contact-action-arrive {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-}
+/* Entrada do painel: home-motion.css (data-motion="rise"), junto com a cortina da abertura — D033. */
 
 @media (max-width: 700px) {
   .contact-hero-media img { object-position: 61% center; }
@@ -237,11 +200,4 @@
 @media (prefers-reduced-motion: reduce) {
   .contact-action { transition: none; }
   .contact-action:hover { transform: none; }
-}
-
-.is-restored-navigation .contact-panel,
-.is-restored-navigation .contact-panel > :is(.contact-eyebrow, h1, .contact-intro),
-.is-restored-navigation .contact-details > div,
-.is-restored-navigation .contact-action {
-  animation: none !important;
 }

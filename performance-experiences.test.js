@@ -19,7 +19,7 @@ test('a hero mobile recebe prioridade sem bloquear a primeira pintura pelas font
 test('a hero e o logo entregam arquivos proporcionais ao viewport mobile', () => {
   const hero = html.slice(html.indexOf('<section class="experience-page-hero"'), html.indexOf('</section>'));
 
-  assert.match(hero, /<picture class="experience-page-hero-media">[\s\S]*?<source media="\(max-width: 900px\)" type="image\/avif"[^>]+experiencias-hero-480\.avif 480w, [^>]+experiencias-hero-768\.avif 768w/);
+  assert.match(hero, /<picture class="experience-page-hero-media"[^>]*>[\s\S]*?<source media="\(max-width: 900px\)" type="image\/avif"[^>]+experiencias-hero-480\.avif 480w, [^>]+experiencias-hero-768\.avif 768w/);
   assert.match(hero, /<img class="experience-page-hero-image"[^>]+decoding="sync"[^>]+fetchpriority="high"/);
   assert.match(html, /class="brand"[\s\S]*?<img src="assets\/performance\/logo-quinta-336\.webp"[^>]+width="336" height="112"/);
 });

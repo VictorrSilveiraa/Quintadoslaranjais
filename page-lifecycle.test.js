@@ -37,29 +37,27 @@ test('o ciclo diferencia navegação nova de restauração e reconcilia após pa
 
 test('o CSS impede rolagem suave e movimento de entrada durante restauração', () => {
   const styles = fs.readFileSync('./styles.css', 'utf8');
-  const contact = fs.readFileSync('./contato.css', 'utf8');
   assert.match(styles, /html\.is-restoring-scroll\s*\{[^}]*scroll-behavior:\s*auto\s*!important/);
-  assert.match(styles, /html\.is-restored-navigation\s+\[data-reveal\][\s\S]*?transition:\s*none\s*!important/);
-  assert.match(styles, /html\.is-restored-navigation\s+\.experience-page-hero-copy\s*>\s*\*[\s\S]*?animation:\s*none\s*!important/);
-  assert.match(contact, /\.is-restored-navigation\s+\.contact-panel[\s\S]*?animation:\s*none\s*!important/);
+  // As entradas de todas as páginas vêm de home-motion.js, que decide sozinho o que aparece pronto
+  // numa navegação restaurada; não sobra animação própria de página para desligar no CSS.
+  for (const file of ['styles.css', 'contato.css', 'experiencias-page.css', 'gastronomia.css']) {
+    assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /data-reveal|@keyframes (?:contact|experience)-|is-restored-navigation[^{]*\{[^}]*animation/, file);
+  }
 });
 
 test('controladores recalculam o estado depois que a rolagem é restaurada', () => {
   const nav = fs.readFileSync('./site-nav.js', 'utf8');
   const home = fs.readFileSync('./script.js', 'utf8');
   const mobileBooking = fs.readFileSync('./booking-mobile-experience.js', 'utf8');
-  const experiences = fs.readFileSync('./experiencias-page.js', 'utf8');
   assert.match(nav, /addEventListener\('site:scrollrestored',\s*scheduleNavUpdate/);
   assert.match(home, /addEventListener\('site:scrollrestored',\s*scheduleHeroCurtain/);
   assert.match(mobileBooking, /addEventListener\('site:scrollrestored',\s*scheduleFloatingButton/);
   // Em Experiências o cabeçalho é recalculado pelo site-nav.js compartilhado.
-  assert.match(fs.readFileSync('./experiencias.html', 'utf8'), /<script src="site-nav\.js[^"]*"><\/script>\s*<script src="experiencias-page\.js/);
-  assert.doesNotMatch(experiences, /setMenuOpen|menuToggle/);
+  assert.match(fs.readFileSync('./experiencias.html', 'utf8'), /<script src="site-nav\.js[^"]*"><\/script>\s*<script src="home-motion\.js/);
 });
 
 test('recarregamentos não reinstalam animações de entrada sobre o conteúdo restaurado', () => {
   const home = fs.readFileSync('./script.js', 'utf8');
-  const experiences = fs.readFileSync('./experiencias-page.js', 'utf8');
   const homeMotion = fs.readFileSync('./home-motion.js', 'utf8');
   // Na home, sem abertura (voltar/avançar), nada é escondido antes de a rolagem ser restaurada
   // e o que já está na tela aparece pronto; só o que vem abaixo anima ao ser visto.
@@ -68,8 +66,8 @@ test('recarregamentos não reinstalam animações de entrada sobre o conteúdo r
   assert.equal(initialState({ top: 100, bottom: 600, viewportHeight: 800, introSkipped: true }), 'done');
   assert.equal(initialState({ top: 900, bottom: 1400, viewportHeight: 800, introSkipped: true }), 'pending');
   assert.doesNotMatch(home, /revealObserver|data-reveal/);
-  assert.match(experiences, /const isRestoredNavigation = window\.PageLifecycle\?\.isRestoredNavigation\(\) \?\? false/);
-  assert.match(experiences, /'IntersectionObserver' in window && !prefersReducedMotion && !isRestoredNavigation/);
+  // As outras páginas usam o mesmo sistema; o script próprio de reveal de Experiências saiu.
+  assert.ok(!fs.existsSync('./experiencias-page.js'));
 });
 
 test('recarregar com hash preserva a posição restaurada em vez de iniciar outra rolagem', () => {

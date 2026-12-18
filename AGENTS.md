@@ -108,7 +108,7 @@ No mobile, preservar interações por toque, foco e retorno correto entre camada
 - `site-nav.js` — header, menu móvel, active section e navegação por âncoras.
 - `anchor-navigation.js` — cálculo de âncoras estáveis considerando elementos sticky/dock.
 - `section-navigation.js` — helper da página de experiências.
-- `home-motion.js` + `home-motion.css` — entradas da home (uma vez só, coreografia por seção; ver D032 e DESIGN.md > Motion). Marcação: `data-motion`, `data-motion-delay`, `data-motion-scope`, `data-motion-group`.
+- `home-motion.js` + `home-motion.css` — entradas de todas as páginas: home, Experiências, Gastronomia e Contato (uma vez só, coreografia por seção; ver D032, D033 e DESIGN.md > Motion). Marcação: `data-motion`, `data-motion-delay`, `data-motion-scope`, `data-motion-group`.
 - Respeitar `prefers-reduced-motion` onde já implementado.
 
 ### Avaliações

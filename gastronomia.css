@@ -148,10 +148,7 @@
 .restaurant-closing .restaurant-eyebrow { color: #ead6bd; }
 .restaurant-closing h2 { margin-bottom: 36px; }
 .restaurant-floating-cta { display: none; }
-
-[data-reveal] { opacity: 1; transform: none; }
-.gastronomy-motion [data-reveal]:not(.is-visible) { opacity: 0; transform: translateY(24px); }
-.gastronomy-motion [data-reveal] { transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+/* Entradas: home-motion.css (data-motion), as mesmas da home — D033. */
 
 @media (max-width: 900px) {
   .restaurant-section,
@@ -220,9 +217,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gastronomy-motion [data-reveal],
   .restaurant-button,
   .restaurant-dish img,
   .restaurant-floating-cta { transition: none !important; }
-  .gastronomy-motion [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
