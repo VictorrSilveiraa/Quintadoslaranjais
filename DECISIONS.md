@@ -249,3 +249,13 @@ A pedido do Victor, o cabeçalho de todas as páginas passou a seguir o da Casa 
 Arquivos: `site-menu.css` (barra e menu; cadastrado em `serve-lan.cjs`) e `site-nav.js` (estados `closed/entering/open/leaving`, página inerte com o menu aberto, Tab contido, Escape). Experiências deixou de ter código de menu próprio e carrega `site-nav.js`. As heroes de busca e Experiências agora começam sob a barra.
 
 Consequência: a barra de navegação horizontal do desktop deixou de existir; toda navegação passa pelo menu. Ao criar uma página nova, gerar o mesmo cabeçalho, marcar a hero com `data-site-hero` e carregar `site-menu.css` e `site-nav.js`.
+
+## D031 — Abertura "a flor de laranjeira desabrocha", com a lógica da Casa PraiaMar
+
+**Status:** vigente desde 2026-12-18.
+
+A pedido do Victor, o site ganhou a mesma tela de abertura da Casa PraiaMar (`components/Loader.tsx`), com a marca da Quinta: sobre o marrom profundo (`#2E160F`), o ramo da logo se desenha, a flor de laranjeira abre pétala a pétala, um ponto laranja acende no miolo e o nome "Quinta dos Laranjais" se escreve da esquerda para a direita, com uma linha de progresso embaixo. Os tempos são os da Casa: mínimo de 1,9 s desde o início da navegação, saída quando a foto principal (`[data-site-hero] img`, ou a primeira imagem não preguiçosa do `<main>`) está decodificada, teto de 2,8 s, cortina subindo em 950 ms com a marca subindo e sumindo um pouco antes. Ao clicar num link para outra página do site a cortina sobe de baixo, cobre a página e então navega; a página seguinte já abre coberta e repete a abertura. Voltar/avançar e a chegada à busca (que tem a transição própria de `search-loading.js`) pulam a abertura. Movimento reduzido usa tempos curtos e só esmaecimento; um failsafe tira a cortina aos 6 s.
+
+Arquivos: `page-loader.js` (um só arquivo, síncrono no `<head>` de cada página logo após `page-lifecycle.js`; injeta estilo e marcação como filho do `<html>` para pintar antes do `<body>`; cadastrado em `serve-lan.cjs`) e `assets/brand/loader-wordmark.webp` (nome recortado da logo, em creme). O ramo é SVG redesenhado sobre a logo original. Estados em `html[data-intro]`: ausente (abrindo), `exiting`, `done`, `leaving`. Enquanto a cortina está na tela, as animações do `<body>` ficam pausadas e as revelações `[data-reveal]` seguradas, para a entrada da página acontecer junto com a subida da cortina.
+
+Consequência: página nova precisa carregar `page-loader.js` no `<head>`. Um link que não deve acionar a cortina recebe `data-no-loader`.

@@ -9,6 +9,7 @@ const port = SiteConfig.local.port;
 const files = new Set([
   'site-config.js',
   'page-lifecycle.js',
+  'page-loader.js',
   'fonts.css',
   'index.html',
   'experiencias.html',
