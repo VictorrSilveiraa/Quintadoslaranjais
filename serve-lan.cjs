@@ -55,6 +55,7 @@ const files = new Set([
   'booking-morph.js',
   'booking-search.js',
   'availability-client.js',
+  'calendar-motion.js',
   'search-results-model.js',
   'chalet-data.js',
   'chalet-arrival.js',

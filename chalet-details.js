@@ -268,19 +268,20 @@
     });
     paintRangeVisuals();
     const nights = stayNights(checkin.value, checkout.value);
-    calendar.querySelector('.chalet-modal-calendar-title').textContent = nights
+    CalendarMotion.setText(calendar.querySelector('.chalet-modal-calendar-title'), nights
       ? `${nights} ${nights === 1 ? 'noite' : 'noites'}`
-      : checkin.value ? 'Selecione o check-out' : 'Selecionar datas';
-    calendarSummary.textContent = nights
+      : checkin.value ? 'Selecione o check-out' : 'Selecionar datas');
+    CalendarMotion.setText(calendarSummary, nights
       ? `${shortFullDate.format(BookingDates.fromISO(checkin.value))} – ${shortFullDate.format(BookingDates.fromISO(checkout.value))}`
-      : checkin.value ? 'Escolha a data de saída da sua estadia.' : 'Adicione suas datas de viagem para ver os preços exatos.';
+      : checkin.value ? 'Escolha a data de saída da sua estadia.' : 'Adicione suas datas de viagem para ver os preços exatos.');
+    calendarSelections[0].parentElement.dataset.active = calendarField || '';
     availabilityNotice.textContent = availability.status === 'loading' ? 'Consultando os calendários…' : availability.status === 'unknown' ? 'Bloqueios indisponíveis no momento. Consulte a Quinta.' : availability.status === 'stale' ? 'Calendário desatualizado. Confirme no Airbnb.' : '';
     calendarSelections.forEach((selection) => {
       const field = selection.dataset.field, value = form.elements[field].value;
       selection.classList.toggle('is-active', field === calendarField);
       selection.classList.toggle('has-date', Boolean(value));
-      selection.querySelector('.chalet-modal-calendar-select strong').textContent = value
-        ? `${value.slice(8,10)}/${value.slice(5,7)}/${value.slice(0,4)}` : 'Adicionar data';
+      CalendarMotion.setText(selection.querySelector('.chalet-modal-calendar-select strong'), value
+        ? `${value.slice(8,10)}/${value.slice(5,7)}/${value.slice(0,4)}` : 'Adicionar data');
       selection.querySelector('.chalet-modal-calendar-remove').hidden = !value;
     });
     calendarClear.disabled = !checkin.value && !checkout.value;
@@ -318,18 +319,24 @@
     calendarSelectButtons.find((button) => button.dataset.field === field).focus({ preventScroll: true });
   }
   function selectDate(iso) {
+    if (CalendarMotion.isSettling(calendar)) return;
     if (calendarField === 'checkin') {
       checkin.value = iso;
       checkout.value = '';
-      const selected = BookingDates.fromISO(iso);
+      const selected = BookingDates.fromISO(iso), previousMonth = displayedMonth;
       displayedMonth = new Date(selected.getFullYear(), selected.getMonth(), 1);
       refreshDateLabels();
-      openCalendar('checkout', true, true);
+      openCalendar('checkout', false, true);
+      // O mês escolhido passa para a primeira coluna deslizando, sem salto seco.
+      CalendarMotion.slideMonths(calendar, CalendarMotion.monthDirection(previousMonth, displayedMonth));
+      CalendarMotion.popDay(calendar, iso);
     } else {
       checkout.value = iso;
       refreshDateLabels();
       renderCalendar();
-      closeCalendar(true);
+      CalendarMotion.popDay(calendar, iso);
+      CalendarMotion.sweepRange(calendar);
+      CalendarMotion.settleThenClose(calendar, () => closeCalendar(true));
     }
     updateCompatibility();
   }
@@ -450,10 +457,12 @@
   calendarPrev.addEventListener('click', () => {
     displayedMonth = BookingDates.shiftMonth(displayedMonth, -1);
     renderCalendar();
+    CalendarMotion.slideMonths(calendar, -1);
   });
   calendarNext.addEventListener('click', () => {
     displayedMonth = BookingDates.shiftMonth(displayedMonth, 1);
     renderCalendar();
+    CalendarMotion.slideMonths(calendar, 1);
   });
   calendar.addEventListener('pointerover', (event) => {
     const day = event.target.closest('.chalet-modal-calendar-days button:not(:disabled)');

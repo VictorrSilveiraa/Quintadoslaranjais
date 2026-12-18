@@ -54,9 +54,13 @@ body.has-chalet-modal { overflow: hidden; }
 .chalet-modal-calendar-summary { margin: 7px 0 0; color: var(--color-muted); font-size: var(--type-body-small); line-height: 1.4; }
 .availability-calendar-notice { min-height: 1.3em; margin: 5px 0 0; color: var(--color-text-muted); font: 400 .75rem/1.35 var(--font-body); }
 .availability-calendar-notice:empty { display: none; }
-.chalet-modal-calendar-selections { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
+.chalet-modal-calendar-selections { position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
 .chalet-modal-calendar-selection { position: relative; min-width: 0; border: 1px solid #c5bdb5; border-radius: 0; }
-.chalet-modal-calendar-selection.is-active { border: 2px solid var(--color-forest); }
+/* Moldura do campo ativo: um só elemento que desliza de check-in para check-out. */
+.chalet-modal-calendar-selections::after { content: ""; position: absolute; top: 0; left: 0; z-index: 2; width: calc((100% - 4px) / 2); height: 100%; border: 2px solid var(--color-forest); opacity: 0; pointer-events: none; transition: transform .32s cubic-bezier(.77,0,.175,1), opacity .2s ease; }
+.chalet-modal-calendar-selections[data-active="checkin"]::after { opacity: 1; }
+.chalet-modal-calendar-selections[data-active="checkout"]::after { opacity: 1; transform: translateX(calc(100% + 4px)); }
+.chalet-modal-calendar[data-settling] { pointer-events: none; }
 .chalet-modal-calendar-select { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; min-height: 52px; padding: 8px 27px 8px 11px; border: 0; background: transparent; color: var(--color-ink); text-align: left; cursor: pointer; }
 .chalet-modal-calendar-select small { color: var(--color-forest); font-size: var(--type-label); font-weight: 500; letter-spacing: .06em; }
 .chalet-modal-calendar-select strong { overflow: hidden; width: 100%; color: var(--color-ink); font-size: var(--type-control-small); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
@@ -144,6 +148,7 @@ body.has-chalet-modal { overflow: hidden; }
   .chalet-modal-calendar-days .chalet-modal-day-number,
   .chalet-modal-calendar-days .chalet-modal-day-number::before,
   .chalet-modal-calendar-days .chalet-modal-day-number::after { transition: none; }
+  .chalet-modal-calendar-selections::after { transition: opacity .2s ease; }
 }
 .chalet-modal-guest-picker { margin-top: 10px; }
 .chalet-modal-guest-trigger { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; min-height: 55px; padding: 9px 40px 9px 11px; border: 1px solid var(--color-line); border-radius: 0; background: white; color: var(--color-forest); text-align: left; cursor: pointer; }

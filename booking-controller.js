@@ -155,14 +155,15 @@ function setBookingModal(activeDialog) {
 
 function updateCalendarHeader() {
   const nights = stayNights(checkin.value, checkout.value);
-  calendar.querySelector('.chalet-modal-calendar-title').textContent = nights ? `${nights} ${nights === 1 ? 'noite' : 'noites'}` : checkin.value ? 'Selecione o check-out' : 'Selecionar datas';
-  calendarSummary.textContent = nights ? `${BookingDates.shortDate(checkin.value)} — ${BookingDates.shortDate(checkout.value)}` : checkin.value ? 'Escolha a data de saída da sua estadia.' : 'Adicione suas datas de viagem para ver os preços exatos.';
+  CalendarMotion.setText(calendar.querySelector('.chalet-modal-calendar-title'), nights ? `${nights} ${nights === 1 ? 'noite' : 'noites'}` : checkin.value ? 'Selecione o check-out' : 'Selecionar datas');
+  CalendarMotion.setText(calendarSummary, nights ? `${BookingDates.shortDate(checkin.value)} — ${BookingDates.shortDate(checkout.value)}` : checkin.value ? 'Escolha a data de saída da sua estadia.' : 'Adicione suas datas de viagem para ver os preços exatos.');
+  calendarSelections[0].parentElement.dataset.active = activeField || '';
   availabilityNotice.textContent = availability.status === 'loading' ? 'Consultando os calendários…' : availability.status === 'unknown' ? 'Não foi possível confirmar os bloqueios agora. Consulte a disponibilidade final.' : availability.status === 'stale' ? 'Calendário desatualizado. Confirme a disponibilidade final no Airbnb.' : '';
   calendarSelections.forEach((selection) => {
     const field = selection.dataset.field, value = form.elements[field].value;
     selection.classList.toggle('is-active', field === activeField);
     selection.classList.toggle('has-date', Boolean(value));
-    selection.querySelector('.chalet-modal-calendar-select strong').textContent = value ? `${value.slice(8, 10)}/${value.slice(5, 7)}/${value.slice(0, 4)}` : 'Adicionar data';
+    CalendarMotion.setText(selection.querySelector('.chalet-modal-calendar-select strong'), value ? `${value.slice(8, 10)}/${value.slice(5, 7)}/${value.slice(0, 4)}` : 'Adicionar data');
     selection.querySelector('.chalet-modal-calendar-remove').hidden = !value;
   });
   calendarClear.disabled = !checkin.value && !checkout.value;
@@ -433,6 +434,7 @@ calendar.addEventListener('pointerdown', (event) => {
 });
 
 calendar.addEventListener('click', (event) => {
+  if (CalendarMotion.isSettling(calendar)) return;
   if (event.target.closest('.chalet-modal-calendar-close')) return closeCalendar(true);
   if (event.target.closest('.chalet-modal-calendar-clear')) { resetDate('checkin'); resetDate('checkout'); message.textContent = ''; return activateField('checkin'); }
   if (event.target.closest('.booking-calendar-load-more')) {
@@ -449,8 +451,10 @@ calendar.addEventListener('click', (event) => {
   if (selection) return activateField(selection.dataset.field, true);
   const monthButton = event.target.closest('[data-month-step]');
   if (monthButton) {
-    displayedMonth = BookingDates.shiftMonth(displayedMonth, Number(monthButton.dataset.monthStep));
-    calendar.classList.remove('is-sliding'); void calendar.offsetWidth; calendar.classList.add('is-sliding'); return renderCalendar();
+    const step = Number(monthButton.dataset.monthStep);
+    displayedMonth = BookingDates.shiftMonth(displayedMonth, step);
+    renderCalendar();
+    return CalendarMotion.slideMonths(calendar, step);
   }
   const day = event.target.closest('.chalet-modal-calendar-days button:not(:disabled)');
   if (!day || !activeField) return;
@@ -459,8 +463,15 @@ calendar.addEventListener('click', (event) => {
     setDate('checkin', day.dataset.date);
     resetDate('checkout');
     activateField('checkout', false, true);
+    CalendarMotion.popDay(calendar, checkin.value);
     calendarSelectButtons.find((button) => button.dataset.field === 'checkout')?.focus({ preventScroll: true });
-  } else { setDate('checkout', day.dataset.date); renderCalendar(); closeCalendar(true); }
+  } else {
+    setDate('checkout', day.dataset.date); renderCalendar();
+    CalendarMotion.popDay(calendar, checkout.value);
+    CalendarMotion.sweepRange(calendar);
+    // No celular a folha já desce ao fechar; no desktop o painel some num fade curto.
+    CalendarMotion.settleThenClose(calendar, () => closeCalendar(true), { exit: !isMobilePicker() });
+  }
 });
 calendar.addEventListener('pointerover', (event) => {
   const day = event.target.closest('.chalet-modal-calendar-days button:not(:disabled)');
