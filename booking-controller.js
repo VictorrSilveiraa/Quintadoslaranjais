@@ -111,6 +111,8 @@ function resetPopoverOpening(popover) {
   popover.removeEventListener('animationend', finishPopoverOpening);
 }
 function animatePopoverOpening(popover) {
+  CalendarMotion.cancelLeave(popover);
+  document.body.classList.remove('is-booking-popover-closing');
   resetPopoverOpening(popover);
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   void popover.offsetWidth;
@@ -122,19 +124,29 @@ function resetSheetTransform(sheet) {
   sheet.style.removeProperty('--booking-sheet-drag-y');
 }
 function animateSheetClosing(sheet, complete) {
-  if (!isMobilePicker() || window.matchMedia('(prefers-reduced-motion: reduce)').matches || sheet.classList.contains('is-dismissing')) {
+  if (sheet.classList.contains('is-dismissing')) { complete(); return; }
+  // Desktop: o painel recua em direção ao campo que o abriu e some.
+  if (!isMobilePicker()) {
+    if (CalendarMotion.isLeaving(sheet)) return;
+    CalendarMotion.leave(sheet, complete, { offset: sheet.dataset.placement === 'below' ? -8 : 8 });
+    return;
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     complete();
     return;
   }
   if (sheet.classList.contains('is-closing')) return;
   sheet.classList.add('is-closing');
   sheet.style.setProperty('--booking-sheet-drag-y', '100dvh');
+  // Se nenhuma outra folha fica aberta, o fundo clareia junto com a descida.
+  if ((sheet === calendar ? guestMenu : calendar).hidden) document.body.classList.add('is-booking-popover-closing');
   let completed = false;
   const finish = () => {
     if (completed) return;
     completed = true;
     sheet.removeEventListener('transitionend', onTransitionEnd);
     complete();
+    document.body.classList.remove('is-booking-popover-closing');
   };
   const onTransitionEnd = (event) => {
     if (event.target === sheet && event.propertyName === 'transform') finish();
@@ -298,7 +310,9 @@ function activateField(field, focus = false, keepMonth = false) {
 }
 function openCalendar(field) {
   closeGuestMenu(false, true);
-  if (!calendar.hidden && activeField === field) return closeCalendar(true);
+  const wasLeaving = CalendarMotion.isLeaving(calendar);
+  CalendarMotion.cancelLeave(calendar);
+  if (!calendar.hidden && activeField === field && !wasLeaving) return closeCalendar(true);
   resetSheetTransform(calendar); calendar.hidden = false; document.body.classList.add('has-booking-popover'); setBookingModal(calendar); activateField(field, !isMobilePicker());
   if (isMobilePicker()) calendar.focus({ preventScroll: true });
   animatePopoverOpening(calendar);
@@ -343,7 +357,9 @@ function renderGuestCounts() {
   positionGuests();
 }
 function openGuestMenu() {
-  if (!guestMenu.hidden) return closeGuestMenu(true);
+  const wasLeaving = CalendarMotion.isLeaving(guestMenu);
+  CalendarMotion.cancelLeave(guestMenu);
+  if (!guestMenu.hidden && !wasLeaving) return closeGuestMenu(true);
   closeCalendar(false, true); resetSheetTransform(guestMenu); guestMenu.hidden = false; document.body.classList.add('has-booking-popover'); setBookingModal(guestMenu); guestTrigger.setAttribute('aria-expanded', 'true'); positionGuests(); animatePopoverOpening(guestMenu); guestMenu.focus({ preventScroll: true });
 }
 guestTrigger.addEventListener('click', openGuestMenu);

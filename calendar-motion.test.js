@@ -39,5 +39,27 @@ test('choosing the check-out hands over to the guest picker in both calendars', 
   const bar = fs.readFileSync(require.resolve('./booking-controller.js'), 'utf8');
   const modal = fs.readFileSync(require.resolve('./chalet-details.js'), 'utf8');
   assert.match(bar, /settleThenClose\(calendar, \(\) => \{ if \(guestMenu\.hidden\) openGuestMenu\(\)/);
-  assert.match(modal, /settleThenClose\(calendar, \(\) => toggleGuestMenu\(true\)\)/);
+  assert.match(modal, /settleThenClose\(calendar, \(\) => toggleGuestMenu\(true\), \{ exit: false \}\)/);
+});
+
+test('popups leave smoothly instead of vanishing', () => {
+  let closed = false;
+  motion.leave({}, () => { closed = true; });
+  assert.equal(closed, true, 'sem suporte a animação, fecha na hora');
+  const bar = fs.readFileSync(require.resolve('./booking-controller.js'), 'utf8');
+  const modal = fs.readFileSync(require.resolve('./chalet-details.js'), 'utf8');
+  const css = fs.readFileSync(require.resolve('./chalet-details.css'), 'utf8');
+  assert.match(bar, /if \(!isMobilePicker\(\)\) \{[\s\S]*?CalendarMotion\.leave\(sheet, complete/);
+  assert.match(modal, /CalendarMotion\.leave\(calendar, finish\)/);
+  assert.match(modal, /CalendarMotion\.leave\(guestMenu, finish\)/);
+  assert.match(modal, /CalendarMotion\.leave\(backdrop, [\s\S]*?together: \[\[modal/);
+  assert.match(css, /body::after \{[^}]*opacity: 0;[^}]*transition: opacity/);
+  assert.match(css, /@keyframes booking-popover-drawer-above \{ from \{ opacity: 0;/);
+});
+
+test('on mobile the backdrop fades together with the closing sheet', () => {
+  const bar = fs.readFileSync(require.resolve('./booking-controller.js'), 'utf8');
+  const css = fs.readFileSync(require.resolve('./chalet-details.css'), 'utf8');
+  assert.match(bar, /classList\.add\('is-booking-popover-closing'\)/);
+  assert.match(css, /body\.has-booking-popover\.is-booking-popover-closing::after \{ opacity: 0; \}/);
 });

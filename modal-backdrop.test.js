@@ -24,6 +24,8 @@ test('o painel flutuante mantém uma única máscara ao abrir hóspedes no mobil
   const chalet = read('chalet-details.css');
 
   assert.match(styles, /\.booking-mobile-backdrop\s*\{[^}]*background:\s*var\(--color-modal-backdrop\);[^}]*backdrop-filter:\s*blur\(var\(--modal-backdrop-blur\)\)/);
-  assert.match(chalet, /body\.has-booking-popover::after\s*\{[\s\S]*?background:\s*var\(--color-modal-backdrop\);[\s\S]*?backdrop-filter:\s*blur\(var\(--modal-backdrop-blur\)\)/);
+  // A máscara existe sempre (invisível) para poder entrar e sair em fade.
+  assert.match(chalet, /body::after\s*\{[^}]*background:\s*var\(--color-modal-backdrop\);[^}]*backdrop-filter:\s*blur\(var\(--modal-backdrop-blur\)\)[^}]*visibility:\s*hidden/);
+  assert.match(chalet, /body\.has-booking-popover::after\s*\{[^}]*opacity:\s*1;[^}]*visibility:\s*visible/);
   assert.match(chalet, /body\.has-booking-mobile-panel\.has-booking-popover::after,[\s\S]*?body\.has-service-modal\.has-booking-popover::after,[\s\S]*?body\.has-chalet-modal\.has-booking-popover::after\s*\{[\s\S]*?background:\s*transparent;[\s\S]*?backdrop-filter:\s*none/);
 });

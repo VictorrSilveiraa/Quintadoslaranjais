@@ -128,20 +128,21 @@ body.has-chalet-modal { overflow: hidden; }
 .chalet-modal-calendar-clear:disabled { opacity: .4; cursor: default; }
 .chalet-modal-calendar-close { min-width: 72px; min-height: 32px; padding: 6px 12px; border: 0; border-radius: 0; background: var(--color-forest); color: white; font-size: var(--type-control-small); font-weight: 500; cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) {
-  .chalet-modal-calendar:not(.booking-calendar), .chalet-modal-guest-menu:not(.booking-guest-menu) { animation: chalet-popover-in .2s cubic-bezier(.16,1,.3,1) both; }
+  .chalet-modal-calendar:not(.booking-calendar), .chalet-modal-guest-menu:not(.booking-guest-menu) { animation: chalet-popover-in .26s cubic-bezier(.23,1,.32,1) both; }
   .booking-calendar.is-opening,
-  .booking-guest-menu.is-opening { will-change: transform, opacity, box-shadow; }
+  .booking-guest-menu.is-opening { will-change: transform, opacity; }
   .booking-calendar[data-placement="above"].is-opening,
-  .booking-guest-menu[data-placement="above"].is-opening { animation: booking-popover-drawer-above .52s cubic-bezier(.2,.72,.16,1) both; transform-origin: center bottom; }
+  .booking-guest-menu[data-placement="above"].is-opening { animation: booking-popover-drawer-above .28s cubic-bezier(.23,1,.32,1) both; transform-origin: center bottom; }
   .booking-calendar[data-placement="below"].is-opening,
-  .booking-guest-menu[data-placement="below"].is-opening { animation: booking-popover-drawer-below .52s cubic-bezier(.2,.72,.16,1) both; transform-origin: center top; }
+  .booking-guest-menu[data-placement="below"].is-opening { animation: booking-popover-drawer-below .28s cubic-bezier(.23,1,.32,1) both; transform-origin: center top; }
   .booking-calendar[data-placement="fullscreen"].is-opening,
-  .booking-guest-menu[data-placement="fullscreen"].is-opening { animation: booking-popover-drawer-above .52s cubic-bezier(.2,.72,.16,1) both; transform-origin: center bottom; }
+  .booking-guest-menu[data-placement="fullscreen"].is-opening { animation: booking-popover-drawer-above .28s cubic-bezier(.23,1,.32,1) both; transform-origin: center bottom; }
   .chalet-modal-calendar.is-sliding .chalet-modal-calendar-months { animation: chalet-calendar-slide .32s cubic-bezier(.16,1,.3,1) both; }
 }
-@keyframes chalet-popover-in { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
-@keyframes booking-popover-drawer-above { from { opacity: .78; transform: translateY(18px) scaleY(.94); box-shadow: 0 10px 30px rgba(46,22,15,.16); } 35% { opacity: 1; } to { opacity: 1; transform: translateY(0) scaleY(1); box-shadow: 0 24px 64px rgba(46,22,15,.25); } }
-@keyframes booking-popover-drawer-below { from { opacity: .78; transform: translateY(-18px) scaleY(.94); box-shadow: 0 10px 30px rgba(46,22,15,.16); } 35% { opacity: 1; } to { opacity: 1; transform: translateY(0) scaleY(1); box-shadow: 0 24px 64px rgba(46,22,15,.25); } }
+@keyframes chalet-popover-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+/* Entrada dos painéis da barra: surgem do lado do campo, sem esticar; só transform e opacity. */
+@keyframes booking-popover-drawer-above { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes booking-popover-drawer-below { from { opacity: 0; transform: translateY(-10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes chalet-calendar-slide { from { opacity: .55; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) {
   .chalet-modal-calendar-days button,
@@ -197,7 +198,9 @@ body.has-chalet-modal { overflow: hidden; }
 }
 @media (max-width: 700px) {
   body.has-booking-popover { overflow: hidden; }
-  body.has-booking-popover::after { content: ""; position: fixed; z-index: 29; inset: 0; background: var(--color-modal-backdrop); backdrop-filter: blur(var(--modal-backdrop-blur)); -webkit-backdrop-filter: blur(var(--modal-backdrop-blur)); }
+  body::after { content: ""; position: fixed; z-index: 29; inset: 0; background: var(--color-modal-backdrop); backdrop-filter: blur(var(--modal-backdrop-blur)); -webkit-backdrop-filter: blur(var(--modal-backdrop-blur)); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .28s ease, visibility 0s linear .28s; }
+  body.has-booking-popover::after { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+  body.has-booking-popover.is-booking-popover-closing::after { opacity: 0; }
   body.has-booking-mobile-panel.has-booking-popover::after,
   body.has-service-modal.has-booking-popover::after,
   body.has-chalet-modal.has-booking-popover::after { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }

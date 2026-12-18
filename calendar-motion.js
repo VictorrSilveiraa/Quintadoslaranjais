@@ -80,10 +80,46 @@
     }, hold);
   }
 
+  // Saída de popups (calendário, hóspedes, modal): desce um pouco e some.
+  // Se o mesmo elemento for reaberto no meio, cancelLeave interrompe a saída.
+  const leaving = new WeakMap();
+  // Saída com curva uniforme ("ease"): o fade fica visível do começo ao fim,
+  // em vez de sumir nos primeiros quadros.
+  function exitAnimation(element, { offset = 8, duration = 200, fade = false } = {}) {
+    if (!canAnimate(element)) return null;
+    return play(element, reduced() || fade
+      ? [{ opacity: 1 }, { opacity: 0 }]
+      : [{ opacity: 1, transform: 'translateY(0) scale(1)' }, { opacity: 0, transform: `translateY(${offset}px) scale(0.985)` }],
+    { duration: reduced() ? 120 : duration, easing: 'ease', fill: 'forwards' });
+  }
+  // `together`: outros elementos que saem junto e só voltam ao normal quando este some.
+  function leave(element, done, { together = [], ...options } = {}) {
+    cancelLeave(element);
+    if (!canAnimate(element)) { done(); return; }
+    let finished = false;
+    const animation = exitAnimation(element, options);
+    const companions = together.map(([other, otherOptions]) => exitAnimation(other, otherOptions)).filter(Boolean);
+    const stop = () => { animation?.cancel(); companions.forEach((item) => item.cancel()); };
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      leaving.delete(element);
+      done();
+      stop();
+    };
+    const timer = setTimeout(finish, (options.duration || 200) + 60);
+    leaving.set(element, () => { finished = true; clearTimeout(timer); stop(); leaving.delete(element); });
+    if (!animation) return finish();
+    animation.finished.then(finish, () => {});
+  }
+  function cancelLeave(element) { leaving.get(element)?.(); }
+  const isLeaving = (element) => leaving.has(element);
+
   const isSettling = (calendar) => calendar.dataset.settling === 'true';
   const monthDirection = (before, after) => Math.sign(after.getFullYear() * 12 + after.getMonth() - (before.getFullYear() * 12 + before.getMonth()));
 
-  const api = { slideMonths, popDay, sweepRange, setText, settleThenClose, isSettling, monthDirection };
+  const api = { slideMonths, popDay, sweepRange, setText, settleThenClose, isSettling, monthDirection, leave, cancelLeave, isLeaving };
   global.CalendarMotion = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

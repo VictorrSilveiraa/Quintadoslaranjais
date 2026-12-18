@@ -172,11 +172,16 @@
     if (popupOpen) modal.setAttribute('aria-hidden', 'true');
     else modal.removeAttribute('aria-hidden');
   }
+  // Popups saem com um fade curto; só depois ficam ocultos e o modal volta a ser navegável.
   function closeGuestMenu(restoreFocus = false) {
-    guestMenu.hidden = true;
     guestTrigger.setAttribute('aria-expanded', 'false');
-    syncOverlayAccessibility();
-    if (restoreFocus) guestTrigger.focus({ preventScroll: true });
+    const finish = () => {
+      guestMenu.hidden = true;
+      syncOverlayAccessibility();
+      if (restoreFocus) guestTrigger.focus({ preventScroll: true });
+    };
+    if (guestMenu.hidden || CalendarMotion.isLeaving(guestMenu)) return;
+    CalendarMotion.leave(guestMenu, finish);
   }
   function refreshDateLabels() {
     dateTriggers.forEach((trigger) => {
@@ -288,14 +293,19 @@
   }
   function closeCalendar(restoreFocus = false) {
     const field = calendarField;
-    calendar.hidden = true;
     calendarField = null;
     clearPreviewCheckout();
     dateTriggers.forEach((trigger) => trigger.setAttribute('aria-expanded', 'false'));
-    syncOverlayAccessibility();
-    if (restoreFocus) dateTriggers.find((trigger) => trigger.dataset.field === field)?.focus({ preventScroll: true });
+    const finish = () => {
+      calendar.hidden = true;
+      syncOverlayAccessibility();
+      if (restoreFocus) dateTriggers.find((trigger) => trigger.dataset.field === field)?.focus({ preventScroll: true });
+    };
+    if (calendar.hidden || CalendarMotion.isLeaving(calendar)) return;
+    CalendarMotion.leave(calendar, finish);
   }
   function openCalendar(field, animate = false, keepMonth = false) {
+    CalendarMotion.cancelLeave(calendar);
     closeGuestMenu();
     if (field === 'checkout' && !checkin.value) field = 'checkin';
     calendarField = field;
@@ -337,7 +347,7 @@
       CalendarMotion.popDay(calendar, iso);
       CalendarMotion.sweepRange(calendar);
       // Datas completas: o calendário dá lugar ao seletor de hóspedes, próximo passo.
-      CalendarMotion.settleThenClose(calendar, () => toggleGuestMenu(true));
+      CalendarMotion.settleThenClose(calendar, () => toggleGuestMenu(true), { exit: false });
     }
     updateCompatibility();
   }
@@ -360,6 +370,7 @@
     window.BookingBar.close();
     opener = button; render(); syncBooking(state);
     window.ChaletGallery.mount(key, active.name);
+    CalendarMotion.cancelLeave(backdrop);
     backdrop.hidden = false; document.body.classList.add('has-chalet-modal');
     document.querySelector('main').inert = true; document.querySelector('.site-header').inert = true;
     document.querySelector('.site-footer')?.setAttribute('inert', '');
@@ -377,7 +388,9 @@
   function close() {
     if (backdrop.hidden) return;
     availabilityRequest++;
-    backdrop.hidden = true; document.body.classList.remove('has-chalet-modal');
+    // O modal desce e some enquanto o fundo clareia; só então sai da página.
+    CalendarMotion.leave(backdrop, () => { backdrop.hidden = true; }, { fade: true, duration: 240, together: [[modal, { offset: 18, duration: 240 }]] });
+    document.body.classList.remove('has-chalet-modal');
     document.querySelector('main').inert = false; document.querySelector('.site-header').inert = false;
     document.querySelector('.site-footer')?.removeAttribute('inert');
     document.querySelector('.search-footer')?.removeAttribute('inert');
@@ -506,8 +519,10 @@
     renderCalendar();
     (calendar.querySelector(`[data-date="${target}"]:not(:disabled)`) || calendar.querySelector('.chalet-modal-calendar-days button:not(:disabled)'))?.focus({ preventScroll: true });
   });
-  function toggleGuestMenu(open = guestMenu.hidden) {
+  function toggleGuestMenu(open = guestMenu.hidden || CalendarMotion.isLeaving(guestMenu)) {
     closeCalendar();
+    if (!open) return closeGuestMenu();
+    CalendarMotion.cancelLeave(guestMenu);
     guestMenu.hidden = !open;
     guestTrigger.setAttribute('aria-expanded', String(open));
     if (open) {

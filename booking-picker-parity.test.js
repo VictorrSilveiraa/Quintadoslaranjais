@@ -75,7 +75,8 @@ test('gaveta move painel e sombra juntos a partir da borda correta sem animaçã
   assert.match(detailsCss, /@keyframes booking-popover-drawer-below/);
   const drawerKeyframes = detailsCss.match(/@keyframes booking-popover-drawer-above[\s\S]*?@keyframes chalet-calendar-slide/)?.[0] || '';
   assert.doesNotMatch(drawerKeyframes, /clip-path/);
-  assert.match(drawerKeyframes, /box-shadow/);
+  // Só transform e opacity: sombra animada repinta a cada quadro no celular.
+  assert.doesNotMatch(drawerKeyframes, /box-shadow/);
 });
 
 test('os dois calendários pré-visualizam o check-out pelo cursor e pelo teclado', () => {
