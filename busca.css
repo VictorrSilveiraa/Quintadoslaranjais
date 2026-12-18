@@ -14,7 +14,11 @@
 .search-availability-loading { min-height: 100px; animation: search-availability-pulse 1.4s ease-in-out infinite alternate; }
 .search-freshness { margin: 0 0 18px; border: 1px solid var(--color-line); }
 .search-help-link { display: inline-flex; align-items: center; min-height: 48px; margin-top: 12px; padding: 0 19px; border: 1px solid var(--color-primary); color: var(--color-primary); text-decoration: none; }
-.search-help-link:focus-visible, .search-combo-actions a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.search-help-link:focus-visible, .search-combo-actions a:focus-visible, .search-combo-actions button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.search-recommendation-note { max-width: 62ch; margin: 0 0 22px; color: var(--color-primary); font: 400 .9375rem/1.6 var(--font-body); }
+.search-price { margin: 0; color: var(--color-text-muted); font: 400 .8125rem/1.4 var(--font-body); white-space: nowrap; }
+.search-price strong { color: var(--color-primary); font-size: 1rem; font-weight: 500; }
+.search-combo-content .search-price { margin: 0 0 16px; }
 @keyframes search-availability-pulse { to { opacity: .55; } }
 
 .search-combo {
@@ -35,14 +39,16 @@
 .search-combo-allocation p { margin: 0; }
 .search-combo-note { margin: 16px 0; }
 .search-combo-actions { display: flex; flex-wrap: wrap; gap: 9px; }
-.search-combo-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 43px; padding: 0 15px; border: 1px solid var(--color-primary); color: var(--color-primary); font: 500 .6875rem/1.25 var(--font-body); letter-spacing: .1em; text-align: center; text-decoration: none; text-transform: uppercase; }
-.search-combo-actions .search-combo-whatsapp { background: var(--color-primary); color: var(--color-white); }
-.search-combo-actions a:hover { background: var(--color-primary-dark); color: var(--color-white); }
+.search-combo-actions a, .search-combo-actions button { display: inline-flex; align-items: center; justify-content: center; min-height: 43px; padding: 0 15px; border: 1px solid var(--color-primary); color: var(--color-primary); font: 500 .6875rem/1.25 var(--font-body); letter-spacing: .1em; text-align: center; text-decoration: none; text-transform: uppercase; }
+.search-combo-actions button { background: var(--color-primary); color: var(--color-white); cursor: pointer; }
+.search-combo-actions .search-combo-whatsapp { background: transparent; color: var(--color-primary); }
+.search-combo-actions .search-combo-whatsapp:only-child { background: var(--color-primary); color: var(--color-white); }
+.search-combo-actions a:hover, .search-combo-actions button:hover { background: var(--color-primary-dark); color: var(--color-white); }
 @media (max-width: 767px) {
   .search-combo { grid-template-columns: minmax(0,1fr); }
   .search-combo-photos { height: 205px; min-height: 0; }
   .search-combo-content { padding: 22px; }
-  .search-combo-actions a { flex: 1 1 100%; }
+  .search-combo-actions a, .search-combo-actions button { flex: 1 1 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .search-availability-loading, .search-combo { animation: none; } }
 

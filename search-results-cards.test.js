@@ -101,7 +101,8 @@ test('fatos usam aquarelas menores sem descrições secundárias', () => {
 
 test('resultados exibem uma única nota de disponibilidade após as listas', () => {
   assert.match(search, /search-results-note/);
-  assert.equal((search.match(/Calendários podem mudar entre atualizações\. Disponibilidade e valores finais são confirmados no Airbnb\./g) || []).length, 1);
+  assert.equal((search.match(/Calendários podem mudar entre atualizações\. Valores de referência para 2 adultos por chalé, com café da manhã; valor final e disponibilidade são confirmados na reserva online\./g) || []).length, 1);
+  assert.doesNotMatch(search, /Airbnb/);
   assert.match(search, /Outros chalés/);
 });
 
@@ -109,4 +110,20 @@ test('modal padroniza hóspedes e permite títulos de ambientes em duas linhas',
   assert.match(details, /Até \$\{active\.capacity\} hóspedes/);
   assert.doesNotMatch(details, /Até \$\{active\.capacity\} pessoas/);
   assert.match(galleryCss, /gal-room-card-copy strong[\s\S]*?-webkit-line-clamp:\s*2/);
+});
+
+test('a busca explica a recomendação e mostra o valor de referência', () => {
+  assert.match(search, /search-recommendation-note/);
+  assert.match(search, /SearchResultsModel\.recommendationText\(data\.results\[0\], state\)/);
+  assert.match(search, /search-price/);
+  assert.match(search, /SearchResultsModel\.formatNightly\(/);
+  assert.match(searchCss, /\.search-recommendation-note\s*\{/);
+  assert.match(searchCss, /\.search-price\s*\{/);
+});
+
+test('combinações reservam todos os chalés de uma vez pelo motor', () => {
+  assert.doesNotMatch(search, /search-combo-airbnb|deepLinks/);
+  assert.match(search, /make\('button', 'search-combo-reserve', `Reservar os \$\{result\.chalets\.length\} chalés`\)/);
+  assert.match(search, /ReservationChoice\.open\(\{[\s\S]*?combo: true[\s\S]*?bookingUrl: result\.bookingUrl/);
+  assert.match(search, /Também acomodam todo o grupo, em chalés separados\./);
 });
