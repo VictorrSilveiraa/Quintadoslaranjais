@@ -223,3 +223,11 @@ Consequência: credenciais só em `HOSPEDIN_CLIENT_ID`/`HOSPEDIN_CLIENT_SECRET` 
 A busca ordena chalés e combinações pelo menor valor de referência e a reserva online vai para o motor próprio da Quinta (HotelLink, integrado ao Hospedin: `https://book.securebookings.net/roomrate`), no lugar do anúncio do Airbnb. O motor aceita `check_in`/`check_out` no formato `15 Jan 2027`, `filter_adult`, `filter_child` e `filter_room`; não permite pré-selecionar o chalé, por isso o pop-up diz qual escolher. Os preços de referência (centavos, 2 adultos/noite) ficam em `chalet-data.js` e foram lidos no motor em 2026-12-18: Bromélia e Beija-flor 600, Laranja da Terra 680, Lima e Tangerina 750. Desenho em `docs/superpowers/specs/2026-12-18-busca-recomendacao-motor-design.md`.
 
 Consequência: atualizar `referenceNightly` à mão quando o tarifário mudar. Combinação com chalé único disponível só entra se for comprovadamente mais barata, e cada combinação informa o motivo (`why`: capacidade, animais ou preço) para a frase não afirmar algo falso. Quando o proprietário ativar o “Tarifário novo” no Hospedin, trocar a fonte do preço por `GET /api/v3/prices` (valor exato por grupo, temporada, mínimo de noites e vendas fechadas). Até lá, o motor pode recusar datas que o Hospedin informa como livres (regras de venda), como visto em 31/01–02/02/2027.
+
+## D028 — Hero fotográfica na busca e cartões sem frase de recomendação
+
+**Status:** vigente desde 2026-12-18.
+
+A pedido do Victor, a página de busca ganhou uma hero com a fotografia da home (mesmas versões responsivas e degradê aprovado), com a barra de busca como cartão branco sobre a borda inferior. A frase “Para 1 pessoa, o Chalé X é a opção de menor valor…” saiu da página. Nos cartões, o preço fica empilhado (“a partir de” / valor / noite); no celular, preço e Reservar dividem uma faixa própria, sem “Ver detalhes” nos chalés livres — o nome do chalé virou botão que abre os detalhes, para manter o acesso por teclado e leitor de tela. Chalés ocupados mostram o aviso com ícone e “Ver detalhes”. No celular, datas e hóspedes viraram blocos separados.
+
+Consequência: `recommendationText` continua no modelo e testado, mas sem uso na página; remover se a frase não voltar.

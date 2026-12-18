@@ -42,6 +42,7 @@
       grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
       previous: '<path d="m15 5-7 7 7 7"/>',
       next: '<path d="m9 5 7 7-7 7"/>',
+      unavailable: '<rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M8 3v4M16 3v4M3.5 10h17M10 13.5l4 4M14 13.5l-4 4"/>',
       sparkle: '<path d="M12 2.5c.7 4.1 2.9 6.3 7 7-4.1.7-6.3 2.9-7 7-.7-4.1-2.9-6.3-7-7 4.1-.7 6.3-2.9 7-7Z"/><path d="M19 16.5c.3 1.7 1.3 2.7 3 3-1.7.3-2.7 1.3-3 3-.3-1.7-1.3-2.7-3-3 1.7-.3 2.7-1.3 3-3Z"/>'
     };
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -196,7 +197,11 @@
   function resultContent(chalet, headingTag = 'h2') {
     const content = make('div', 'search-chalet-content');
     const top = make('div', 'search-card-heading');
-    const heading = make(headingTag, '', chalet.name); heading.id = `result-${chalet.key}`;
+    const heading = make(headingTag); heading.id = `result-${chalet.key}`;
+    const name = make('button', 'search-chalet-name', chalet.name); name.type = 'button';
+    name.setAttribute('aria-haspopup', 'dialog'); name.setAttribute('aria-controls', 'chalet-details-modal');
+    name.addEventListener('click', () => ChaletDetails.open(chalet.key, name, results.current));
+    heading.append(name);
     top.append(heading, ratingNode(chalet));
     content.append(top, factsNode(chalet), amenitiesNode(chalet));
     return content;
@@ -207,13 +212,19 @@
     const value = SearchResultsModel.formatNightly(cents);
     if (!value) return null;
     const price = make('p', 'search-price');
-    price.append('a partir de ', make('strong', '', value), ` / noite${suffix}`);
+    const amount = make('span', 'search-price-value');
+    amount.append(make('strong', '', value), ` / noite${suffix}`);
+    price.append(make('span', 'search-price-label', 'a partir de'), ' ', amount);
     return price;
   }
 
   function resultAside(chalet, unavailable, nightly) {
     const aside = make('div', 'search-compact-aside');
-    if (unavailable) aside.append(make('p', 'search-conflict', SearchResultsModel.shortConflict(chalet.reason)));
+    if (unavailable) {
+      const conflict = make('p', 'search-conflict');
+      conflict.append(uiIcon('unavailable'), make('span', '', SearchResultsModel.shortConflict(chalet.reason)));
+      aside.append(conflict);
+    }
     else { const price = priceNode(nightly); if (price) aside.append(price); }
     aside.append(actionBlock(chalet, unavailable));
     return aside;
@@ -330,7 +341,6 @@
       const reasons = { availability_unknown: 'A disponibilidade não pôde ser confirmada agora.', capacity: 'O grupo excede a capacidade total dos chalés.', insufficient_capacity: 'Os chalés livres não acomodam todo o grupo nessas datas.', no_availability: 'Não há chalés livres durante todo esse período.' };
       matches.append(make('p', 'search-empty', `${reasons[data.reason] || 'Nenhuma opção encontrada.'} Tente outras datas ou fale com a Quinta.`), helpLink());
     }
-    if (data.results.length) matches.append(make('p', 'search-recommendation-note', SearchResultsModel.recommendationText(data.results[0], state)));
     // A opção de menor valor vem primeiro, seja chalé único ou combinação.
     const comboFirst = data.results[0]?.type === 'combo';
     const singlesList = () => {

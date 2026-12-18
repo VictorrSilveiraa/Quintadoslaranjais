@@ -5,15 +5,27 @@ const fs = require('node:fs');
 const css = fs.readFileSync('busca.css', 'utf8');
 const script = fs.readFileSync('busca.js', 'utf8');
 
+test('a hero da busca usa a fotografia da home com degradê e versões responsivas', () => {
+  const html = fs.readFileSync('busca.html', 'utf8');
+  assert.match(html, /<div class="search-hero">[\s\S]*?<picture class="search-hero-media" aria-hidden="true">[\s\S]*?hero-mobile-480\.avif[\s\S]*?hero-desktop-1672\.webp/);
+  assert.match(html, /class="search-hero-eyebrow">Viçosa do Ceará · Sítio Tabatinga</);
+  assert.match(html, /class="search-hero-title">Encontre o seu chalé</);
+  assert.ok(html.indexOf('search-hero') < html.indexOf('class="search-controls"'));
+  assert.match(css, /\.search-hero::after\s*\{[\s\S]*?linear-gradient/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.search-hero-copy\s*\{\s*animation:\s*none/);
+});
+
 test('barra e resultados compartilham o mesmo container e o ritmo vertical solicitado', () => {
-  assert.match(css, /\.search-controls\s*\{[\s\S]*?width:\s*min\(1150px,\s*calc\(100%\s*-\s*48px\)\);[\s\S]*?margin:\s*0\s+auto;[\s\S]*?padding:\s*28px\s+0\s+0/);
+  assert.match(css, /\.search-controls\s*\{[\s\S]*?width:\s*min\(1150px,\s*calc\(100%\s*-\s*48px\)\);[\s\S]*?margin:\s*-44px\s+auto\s+0;[\s\S]*?padding:\s*0;/);
+  assert.match(css, /\.search-hero-copy\s*\{[\s\S]*?width:\s*min\(1150px,\s*calc\(100%\s*-\s*48px\)\)/);
   assert.match(css, /\.search-results\s*\{[\s\S]*?width:\s*min\(1150px,\s*calc\(100%\s*-\s*48px\)\);[\s\S]*?padding:\s*40px\s+0\s+72px/);
 });
 
 test('barra distribui três campos equivalentes e a ação em uma superfície alinhada à home', () => {
   assert.match(css, /\.search-page\s+\.booking-bar\s*\{[\s\S]*?display:\s*grid;[\s\S]*?grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)\s+minmax\(128px,\s*\.7fr\);[\s\S]*?align-items:\s*center;[\s\S]*?min-height:\s*72px;[\s\S]*?padding:\s*10px\s+12px;[\s\S]*?border-radius:\s*0/);
   assert.match(css, /@media \(min-width: 601px\)[\s\S]*?\.search-page\s+\.booking-bar\s*\{[^}]*border-right-color:\s*transparent/);
-  assert.match(css, /box-shadow:\s*0\s+14px\s+36px\s+rgba\(46,\s*22,\s*15,\s*\.2\)/);
+  assert.match(css, /\.search-page\s+\.booking-bar\s*\{[\s\S]*?background:\s*#fff;[\s\S]*?box-shadow:\s*0\s+18px\s+42px\s+rgba\(46,\s*22,\s*15,\s*\.22\)/);
+  assert.match(css, /@media \(min-width: 761px\) and \(max-width: 1080px\)[\s\S]*?grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)\s+max-content/);
 });
 
 test('campos alinham ícone e texto e tratam divisores e foco como uma unidade', () => {
@@ -53,7 +65,8 @@ test('em até 760px a barra permanece visível e ocupa três linhas', () => {
   assert.match(css, /@media\s*\(max-width:\s*760px\)[\s\S]*?booking-field--checkin[\s\S]*?grid-column:\s*1[\s\S]*?booking-field--checkout[\s\S]*?grid-column:\s*2/);
   assert.match(css, /@media\s*\(max-width:\s*760px\)[\s\S]*?booking-field--guests[\s\S]*?grid-column:\s*1\s*\/\s*-1[\s\S]*?button-search[\s\S]*?grid-column:\s*1\s*\/\s*-1/);
   assert.match(css, /@media\s*\(max-width:\s*760px\)[\s\S]*?booking-dock-mobile-toggle\s*\{\s*display:\s*none/);
-  assert.match(css, /@media\s*\(max-width:\s*760px\)[\s\S]*?booking-field\s*\+\s*\.booking-field--guests::before\s*\{[\s\S]*?width:\s*auto;[\s\S]*?height:\s*1px;[\s\S]*?transform:\s*none/);
+  assert.match(css, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.search-page\s+\.booking-field\s*\{[\s\S]*?height:\s*62px;[\s\S]*?border:\s*1px\s+solid\s+var\(--color-line\);[\s\S]*?background:\s*var\(--color-surface\)/);
+  assert.match(css, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.booking-field\s*\+\s*\.booking-field::before,\s*\.search-page\s+\.booking-field--guests::after\s*\{\s*display:\s*none/);
   assert.doesNotMatch(css, /search-controls:not\(\.is-mobile-expanded\)[\s\S]*?booking-field/);
-  assert.match(css, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.search-page\s+\.button-search\s*\{[\s\S]*?min-height:\s*52px;[\s\S]*?margin:\s*16px\s+0\s+0;[\s\S]*?border-color:\s*var\(--color-primary\)\s*!important/);
+  assert.match(css, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.search-page\s+\.button-search\s*\{[\s\S]*?min-height:\s*52px;[\s\S]*?margin:\s*4px\s+0\s+0;[\s\S]*?border-color:\s*var\(--color-primary\)\s*!important/);
 });

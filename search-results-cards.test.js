@@ -66,10 +66,20 @@ test('comodidades usam 12px no desktop e preservam a escala compacta no celular'
   assert.match(searchCss, /@media \(max-width:\s*767px\)[\s\S]*?search-amenities li:nth-child\(n \+ 5\)\s*\{\s*display:\s*none/);
 });
 
-test('ações móveis equilibram o link secundário e o CTA compacto sem provocar rolagem horizontal', () => {
-  assert.match(searchCss, /@media \(max-width:\s*767px\)[\s\S]*?search-actions\s*\{[\s\S]*?display:\s*flex;[\s\S]*?justify-content:\s*space-between/);
-  assert.match(searchCss, /@media \(max-width:\s*767px\)[\s\S]*?search-details\s*\{[\s\S]*?width:\s*auto/);
-  assert.match(searchCss, /@media \(max-width:\s*767px\)[\s\S]*?search-reserve\s*\{[\s\S]*?width:\s*auto;[\s\S]*?min-height:\s*42px;[\s\S]*?background:\s*transparent;[\s\S]*?color:\s*var\(--color-forest\)/);
+test('no celular o preço fica ao lado do Reservar, sem "Ver detalhes" nos chalés livres', () => {
+  assert.match(searchCss, /@media \(max-width:\s*767px\)[\s\S]*?search-compact-aside\s*\{[\s\S]*?display:\s*flex;[\s\S]*?justify-content:\s*space-between;[\s\S]*?border-top:\s*1px solid var\(--color-line\)/);
+  assert.match(searchCss, /@media \(max-width:\s*767px\)[\s\S]*?search-actions\s*\{[\s\S]*?display:\s*flex;[\s\S]*?width:\s*auto;/);
+  assert.match(searchCss, /@media \(max-width:\s*767px\)[\s\S]*?\.search-chalet:not\(\.search-chalet--unavailable\) \.search-details\s*\{\s*display:\s*none/);
+  assert.match(searchCss, /@media \(max-width:\s*767px\)[\s\S]*?search-reserve\s*\{[\s\S]*?min-height:\s*48px;/);
+  assert.doesNotMatch(searchCss, /search-reserve\s*\{[^}]*background:\s*transparent/);
+  assert.match(searchCss, /@media \(max-width:\s*767px\)[\s\S]*?\.search-conflict\s*\{[^}]*flex:\s*1 1 auto/);
+});
+
+test('o nome do chalé abre os detalhes e o aviso de ocupado tem ícone', () => {
+  assert.match(search, /make\('button', 'search-chalet-name', chalet\.name\)/);
+  assert.match(search, /name\.addEventListener\('click', \(\) => ChaletDetails\.open\(chalet\.key, name, results\.current\)\)/);
+  assert.match(search, /conflict\.append\(uiIcon\('unavailable'\)/);
+  assert.match(searchCss, /\.search-chalet-name:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--color-accent\)/);
 });
 
 test('galeria móvel oculta setas e apresenta Ver fotos como controle editorial claro', () => {
@@ -112,13 +122,14 @@ test('modal padroniza hóspedes e permite títulos de ambientes em duas linhas',
   assert.match(galleryCss, /gal-room-card-copy strong[\s\S]*?-webkit-line-clamp:\s*2/);
 });
 
-test('a busca explica a recomendação e mostra o valor de referência', () => {
-  assert.match(search, /search-recommendation-note/);
-  assert.match(search, /SearchResultsModel\.recommendationText\(data\.results\[0\], state\)/);
+test('a busca mostra o valor de referência sem a frase de recomendação', () => {
+  assert.doesNotMatch(search, /search-recommendation-note/);
+  assert.doesNotMatch(search, /recommendationText/);
   assert.match(search, /search-price/);
+  assert.match(search, /make\('span', 'search-price-label', 'a partir de'\)/);
   assert.match(search, /SearchResultsModel\.formatNightly\(/);
-  assert.match(searchCss, /\.search-recommendation-note\s*\{/);
-  assert.match(searchCss, /\.search-price\s*\{/);
+  assert.doesNotMatch(searchCss, /\.search-recommendation-note\s*\{/);
+  assert.match(searchCss, /\.search-price\s*\{[^}]*flex-direction:\s*column/);
 });
 
 test('combinações reservam todos os chalés de uma vez pelo motor', () => {

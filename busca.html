@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="reservation-choice.css?v=20261218-escolha" />
     <link rel="preload" as="style" href="chalet-details.css?v=20261218-smooth" onload="this.onload=null;this.rel='stylesheet'" />
     <link rel="preload" as="style" href="chalet-gallery.css?v=20261009-mobile-gallery-track-v4" onload="this.onload=null;this.rel='stylesheet'" />
-    <link rel="stylesheet" href="busca.css?v=20261218-motor" />
+    <link rel="stylesheet" href="busca.css?v=20261218-hero" />
     <link rel="preload" as="style" href="assets/search-loading.css?v=20261011-reload-lifecycle" onload="this.onload=null;this.rel='stylesheet'" />
     <meta name="robots" content="noindex" />
     <link rel="preload" as="style" href="assets/footer/footer.css?v=20261008-mobile-accordions" onload="this.onload=null;this.rel='stylesheet'" />
@@ -70,6 +70,18 @@
     </header>
 
     <main>
+      <div class="search-hero">
+        <picture class="search-hero-media" aria-hidden="true">
+          <source media="(max-width: 600px)" type="image/avif" srcset="assets/performance/hero-mobile-480.avif 480w, assets/performance/hero-mobile-828.avif 828w" sizes="100vw" />
+          <source media="(max-width: 600px)" type="image/webp" srcset="assets/performance/hero-mobile-480.webp 480w, assets/performance/hero-mobile-828.webp 828w" sizes="100vw" />
+          <source type="image/webp" srcset="assets/performance/hero-desktop-1280.webp 1280w, assets/performance/hero-desktop-1672.webp 1672w" sizes="100vw" />
+          <img src="assets/performance/hero-desktop-1672.webp" alt="" width="1672" height="941" decoding="async" />
+        </picture>
+        <div class="search-hero-copy">
+          <p class="search-hero-eyebrow">Viçosa do Ceará · Sítio Tabatinga</p>
+          <p class="search-hero-title">Encontre o seu chalé</p>
+        </div>
+      </div>
       <section class="search-controls" aria-label="Atualizar sua pesquisa"><div data-booking-form></div></section>
       <section class="search-results" aria-labelledby="search-title">
         <div class="search-intro"><h1 id="search-title" tabindex="-1">Encontre o seu lugar na Quinta.</h1><p id="search-summary" role="status" aria-live="polite">Escolha suas datas e quem vem com você para conhecer as opções.</p></div>
@@ -192,7 +204,7 @@
     <script src="chalet-gallery-data.js?v=20261014-intimate-chalets-mobile-amenities"></script>
     <script src="chalet-details.js?v=20261218-motor"></script>
     <script src="chalet-gallery.js?v=20261009-mobile-gallery-track-v4"></script>
-    <script src="busca.js?v=20261218-escolha"></script>
+    <script src="busca.js?v=20261218-hero"></script>
     <script src="assets/footer/footer.js?v=20261008-mobile-accordions"></script>
       <script src="reveillon-promo.js?v=20261020-event-refined"></script>
   </body>

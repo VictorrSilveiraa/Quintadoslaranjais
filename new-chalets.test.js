@@ -27,8 +27,8 @@ test('páginas versionam os assets alterados dos refinamentos dos chalés intimi
     assert.match(html, new RegExp(`chalet-gallery-data\\.js\\?v=${chaletGalleryRelease}`));
   }
 
-  assert.match(searchHtml, /busca\.css\?v=20261218-motor/);
-  assert.match(searchHtml, /busca\.js\?v=20261218-escolha/);
+  assert.match(searchHtml, /busca\.css\?v=20261218-hero/);
+  assert.match(searchHtml, /busca\.js\?v=20261218-hero/);
 });
 
 test('assets dos novos chalés usam caminhos normalizados e capas válidas', () => {

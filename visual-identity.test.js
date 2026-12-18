@@ -61,7 +61,8 @@ test('tokens semânticos e aliases mantêm a paleta quente em todos os component
 test('papel creme é o fundo padrão das páginas e seções', () => {
   assert.match(read('styles.css'), /body\s*\{[^}]*background:\s*var\(--color-surface\)/s);
   assert.match(read('busca.css'), /\.search-page\s*\{[^}]*background:\s*var\(--color-surface\)/s);
-  assert.match(read('busca.css'), /\.search-controls\s*\{[^}]*background:\s*var\(--color-surface\)/s);
+  assert.match(read('busca.css'), /\.search-results\s*\{[^}]*margin:\s*0 auto/s);
+  assert.match(read('busca.css'), /\.search-page\s+\.booking-bar\s*\{[^}]*background:\s*#fff/s);
   assert.match(read('reviews.css'), /\.rv-reviews\s*\{[^}]*background:\s*var\(--color-surface\)/s);
   assert.match(read('location.css'), /\.loc-section\s*\{[^}]*background:\s*var\(--color-surface\)/s);
   assert.equal(read('reviews.css'), read('assets/reviews.css'));

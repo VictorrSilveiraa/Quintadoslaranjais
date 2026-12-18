@@ -161,7 +161,7 @@ Fluxo atual (desde 2026-12-18; ver D026 e D027 em `DECISIONS.md`):
 1. usuário escolhe check-in, check-out e hóspedes;
 2. `/api/availability` consulta a disponibilidade no Hospedin (API v3) e `availability-core.js` monta as opções: chalés que acomodam o grupo e combinações mínimas de 2–3 chalés;
 3. as opções são ordenadas pelo menor valor de referência (`referenceNightly`, diária para 2 adultos lida no motor); uma combinação só aparece junto de chalé único se sair comprovadamente mais barata;
-4. `busca.html` mostra a frase de recomendação (`SearchResultsModel.recommendationText`) e “a partir de R$ X / noite”;
+4. `busca.html` mostra a lista ordenada com “a partir de R$ X / noite” e o selo “Recomendado para você” na primeira opção; a frase de recomendação saiu da página em 2026-12-18 (D028), embora `SearchResultsModel.recommendationText` continue no modelo;
 5. o pop-up de reserva oferece WhatsApp (com desconto) ou “Reservar online”, que abre o motor próprio (HotelLink, via Hospedin) com datas, adultos, crianças e nº de chalés;
 6. valor final e disponibilidade são confirmados no motor de reservas. O Airbnb não faz mais parte do fluxo de reserva (continua em avaliações e rodapé).
 
