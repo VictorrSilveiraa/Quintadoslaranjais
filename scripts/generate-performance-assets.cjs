@@ -22,8 +22,6 @@ const jobs = [
   ['assets/chale-tangerina/exterior/01.webp', 'chalet-tangerina-480.webp', 480, 76],
   ['assets/chale-tangerina/exterior/01.webp', 'chalet-tangerina-960.webp', 960, 78],
   ['assets/chale-tangerina/exterior/01.webp', 'chalet-tangerina-640.webp', 640, 76],
-  ['assets/experiencias/jacuzzi-rustica-mobile-central.webp', 'experiencias-mobile-480.webp', 480, 76],
-  ['assets/experiencias/jacuzzi-rustica-mobile-central.webp', 'experiencias-mobile-768.webp', 768, 78],
   ['assets/animal-de-servico.png', 'animal-de-servico-640.webp', 640, 78],
   ['assets/about/location-citrus-watercolor.png', 'location-citrus-480.webp', 480, 72],
   ['assets/about/location-citrus-watercolor.png', 'location-citrus-768.webp', 768, 74],
@@ -35,6 +33,7 @@ const jobs = [
   ['assets/faq/faq-chale-03.png', 'faq-chale-03-960.webp', 960, 74],
   ['assets/footer/moldura-botanica-chale.png', 'footer-botanico-480.webp', 480, 72],
   ['assets/footer/moldura-botanica-chale.png', 'footer-botanico-1200.webp', 1200, 74],
+  ['assets/experiencias/fogueira/fogueira-original.jpg', 'experiencias-fogueira-1440.webp', 1440, 80],
 ];
 
 const icons = [
@@ -58,8 +57,7 @@ const avifJobs = [
   ['assets/chale-tangerina/exterior/01.webp', 'chalet-tangerina-480.avif', 480, 48],
   ['assets/chale-tangerina/exterior/01.webp', 'chalet-tangerina-960.avif', 960, 48],
   ['assets/chale-tangerina/exterior/01.webp', 'chalet-tangerina-640.avif', 640, 48],
-  ['assets/experiencias/jacuzzi-rustica-mobile-central.webp', 'experiencias-mobile-480.avif', 480, 48],
-  ['assets/experiencias/jacuzzi-rustica-mobile-central.webp', 'experiencias-mobile-768.avif', 768, 48],
+  ['assets/experiencias/fogueira/fogueira-original.jpg', 'experiencias-fogueira-1440.avif', 1440, 52],
 ];
 
 (async () => {
@@ -90,6 +88,12 @@ const avifJobs = [
     .resize({ width: 48, height: 48, fit: 'cover' })
     .png({ compressionLevel: 9, palette: true, quality: 92 })
     .toFile(path.join(outputDirectory, 'favicon-48.png'));
+
+  // Aquarela da tela de carregamento da busca: exibida com no máximo 300px.
+  await sharp(path.join(root, 'assets/search-loading-botanical.png'))
+    .resize({ width: 640 })
+    .webp({ quality: 86, alphaQuality: 100, effort: 6 })
+    .toFile(path.join(outputDirectory, 'search-loading-botanical-640.webp'));
 
   await sharp(path.join(root, 'assets/guest-favorite-trophy.png'))
     .resize({ width: 24, height: 24, fit: 'contain' })

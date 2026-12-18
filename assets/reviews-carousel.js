@@ -582,7 +582,7 @@
     stageRect = null;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      if (stage.clientWidth !== builtWidth) build();
+      if (builtWidth && stage.clientWidth !== builtWidth) build();
     }, 120);
   });
   addEventListener('scroll', () => { stageRect = null; }, { passive: true });
@@ -592,7 +592,25 @@
   section.querySelector('[data-rv-score]').textContent = data.summary.score;
   section.querySelector('[data-rv-max-score]').textContent = data.summary.maxScore;
   populateListings();
-  build();
-  syncFrames();
-  if (document.fonts) document.fonts.ready.then(checkClamp);
+
+  // Os cards (duas dúzias, com medição de layout) só são montados quando a seção
+  // se aproxima da tela: a home abre sem esse trabalho no carregamento.
+  let started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    build();
+    syncFrames();
+    if (document.fonts) document.fonts.ready.then(checkClamp);
+  }
+  if ('IntersectionObserver' in window) {
+    const nearby = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      nearby.disconnect();
+      start();
+    }, { rootMargin: '800px 0px' });
+    nearby.observe(section);
+  } else {
+    start();
+  }
 })();

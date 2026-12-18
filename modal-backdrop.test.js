@@ -9,7 +9,7 @@ test('todos os modais usam a camada marrom translúcida e o blur compartilhado',
   const styles = read('styles.css');
   const location = read('location.css');
   const chalet = read('chalet-details.css');
-  const reviews = read('reviews.css');
+  const reviews = read('assets/reviews.css');
 
   assert.match(styles, /--color-modal-backdrop:\s*rgba\(40,\s*25,\s*15,\s*\.55\)/);
   assert.match(styles, /--modal-backdrop-blur:\s*4px/);

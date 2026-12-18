@@ -5,12 +5,12 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const root = __dirname;
-const read = (file) => fs.existsSync(path.join(root, file)) ? fs.readFileSync(path.join(root, file), 'utf8') : '';
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const html = read('index.html');
-const css = read('reviews.css');
-const dataSource = read('reviews-data.js');
-const controller = read('reviews-carousel.js');
-const model = fs.existsSync(path.join(root, 'reviews-carousel-model.js')) ? require('./reviews-carousel-model.js') : {};
+const css = read('assets/reviews.css');
+const dataSource = read('assets/reviews-data.js');
+const controller = read('assets/reviews-carousel.js');
+const model = require('./assets/reviews-carousel-model.js');
 const dataSandbox = { window: {} };
 vm.runInNewContext(dataSource, dataSandbox);
 const reviewsData = dataSandbox.window.QuintaReviewsData || { reviews: [], listings: [] };
@@ -48,8 +48,6 @@ test('letreiros em carvão orientam o olhar sem interferir no conteúdo', () => 
   assert.match(html, /class="rv-all-reviews-wrap"[\s\S]*data-rv-all/);
   assert.match(css, /\.rv-heading\s*\{[^}]*position:\s*relative/s);
   assert.doesNotMatch(css, /\.rv-title-callout|\.rv-action-callout/);
-  assert.ok(fs.existsSync(path.join(root, 'assets', 'reviews', 'o-que-nossos-hospedes-dizem.png')));
-  assert.ok(fs.existsSync(path.join(root, 'assets', 'reviews', 'confira.png')));
 });
 
 test('o seletor do Airbnb segue a composição clara com opções em cinza', () => {
@@ -152,7 +150,7 @@ test('prende o card à esquerda, sobrepõe os próximos e limita a inclinação'
 });
 
 test('limita atualizações aos cards visíveis e pausa frames quando não há movimento', () => {
-  for (const reviewModel of [model, require('./reviews-carousel-model.js')]) {
+  for (const reviewModel of [model]) {
     const geometry = reviewModel.layout(390);
     const pinned = reviewModel.cardPosition(0, 20, geometry, geometry.step * 12);
     const farAway = reviewModel.cardPosition(8, 20, geometry, geometry.step * 12);

@@ -63,9 +63,8 @@ test('papel creme é o fundo padrão das páginas e seções', () => {
   assert.match(read('busca.css'), /\.search-page\s*\{[^}]*background:\s*var\(--color-surface\)/s);
   assert.match(read('busca.css'), /\.search-results\s*\{[^}]*margin:\s*0 auto/s);
   assert.match(read('busca.css'), /\.search-page\s+\.booking-bar\s*\{[^}]*background:\s*#fff/s);
-  assert.match(read('reviews.css'), /\.rv-reviews\s*\{[^}]*background:\s*var\(--color-surface\)/s);
+  assert.match(read('assets/reviews.css'), /\.rv-reviews\s*\{[^}]*background:\s*var\(--color-surface\)/s);
   assert.match(read('location.css'), /\.loc-section\s*\{[^}]*background:\s*var\(--color-surface\)/s);
-  assert.equal(read('reviews.css'), read('assets/reviews.css'));
 });
 
 test('títulos editoriais em superfícies claras usam o peso leve padronizado', () => {
@@ -82,8 +81,8 @@ test('títulos editoriais em superfícies claras usam o peso leve padronizado', 
     ['chalet-gallery.css', /\.gal-placeholder span\s*\{[^}]*font:\s*var\(--font-weight-editorial\)/s],
     ['location.css', /\.loc-title\s*\{[^}]*font-weight:\s*var\(--font-weight-editorial\)/s],
     ['location.css', /\.loc-directions-dialog h2\s*\{[^}]*font-weight:\s*var\(--font-weight-editorial\)/s],
-    ['reviews.css', /\.rv-title\s*\{[^}]*font-weight:\s*var\(--font-weight-editorial\)/s],
-    ['reviews.css', /\.rv-dialog-title\s*\{[^}]*font-weight:\s*var\(--font-weight-editorial\)/s]
+    ['assets/reviews.css', /\.rv-title\s*\{[^}]*font-weight:\s*var\(--font-weight-editorial\)/s],
+    ['assets/reviews.css', /\.rv-dialog-title\s*\{[^}]*font-weight:\s*var\(--font-weight-editorial\)/s]
   ];
 
   for (const [file, selector] of checks) {
@@ -101,8 +100,6 @@ test('títulos editoriais em superfícies claras usam o peso leve padronizado', 
 test('títulos, ações e mapa usam a identidade atual sem alterar conteúdo', () => {
   assert.match(read('busca.css'), /\.search-intro h1\s*\{[^}]*var\(--font-display\)/s);
   assert.match(read('location.css'), /\.loc-title\s*\{[^}]*font-family:\s*var\(--font-display\)/s);
-  assert.match(read('reviews.css'), /\.rv-title\s*\{[^}]*font-family:\s*var\(--font-display\)/s);
+  assert.match(read('assets/reviews.css'), /\.rv-title\s*\{[^}]*font-family:\s*var\(--font-display\)/s);
   assert.match(read('location.js'), /marca:\s*'#4D3528'/);
-  assert.equal(read('reviews.css'), read('assets/reviews.css'));
-  assert.equal(read('search-loading.css'), read('assets/search-loading.css'));
 });

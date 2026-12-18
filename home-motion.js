@@ -225,10 +225,16 @@
         img.addEventListener('error', resolve, { once: true });
         // Safari não refaz o pedido quando "lazy" vira "eager" numa foto recortada: uma cópia fora da
         // página baixa o mesmo arquivo para o cache, e a foto da moldura lê de lá quando a cortina abre.
-        const probe = new root.Image();
+        // Dentro de <picture>, a cópia leva as <source> junto: assim escolhe o mesmo arquivo que a
+        // foto (AVIF, versão do celular) em vez de baixar à toa o arquivo reserva do <img>.
+        const picture = img.parentElement && img.parentElement.tagName === 'PICTURE' ? img.parentElement : null;
+        const probe = picture ? picture.cloneNode(true).querySelector('img') : new root.Image();
         probe.decoding = 'async';
-        if (img.srcset) { probe.sizes = img.sizes; probe.srcset = img.srcset; }
-        probe.src = img.currentSrc || img.src;
+        if (picture) probe.loading = 'eager';
+        else {
+          if (img.srcset) { probe.sizes = img.sizes; probe.srcset = img.srcset; }
+          probe.src = img.currentSrc || img.src;
+        }
         probe.addEventListener('load', resolve, { once: true });
         probe.addEventListener('error', resolve, { once: true });
       });

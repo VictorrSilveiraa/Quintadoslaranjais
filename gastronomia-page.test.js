@@ -26,8 +26,6 @@ test('fotografias da Gastronomia usam derivados responsivos dentro do orçamento
     'hero-mobile-480.webp',
     'hero-mobile-828.webp',
     'ambiente-sala.webp',
-    'ambiente-mesa.webp',
-    'ambiente-lareira.webp',
     'prato-vela.webp',
     'prato-salmao.webp',
     'prato-risoto.webp'

@@ -53,10 +53,10 @@
   }
 
   const factArtwork = {
-    guest: 'assets/chalet-details/guests-watercolor.png',
-    bed: 'assets/chalet-details/bed-watercolor.png',
-    mountain: 'assets/chalet-details/mountains-watercolor.png',
-    leaf: 'assets/chalet-details/leaf-watercolor.png'
+    guest: 'assets/chalet-details/guests-watercolor-160.webp',
+    bed: 'assets/chalet-details/bed-watercolor-160.webp',
+    mountain: 'assets/chalet-details/mountains-watercolor-160.webp',
+    leaf: 'assets/chalet-details/leaf-watercolor-160.webp'
   };
 
   function ratingNode(chalet) {
@@ -68,6 +68,12 @@
     star.innerHTML = '<path d="m12 2 3 6.2 6.8 1-4.9 4.8 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8-4.9-4.8 6.8-1z"/>';
     rating.prepend(star);
     return rating;
+  }
+
+  // Versões leves (480/960px) que existem ao lado de cada foto da galeria e das capas.
+  function coverVariants(src) {
+    if (!src || typeof ChaletGalleryData?.variantSrc !== 'function') return null;
+    return { thumb: ChaletGalleryData.variantSrc(src, 480), medium: ChaletGalleryData.variantSrc(src, 960) };
   }
 
   function galleryData(chalet) {
@@ -95,11 +101,18 @@
     let active = 0, touchX = null;
     const slides = photos.map((photo, slideIndex) => {
       const image = make('img', 'search-carousel-image');
-      image.src = photo.src;
-      image.alt = photo.alt || `${photo.room || photo.roomTitle || 'Ambiente'} de ${chalet.name}`;
-      image.width = photo.width || 1672; image.height = photo.height || 941;
       image.loading = cardIndex === 0 && slideIndex === 0 ? 'eager' : 'lazy'; image.decoding = 'async';
       if (cardIndex === 0 && slideIndex === 0) image.fetchPriority = 'high';
+      // A foto do cartão ocupa 405px no computador e a largura da tela no celular:
+      // as versões de 480/960px bastam; o original fica para a galeria.
+      const variants = coverVariants(photo.src);
+      if (variants) {
+        image.sizes = '(max-width: 980px) 100vw, 405px';
+        image.srcset = `${variants.thumb} 480w, ${variants.medium} 960w`;
+      }
+      image.src = variants ? variants.medium : photo.src;
+      image.alt = photo.alt || `${photo.room || photo.roomTitle || 'Ambiente'} de ${chalet.name}`;
+      image.width = photo.width || 1672; image.height = photo.height || 941;
       image.hidden = slideIndex !== 0;
       track.append(image);
       const dot = make('button', 'search-carousel-dot');
@@ -261,8 +274,15 @@
     const allocation = make('div', 'search-combo-allocation');
     result.chalets.forEach((item, position) => {
       const chalet = ChaletCatalog.chaletData[item.id];
-      const photo = make('img'); photo.src = chalet.cover; photo.alt = `Exterior de ${item.nome}`;
-      photo.width = 420; photo.height = 260; photo.loading = position ? 'lazy' : 'eager'; photo.decoding = 'async';
+      const photo = make('img');
+      photo.loading = position ? 'lazy' : 'eager'; photo.decoding = 'async';
+      const variants = coverVariants(chalet.cover);
+      if (variants) {
+        photo.sizes = '(max-width: 980px) 50vw, 240px';
+        photo.srcset = `${variants.thumb} 480w, ${variants.medium} 960w`;
+      }
+      photo.src = variants ? variants.thumb : chalet.cover; photo.alt = `Exterior de ${item.nome}`;
+      photo.width = 420; photo.height = 260;
       visual.append(photo);
       const line = make('p', '', `${item.nome} · ${item.hospedesSugeridos} ${item.hospedesSugeridos === 1 ? 'hóspede' : 'hóspedes'}`);
       allocation.append(line);

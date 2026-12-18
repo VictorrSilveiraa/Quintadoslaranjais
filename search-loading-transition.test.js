@@ -6,14 +6,17 @@ const home = fs.readFileSync('index.html', 'utf8');
 const searchPage = fs.readFileSync('busca.html', 'utf8');
 const search = fs.readFileSync('busca.js', 'utf8');
 const booking = fs.readFileSync('booking-controller.js', 'utf8');
-const styles = fs.existsSync('search-loading.css') ? fs.readFileSync('search-loading.css', 'utf8') : '';
-const loading = fs.existsSync('search-loading.js') ? fs.readFileSync('search-loading.js', 'utf8') : '';
+const styles = fs.readFileSync('assets/search-loading.css', 'utf8');
+const loading = fs.readFileSync('assets/search-loading.js', 'utf8');
 
 test('a busca possui uma tela inicial acessível com a aquarela fornecida', () => {
-  assert.ok(fs.existsSync('assets/search-loading-botanical.png'));
+  const artwork = 'assets/performance/search-loading-botanical-640.webp';
+  assert.ok(fs.existsSync(artwork));
+  assert.ok(fs.statSync(artwork).size <= 150_000, 'a aquarela da busca precisa ser leve: aparece antes de tudo');
   assert.match(searchPage, /<body class="search-page is-search-loading">/);
   assert.match(searchPage, /class="search-loading"[^>]*role="status"[^>]*aria-live="polite"/);
-  assert.match(searchPage, /assets\/search-loading-botanical\.png/);
+  assert.match(searchPage, /assets\/performance\/search-loading-botanical-640\.webp/);
+  assert.doesNotMatch(searchPage + loading, /search-loading-botanical\.png/);
   assert.match(searchPage, /Preparando as melhores opções para você/);
   assert.match(searchPage, /class="search-loading-progress"/);
 });

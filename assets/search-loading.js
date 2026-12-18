@@ -16,7 +16,7 @@
     overlay.setAttribute('aria-atomic', 'true');
     overlay.innerHTML = `
       <div class="search-loading-inner">
-        <img class="search-loading-artwork" src="assets/search-loading-botanical.png" alt="" width="1254" height="1254">
+        <img class="search-loading-artwork" src="assets/performance/search-loading-botanical-640.webp" alt="" width="640" height="640">
         <p class="search-loading-copy">Preparando as melhores opções para você</p>
         <p class="search-loading-detail">Só um instante</p>
         <span class="search-loading-progress" aria-hidden="true"></span>
