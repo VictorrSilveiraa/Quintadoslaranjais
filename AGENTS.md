@@ -79,7 +79,7 @@ A ordem dos scripts em cada HTML importa porque vários módulos expõem APIs gl
 - `booking-shell.js` — injeta markup compartilhado do formulário e dos modais; funciona também em `file://`.
 - `booking-dates.js` — utilitários de calendário/range.
 - `booking-guests.js` — contadores e resumo de hóspedes/pets.
-- `chalet-data.js` — catálogo dos três chalés, capacidades, comodidades, textos e URLs Airbnb.
+- `chalet-data.js` — catálogo dos cinco chalés, capacidades, comodidades, textos, URLs Airbnb (usadas por avaliações), preço de referência (`referenceNightly`) e link do motor de reservas (`buildBookingEngineUrl`).
 - `booking-search.js` — validação, parse/serialize da query e compatibilidade por capacidade/pets.
 - `booking-controller.js` — comportamento da barra de reserva, calendário e seletor de hóspedes.
 - `booking-morph.js` + `script.js` — transformação/encaixe da barra entre hero e seção de destaques; preservar a física e os estados mobile.
@@ -156,25 +156,24 @@ Não substituir por Google Maps, Leaflet ou outro stack apenas por preferência 
 
 ## Reserva: regra de negócio atual
 
-O site **não confirma disponibilidade real do Airbnb ainda**.
-
-Fluxo atual:
+Fluxo atual (desde 2026-12-18; ver D026 e D027 em `DECISIONS.md`):
 
 1. usuário escolhe check-in, check-out e hóspedes;
-2. `booking-search.js` filtra/rankeia principalmente por capacidade e pets;
-3. resultados são exibidos em `busca.html`;
-4. “Reservar no Airbnb” abre o anúncio específico com os parâmetros de datas/hóspedes;
-5. disponibilidade e preço final são confirmados no Airbnb.
+2. `/api/availability` consulta a disponibilidade no Hospedin (API v3) e `availability-core.js` monta as opções: chalés que acomodam o grupo e combinações mínimas de 2–3 chalés;
+3. as opções são ordenadas pelo menor valor de referência (`referenceNightly`, diária para 2 adultos lida no motor); uma combinação só aparece junto de chalé único se sair comprovadamente mais barata;
+4. `busca.html` mostra a frase de recomendação (`SearchResultsModel.recommendationText`) e “a partir de R$ X / noite”;
+5. o pop-up de reserva oferece WhatsApp (com desconto) ou “Reservar online”, que abre o motor próprio (HotelLink, via Hospedin) com datas, adultos, crianças e nº de chalés;
+6. valor final e disponibilidade são confirmados no motor de reservas. O Airbnb não faz mais parte do fluxo de reserva (continua em avaliações e rodapé).
 
-Não afirmar no código que uma data está realmente livre enquanto a integração de calendário não existir.
-
-Atualização (2026-12-17): a disponibilidade vem da API v3 do Hospedin (PMS que centraliza Airbnb, Booking e motor próprio). O iCal foi removido. Ver D026 em `DECISIONS.md` e `AVAILABILITY_README.md`.
+O preço de referência não é o valor final: não afirmar no site valor exato enquanto a API de preços do Hospedin (`/api/v3/prices`, hoje 403 por falta do “Tarifário novo”) não estiver ligada.
 
 ## Dados atuais dos chalés — fonte: `chalet-data.js`
 
 - **Laranja Lima**: capacidade `5`, pets `2`, Airbnb room `819817143471556212`.
 - **Laranja da Terra**: capacidade `3`, pets `2`, Airbnb room `883176059632724325`.
 - **Chalé Tangerina**: capacidade `5`, pets `2`, Airbnb room `1058823188884866940`.
+- **Chalé Beija-flor**: capacidade `3`, pets `2`, Airbnb room `1706240776584966660`.
+- **Chalé Bromélia**: capacidade `3`, pets `2`, Airbnb room `1706122426531594159`.
 
 Há notas históricas antigas com números diferentes. **Não altere as capacidades atuais com base nessas notas; valide com o usuário/anfitrião antes.**
 

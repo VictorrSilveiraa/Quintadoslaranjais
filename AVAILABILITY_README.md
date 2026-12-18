@@ -47,4 +47,8 @@ Para forçar uma nova leitura antes dos 5 minutos, exclua `availability/<id>.jso
 
 O Hospedin pode avisar por `POST` quando uma reserva é criada, alterada, cancelada ou excluída, com assinatura HMAC no header `X-Hospedin-Signature`. O recurso precisa ser liberado pelo suporte do Hospedin. Com ele, o site poderia apagar o snapshot na hora em vez de esperar até 5 minutos. A documentação está em https://pms.hospedin.com/api/v3/docs/webhooks.
 
-O preço final continua sendo confirmado no Airbnb ou pelo WhatsApp. Cada chalé de uma combinação exige uma reserva separada.
+O preço exibido na busca é de referência (`referenceNightly` em `chalet-data.js`). O valor final é confirmado no motor de reservas próprio ou pelo WhatsApp. Uma combinação de chalés é reservada de uma vez no motor (`filter_room` com o número de chalés). Ver D027 em `DECISIONS.md`.
+
+## Disponibilidade x regras de venda
+
+`GET /api/v3/availabilities` informa só se a UH está ocupada. Regras do tarifário (venda fechada, mínimo de noites, preço não cadastrado) não entram nela, então o motor pode recusar datas que o site mostra como livres. A API `GET /api/v3/prices` traz essas regras, mas hoje responde `403` porque a conta ainda não usa o “Tarifário novo” do Hospedin.

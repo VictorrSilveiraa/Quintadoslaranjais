@@ -215,3 +215,11 @@ Consequência: não usar outra porta, `127.0.0.1` ou `file://` para validar APIs
 O proprietário centralizou Airbnb, Booking e o motor de reservas no PMS Hospedin. Os feeds iCal do Airbnb não traziam os bloqueios vindos do Booking, então foram removidos (`ical-parser.js`, `node-ical`, `ICAL_URL_*`). O servidor consulta `GET /api/v3/availabilities` por UH (`hospedin-client.js`), guarda só as noites ocupadas num snapshot na loja Blob privada (`availability-service.js`) e mantém a mesma API do site (`/api/availability`, `/api/blocked-dates`).
 
 Consequência: credenciais só em `HOSPEDIN_CLIENT_ID`/`HOSPEDIN_CLIENT_SECRET` no servidor, com integração "Somente leitura". O vínculo chalé → UH fica em `hospedin-places.js` e só é preenchido depois de conferido com `scripts/hospedin-check.cjs`; chalé sem UH continua "não confirmado". Webhooks do Hospedin são uma melhoria futura, para invalidar o cache, e dependem de liberação do suporte. Detalhes em `AVAILABILITY_README.md`.
+
+## D027 — Recomendação pelo menor valor e reserva pelo motor próprio
+
+**Status:** vigente desde 2026-12-18.
+
+A busca ordena chalés e combinações pelo menor valor de referência e a reserva online vai para o motor próprio da Quinta (HotelLink, integrado ao Hospedin: `https://book.securebookings.net/roomrate`), no lugar do anúncio do Airbnb. O motor aceita `check_in`/`check_out` no formato `15 Jan 2027`, `filter_adult`, `filter_child` e `filter_room`; não permite pré-selecionar o chalé, por isso o pop-up diz qual escolher. Os preços de referência (centavos, 2 adultos/noite) ficam em `chalet-data.js` e foram lidos no motor em 2026-12-18: Bromélia e Beija-flor 600, Laranja da Terra 680, Lima e Tangerina 750. Desenho em `docs/superpowers/specs/2026-12-18-busca-recomendacao-motor-design.md`.
+
+Consequência: atualizar `referenceNightly` à mão quando o tarifário mudar. Combinação com chalé único disponível só entra se for comprovadamente mais barata, e cada combinação informa o motivo (`why`: capacidade, animais ou preço) para a frase não afirmar algo falso. Quando o proprietário ativar o “Tarifário novo” no Hospedin, trocar a fonte do preço por `GET /api/v3/prices` (valor exato por grupo, temporada, mínimo de noites e vendas fechadas). Até lá, o motor pode recusar datas que o Hospedin informa como livres (regras de venda), como visto em 31/01–02/02/2027.
