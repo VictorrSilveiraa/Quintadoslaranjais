@@ -116,20 +116,7 @@ html.home-motion .contact-panel[data-motion="rise"][data-motion-state="in"] :is(
   transition-delay: calc(var(--motion-delay, 0ms) + var(--m-step, 0ms));
 }
 
-/* ---------- Sobre: a foto se abre; legenda, selo e números assentam sobre ela ---------- */
-html.home-motion .about-quinta-visual[data-motion="window"] > :is(figcaption, .about-quinta-brand-seal, .about-quinta-facts) { clip-path: none; }
-html.home-motion .about-quinta-visual[data-motion="window"]:not([data-motion-state])::after,
-html.home-motion .about-quinta-visual[data-motion="window"]:not([data-motion-state]) > :is(figcaption, .about-quinta-brand-seal) { opacity: 0; }
-html.home-motion .about-quinta-visual[data-motion="window"]:not([data-motion-state]) .about-quinta-facts > div { opacity: 0; transform: translateY(var(--m-rise-sm)); }
-html.home-motion .about-quinta-visual[data-motion="window"][data-motion-state="in"]::after { transition: opacity 1000ms var(--m-ease-out) calc(var(--motion-delay, 0ms) + 420ms); }
-html.home-motion .about-quinta-visual[data-motion="window"][data-motion-state="in"] > figcaption { transition: opacity 800ms var(--m-ease-out) calc(var(--motion-delay, 0ms) + 640ms); }
-html.home-motion .about-quinta-visual[data-motion="window"][data-motion-state="in"] > .about-quinta-brand-seal { transition: opacity 800ms var(--m-ease-out) calc(var(--motion-delay, 0ms) + 720ms); }
-html.home-motion .about-quinta-visual[data-motion="window"][data-motion-state="in"] .about-quinta-facts > div {
-  transition: opacity 700ms var(--m-ease-out), transform 900ms var(--m-ease-out);
-  transition-delay: calc(var(--motion-delay, 0ms) + 600ms);
-}
-html.home-motion .about-quinta-visual[data-motion="window"][data-motion-state="in"] .about-quinta-facts > div:nth-child(2) { transition-delay: calc(var(--motion-delay, 0ms) + 690ms); }
-html.home-motion .about-quinta-visual[data-motion="window"][data-motion-state="in"] .about-quinta-facts > div:nth-child(3) { transition-delay: calc(var(--motion-delay, 0ms) + 760ms); }
+/* ---------- Sobre: foto, legenda, selo e números ficam fixos (sem entrada); só o texto ao lado anima. ---------- */
 
 /* ---------- FAQ: o filete de cada pergunta se desenha da esquerda e a pergunta aparece ---------- */
 html.home-motion .faq-item[data-motion="rule"] { border-bottom-color: transparent; }
@@ -149,7 +136,6 @@ html.home-motion .faq-item[data-motion="rule"][data-motion-state="in"] .faq-trig
   html.home-motion [data-motion] img,
   html.home-motion [data-motion] .m-word-inner,
   html.home-motion [data-motion] .faq-trigger,
-  html.home-motion [data-motion] .about-quinta-facts > div,
   html.home-motion .contact-panel[data-motion] *,
   html.home-motion [data-motion]::after {
     transform: none !important;

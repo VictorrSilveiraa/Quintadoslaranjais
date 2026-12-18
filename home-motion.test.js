@@ -138,7 +138,7 @@ test('o código antigo de entrada da home saiu do script e do CSS principal', ()
   assert.doesNotMatch(script, /revealObserver|chaletArrival|factsObserver|scroll-reveal/);
   assert.doesNotMatch(styles, /chalet-motion|about-facts-reveal|@keyframes rise-in|chalet-settle/);
   assert.ok(!fs.existsSync('./chalet-arrival.js'));
-  assert.match(html, /<link rel="stylesheet" href="home-motion\.css\?v=20261218-site-motion-2" \/>/);
+  assert.match(html, /<link rel="stylesheet" href="home-motion\.css\?v=20261218-about-static" \/>/);
   assert.match(html, /<script src="home-motion\.js\?v=20261218-photo-probe"><\/script>\s*<script src="script\.js/);
   assert.match(fs.readFileSync('./serve-lan.cjs', 'utf8'), /'home-motion\.css',\s*'home-motion\.js',/);
 });

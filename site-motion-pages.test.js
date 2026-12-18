@@ -40,7 +40,7 @@ function openTag(html, selector) {
 
 test('as três páginas carregam o movimento do site e nada do sistema antigo', () => {
   for (const [file, html] of Object.entries(pages)) {
-    assert.match(html, /<link rel="stylesheet" href="home-motion\.css\?v=20261218-site-motion-2" \/>/, `${file} carrega o CSS`);
+    assert.match(html, /<link rel="stylesheet" href="home-motion\.css\?v=20261218-about-static" \/>/, `${file} carrega o CSS`);
     assert.match(html, /<script src="home-motion\.js\?v=20261218-photo-probe"><\/script>/, `${file} carrega o JS`);
     assert.doesNotMatch(html, /data-reveal|--reveal-delay|is-visible/, `${file} sem reveal antigo`);
   }
