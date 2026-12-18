@@ -127,3 +127,7 @@ test('combinações reservam todos os chalés de uma vez pelo motor', () => {
   assert.match(search, /ReservationChoice\.open\(\{[\s\S]*?combo: true[\s\S]*?bookingUrl: result\.bookingUrl/);
   assert.match(search, /Também acomodam todo o grupo, em chalés separados\./);
 });
+
+test('fotos da combinação ficam dentro da própria área, sem cobrir o texto no celular', () => {
+  assert.match(searchCss, /\.search-combo-photos\s*\{[^}]*grid-template-rows:\s*minmax\(0,\s*1fr\)[^}]*overflow:\s*hidden/);
+});
