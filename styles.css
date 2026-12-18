@@ -1283,7 +1283,7 @@ h1.reveal { animation-delay: .18s; }
     max-height: min(82dvh, 680px);
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 10px 20px calc(20px + env(safe-area-inset-bottom));
+    padding: 10px 20px calc(24px + env(safe-area-inset-bottom));
     border-radius: 24px 24px 0 0;
     background: var(--color-surface);
     box-shadow: 0 -20px 52px rgba(46,22,15,.22);
@@ -1291,13 +1291,16 @@ h1.reveal { animation-delay: .18s; }
     transition: transform .32s cubic-bezier(.22,1,.36,1);
   }
   .booking-mobile-backdrop.is-open .booking-mobile-panel { transform: translate3d(0,0,0); }
-  .booking-mobile-panel-handle { display: block; width: 42px; height: 4px; margin: 0 auto 14px; border-radius: 999px; background: rgba(77,53,40,.2); }
-  .booking-mobile-panel-header { display: grid; grid-template-columns: minmax(0,1fr) 44px; grid-template-areas: "kicker close" "title title"; align-items: center; column-gap: 12px; row-gap: 7px; margin-bottom: 16px; }
-  .booking-mobile-panel-header > div { display: contents; }
-  .booking-mobile-panel-header p { grid-area: kicker; margin: 0; color: var(--color-accent); font-size: 10px; font-weight: 500; letter-spacing: .22em; }
-  .booking-mobile-panel-header h2 { grid-area: title; max-width: none; margin: 0; color: var(--color-primary); font: var(--font-weight-editorial) var(--type-subheading)/1.08 var(--font-display); letter-spacing: .005em; white-space: nowrap; }
-  .booking-mobile-panel-close { grid-area: close; position: static; display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border: 1px solid rgba(77,53,40,.18); border-radius: 50%; background: transparent; color: var(--color-primary); cursor: pointer; }
-  .booking-mobile-panel-close svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+  .booking-mobile-panel-handle { display: block; width: 36px; height: 4px; margin: 0 auto 18px; border-radius: 999px; background: rgba(77,53,40,.16); }
+  /* Cabeçalho: título editorial à esquerda, fechar discreto à direita. */
+  .booking-mobile-panel-header { display: grid; grid-template-columns: minmax(0,1fr) 40px; align-items: start; column-gap: 16px; margin: 0 0 22px; }
+  .booking-mobile-panel-header h2 { max-width: 15ch; margin: 2px 0 0; color: var(--color-primary-dark); font: 200 1.875rem/1.12 var(--font-display); letter-spacing: 0; text-wrap: balance; }
+  .booking-mobile-panel-close { position: static; display: grid; width: 40px; height: 40px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(77,53,40,.07); color: var(--color-primary); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .16s ease; }
+  .booking-mobile-panel-close:active { background: rgba(77,53,40,.13); }
+  .booking-mobile-panel-close:focus { outline: none; }
+  .booking-mobile-panel-close:focus-visible { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3px var(--color-primary); }
+  .booking-mobile-panel-close svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+  /* Campos em blocos brancos, retos e separados por respiro; o botão fica à parte. */
   .booking-mobile-panel .booking-bar {
     position: static;
     width: 100%;
@@ -1305,26 +1308,41 @@ h1.reveal { animation-delay: .18s; }
     min-height: 0;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0;
+    gap: 8px;
     margin: 0;
     padding: 0;
-    border: 1px solid var(--color-line);
+    border: 0;
     border-radius: 0;
-    background: var(--color-white);
+    background: transparent;
     box-shadow: none;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
   .booking-mobile-panel .booking-intro { display: none; }
-  .booking-mobile-panel .booking-field { min-height: 72px; padding: 12px 14px; border-bottom: 1px solid var(--color-line); }
+  .booking-mobile-panel .booking-field { position: relative; display: block; min-height: 74px; padding: 14px 16px 13px; border: 1px solid var(--color-line); background: var(--color-white); transition: border-color .16s ease, box-shadow .16s ease; }
   .booking-mobile-panel .booking-field::before { display: none; }
-  .booking-mobile-panel .booking-field--checkin { border-right: 1px solid var(--color-line); }
-  .booking-mobile-panel .booking-field--checkout { padding-left: 14px; }
-  .booking-mobile-panel .booking-field--guests { grid-column: 1 / -1; padding-right: 14px; }
-  .booking-mobile-panel .date-trigger .field-chevron { display: block; }
+  .booking-mobile-panel .booking-field-icon { display: none; }
+  .booking-mobile-panel .booking-field--checkin,
+  .booking-mobile-panel .booking-field--checkout { padding-left: 16px; }
+  .booking-mobile-panel .booking-field--guests { grid-column: 1 / -1; }
+  .booking-mobile-panel .booking-field-body { gap: 7px; }
+  .booking-mobile-panel .booking-label { color: var(--color-accent); font-size: 10.5px; font-weight: 500; letter-spacing: .14em; }
+  .booking-mobile-panel .date-trigger,
+  .booking-mobile-panel .guest-trigger { min-height: 22px; padding: 0; color: var(--color-primary-dark); font-size: .9375rem; font-weight: 500; -webkit-tap-highlight-color: transparent; }
+  /* O bloco inteiro responde ao toque, não só o texto. */
+  .booking-mobile-panel .date-trigger::after,
+  .booking-mobile-panel .guest-trigger::after { content: ""; position: absolute; inset: 0; }
+  .booking-mobile-panel .date-trigger:focus-visible,
+  .booking-mobile-panel .guest-trigger:focus-visible { outline: none; }
+  .booking-mobile-panel .booking-field:has(:focus-visible) { border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary); }
+  .booking-mobile-panel .booking-field:active { border-color: rgba(77,53,40,.38); }
+  .booking-mobile-panel .date-trigger:not(.has-value) .date-value { color: var(--color-text-muted); font-weight: 400; }
+  .booking-mobile-panel .field-chevron { display: block; width: 12px; height: 12px; color: rgba(77,53,40,.45); }
+  .booking-mobile-panel .date-trigger .field-chevron { display: none; }
   .booking-mobile-panel .booking-bar.has-guest-details .guest-value { flex-wrap: wrap; white-space: normal; }
-  .booking-mobile-panel .button-search { grid-column: 1 / -1; min-height: 56px; margin: 0; border: 0; border-radius: 0; }
-  .booking-mobile-panel .booking-message { grid-column: 1 / -1; }
+  .booking-mobile-panel .button-search { grid-column: 1 / -1; min-height: 54px; margin: 10px 0 0; border: 0; border-radius: 0; font-size: 12px; letter-spacing: .16em; }
+  .booking-mobile-panel .booking-message { grid-column: 1 / -1; margin: 0; }
+  .booking-mobile-panel .booking-message:empty { display: none; }
   .booking-calendar,
   .booking-guest-menu { z-index: 60; }
 }

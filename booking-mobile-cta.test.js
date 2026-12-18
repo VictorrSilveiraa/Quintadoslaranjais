@@ -67,10 +67,11 @@ test('o visual mobile separa CTA, backdrop e painel sem alterar o dock desktop',
   assert.match(css, /\.booking-mobile-fab\.is-visible\s*\{[^}]*opacity:\s*1;[^}]*pointer-events:\s*auto/);
   assert.match(css, /\.booking-mobile-panel\s*\{[^}]*position:\s*absolute;[^}]*bottom:\s*0;/);
   assert.match(css, /\.booking-mobile-backdrop\.is-open \.booking-mobile-panel\s*\{[^}]*transform:\s*translate3d\(0,0,0\)/);
-  assert.match(css, /\.booking-mobile-panel-header\s*\{[^}]*display:\s*grid;[^}]*grid-template-areas:\s*"kicker close" "title title";/);
-  assert.match(css, /\.booking-mobile-panel-header > div\s*\{[^}]*display:\s*contents;/);
-  assert.match(css, /\.booking-mobile-panel-header h2\s*\{[^}]*grid-area:\s*title;[^}]*font:[^;]*var\(--type-subheading\)[^;]*;[^}]*white-space:\s*nowrap;/);
-  assert.match(css, /\.booking-mobile-panel-close\s*\{[^}]*grid-area:\s*close;[^}]*position:\s*static;/);
+  assert.match(css, /\.booking-mobile-panel-header\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:\s*minmax\(0,1fr\) 40px;/);
+  assert.match(css, /\.booking-mobile-panel-header h2\s*\{[^}]*font:\s*200 [^;]*var\(--font-display\);/);
+  assert.match(css, /\.booking-mobile-panel-close\s*\{[^}]*position:\s*static;/);
+  assert.match(css, /\.booking-mobile-panel \.booking-field\s*\{[^}]*border:\s*1px solid var\(--color-line\);[^}]*background:\s*var\(--color-white\);/);
+  assert.doesNotMatch(html, /PLANEJE SUA ESTADIA/);
   assert.match(css, /\.booking-mobile-panel \.booking-bar\s*\{[^}]*position:\s*static;[^}]*grid-template-columns:\s*1fr 1fr/);
   assert.match(css, /@media \(min-width: 601px\)[\s\S]*?\.booking-dock \.booking-bar/);
 });
