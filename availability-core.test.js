@@ -107,3 +107,25 @@ test('grupo com menos adultos que chalés precisa de ajuda e não recebe link do
   assert.equal(results[0].requiresAssistance, true);
   assert.equal(results[0].bookingUrl, null);
 });
+
+test('combinação explica o motivo: capacidade, animais ou preço', () => {
+  assert.equal(core.search(priority, stay(6), allFree).results[0].why, 'capacity');
+  assert.equal(core.search(priority, { ...stay(2), pets: 3 }, allFree).results[0].why, 'pets');
+  const chalets = [
+    { key: 'a', name: 'A', capacity: 5, petCapacity: 2, referenceNightly: 100000 },
+    { key: 'b', name: 'B', capacity: 3, petCapacity: 2, referenceNightly: 30000 },
+    { key: 'c', name: 'C', capacity: 3, petCapacity: 2, referenceNightly: 30000 }
+  ];
+  const free = { a: { status: 'fresh', periods: [] }, b: { status: 'fresh', periods: [] }, c: { status: 'fresh', periods: [] } };
+  assert.equal(core.search(chalets, stay(4), free).results[0].why, 'price');
+});
+
+test('chalé único sem preço não deixa combinação passar como "mais barata"', () => {
+  const chalets = [
+    { key: 'a', name: 'A', capacity: 5, petCapacity: 2 },
+    { key: 'b', name: 'B', capacity: 3, petCapacity: 2, referenceNightly: 30000 },
+    { key: 'c', name: 'C', capacity: 3, petCapacity: 2, referenceNightly: 30000 }
+  ];
+  const free = { a: { status: 'fresh', periods: [] }, b: { status: 'fresh', periods: [] }, c: { status: 'fresh', periods: [] } };
+  assert.deepEqual(core.search(chalets, stay(4), free).results.map(keys), ['a']);
+});

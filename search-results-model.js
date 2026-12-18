@@ -115,9 +115,12 @@
     const peopleLabel = `${people} ${people === 1 ? 'pessoa' : 'pessoas'}`;
     if (result?.type === 'combo') {
       const list = nameList(result.chalets || []);
+      if (result.why === 'price') return `Para ${peopleLabel}, ${list}, lado a lado, saem por um valor menor que um chalé único livre nessas datas.`;
+      const pets = state?.pets || 0;
+      const limit = result.why === 'pets' ? `${pets} ${pets === 1 ? 'animal de estimação' : 'animais de estimação'}` : peopleLabel;
       return result.requiresAssistance
-        ? `Nenhum chalé recebe ${peopleLabel} sozinho. ${list}, lado a lado, acomodam o grupo — a equipe ajuda a organizar a reserva.`
-        : `Nenhum chalé recebe ${peopleLabel} sozinho, mas ${list}, lado a lado, acomodam todo o grupo pelo menor valor.`;
+        ? `Nenhum chalé recebe ${limit} sozinho. ${list}, lado a lado, acomodam o grupo — a equipe ajuda a organizar a reserva.`
+        : `Nenhum chalé recebe ${limit} sozinho, mas ${list}, lado a lado, acomodam todo o grupo pelo menor valor.`;
     }
     return `Para ${peopleLabel}, o ${result?.chalets?.[0]?.nome || 'chalé'} é a opção de menor valor livre nessas datas.`;
   }

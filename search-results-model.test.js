@@ -189,3 +189,15 @@ test('explica o chalé único de menor valor, no singular e no plural', () => {
   assert.equal(ResultsModel.recommendationText(result, { adults: 2, children: 0 }), 'Para 2 pessoas, o Chalé Bromélia é a opção de menor valor livre nessas datas.');
   assert.equal(ResultsModel.recommendationText(result, { adults: 1, children: 0 }), 'Para 1 pessoa, o Chalé Bromélia é a opção de menor valor livre nessas datas.');
 });
+
+test('a frase cita os animais quando são eles que pedem dois chalés', () => {
+  const result = { type: 'combo', why: 'pets', chalets: [slot('beija-flor', 'Chalé Beija-flor'), slot('bromelia', 'Chalé Bromélia')], requiresAssistance: false };
+  assert.equal(ResultsModel.recommendationText(result, { adults: 2, children: 0, pets: 3 }),
+    'Nenhum chalé recebe 3 animais de estimação sozinho, mas Beija-flor e Bromélia, lado a lado, acomodam todo o grupo pelo menor valor.');
+});
+
+test('combinação mais barata que um chalé único não diz que nenhum chalé comporta o grupo', () => {
+  const result = { type: 'combo', why: 'price', chalets: [slot('beija-flor', 'Chalé Beija-flor'), slot('bromelia', 'Chalé Bromélia')], requiresAssistance: false };
+  assert.equal(ResultsModel.recommendationText(result, { adults: 4, children: 0 }),
+    'Para 4 pessoas, Beija-flor e Bromélia, lado a lado, saem por um valor menor que um chalé único livre nessas datas.');
+});

@@ -69,10 +69,13 @@
       if (subset.some(chalet => capacity - chalet.capacity >= guests && petCapacity - chalet.petCapacity >= state.pets)) continue;
       const allocation = allocate(subset, state); if (!allocation) continue;
       const price = nightly(subset);
-      // Com chalé único disponível, a combinação só entra se sair mais barata.
-      if (options.length && !(price !== null && price < cheapestSingle)) continue;
+      // Com chalé único disponível, a combinação só entra se sair comprovadamente mais barata.
+      if (options.length && !(price !== null && Number.isFinite(cheapestSingle) && price < cheapestSingle)) continue;
       combos.push({ subset, capacity, nightly: price, allocation });
     }
+    // Por que a combinação aparece: grupo grande demais, animais demais ou preço menor.
+    const largest = Math.max(0, ...available.map(chalet => chalet.capacity));
+    const why = options.length ? 'price' : guests > largest ? 'capacity' : 'pets';
     const order = list => list.map(chalet => chalets.indexOf(chalet)).join(',');
     const byValue = (a, b) => (a.nightly ?? Infinity) - (b.nightly ?? Infinity) || a.subset.length - b.subset.length
       || a.capacity - b.capacity || order(a.subset).localeCompare(order(b.subset));
@@ -83,7 +86,7 @@
       return {
         type: single ? 'single' : 'combo', totalCapacity: option.capacity, chalets: option.allocation.slots,
         nightlyFrom: option.nightly, bookingUrl: single || direct ? link(option.subset.length) : null,
-        ...(single ? {} : { requiresAssistance: !direct })
+        ...(single ? {} : { requiresAssistance: !direct, why })
       };
     });
     const totalCapacity = chalets.reduce((sum, chalet) => sum + chalet.capacity, 0);

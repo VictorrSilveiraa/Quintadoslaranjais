@@ -20,7 +20,8 @@ test('o shell compartilha um único diálogo acessível de escolha da reserva', 
   assert.match(shell, /Reservar pelo WhatsApp/);
   assert.match(shell, /desconto especial na reserva/);
   assert.match(shell, /<strong>Reservar online<\/strong>/);
-  assert.match(shell, /data-reservation-choice-online-hint/);
+  assert.match(shell, /class="reservation-choice-online"[^>]*aria-describedby="reservation-choice-online-hint"/);
+  assert.match(shell, /<small id="reservation-choice-online-hint" data-reservation-choice-online-hint>/);
   assert.doesNotMatch(shell, /Airbnb/);
   assert.match(shell, /você poderá reservar online ou direto pelo WhatsApp/);
 });

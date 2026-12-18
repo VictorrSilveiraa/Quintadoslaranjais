@@ -131,3 +131,13 @@ test('combinações reservam todos os chalés de uma vez pelo motor', () => {
 test('fotos da combinação ficam dentro da própria área, sem cobrir o texto no celular', () => {
   assert.match(searchCss, /\.search-combo-photos\s*\{[^}]*grid-template-rows:\s*minmax\(0,\s*1fr\)[^}]*overflow:\s*hidden/);
 });
+
+test('preço da combinação pode quebrar linha em celulares estreitos', () => {
+  assert.match(searchCss, /\.search-combo-content \.search-price\s*\{[^}]*white-space:\s*normal/);
+});
+
+test('a barra de reserva da home não manda confirmar no Airbnb', () => {
+  const controller = fs.readFileSync('booking-controller.js', 'utf8');
+  assert.doesNotMatch(controller, /Airbnb/);
+  assert.match(controller, /Confirme a disponibilidade final na reserva online\./);
+});

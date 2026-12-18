@@ -18,7 +18,7 @@
 .search-recommendation-note { max-width: 62ch; margin: 0 0 22px; color: var(--color-primary); font: 400 .9375rem/1.6 var(--font-body); }
 .search-price { margin: 0; color: var(--color-text-muted); font: 400 .8125rem/1.4 var(--font-body); white-space: nowrap; }
 .search-price strong { color: var(--color-primary); font-size: 1rem; font-weight: 500; }
-.search-combo-content .search-price { margin: 0 0 16px; }
+.search-combo-content .search-price { margin: 0 0 16px; white-space: normal; }
 @keyframes search-availability-pulse { to { opacity: .55; } }
 
 .search-combo {

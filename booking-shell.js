@@ -22,8 +22,8 @@
             <span class="reservation-choice-option-copy"><strong>Reservar pelo WhatsApp</strong><small>Fale direto com a Quinta e garanta um desconto especial na reserva.</small></span>
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" /></svg>
           </a>
-          <a class="reservation-choice-online" href="#" target="_blank" rel="noopener noreferrer">
-            <span class="reservation-choice-option-copy"><strong>Reservar online</strong><small data-reservation-choice-online-hint>Confira os valores e conclua no sistema de reservas da Quinta.</small></span>
+          <a class="reservation-choice-online" href="#" target="_blank" rel="noopener noreferrer" aria-describedby="reservation-choice-online-hint">
+            <span class="reservation-choice-option-copy"><strong>Reservar online</strong><small id="reservation-choice-online-hint" data-reservation-choice-online-hint>Confira os valores e conclua no sistema de reservas da Quinta.</small></span>
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" /></svg>
           </a>
         </div>
