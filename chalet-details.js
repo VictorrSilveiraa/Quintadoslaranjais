@@ -336,7 +336,8 @@
       renderCalendar();
       CalendarMotion.popDay(calendar, iso);
       CalendarMotion.sweepRange(calendar);
-      CalendarMotion.settleThenClose(calendar, () => closeCalendar(true));
+      // Datas completas: o calendário dá lugar ao seletor de hóspedes, próximo passo.
+      CalendarMotion.settleThenClose(calendar, () => toggleGuestMenu(true));
     }
     updateCompatibility();
   }
@@ -505,16 +506,17 @@
     renderCalendar();
     (calendar.querySelector(`[data-date="${target}"]:not(:disabled)`) || calendar.querySelector('.chalet-modal-calendar-days button:not(:disabled)'))?.focus({ preventScroll: true });
   });
-  guestTrigger.addEventListener('click', () => {
+  function toggleGuestMenu(open = guestMenu.hidden) {
     closeCalendar();
-    guestMenu.hidden = !guestMenu.hidden;
-    guestTrigger.setAttribute('aria-expanded', String(!guestMenu.hidden));
-    if (!guestMenu.hidden) {
+    guestMenu.hidden = !open;
+    guestTrigger.setAttribute('aria-expanded', String(open));
+    if (open) {
       positionPopup(guestMenu, guestTrigger, 'guests');
       syncOverlayAccessibility();
       guestMenu.querySelector('button:not([disabled])')?.focus({ preventScroll: true });
     } else syncOverlayAccessibility();
-  });
+  }
+  guestTrigger.addEventListener('click', () => toggleGuestMenu());
   guestDone.addEventListener('click', () => closeGuestMenu(true));
   guestMenu.addEventListener('click', (event) => {
     const stepper = event.target.closest('button[data-step]');

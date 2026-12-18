@@ -57,7 +57,7 @@ body.has-chalet-modal { overflow: hidden; }
 .chalet-modal-calendar-selections { position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
 .chalet-modal-calendar-selection { position: relative; min-width: 0; border: 1px solid #c5bdb5; border-radius: 0; }
 /* Moldura do campo ativo: um só elemento que desliza de check-in para check-out. */
-.chalet-modal-calendar-selections::after { content: ""; position: absolute; top: 0; left: 0; z-index: 2; width: calc((100% - 4px) / 2); height: 100%; border: 2px solid var(--color-forest); opacity: 0; pointer-events: none; transition: transform .32s cubic-bezier(.77,0,.175,1), opacity .2s ease; }
+.chalet-modal-calendar-selections::after { content: ""; position: absolute; top: 0; left: 0; z-index: 2; box-sizing: border-box; width: calc((100% - 4px) / 2); height: 100%; border: 2px solid var(--color-forest); opacity: 0; pointer-events: none; transition: transform .32s cubic-bezier(.77,0,.175,1), opacity .2s ease; }
 .chalet-modal-calendar-selections[data-active="checkin"]::after { opacity: 1; }
 .chalet-modal-calendar-selections[data-active="checkout"]::after { opacity: 1; transform: translateX(calc(100% + 4px)); }
 .chalet-modal-calendar[data-settling] { pointer-events: none; }

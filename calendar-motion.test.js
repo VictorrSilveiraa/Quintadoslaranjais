@@ -29,3 +29,15 @@ test('both calendars and both pages use the shared motion module', () => {
   const css = fs.readFileSync(require.resolve('./chalet-details.css'), 'utf8');
   assert.match(css, /\.chalet-modal-calendar-selections\[data-active="checkout"\]::after \{[^}]*translateX/);
 });
+
+test('the active-field frame includes its border in the box so it lines up with the field', () => {
+  const css = fs.readFileSync(require.resolve('./chalet-details.css'), 'utf8');
+  assert.match(css, /\.chalet-modal-calendar-selections::after \{[^}]*box-sizing: border-box/);
+});
+
+test('choosing the check-out hands over to the guest picker in both calendars', () => {
+  const bar = fs.readFileSync(require.resolve('./booking-controller.js'), 'utf8');
+  const modal = fs.readFileSync(require.resolve('./chalet-details.js'), 'utf8');
+  assert.match(bar, /settleThenClose\(calendar, \(\) => \{ if \(guestMenu\.hidden\) openGuestMenu\(\)/);
+  assert.match(modal, /settleThenClose\(calendar, \(\) => toggleGuestMenu\(true\)\)/);
+});

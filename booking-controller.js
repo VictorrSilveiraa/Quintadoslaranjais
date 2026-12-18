@@ -469,8 +469,9 @@ calendar.addEventListener('click', (event) => {
     setDate('checkout', day.dataset.date); renderCalendar();
     CalendarMotion.popDay(calendar, checkout.value);
     CalendarMotion.sweepRange(calendar);
-    // No celular a folha já desce ao fechar; no desktop o painel some num fade curto.
-    CalendarMotion.settleThenClose(calendar, () => closeCalendar(true), { exit: !isMobilePicker() });
+    // Datas completas: o calendário dá lugar ao seletor de hóspedes, próximo passo.
+    // No desktop o painel some num fade curto; no celular a folha é trocada direto.
+    CalendarMotion.settleThenClose(calendar, () => { if (guestMenu.hidden) openGuestMenu(); else closeCalendar(true); }, { exit: !isMobilePicker() });
   }
 });
 calendar.addEventListener('pointerover', (event) => {
