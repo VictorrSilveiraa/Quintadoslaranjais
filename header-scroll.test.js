@@ -88,7 +88,9 @@ test('o painel desdobra do canto, as fotos entram em foco e os links sobem um a 
 
 test('no celular o menu ocupa a tela, mantém a logo visível e mostra as seções com duas fotos', () => {
   assert.match(menuCss, /@media \(max-width: 900px\)[\s\S]*?\.site-menu-panel\s*\{[^}]*width:\s*100%;[^}]*overflow-y:\s*auto/s);
-  assert.match(menuCss, /@media \(max-width: 900px\)[\s\S]*?\.site-menu-secondary, \.site-menu-signature\s*\{\s*display:\s*none/);
+  assert.match(menuCss, /@media \(max-width: 900px\)[\s\S]*?\.site-menu-secondary, \.site-nav-place\s*\{\s*display:\s*none/);
+  assert.match(menuCss, /@media \(max-width: 900px\)[\s\S]*?\.site-menu-signature\s*\{\s*order:\s*3/);
+  assert.match(home, /<source media="\(min-width: 901px\)" srcset="assets\/laranja-da-terra\/exterior\/fachada-vertical\.webp"/);
   assert.match(menuCss, /@media \(max-width: 900px\)[\s\S]*?\.site-menu-features\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/s);
   assert.match(menuCss, /@media \(max-width: 900px\)[\s\S]*?\.site-header:is\(\.menu-is-open, \.menu-is-closing\) \.brand\s*\{\s*opacity:\s*1/);
   assert.match(menuCss, /body\.menu-is-open\s*\{\s*overflow:\s*hidden/);
