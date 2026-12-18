@@ -41,7 +41,8 @@ test('ações de reserva usam o rótulo curto e a comunicação explica os dois 
   assert.match(shell, /class=\\"chalet-modal-book\\"[^>]*>[\s\S]*?<span>Reservar<\/span>/);
   assert.doesNotMatch(shell, /Reservar no Airbnb/);
   const index = read('index.html');
-  assert.match(index, /reserva direta pelo WhatsApp[\s\S]*?Airbnb/);
+  assert.match(index, /reserva direta pelo WhatsApp, com condição especial, ou concluir a reserva online no sistema oficial da Quinta\./);
+  assert.doesNotMatch(index, /continuar pelo anúncio oficial do chalé no Airbnb/);
   for (const file of ['index.html', 'busca.html', 'contato.html', 'experiencias.html', 'gastronomia.html']) {
     assert.doesNotMatch(read(file), />Reservar no Airbnb</);
   }
@@ -57,11 +58,11 @@ test('links editoriais das avaliações continuam apontando aos anúncios public
 test('páginas de reserva invalidam o cache dos controladores alterados', () => {
   for (const file of ['index.html', 'busca.html']) {
     const html = read(file);
-    assert.match(html, /booking-shell\.js\?v=20261015-reservation-reference/);
-    assert.match(html, /chalet-details\.js\?v=20261218-smooth/);
-    assert.match(html, /reservation-choice\.js\?v=20261020-ical-unknown/);
+    assert.match(html, /booking-shell\.js\?v=20261218-motor/);
+    assert.match(html, /chalet-details\.js\?v=20261218-motor/);
+    assert.match(html, /reservation-choice\.js\?v=20261218-motor/);
   }
   assert.match(read('index.html'), /booking-mobile-experience\.js\?v=20261020-ical/);
-  assert.match(read('busca.html'), /busca\.js\?v=20261020-ical-combos/);
+  assert.match(read('busca.html'), /busca\.js\?v=20261218-motor/);
 });
 

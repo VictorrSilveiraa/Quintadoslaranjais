@@ -47,7 +47,7 @@ test('o controlador preserva e restaura estados inert anteriores', () => {
 test('home e busca carregam estilo, modelo e controlador na ordem correta', () => {
   for (const file of ['index.html', 'busca.html']) {
     const html = read(file);
-    assert.match(html, /reservation-choice\.css\?v=20261020-ical-unknown/);
+    assert.match(html, /reservation-choice\.css\?v=20261218-motor/);
     const model = html.indexOf('reservation-choice-model.js');
     const controller = html.indexOf('reservation-choice.js');
     const details = html.indexOf('chalet-details.js');

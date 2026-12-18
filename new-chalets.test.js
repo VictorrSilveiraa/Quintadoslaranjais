@@ -14,7 +14,7 @@ const contactHtml = fs.readFileSync(path.join(root, 'contato.html'), 'utf8');
 
 test('páginas versionam os assets alterados dos refinamentos dos chalés intimistas', () => {
   const stylesheetRelease = '20261218-mobile-sheet';
-  const chaletDataRelease = '20261015-review-counts';
+  const chaletDataRelease = '20261218-motor';
   const chaletGalleryRelease = '20261014-intimate-chalets-mobile-amenities';
   const reservationRelease = '20261014-reservation-choice';
 
@@ -27,8 +27,8 @@ test('páginas versionam os assets alterados dos refinamentos dos chalés intimi
     assert.match(html, new RegExp(`chalet-gallery-data\\.js\\?v=${chaletGalleryRelease}`));
   }
 
-  assert.match(searchHtml, /busca\.css\?v=20261020-ical-combos/);
-  assert.match(searchHtml, /busca\.js\?v=20261020-ical-combos/);
+  assert.match(searchHtml, /busca\.css\?v=20261218-motor/);
+  assert.match(searchHtml, /busca\.js\?v=20261218-motor/);
 });
 
 test('assets dos novos chalés usam caminhos normalizados e capas válidas', () => {
