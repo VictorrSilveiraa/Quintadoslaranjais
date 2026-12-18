@@ -16,10 +16,13 @@ test('o shell compartilha um único diálogo acessível de escolha da reserva', 
   assert.match(shell, /data-reservation-choice-dates/);
   assert.match(shell, /data-reservation-choice-guests/);
   assert.match(shell, /class="reservation-choice-whatsapp"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/);
-  assert.match(shell, /class="reservation-choice-airbnb"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/);
+  assert.match(shell, /class="reservation-choice-online"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/);
   assert.match(shell, /Reservar pelo WhatsApp/);
   assert.match(shell, /desconto especial na reserva/);
-  assert.match(shell, /Continuar pelo Airbnb/);
+  assert.match(shell, /<strong>Reservar online<\/strong>/);
+  assert.match(shell, /data-reservation-choice-online-hint/);
+  assert.doesNotMatch(shell, /Airbnb/);
+  assert.match(shell, /você poderá reservar online ou direto pelo WhatsApp/);
 });
 
 test('o controlador preserva e restaura estados inert anteriores', () => {

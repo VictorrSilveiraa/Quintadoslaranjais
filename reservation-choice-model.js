@@ -81,10 +81,21 @@
     };
   }
 
+  function joinNames(names) {
+    return names.length > 1 ? `${names.slice(0, -1).join(', ')} e ${names[names.length - 1]}` : names[0] || '';
+  }
+
+  // O motor lista todos os chalés livres; o texto lembra qual escolher.
+  function onlineHint(chalet = {}) {
+    const choice = chalet.combo && Array.isArray(chalet.names) ? `os chalés ${joinNames(chalet.names)}` : `o ${chalet.name || 'chalé'}`;
+    return `Confira os valores e conclua no sistema de reservas da Quinta. Na próxima tela, escolha ${choice}.`;
+  }
+
   function buildWhatsAppMessage(chalet = {}, state = {}) {
     const current = normalizeState(state);
+    const subject = chalet.combo && Array.isArray(chalet.names) ? `os chalés ${joinNames(chalet.names)}` : `o ${chalet.name || 'chalé'}`;
     return [
-      `Olá! Gostaria de solicitar um orçamento para o ${chalet.name || 'chalé'}.`,
+      `Olá! Gostaria de solicitar um orçamento para ${subject}.`,
       '',
       `Check-in: ${formatDate(current.checkin)}`,
       `Check-out: ${formatDate(current.checkout)}`,
@@ -104,7 +115,7 @@
     return url.toString();
   }
 
-  const api = { normalizeState, formatDate, formatChoiceDetails, formatSummary, buildWhatsAppMessage, buildWhatsAppUrl };
+  const api = { normalizeState, formatDate, formatChoiceDetails, formatSummary, buildWhatsAppMessage, onlineHint, buildWhatsAppUrl };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (globalScope) globalScope.ReservationChoiceModel = api;
 })(typeof window !== 'undefined' ? window : globalThis);

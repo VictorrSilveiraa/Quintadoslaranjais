@@ -184,8 +184,9 @@
       reserve.setAttribute('aria-controls', 'reservation-choice-modal');
       reserve.setAttribute('aria-label', `Reservar ${chalet.name}`);
       reserve.addEventListener('click', () => {
-        const airbnbUrl = ChaletCatalog.buildReservationUrl(chalet.airbnb, results.current.checkin, results.current.checkout, results.current);
-        window.ReservationChoice.open({ chalet, state: results.current, airbnbUrl, returnFocus: reserve });
+        const { checkin, checkout, adults, children } = results.current;
+        const bookingUrl = ChaletCatalog.buildBookingEngineUrl({ checkin, checkout, adults, children, rooms: 1 });
+        window.ReservationChoice.open({ chalet, state: results.current, bookingUrl, returnFocus: reserve });
       });
       actions.append(reserve);
     }

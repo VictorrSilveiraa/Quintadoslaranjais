@@ -7,15 +7,19 @@ const read = (file) => fs.readFileSync(file, 'utf8');
 test('resultados abrem a escolha de canal com chalé, estado e URL próprios', () => {
   const search = read('busca.js');
   assert.match(search, /make\('button', 'search-reserve', 'Reservar'\)/);
-  assert.match(search, /ReservationChoice\.open\(\{[\s\S]*?chalet,[\s\S]*?state: results\.current,[\s\S]*?airbnbUrl/);
+  assert.match(search, /ReservationChoice\.open\(\{[\s\S]*?chalet,[\s\S]*?state: results\.current,[\s\S]*?bookingUrl/);
+  assert.match(search, /buildBookingEngineUrl\(\{[^}]*rooms: 1/);
+  assert.doesNotMatch(search, /chalet\.airbnb/);
   assert.doesNotMatch(search, /reserve\.target\s*=\s*'_blank'/);
 });
 
 test('detalhes desktop e mobile entregam a reserva ao componente compartilhado', () => {
   const details = read('chalet-details.js');
   const mobile = read('booking-mobile-experience.js');
-  assert.match(details, /ReservationChoice\.open\(\{[\s\S]*?chalet: active,[\s\S]*?state,[\s\S]*?airbnbUrl: url,[\s\S]*?returnFocus/);
-  assert.match(details, /reservation:\s*\{\s*chalet,\s*state,[\s\S]*?airbnbUrl: url/);
+  assert.match(details, /ReservationChoice\.open\(\{[\s\S]*?chalet: active,[\s\S]*?state,[\s\S]*?bookingUrl: url,[\s\S]*?returnFocus/);
+  assert.match(details, /reservation:\s*\{\s*chalet,\s*state,[\s\S]*?bookingUrl: url/);
+  assert.match(details, /buildBookingEngineUrl\(\{[^}]*rooms: 1/);
+  assert.doesNotMatch(details, /airbnb/i);
   assert.doesNotMatch(details, /window\.open\(/);
   assert.match(mobile, /submitButton\.textContent = 'RESERVAR'/);
   assert.match(mobile, /closePanel\(false, true, \(\) =>[\s\S]*?ReservationChoice\.open/);
@@ -26,9 +30,10 @@ test('calendário indeterminado oferece somente contato no diálogo existente', 
   const choice = read('reservation-choice.js');
   const css = read('reservation-choice.css');
   assert.match(details, /availability\.status === 'unknown'[\s\S]*?onlyWhatsApp: true/);
-  assert.match(choice, /airbnb\.hidden = Boolean\(onlyWhatsApp\)/);
-  assert.match(choice, /!airbnbUrl && !onlyWhatsApp/);
-  assert.match(css, /\.reservation-choice-airbnb\[hidden\]\s*\{\s*display:\s*none/);
+  assert.match(choice, /online\.hidden = Boolean\(onlyWhatsApp\)/);
+  assert.match(choice, /!bookingUrl && !onlyWhatsApp/);
+  assert.doesNotMatch(choice, /airbnb/i);
+  assert.match(css, /\.reservation-choice-online\[hidden\]\s*\{\s*display:\s*none/);
 });
 
 test('ações de reserva usam o rótulo curto e a comunicação explica os dois canais', () => {

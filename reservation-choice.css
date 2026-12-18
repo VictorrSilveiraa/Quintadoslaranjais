@@ -13,7 +13,7 @@
 }
 
 .reservation-choice-backdrop[hidden] { display: none; }
-.reservation-choice-airbnb[hidden] { display: none; }
+.reservation-choice-online[hidden] { display: none; }
 .reservation-choice-backdrop.is-open { opacity: 1; visibility: visible; }
 body.has-reservation-choice { overflow: hidden; }
 
@@ -65,7 +65,7 @@ body.has-reservation-choice { overflow: hidden; }
 
 .reservation-choice-close svg,
 .reservation-choice-whatsapp svg,
-.reservation-choice-airbnb svg {
+.reservation-choice-online svg {
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -76,7 +76,7 @@ body.has-reservation-choice { overflow: hidden; }
 .reservation-choice-close:hover { background: #f1ede8; }
 .reservation-choice-close:focus-visible,
 .reservation-choice-whatsapp:focus-visible,
-.reservation-choice-airbnb:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.reservation-choice-online:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 
 .reservation-choice-summary {
   display: grid;
@@ -112,7 +112,7 @@ body.has-reservation-choice { overflow: hidden; }
 }
 
 .reservation-choice-whatsapp,
-.reservation-choice-airbnb {
+.reservation-choice-online {
   min-width: 0;
   min-height: 92px;
   display: flex;
@@ -131,7 +131,7 @@ body.has-reservation-choice { overflow: hidden; }
   color: var(--color-surface);
 }
 
-.reservation-choice-airbnb {
+.reservation-choice-online {
   border: 1px solid var(--color-line);
   background: transparent;
 }
@@ -153,11 +153,11 @@ body.has-reservation-choice { overflow: hidden; }
 }
 
 .reservation-choice-whatsapp .reservation-choice-option-copy small { color: rgba(249, 248, 246, .84); }
-.reservation-choice-airbnb .reservation-choice-option-copy small { color: var(--color-text-muted); }
+.reservation-choice-online .reservation-choice-option-copy small { color: var(--color-text-muted); }
 .reservation-choice-whatsapp svg,
-.reservation-choice-airbnb svg { width: 20px; flex: 0 0 20px; stroke-width: 1.2; }
+.reservation-choice-online svg { width: 20px; flex: 0 0 20px; stroke-width: 1.2; }
 .reservation-choice-whatsapp:hover { background: var(--color-primary-dark); }
-.reservation-choice-airbnb:hover { background: #f1ede8; }
+.reservation-choice-online:hover { background: #f1ede8; }
 
 @media (max-width: 700px) {
   .reservation-choice-backdrop {
@@ -189,7 +189,7 @@ body.has-reservation-choice { overflow: hidden; }
   .reservation-choice-close { width: 40px; height: 40px; }
   .reservation-choice-summary { grid-template-columns: 1.15fr 1fr 1fr; gap: 12px; padding: 14px 0; }
   .reservation-choice-whatsapp,
-  .reservation-choice-airbnb { min-height: 0; gap: 16px; padding: 20px; }
+  .reservation-choice-online { min-height: 0; gap: 16px; padding: 20px; }
   .reservation-choice-option-copy strong { font-size: 16px; }
 }
 
@@ -204,5 +204,5 @@ body.has-reservation-choice { overflow: hidden; }
   .reservation-choice-backdrop,
   .reservation-choice-modal,
   .reservation-choice-whatsapp,
-  .reservation-choice-airbnb { transition: none; }
+  .reservation-choice-online { transition: none; }
 }

@@ -31,7 +31,8 @@
   const choiceDates = backdrop.querySelector('[data-reservation-choice-dates]');
   const choiceGuests = backdrop.querySelector('[data-reservation-choice-guests]');
   const whatsapp = backdrop.querySelector('.reservation-choice-whatsapp');
-  const airbnb = backdrop.querySelector('.reservation-choice-airbnb');
+  const online = backdrop.querySelector('.reservation-choice-online');
+  const onlineHint = backdrop.querySelector('[data-reservation-choice-online-hint]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let returnFocusTarget = null;
   let isolatedElements = [];
@@ -64,8 +65,8 @@
   }
 
   function open(options = {}) {
-    const { chalet, state, airbnbUrl, onlyWhatsApp = false, returnFocus, onClose } = options;
-    if (!chalet || (!airbnbUrl && !onlyWhatsApp)) return false;
+    const { chalet, state, bookingUrl, onlyWhatsApp = false, returnFocus, onClose } = options;
+    if (!chalet || (!bookingUrl && !onlyWhatsApp)) return false;
     window.clearTimeout(closeTimer);
     returnFocusTarget = returnFocus || document.activeElement;
     closeCallback = typeof onClose === 'function' ? onClose : null;
@@ -75,10 +76,11 @@
     choiceGuests.textContent = details.guests;
     whatsapp.href = model.buildWhatsAppUrl('5588999279960', chalet, state);
     whatsapp.setAttribute('aria-label', `Reservar ${chalet.name} pelo WhatsApp (abre em nova aba)`);
-    airbnb.hidden = Boolean(onlyWhatsApp);
-    if (airbnbUrl) airbnb.href = airbnbUrl;
-    else airbnb.removeAttribute('href');
-    airbnb.setAttribute('aria-label', `Continuar a reserva de ${chalet.name} no Airbnb (abre em nova aba)`);
+    online.hidden = Boolean(onlyWhatsApp);
+    if (bookingUrl) online.href = bookingUrl;
+    else online.removeAttribute('href');
+    onlineHint.textContent = model.onlineHint(chalet);
+    online.setAttribute('aria-label', `Reservar ${chalet.name} online (abre em nova aba)`);
 
     const siblings = Array.from(document.body.children).filter((element) => element !== backdrop && element.tagName !== 'SCRIPT');
     isolatedElements = captureInertState(siblings);
@@ -95,7 +97,7 @@
   closeButton.addEventListener('click', () => close());
   backdrop.addEventListener('click', (event) => { if (event.target === backdrop) close(); });
   whatsapp.addEventListener('click', () => close(false));
-  airbnb.addEventListener('click', () => close(false));
+  online.addEventListener('click', () => close(false));
   document.addEventListener('keydown', (event) => {
     if (backdrop.hidden) return;
     if (event.key === 'Escape') {

@@ -1,6 +1,6 @@
 (() => {
   const catalog = typeof module !== 'undefined' && module.exports ? require('./chalet-data.js') : window.ChaletCatalog;
-  const { chaletData: data, paths, validateReservationDates, buildReservationUrl, stayNights, getListingMeta } = catalog;
+  const { chaletData: data, paths, validateReservationDates, buildReservationUrl, buildBookingEngineUrl, stayNights, getListingMeta } = catalog;
   function compactMonthGrid(days) {
     let end = days.length;
     while (end > 7 && days.slice(end - 7, end).every((day) => !day.inMonth)) end -= 7;
@@ -110,7 +110,7 @@
       const item = document.createElement('li'), text = document.createElement('span');
       text.textContent = label; item.append(icon(glyph), text); amenities.append(item);
     });
-    form.hidden = !active.airbnb;
+    form.hidden = false;
     story.hidden = !active.story;
     story.replaceChildren();
     if (active.story) {
@@ -159,8 +159,8 @@
   function syncMobileAvailabilityAction(conflict = '') {
     if (!mobileAvailability) return;
     const today = BookingDates.toISO(new Date());
-    const ready = Boolean(active?.airbnb) && !conflict && availability.status !== 'loading' && !validateReservationDates(checkin.value, checkout.value, today);
-    mobileAvailability.hidden = !active?.airbnb;
+    const ready = Boolean(active) && !conflict && availability.status !== 'loading' && !validateReservationDates(checkin.value, checkout.value, today);
+    mobileAvailability.hidden = !active;
     mobileAvailability.dataset.ready = String(ready);
     mobileAvailability.querySelector('span').textContent = ready ? availability.status === 'unknown' ? 'Perguntar pelo WhatsApp' : 'Reservar' : 'Conferir disponibilidade';
     mobileAvailability.setAttribute('aria-label', ready ? `Reservar ${active?.name || 'chalé'}` : 'Conferir disponibilidade');
@@ -280,7 +280,7 @@
       ? `${shortFullDate.format(BookingDates.fromISO(checkin.value))} – ${shortFullDate.format(BookingDates.fromISO(checkout.value))}`
       : checkin.value ? 'Escolha a data de saída da sua estadia.' : 'Adicione suas datas de viagem para ver os preços exatos.');
     calendarSelections[0].parentElement.dataset.active = calendarField || '';
-    availabilityNotice.textContent = availability.status === 'loading' ? 'Consultando os calendários…' : availability.status === 'unknown' ? 'Bloqueios indisponíveis no momento. Consulte a Quinta.' : availability.status === 'stale' ? 'Calendário desatualizado. Confirme no Airbnb.' : '';
+    availabilityNotice.textContent = availability.status === 'loading' ? 'Consultando os calendários…' : availability.status === 'unknown' ? 'Bloqueios indisponíveis no momento. Consulte a Quinta.' : availability.status === 'stale' ? 'Calendário desatualizado. Confirme na reserva online.' : '';
     calendarSelections.forEach((selection) => {
       const field = selection.dataset.field, value = form.elements[field].value;
       selection.classList.toggle('is-active', field === calendarField);
@@ -401,14 +401,14 @@
   }
   function reserveFromMobileBooking(key, state) {
     const chalet = data[key];
-    if (!chalet?.airbnb) return { error: 'Não foi possível abrir a reserva deste chalé.' };
+    if (!chalet) return { error: 'Não foi possível abrir a reserva deste chalé.' };
     const conflict = BookingSearch.reason(chalet, state);
     if (conflict) return { error: conflict };
     if (availability.status === 'loading') return { error: 'Aguarde a consulta do calendário.' };
     if (state.checkin && state.checkout && !AvailabilityClient.rangeIsClear(state.checkin, state.checkout, availability.blocked)) return { error: 'O período atravessa uma noite indisponível. Ajuste as datas.' };
     if (availability.status === 'unknown') return { ok: true, reservation: { chalet, state, onlyWhatsApp: true } };
-    const url = buildReservationUrl(chalet.airbnb, state.checkin, state.checkout, state);
-    return { ok: true, reservation: { chalet, state, airbnbUrl: url } };
+    const url = buildBookingEngineUrl({ checkin: state.checkin, checkout: state.checkout, adults: state.adults, children: state.children, rooms: 1 });
+    return { ok: true, reservation: { chalet, state, bookingUrl: url } };
   }
   window.ChaletDetails = { open, close, syncMobileBooking, reserveFromMobileBooking };
   document.querySelectorAll('.chalet-details-button').forEach((button) => button.addEventListener('click', () => open(button.dataset.chalet, button)));
@@ -566,7 +566,7 @@
     if (!calendar.hidden || !guestMenu.hidden) return;
   });
   form.addEventListener('submit', (event) => {
-    event.preventDefault(); if (!active?.airbnb) return;
+    event.preventDefault(); if (!active) return;
     if (BookingSearch.reason(active, guestCounts)) { updateCompatibility(); return; }
     const today = BookingDates.toISO(new Date());
     const error = validateReservationDates(checkin.value, checkout.value, today);
@@ -586,14 +586,14 @@
       });
       return;
     }
-    const url = buildReservationUrl(active.airbnb, checkin.value, checkout.value, guestCounts);
+    const url = buildBookingEngineUrl({ checkin: checkin.value, checkout: checkout.value, adults: guestCounts.adults, children: guestCounts.children, rooms: 1 });
     const state = { checkin: checkin.value, checkout: checkout.value, ...guestCounts };
     message.textContent = 'Escolha como prefere concluir sua reserva.';
     message.classList.remove('is-error');
     window.ReservationChoice.open({
       chalet: active,
       state,
-      airbnbUrl: url,
+      bookingUrl: url,
       returnFocus: form.querySelector('.chalet-modal-book')
     });
   });

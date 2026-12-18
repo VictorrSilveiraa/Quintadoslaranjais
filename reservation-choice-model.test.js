@@ -7,6 +7,7 @@ const {
   formatChoiceDetails,
   formatSummary,
   buildWhatsAppMessage,
+  onlineHint,
   buildWhatsAppUrl
 } = require('./reservation-choice-model.js');
 
@@ -81,3 +82,13 @@ test('separa o resumo compacto nas três colunas do diálogo', () => {
   });
 });
 
+
+test('a mensagem de uma combinação cita todos os chalés', () => {
+  const message = buildWhatsAppMessage({ name: 'Beija-flor + Bromélia', combo: true, names: ['Beija-flor', 'Bromélia'] }, { adults: 6 });
+  assert.match(message, /^Olá! Gostaria de solicitar um orçamento para os chalés Beija-flor e Bromélia\./);
+});
+
+test('o texto da reserva online diz qual chalé escolher no motor', () => {
+  assert.equal(onlineHint({ name: 'Chalé Bromélia' }), 'Confira os valores e conclua no sistema de reservas da Quinta. Na próxima tela, escolha o Chalé Bromélia.');
+  assert.equal(onlineHint({ name: 'Beija-flor + Bromélia', combo: true, names: ['Beija-flor', 'Bromélia'] }), 'Confira os valores e conclua no sistema de reservas da Quinta. Na próxima tela, escolha os chalés Beija-flor e Bromélia.');
+});
