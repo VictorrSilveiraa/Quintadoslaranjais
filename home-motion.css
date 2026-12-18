@@ -54,6 +54,8 @@ html.home-motion [data-motion="soft"]:not([data-motion-state]) { opacity: 0; }
 html.home-motion [data-motion="image"]:not([data-motion-state]) > * { clip-path: inset(100% 0 0 0); }
 html.home-motion [data-motion="image-x"]:not([data-motion-state]) > * { clip-path: inset(0 100% 0 0); }
 html.home-motion [data-motion="window"]:not([data-motion-state]) > * { clip-path: inset(8% 6%); }
+/* A moldura não mostra o fundo de espera (cinza) enquanto a foto está escondida ou abrindo: só a cortina aparece. */
+html.home-motion :is([data-motion="image"], [data-motion="image-x"], [data-motion="window"]):not([data-motion-state="done"]) { background-color: transparent; }
 html.home-motion :is([data-motion="image"], [data-motion="image-x"]):not([data-motion-state]) img { transform: scale(1.12); }
 html.home-motion [data-motion="window"]:not([data-motion-state]) img { transform: scale(1.08); }
 html.home-motion [data-motion="settle"]:not([data-motion-state]) { transform: scale(1.09); }

@@ -31,6 +31,9 @@
   /** Quanto tempo depois do início um elemento passa a "done" (maior duração do CSS + folga). */
   const SETTLE = Object.freeze({ photo: 2700, lines: 1900, default: 1700 });
   const OBSERVER_OPTIONS = Object.freeze({ rootMargin: '0px 0px -10% 0px', threshold: 0 });
+  /** Primitivas de foto em moldura: a cortina espera a foto carregar, no máximo PHOTO_WAIT ms. */
+  const PHOTO_KINDS = Object.freeze(['image', 'image-x', 'window']);
+  const PHOTO_WAIT = 1200;
 
   function lineDelay(index) {
     if (index < LINE_STEPS.length) return LINE_STEPS[index];
@@ -75,7 +78,7 @@
     return SETTLE[kind] || SETTLE.default;
   }
 
-  const api = { MAX_DELAY, LINE_STEPS, SETTLE, OBSERVER_OPTIONS, lineDelay, groupLines, revealDelay, initialState, settleFor };
+  const api = { MAX_DELAY, LINE_STEPS, SETTLE, OBSERVER_OPTIONS, PHOTO_KINDS, PHOTO_WAIT, lineDelay, groupLines, revealDelay, initialState, settleFor };
 
   if (!root || !root.document) return api;
 
@@ -184,6 +187,29 @@
     });
   }
 
+  /** Fotos da moldura ainda não carregadas (carregamento preguiçoso, conexão lenta). */
+  function unloadedImages(element) {
+    if (!PHOTO_KINDS.includes(element.dataset.motion)) return [];
+    // Só a foto principal da moldura (a primeira, visível): slides escondidos de um carrossel não seguram a cortina.
+    const img = element.querySelector('img');
+    return img && img.offsetWidth && (!img.complete || !img.naturalWidth) ? [img] : [];
+  }
+
+  /**
+   * A cortina só abre sobre a foto pronta: sem isso, ela abriria sobre a moldura vazia e a foto
+   * "pularia" depois. A espera tem teto (PHOTO_WAIT); a foto entra sozinha, na hora, quando chega.
+   */
+  function revealWhenLoaded(element, images) {
+    const loaded = Promise.all(images.map((img) => new Promise((resolve) => {
+      img.addEventListener('load', resolve, { once: true });
+      img.addEventListener('error', resolve, { once: true });
+    })));
+    const ceiling = new Promise((resolve) => root.setTimeout(resolve, PHOTO_WAIT));
+    Promise.race([loaded, ceiling]).then(() => {
+      if (!element.dataset.motionState) reveal([element]);
+    });
+  }
+
   function onIntersect(entries) {
     const entering = [];
     entries.forEach((entry) => {
@@ -191,7 +217,10 @@
       release(entry.target);
       const children = groupChildren.get(entry.target);
       (children || [entry.target]).forEach((element) => {
-        if (!element.dataset.motionState) entering.push(element);
+        if (element.dataset.motionState) return;
+        const images = unloadedImages(element);
+        if (images.length) revealWhenLoaded(element, images);
+        else entering.push(element);
       });
     });
     reveal(entering);

@@ -218,7 +218,7 @@
 .fire-story-photo img { display: block; width: 100%; height: auto; }
 .fire-story-content { min-width: 0; }
 .experience-story--cinematic h2 { max-width: none; color: var(--color-forest); font-size: clamp(2.5rem, 3.3vw, 3rem); line-height: 1.08; letter-spacing: -.025em; }
-.fire-story-content h2 span { display: block; white-space: nowrap; }
+.fire-story-content h2 > span { display: block; white-space: nowrap; }
 .fire-story-text { margin-top: 28px; }
 .fire-story-text p { margin: 0; color: #6c6260; font-size: 16px; line-height: 1.7; }
 .fire-story-text .fire-story-closing { margin-top: 28px; color: var(--color-forest); font: 400 italic clamp(1.4rem, 2vw, 1.75rem)/1.5 var(--font-display); }
@@ -790,7 +790,7 @@
     text-wrap: balance;
   }
 
-  .fire-story-content h2 span { display: inline; white-space: normal; }
+  .fire-story-content h2 > span { display: inline; white-space: normal; }
 
   .experience-mobile-subtitle {
     display: block;

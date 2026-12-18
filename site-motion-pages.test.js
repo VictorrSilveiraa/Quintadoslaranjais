@@ -40,8 +40,8 @@ function openTag(html, selector) {
 
 test('as três páginas carregam o movimento do site e nada do sistema antigo', () => {
   for (const [file, html] of Object.entries(pages)) {
-    assert.match(html, /<link rel="stylesheet" href="home-motion\.css\?v=20261218-site-motion" \/>/, `${file} carrega o CSS`);
-    assert.match(html, /<script src="home-motion\.js\?v=20261218-site-motion"><\/script>/, `${file} carrega o JS`);
+    assert.match(html, /<link rel="stylesheet" href="home-motion\.css\?v=20261218-site-motion-2" \/>/, `${file} carrega o CSS`);
+    assert.match(html, /<script src="home-motion\.js\?v=20261218-site-motion-2"><\/script>/, `${file} carrega o JS`);
     assert.doesNotMatch(html, /data-reveal|--reveal-delay|is-visible/, `${file} sem reveal antigo`);
   }
   assert.ok(!fs.existsSync('experiencias-page.js'), 'o reveal com repetição de Experiências saiu');
@@ -133,4 +133,21 @@ test('o rodapé das três páginas entra como o da home', () => {
     assert.deepEqual(columns, [0, 80, 140, 190], file);
     assert.match(footer, /<div class="site-footer-meta" data-motion="fade">/, file);
   }
+});
+
+test('títulos, textos e fotos animados não brigam com o layout da página', () => {
+  // As máscaras das palavras são <span>: regras "h2 span" de página quebrariam cada palavra numa linha.
+  assert.doesNotMatch(read('experiencias-page.css'), /\.fire-story-content h2 span/);
+  assert.match(read('experiencias-page.css'), /\.fire-story-content h2 > span \{ display: block; white-space: nowrap; \}/);
+  // No celular esses blocos viram display: contents (sem caixa): a entrada fica nos parágrafos.
+  for (const cls of ['breakfast-text', 'fire-story-text', 'jacuzzi-text']) {
+    assert.match(pages['experiencias.html'], new RegExp(`<div class="${cls}">`), `${cls} sem entrada própria`);
+  }
+  // A cortina recorta o <picture>: ele precisa ser um bloco do tamanho da moldura, não uma linha de 19px.
+  assert.match(read('gastronomia.css'), /\.restaurant-intro-photo picture \{ display: block; width: 100%; height: 100%; \}/);
+  // A moldura não mostra o fundo cinza de espera enquanto a foto está escondida, e a cortina espera a foto.
+  assert.match(read('home-motion.css'), /:not\(\[data-motion-state="done"\]\) \{ background-color: transparent; \}/);
+  const motion = require('./home-motion.js');
+  assert.deepEqual([...motion.PHOTO_KINDS], ['image', 'image-x', 'window']);
+  assert.ok(motion.PHOTO_WAIT <= 1200);
 });
