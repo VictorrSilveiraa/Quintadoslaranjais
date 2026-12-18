@@ -111,3 +111,13 @@ test('o servidor local responde endereços inexistentes com a página 404', asyn
   assert.equal(secret.status, 404);
   assert.doesNotMatch(await secret.text(), /HOSPEDIN/);
 });
+
+test('na Vercel, código de servidor e arquivos de projeto não ficam públicos', () => {
+  const config = JSON.parse(read('vercel.json'));
+  const hidden = new Set((config.redirects || []).filter((rule) => rule.destination === '/404.html').map((rule) => rule.source));
+  assert.ok(hidden.has('/server/:path*'), 'server/ é necessário às funções, então fica no deploy e precisa ser escondido');
+  for (const file of ['/package.json', '/package-lock.json', '/vercel.json']) assert.ok(hidden.has(file), file);
+  const ignored = read('.vercelignore').split(/\r?\n/).map((line) => line.trim()).filter((line) => line && !line.startsWith('#'));
+  for (const entry of ['tests/', 'docs/', 'scripts/', '*.md', 'serve-lan.cjs', '.env.example']) assert.ok(ignored.includes(entry), entry);
+  for (const needed of ['server/', 'js/', 'api/']) assert.ok(!ignored.includes(needed), `${needed} é usado pelas funções e não pode ser ignorado`);
+});

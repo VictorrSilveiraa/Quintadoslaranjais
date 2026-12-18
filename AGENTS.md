@@ -25,7 +25,7 @@
 - Raiz: só as páginas (`index.html`, `busca.html`, `experiencias.html`, `gastronomia.html`, `contato.html`, `404.html`), `favicon.ico`, `robots.txt`, `sitemap.xml` e configuração (`vercel.json`, `.vercelignore`, `package.json`, `serve-lan.cjs`).
 - `css/` — todas as folhas de estilo (inclusive `reviews.css`, `search-loading.css`, `footer.css`).
 - `js/` — todos os scripts do navegador.
-- `server/` — código só de servidor (Hospedin, disponibilidade); nunca é servido ao navegador.
+- `server/` — código só de servidor (Hospedin, disponibilidade). Vai no deploy porque as funções o importam, mas o `vercel.json` redireciona `/server/*` para a 404 e o servidor local não o entrega.
 - `api/` — funções da Vercel; importam de `server/` e `js/`.
 - `assets/` — só mídia, fontes, `vendor/` e `og/` (imagens de compartilhamento 1200×630).
 - `tests/`, `docs/`, `scripts/` — desenvolvimento; ficam fora do deploy (`.vercelignore`).
