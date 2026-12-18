@@ -63,3 +63,10 @@ test('on mobile the backdrop fades together with the closing sheet', () => {
   assert.match(bar, /classList\.add\('is-booking-popover-closing'\)/);
   assert.match(css, /body\.has-booking-popover\.is-booking-popover-closing::after \{ opacity: 0; \}/);
 });
+
+test('o CSS do calendário não guarda regras da versão antiga em popover', () => {
+  const styles = fs.readFileSync(require.resolve('../css/styles.css'), 'utf8');
+  for (const removed of ['calendar-popover', 'calendar-topline', 'calendar-caption', 'calendar-day-number', 'calendar-hint']) {
+    assert.doesNotMatch(styles, new RegExp(`\\.${removed}(?![\\w-])`), `.${removed} não é mais usado pelo calendário`);
+  }
+});

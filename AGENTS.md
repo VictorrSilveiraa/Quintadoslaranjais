@@ -2,7 +2,7 @@
 
 ## Antes de qualquer alteração
 
-1. Leia integralmente `PROJECT_CONTEXT.md`, `DECISIONS.md`, `TODO.md` e, antes de qualquer trabalho visual, `DESIGN.md`.
+1. Leia integralmente `docs/PROJECT_CONTEXT.md`, `docs/DECISIONS.md`, `docs/TODO.md` e, antes de qualquer trabalho visual, `docs/DESIGN.md`.
 2. Rode `git status --short` antes de editar. O estado recebido em 2026-10-05 contém muitas mudanças ainda não commitadas; **não use `git reset --hard`, `git checkout .`, `git restore .`, `git clean -fd` ou qualquer comando que descarte alterações sem autorização explícita**.
 3. Considere o código atual do working tree como a implementação vigente. O `HEAD` do Git está atrás do estado real do projeto.
 4. Faça mudanças incrementais e localizadas. Não reescreva a arquitetura nem troque stack/framework sem solicitação explícita.
@@ -11,36 +11,39 @@
 ## Natureza do projeto
 
 - Site estático/multipágina em **HTML + CSS + JavaScript vanilla**.
-- Não há React, Vite, bundler ou `package.json` neste snapshot.
+- Não há React, Vite nem bundler. O `package.json` só guarda `@vercel/blob` (cache das funções) e os scripts `npm test` / `npm run dev`.
 - Não há etapa de build obrigatória.
 - Páginas principais:
   - `index.html` — landing page principal.
   - `busca.html` — resultados da busca por datas/hóspedes.
   - `experiencias.html` — página editorial de experiências.
 - Servidor local incluído: `node serve-lan.cjs` (porta `8765`).
-- Testes: Node Test Runner, arquivos `*.test.js`.
+- Testes: Node Test Runner, arquivos `tests/*.test.js`.
+
+### Estrutura de pastas (desde 2026-12-18, D036)
+
+- Raiz: só as páginas (`index.html`, `busca.html`, `experiencias.html`, `gastronomia.html`, `contato.html`, `404.html`), `favicon.ico`, `robots.txt`, `sitemap.xml` e configuração (`vercel.json`, `.vercelignore`, `package.json`, `serve-lan.cjs`).
+- `css/` — todas as folhas de estilo (inclusive `reviews.css`, `search-loading.css`, `footer.css`).
+- `js/` — todos os scripts do navegador.
+- `server/` — código só de servidor (Hospedin, disponibilidade); nunca é servido ao navegador.
+- `api/` — funções da Vercel; importam de `server/` e `js/`.
+- `assets/` — só mídia, fontes, `vendor/` e `og/` (imagens de compartilhamento 1200×630).
+- `tests/`, `docs/`, `scripts/` — desenvolvimento; ficam fora do deploy (`.vercelignore`).
+- `serve-lan.cjs` entrega só as páginas da raiz e as pastas `css/`, `js/` e `assets/` (`isPublicPath`).
 
 ### Comandos úteis
 
 ```bash
 node serve-lan.cjs
-node --test *.test.js
-node --test location-section.test.js
+npm test                      # = node --test "tests/*.test.js"
+node --test tests/location-section.test.js
 ```
 
 Depois de iniciar o servidor, abrir `http://localhost:8765/`.
 
-## Estado de testes recebido
+## Estado dos testes
 
-Em 2026-10-05:
-
-- 193 testes no total.
-- 191 passando.
-- 2 falhando, ambos em `location-section.test.js`.
-- Não trate essas duas falhas como autorização para alterar a UI às cegas. Elas parecem refletir divergências entre expectativas antigas do teste e a implementação atual:
-  1. o teste procura a URL do Waze dentro de `location.js`, mas ela atualmente está no modal de `index.html`;
-  2. o teste espera `max-width: min(280px, calc(100vw - 32px))`, enquanto o planejador de rota atual usa larguras de 250px/278px em contextos diferentes.
-- Antes de corrigir, decidir se a especificação desejada é a UI atual ou a expectativa antiga dos testes.
+Em 2026-12-18: 493 testes, 488 passando, 5 ignorados (dependem de navegador/credenciais), 0 falhando. Uma falha nova é regressão: investigue antes de ajustar o teste.
 
 ## Identidade visual — preservar
 
@@ -84,7 +87,7 @@ A ordem dos scripts em cada HTML importa porque vários módulos expõem APIs gl
 - `booking-controller.js` — comportamento da barra de reserva, calendário e seletor de hóspedes.
 - `booking-morph.js` + `script.js` — transformação/encaixe da barra entre hero e seção de destaques; preservar a física e os estados mobile.
 - `search-results-model.js` + `busca.js` — composição e renderização dos resultados.
-- `assets/search-loading.js` — transição de loading entre busca e resultados.
+- `js/search-loading.js` — transição de loading entre busca e resultados.
 
 ### Chalés e galeria
 
@@ -113,14 +116,14 @@ No mobile, preservar interações por toque, foco e retorno correto entre camada
 
 ### Avaliações
 
-Arquivos carregados pela home estão em `assets/`:
+Arquivos carregados pela home:
 
-- `assets/reviews-data.js`
-- `assets/reviews-carousel-model.js`
-- `assets/reviews-carousel.js`
-- `assets/reviews.css`
+- `js/reviews-data.js`
+- `js/reviews-carousel-model.js`
+- `js/reviews-carousel.js`
+- `css/reviews.css`
 
-Existem duplicatas idênticas desses arquivos também na raiz. Se editar um conjunto, mantenha os dois sincronizados até que uma consolidação seja feita de forma deliberada e coberta por testes.
+As antigas duplicatas da raiz foram removidas em 2026-12-18 (D021 resolvida); existe uma cópia só.
 
 A ordem editorial atual das 12 avaliações é intencional e intercala Laranja da Terra e Laranja Lima:
 
@@ -148,9 +151,9 @@ Stack atual:
 - autocomplete + rota: Geoapify.
 - temperatura atual: Open-Meteo.
 - links externos: Google Maps e Waze.
-- `location.js` concentra configuração visual/geográfica e UI do mapa.
-- `location-route-model.js` concentra helpers de URLs, parsing e geometria da rota.
-- `location-config.js` contém a chave pública do Geoapify.
+- `js/location.js` concentra configuração visual/geográfica e UI do mapa.
+- `js/location-route-model.js` concentra helpers de URLs, parsing e geometria da rota.
+- `js/location-config.js` contém a chave pública do Geoapify (restringir por domínio no painel do Geoapify).
 
 Não substituir por Google Maps, Leaflet ou outro stack apenas por preferência técnica. A implementação atual já migrou para MapLibre/OpenFreeMap e possui bastante comportamento testado.
 
@@ -203,7 +206,13 @@ Toda alteração em modal, galeria, calendário, menu, carrossel ou mapa deve pr
 
 ## Cache busting
 
-Os HTMLs usam query strings como `?v=20261005-location-editorial`. Ao alterar CSS/JS carregado diretamente, atualize a versão quando isso for necessário para invalidar cache em publicação.
+Os HTMLs usam query strings como `?v=20261218-css-enxuto`. Ao alterar CSS/JS carregado diretamente, **sempre** atualize a versão: o `vercel.json` guarda CSS/JS com `?v=` por 7 dias no navegador, então sem trocar a versão o visitante continua com o arquivo antigo. Imagens ficam 7 dias em cache; se trocar o conteúdo de uma imagem mantendo o nome, gere um nome novo.
+
+## SEO
+
+- `js/site-config.js` → `publicOrigin` é o endereço público. Canônicas, `og:url`, `og:image`, `sitemap.xml` e `robots.txt` usam essa origem; `tests/site-seo.test.js` aponta o que precisa mudar junto se vier domínio próprio.
+- `busca.html` é `noindex` e sem canônica de propósito (resultado depende das datas).
+- Página nova indexável: canônica + Open Graph (imagem 1200×630 em `assets/og/`) + entrada no `sitemap.xml`.
 
 ## Regras de trabalho
 
@@ -212,5 +221,6 @@ Os HTMLs usam query strings como `?v=20261005-location-editorial`. Ao alterar CS
 - Não mover todos os assets nem reorganizar pastas em massa durante uma tarefa pontual.
 - Não duplicar estado de reserva entre componentes; a arquitetura atual compartilha o mesmo estado/barra.
 - Não quebrar `file://` sem necessidade: `booking-shell.js` foi desenhado para funcionar localmente sem `fetch`.
-- Se alterar arquivos duplicados de reviews/search loading, manter paridade ou atualizar explicitamente a arquitetura e os testes.
+- Arquivo novo de CSS/JS vai em `css/` ou `js/`; código que usa segredo vai em `server/`, nunca em `js/`.
+- As pastas de fotos originais na raiz (`Foto dos pratos`, `Fotos do Restaurante` etc.) e `artifacts/` são locais, ignoradas pelo Git e fora do site. Não apagar sem o Victor pedir: são as cópias em resolução total.
 - Manter textos e UI em português do Brasil, salvo pedido específico.

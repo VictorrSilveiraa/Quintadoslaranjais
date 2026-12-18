@@ -170,11 +170,9 @@ Consequência: nunca executar limpeza/reset automática ao assumir o projeto. Pr
 
 ## D021 — Duplicatas de reviews/search loading são temporariamente toleradas
 
-**Status:** dívida técnica consciente.
+**Status:** resolvida em 2026-12-18 (ver D036).
 
-Há cópias idênticas na raiz e em `assets/`. A home carrega as versões de `assets/`, mas testes/referências podem tocar as versões da raiz.
-
-Consequência: manter sincronização até uma consolidação explícita e testada.
+Havia cópias idênticas na raiz e em `assets/`. As da raiz saíram; os testes passaram a ler os arquivos carregados pelas páginas (hoje em `js/` e `css/`).
 
 ## D022 — Placeholders de galeria existem como mecanismo de desenvolvimento
 
@@ -300,3 +298,11 @@ A seção "Experiências que fazem o tempo desacelerar." saiu do banner com foto
 
 ### D035 (revisão) — Quatro painéis em largura total
 Seguindo a referência da Spain Collection, a lista de Experiências ocupa a largura toda da tela (gap de 6px) com quatro painéis: Café da manhã, Banheira natural, Fogueira ao ar livre e Serra da Ibiapaba. No desktop todos começam iguais; o painel sob o cursor/foco se expande (flex-grow 2,4) e revela legenda, texto e "Conhecer". Até 900px vira carrossel com texto sempre visível em cada cartão e o CTA geral abaixo. Fotos em `srcset` (640 a 1448 px).
+
+## D036 — Auditoria de desempenho e organização em pastas (2026-12-18)
+
+A raiz passou a guardar só páginas e configuração: estilos em `css/`, scripts do navegador em `js/`, código de servidor em `server/`, testes em `tests/` e documentação em `docs/`. `assets/` ficou só com mídia. O servidor local libera pastas públicas em vez de uma lista arquivo a arquivo e nunca entrega `server/`, `tests/`, `docs/` ou `.env`.
+
+Na mesma auditoria: arquivos e imagens sem referência saíram; a busca deixou de baixar PNGs de 1–2 MB (aquarelas, arte da tela de carregamento, rodapé); o rodapé das páginas internas usa as mesmas imagens leves da home; a sonda de fotos do `home-motion.js` respeita `<picture>`; o carrossel de avaliações só é montado perto da tela; `vercel.json` ganhou cabeçalhos de segurança e cache; `.vercelignore` tira testes, docs e scripts do deploy; SEO ganhou canônicas, Open Graph, `robots.txt`, `sitemap.xml` e uma página 404 própria.
+
+Consequência: arquivo novo vai na pasta do seu tipo; trocar CSS/JS exige trocar o `?v=` (cache de 7 dias); `LOCAL.distancias` em `js/location.js` continua como dado editável à espera da terceira distância real.

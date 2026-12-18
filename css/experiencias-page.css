@@ -223,8 +223,6 @@
 .fire-story-text p { margin: 0; color: #6c6260; font-size: 16px; line-height: 1.7; }
 .fire-story-text .fire-story-closing { margin-top: 28px; color: var(--color-forest); font: 400 italic clamp(1.4rem, 2vw, 1.75rem)/1.5 var(--font-display); }
 
-.experience-story--destination { padding-bottom: 48px; }
-
 /* Roteiros por Viçosa do Ceará e pela Serra da Ibiapaba */
 .route-chapter {
   width: 100%;
@@ -721,43 +719,6 @@
   .jacuzzi-text p { font-size: 1rem; line-height: 1.75; }
 }
 
-.experience-story--destination { display: block; padding-bottom: 48px; }
-.destination-gallery, .destination-text { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 48px); }
-.destination-heading { margin-bottom: 44px; }
-.experience-story--destination h2 { max-width: none; font-size: 48px; white-space: nowrap; line-height: 1.08; letter-spacing: -.03em; }
-.destination-proximity { display: flex; align-items: flex-start; gap: 16px; padding-bottom: 6px; }
-.destination-proximity svg { flex: 0 0 28px; width: 28px; height: 28px; fill: var(--color-forest); }
-.destination-proximity p { margin: 0; font-size: var(--type-body); font-weight: 500; color: var(--color-forest); }
-.destination-proximity span { display: block; margin-top: 4px; font-size: var(--type-body-small); color: var(--color-muted); line-height: 1.6; }
-.destination-gallery { align-items: start; }
-.destination-aside { min-width: 0; }
-.destination-aside .destination-proximity { min-height: 60px; margin-bottom: 20px; }
-.destination-gallery figure { margin: 0; min-width: 0; overflow: hidden; background: #e2e8d9; }
-.destination-gallery img { display: block; width: 100%; height: auto; }
-.destination-landscape { aspect-ratio: 3 / 2; }
-.destination-gallery .destination-cave { aspect-ratio: 1; width: 100%; }
-.destination-text { margin-top: 56px; }
-.destination-text p { max-width: 65ch; margin: 0; font-size: 16px; line-height: 1.7; color: #6c6260; }
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .destination-gallery img { transition: transform .8s cubic-bezier(.16, 1, .3, 1); }
-  .destination-gallery figure:hover img { transform: scale(1.025); }
-}
-
-@media (max-width: 900px) {
-  .destination-heading { margin-bottom: 32px; }
-  .experience-story--destination h2 { font-size: clamp(2.5rem, 6.5vw, 3.75rem); white-space: normal; }
-  .destination-gallery { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .destination-gallery .destination-cave { width: 72%; margin-bottom: 0; }
-  .destination-text { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 40px; max-width: 650px; }
-}
-
-@media (max-width: 600px) {
-  .experience-story--destination h2 { font-size: clamp(2.3rem, 10vw, 3rem); }
-  .destination-proximity { gap: 12px; }
-  .destination-text p { font-size: 16px; line-height: 1.7; }
-}
-
 /* Módulo editorial unificado — somente mobile. */
 @media (max-width: 600px) {
   .experience-page-sequence { padding: 0 20px 64px; }
@@ -779,8 +740,7 @@
   .experience-story + .experience-story { border-top: 1px solid rgba(77, 53, 40, .14); }
 
   .experience-story h2,
-  .experience-story--cinematic h2,
-  .experience-story--destination h2 {
+  .experience-story--cinematic h2 {
     max-width: 100%;
     margin: 0;
     font-size: clamp(30px, 8.2vw, 32px);
@@ -808,17 +768,12 @@
   .restaurant-copy,
   .restaurant-text,
   .jacuzzi-copy,
-  .jacuzzi-text,
-  .destination-heading,
-  .destination-gallery,
-  .destination-aside,
-  .destination-text { display: contents; }
+  .jacuzzi-text { display: contents; }
 
   .experience-story .breakfast-main,
   .experience-story .fire-story-photo,
   .experience-story .restaurant-main,
-  .experience-story .jacuzzi-main,
-  .experience-story .destination-landscape {
+  .experience-story .jacuzzi-main {
     width: 100%;
     aspect-ratio: 4 / 3;
     margin: 0 0 20px;
@@ -835,8 +790,6 @@
   .fire-story-photo img,
   .restaurant-main .restaurant-photo,
   .jacuzzi-main img,
-  .destination-landscape img,
-  .destination-cave img,
   .jacuzzi-detail img {
     width: 100%;
     height: 100%;
@@ -847,7 +800,6 @@
   .fire-story-photo img { object-position: center; }
   .restaurant-main .restaurant-photo { object-position: center 54%; }
   .jacuzzi-main img { object-position: center 56%; }
-  .destination-landscape img { object-position: center; }
 
   .breakfast-details,
   .restaurant-details {
@@ -869,8 +821,7 @@
   .breakfast-text > p,
   .fire-story-text p,
   .restaurant-text > p,
-  .jacuzzi-text p,
-  .destination-text p {
+  .jacuzzi-text p {
     margin: 0;
     color: var(--color-text-muted);
     font: 400 16px/1.65 var(--font-body);
@@ -909,40 +860,6 @@
     border-radius: 0;
   }
 
-  .destination-proximity {
-    display: flex;
-    align-items: flex-start;
-    justify-self: start;
-    gap: 12px;
-    width: auto;
-    min-height: 0;
-    margin: 0 0 20px;
-    padding: 0 0 6px;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-  }
-
-  .destination-proximity svg { flex-basis: 28px; width: 28px; height: 28px; }
-  .destination-proximity p { font-size: var(--type-body); line-height: 1.4; }
-  .destination-proximity span { display: none; }
-
-  .destination-cave {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    margin: 20px 0;
-    overflow: hidden;
-    border-radius: 0;
-  }
-
-  .experience-story--destination {
-    margin-right: 0;
-    margin-left: 0;
-    padding-right: 0;
-    padding-left: 0;
-    background: transparent;
-  }
-
   .experience-story--breakfast h2 { order: 1; }
   .experience-story--breakfast .breakfast-main { order: 2; }
   .experience-story--breakfast .breakfast-text > p:first-child { order: 3; }
@@ -966,14 +883,6 @@
   .experience-story--jacuzzi .jacuzzi-text > p:first-child { order: 3; }
   .experience-story--jacuzzi .jacuzzi-closing { order: 4; }
   .experience-story--jacuzzi .jacuzzi-detail { order: 5; }
-
-  .experience-story--destination h2 { order: 1; }
-  .experience-story--destination .experience-mobile-subtitle { order: 2; }
-  .experience-story--destination .destination-proximity { order: 3; }
-  .experience-story--destination .destination-landscape { order: 4; }
-  .experience-story--destination .destination-text > p:first-child { order: 5; }
-  .experience-story--destination .destination-cave { order: 6; }
-  .experience-story--destination .destination-text > p:last-child { order: 7; }
 
   .experience-page-cta { padding-right: 24px; padding-left: 24px; }
   .experience-page-cta-link { background: transparent; }

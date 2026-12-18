@@ -22,15 +22,18 @@ test('o módulo mobile fixa ritmo, imagens e CTAs sem alterar o desktop', () => 
   assert.match(mobile, /\.experience-story,[\s\S]*?\{[^}]*padding:\s*64px 0/s);
   assert.match(mobile, /\.experience-story \+ \.experience-story\s*\{[^}]*border-top:\s*1px solid/s);
   assert.match(mobile, /\.experience-story h2,[\s\S]*?\{[^}]*font-size:\s*clamp\(30px,/s);
-  assert.match(mobile, /\.experience-story \.breakfast-main,[\s\S]*?\.experience-story \.destination-landscape\s*\{[^}]*aspect-ratio:\s*4\s*\/\s*3/s);
+  assert.match(mobile, /\.experience-story \.breakfast-main,[\s\S]*?\.experience-story \.jacuzzi-main\s*\{[^}]*aspect-ratio:\s*4\s*\/\s*3/s);
   assert.match(mobile, /\.experience-story \.breakfast-main,[\s\S]*?border-radius:\s*0/s);
   assert.match(mobile, /\.breakfast-details figure,[\s\S]*?\.restaurant-details figure\s*\{[^}]*aspect-ratio:\s*1/s);
   assert.match(mobile, /\.breakfast-details figure,[\s\S]*?border-radius:\s*0/s);
-  assert.match(mobile, /\.destination-proximity\s*\{[^}]*border:\s*0[^}]*background:\s*transparent/s);
-  assert.match(mobile, /\.experience-story--destination\s*\{[^}]*background:\s*transparent/s);
   assert.match(mobile, /\.restaurant-reservation-link,[\s\S]*?\.experience-page-cta-link\s*\{[^}]*width:\s*100%[^}]*min-height:\s*52px/s);
   assert.match(mobile, /\.route-chapter\s*\{[^}]*padding-left:\s*20px/s);
   assert.match(mobile, /\.route-help-link\s*\{[^}]*width:\s*100%[^}]*min-height:\s*52px/s);
   assert.match(mobile, /\.day-trip-gallery\s*\{[^}]*grid-template-columns:\s*1fr[^}]*height:\s*auto/s);
   assert.match(mobile, /\.day-trip-gallery \.day-trip-photo--detail\s*\{\s*display:\s*none/s);
+});
+
+test('o CSS não guarda regras da antiga seção de destino, que saiu da página', () => {
+  assert.doesNotMatch(html, /destination-|experience-story--destination/);
+  assert.doesNotMatch(css, /\.destination-|\.experience-story--destination/);
 });

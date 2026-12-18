@@ -13,7 +13,7 @@ const experiencesHtml = fs.readFileSync(path.join(root, 'experiencias.html'), 'u
 const contactHtml = fs.readFileSync(path.join(root, 'contato.html'), 'utf8');
 
 test('páginas versionam os assets alterados dos refinamentos dos chalés intimistas', () => {
-  const stylesheetRelease = '20261218-home-motion';
+  const stylesheetRelease = '20261218-css-enxuto';
   const chaletDataRelease = '20261218-motor';
   const chaletGalleryRelease = '20261218-modal-motion';
   const reservationRelease = '20261014-reservation-choice';

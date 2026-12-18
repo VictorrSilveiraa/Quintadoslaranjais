@@ -10,7 +10,7 @@
 
 ## P0 — Resolver o estado da suíte de testes
 
-A suíte atual está em **191/193**.
+**Resolvido** — em 2026-12-18 a suíte está em 493 testes, 488 passando, 5 ignorados e 0 falhas (`npm test`). Itens abaixo mantidos como histórico.
 
 - [ ] Revisar `location-section.test.js` — expectativa do Waze:
   - teste exige a URL do Waze dentro de `location.js`;

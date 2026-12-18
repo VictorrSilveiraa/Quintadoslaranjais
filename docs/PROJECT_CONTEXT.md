@@ -33,19 +33,15 @@ node serve-lan.cjs
 
 Origem local canônica: `http://localhost:8765`.
 
-`site-config.js` é a fonte de verdade para origem local, catálogo de páginas e inventário de domínios externos. Links internos permanecem relativos para funcionar também no futuro domínio. O procedimento completo e as restrições do Geoapify estão em `LOCAL_DEVELOPMENT.md`.
+`js/site-config.js` é a fonte de verdade para origem local, catálogo de páginas e inventário de domínios externos. Links internos permanecem relativos para funcionar também no futuro domínio. O procedimento completo e as restrições do Geoapify estão em `LOCAL_DEVELOPMENT.md`.
 
 Testes:
 
 ```bash
-node --test *.test.js
+npm test   # = node --test "tests/*.test.js"
 ```
 
-Resultado observado no handoff:
-
-- 193 testes;
-- 191 passam;
-- 2 falham em `location-section.test.js` por divergências localizadas entre testes antigos e a implementação atual da seção de localização.
+Resultado em 2026-12-18: 493 testes, 488 passam, 5 ignorados (dependem de navegador/credenciais), 0 falham. Estrutura de pastas: ver `AGENTS.md` e D036.
 
 ### Git
 
