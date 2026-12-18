@@ -195,12 +195,13 @@
   .restaurant-atmosphere { padding: 82px 0; }
   .restaurant-atmosphere-intro { margin-bottom: 40px; }
   .restaurant-atmosphere-intro p { font-size: 14px; line-height: 1.75; }
-  .restaurant-atmosphere-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .restaurant-atmosphere-grid figure { position: relative; min-height: 0; aspect-ratio: 4 / 5; }
+  /* "stretch" faz o Safari ignorar o aspect-ratio e as molduras ficam com altura zero: cada uma mede a si mesma. */
+  .restaurant-atmosphere-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+  .restaurant-atmosphere-grid figure { position: relative; align-self: start; width: 100%; height: calc((100vw - 44px) / 2 * 1.25); min-height: 0; aspect-ratio: auto; }
   .restaurant-atmosphere-grid img { position: absolute; inset: 0; }
   /* Safari/iOS não pintava estas três fotos atrás da cortina de entrada: no celular elas aparecem direto. */
   html.home-motion .restaurant-atmosphere-grid figure > img { clip-path: none !important; transform: none !important; }
-  .restaurant-atmosphere-main { grid-column: 1 / -1; min-height: 0 !important; aspect-ratio: 4 / 3 !important; }
+  .restaurant-atmosphere-main { grid-column: 1 / -1; min-height: 0 !important; height: calc((100vw - 32px) * .75) !important; aspect-ratio: auto !important; }
   .restaurant-menu { padding-block: 82px; }
   .restaurant-menu-copy { margin-bottom: 44px; }
   .restaurant-dishes { grid-template-columns: 1fr 1fr; gap: 10px; }
