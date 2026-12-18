@@ -105,9 +105,9 @@
 .page-loader{position:fixed;inset:0;z-index:2147483000;display:none;place-items:center;background:${COLORS.curtain};color:${COLORS.ink};contain:layout paint;animation:pl-failsafe 1ms linear 6s forwards}
 html:not([data-intro="done"]) .page-loader{display:grid}
 .pl-mark{display:flex;flex-direction:column;align-items:center;will-change:transform,opacity}
-.pl-lockup{position:relative;width:clamp(280px,34vw,500px);aspect-ratio:1942/463}
+.pl-lockup{position:relative;width:clamp(250px,20vw,320px);aspect-ratio:1942/463}
 .pl-sprig{position:absolute;left:0;top:0;width:25.23%;height:92.87%;overflow:visible}
-.pl-wordmark{position:absolute;left:25.23%;top:17.06%;width:74.77%;height:82.94%;display:block;clip-path:inset(0 100% 0 0);animation:pl-draw 900ms ${EASE_OUT} 1050ms both}
+.pl-wordmark{position:absolute;left:25.23%;top:17.06%;width:74.77%;height:82.94%;display:block;clip-path:inset(0 100% 0 0);animation:pl-draw 900ms ${EASE_OUT} 1000ms both}
 .pl-wordmark img{display:block;width:100%;height:100%}
 .pl-line{stroke-dasharray:1;stroke-dashoffset:1;animation:pl-stroke 1000ms ${EASE_IN_OUT} both}
 .pl-stem{animation-delay:80ms}
@@ -116,8 +116,8 @@ html:not([data-intro="done"]) .page-loader{display:grid}
 .pl-leaf-up-edge{animation-duration:700ms;animation-delay:620ms}
 .pl-petal{transform-box:view-box;transform-origin:0 0;animation:pl-bloom 700ms ${EASE_OUT} both;animation-delay:calc(900ms + var(--i) * 75ms)}
 .pl-heart{fill:${COLORS.blossom};stroke:none;transform-box:fill-box;transform-origin:center;animation:pl-pop 520ms ${EASE_OUT} 1420ms both}
-.pl-rule{position:relative;display:block;width:clamp(184px,17vw,264px);height:1px;margin-top:clamp(1.75rem,3vw,2.5rem);background:rgb(249 248 246 / .2);overflow:hidden}
-.pl-rule::after{content:"";position:absolute;inset:0;background:${COLORS.ink};transform-origin:left center;animation:pl-progress 1700ms linear 900ms both}
+.pl-rule{position:relative;display:block;width:clamp(250px,20vw,320px);height:1px;margin-top:clamp(1.5rem,2.4vw,2rem);background:rgb(249 248 246 / .2);overflow:hidden}
+.pl-rule::after{content:"";position:absolute;inset:0;background:${COLORS.ink};transform-origin:left center;animation:pl-progress 1820ms linear 80ms both}
 html[data-intro="exiting"] .page-loader{pointer-events:none;transform:translateY(-100%);transition:transform 900ms ${EASE_IN_OUT}}
 html[data-intro="exiting"] .pl-mark{opacity:0;transform:translateY(-6vh);transition:opacity 450ms ${EASE_OUT},transform 900ms ${EASE_IN_OUT}}
 html[data-intro="leaving"] .page-loader{animation:pl-cover 560ms ${EASE_IN_OUT} both}
