@@ -223,7 +223,17 @@ A barra usa papel creme, cantos retos, sombra ambiental, labels terracota e valo
 
 ### Motion
 
-Entradas usam fade com subida curta, normalmente entre 12 e 18px, com easing suave `cubic-bezier(.2,.75,.2,1)`. A animação deve orientar a chegada do conteúdo, não atrasar a tarefa. Se uma seção foi definida para reanimar a cada passagem, ela rearma ao sair da viewport. Sempre respeitar `prefers-reduced-motion`.
+Na home, o movimento segue a lógica da Casa PraiaMar (`home-motion.js` + `home-motion.css`, D032). Curvas: `cubic-bezier(.23, 1, .32, 1)` para entradas e `cubic-bezier(.77, 0, .175, 1)` para cortinas de foto; 900 ms para texto e cortinas, 1,4 s para a foto assentar.
+
+- **Uma vez só.** Cada elemento entra na primeira vez que aparece na tela e nunca mais: não some ao sair, não reanima ao voltar o scroll. O que ficou para trás sem ser visto (salto para âncora, página recarregada no meio) aparece pronto.
+- **Junto com a cortina.** A entrada da hero e do que estiver na tela acontece enquanto a cortina da abertura sobe.
+- **Um protagonista por seção.** Títulos sobem linha a linha de dentro de máscaras; textos de apoio e ações esmaecem subindo 14px (10px no celular); cards e painéis sobem 28px (20px) e a foto do card assenta junto; fotos em moldura abrem como cortina ou janela; sobrelinhas se escrevem da esquerda para a direita; selos e logos só esmaecem.
+- **Uma entrada por contêiner.** Se o painel ou o card entra, o conteúdo dele vem junto, sem animação própria.
+- **Atrasos curtos e decrescentes**, nunca iguais, e só para o que entra junto: o que chega depois, sozinho, entra na hora. No trilho dos chalés do computador os cinco cards entram como grupo; em grade ou coluna, cada card entra ao aparecer.
+- **Leve.** Só `transform`, `opacity` e `clip-path` animam; um único observador para a página, sem ouvir a rolagem; ao terminar, o elemento perde as transições. A barra de reserva mantém o próprio movimento (encolher e encaixar) e não ganha entrada.
+- **Movimento reduzido** vira só esmaecimento de 300 ms; sem JavaScript, tudo aparece pronto.
+
+As outras páginas ainda usam `[data-reveal]` com fade curto (`cubic-bezier(.2,.75,.2,1)`) até receberem a mesma coreografia.
 
 ## Do's and Don'ts
 

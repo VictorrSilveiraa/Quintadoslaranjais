@@ -1,7 +1,4 @@
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isRestoredNavigation = window.PageLifecycle?.isRestoredNavigation() ?? false;
-const revealItems = document.querySelectorAll('[data-reveal]');
-const chaletArrivalCards = document.querySelectorAll('.chalets-grid .chalet-card[data-chalet-arrival]');
 const curtainHero = document.querySelector('.hero');
 const bookingDock = document.querySelector('[data-booking-dock]');
 const bookingHome = document.querySelector('[data-booking-form]');
@@ -278,83 +275,4 @@ if (curtainHero) {
   document.addEventListener('site:scrollrestored', scheduleHeroCurtain);
   updateHeaderHeight();
   updateHeroCurtain();
-}
-
-if ('IntersectionObserver' in window && !prefersReducedMotion && !isRestoredNavigation) {
-  document.documentElement.classList.add('scroll-reveal');
-  const revealObserver = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      const repeatReveal = entry.target.hasAttribute('data-reveal-repeat');
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        if (!repeatReveal) revealObserver.unobserve(entry.target);
-      } else if (repeatReveal) {
-        entry.target.classList.remove('is-visible');
-      }
-    }
-  }, { threshold: 0.15, rootMargin: '0px 0px -4% 0px' });
-
-  revealItems.forEach((item, index) => {
-    if (!item.style.getPropertyValue('--reveal-delay')) {
-      item.style.setProperty('--reveal-delay', item.classList.contains('highlight') ? `${index * 70}ms` : '0ms');
-    }
-    revealObserver.observe(item);
-  });
-}
-
-if (chaletArrivalCards.length) {
-  document.documentElement.classList.add('chalet-motion');
-  let arrivalFrame = 0;
-  const cardTops = new Array(chaletArrivalCards.length);
-  const { getCardViewportTop, getArrivalAction } = window.ChaletArrival;
-
-  const updateChaletArrival = () => {
-    arrivalFrame = 0;
-    chaletArrivalCards.forEach((card, index) => { cardTops[index] = getCardViewportTop(card); });
-    chaletArrivalCards.forEach((card, index) => {
-      const action = getArrivalAction(cardTops[index], window.innerHeight);
-      if (action === 'arrive') card.classList.add('is-arriving');
-      else if (action === 'reset') card.classList.remove('is-arriving');
-    });
-  };
-
-  const scheduleChaletArrival = () => {
-    if (!arrivalFrame) arrivalFrame = requestAnimationFrame(updateChaletArrival);
-  };
-
-  const chaletSection = document.querySelector('.chalets');
-  if ('IntersectionObserver' in window && chaletSection) {
-    const proximityObserver = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        window.addEventListener('scroll', scheduleChaletArrival, { passive: true });
-      } else {
-        window.removeEventListener('scroll', scheduleChaletArrival);
-      }
-      scheduleChaletArrival();
-    }, { rootMargin: '800px 0px 800px 0px' });
-    proximityObserver.observe(chaletSection);
-  } else {
-    window.addEventListener('scroll', scheduleChaletArrival, { passive: true });
-  }
-  window.addEventListener('resize', scheduleChaletArrival);
-  window.addEventListener('load', scheduleChaletArrival);
-  document.addEventListener('site:scrollrestored', scheduleChaletArrival);
-  updateChaletArrival();
-}
-
-const aboutFacts = document.querySelector('.about-quinta-facts');
-if ('IntersectionObserver' in window && aboutFacts && !prefersReducedMotion) {
-  document.documentElement.classList.add('about-facts-reveal');
-  const aboutFigure = aboutFacts.closest('.about-quinta-visual');
-  const factsObserver = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.intersectionRatio >= 0.6) {
-        aboutFigure.classList.add('facts-visible');
-      } else if (!entry.isIntersecting) {
-        aboutFigure.classList.remove('facts-visible');
-      }
-    }
-  }, { threshold: [0, 0.6], rootMargin: '0px 0px -12% 0px' });
-
-  factsObserver.observe(aboutFacts);
 }

@@ -39,7 +39,6 @@ test('o CSS impede rolagem suave e movimento de entrada durante restauração', 
   const styles = fs.readFileSync('./styles.css', 'utf8');
   const contact = fs.readFileSync('./contato.css', 'utf8');
   assert.match(styles, /html\.is-restoring-scroll\s*\{[^}]*scroll-behavior:\s*auto\s*!important/);
-  assert.match(styles, /html\.is-restored-navigation\s+\.reveal\s*\{[^}]*animation:\s*none\s*!important/);
   assert.match(styles, /html\.is-restored-navigation\s+\[data-reveal\][\s\S]*?transition:\s*none\s*!important/);
   assert.match(styles, /html\.is-restored-navigation\s+\.experience-page-hero-copy\s*>\s*\*[\s\S]*?animation:\s*none\s*!important/);
   assert.match(contact, /\.is-restored-navigation\s+\.contact-panel[\s\S]*?animation:\s*none\s*!important/);
@@ -52,7 +51,6 @@ test('controladores recalculam o estado depois que a rolagem é restaurada', () 
   const experiences = fs.readFileSync('./experiencias-page.js', 'utf8');
   assert.match(nav, /addEventListener\('site:scrollrestored',\s*scheduleNavUpdate/);
   assert.match(home, /addEventListener\('site:scrollrestored',\s*scheduleHeroCurtain/);
-  assert.match(home, /addEventListener\('site:scrollrestored',\s*scheduleChaletArrival/);
   assert.match(mobileBooking, /addEventListener\('site:scrollrestored',\s*scheduleFloatingButton/);
   // Em Experiências o cabeçalho é recalculado pelo site-nav.js compartilhado.
   assert.match(fs.readFileSync('./experiencias.html', 'utf8'), /<script src="site-nav\.js[^"]*"><\/script>\s*<script src="experiencias-page\.js/);
@@ -62,8 +60,14 @@ test('controladores recalculam o estado depois que a rolagem é restaurada', () 
 test('recarregamentos não reinstalam animações de entrada sobre o conteúdo restaurado', () => {
   const home = fs.readFileSync('./script.js', 'utf8');
   const experiences = fs.readFileSync('./experiencias-page.js', 'utf8');
-  assert.match(home, /const isRestoredNavigation = window\.PageLifecycle\?\.isRestoredNavigation\(\) \?\? false/);
-  assert.match(home, /'IntersectionObserver' in window && !prefersReducedMotion && !isRestoredNavigation/);
+  const homeMotion = fs.readFileSync('./home-motion.js', 'utf8');
+  // Na home, sem abertura (voltar/avançar), nada é escondido antes de a rolagem ser restaurada
+  // e o que já está na tela aparece pronto; só o que vem abaixo anima ao ser visto.
+  assert.match(homeMotion, /addEventListener\('site:scrollrestored', \(\) => begin\(false\), \{ once: true \}\)/);
+  const { initialState } = require('./home-motion.js');
+  assert.equal(initialState({ top: 100, bottom: 600, viewportHeight: 800, introSkipped: true }), 'done');
+  assert.equal(initialState({ top: 900, bottom: 1400, viewportHeight: 800, introSkipped: true }), 'pending');
+  assert.doesNotMatch(home, /revealObserver|data-reveal/);
   assert.match(experiences, /const isRestoredNavigation = window\.PageLifecycle\?\.isRestoredNavigation\(\) \?\? false/);
   assert.match(experiences, /'IntersectionObserver' in window && !prefersReducedMotion && !isRestoredNavigation/);
 });

@@ -60,19 +60,22 @@ test('o modelo da FAQ mantém um único item aberto e cicla o carrossel', () => 
 test('a composição da FAQ segue a tipografia, imagem e movimentos editoriais', () => {
   const html = read('index.html');
   const faqCss = read('faq.css');
+  const motionCss = read('home-motion.css');
 
   assert.match(faqCss, /\.faq-trigger\s*\{[\s\S]*?font:\s*400 18px\/1\.4 var\(--font-body\)/);
   assert.match(faqCss, /\.faq-carousel\s*\{[\s\S]*?aspect-ratio:\s*4\s*\/\s*3/);
-  assert.match(html, /class="faq-title-reveal">TEM ALGUMA DÚVIDA\?</);
+  assert.match(html, /<p class="faq-eyebrow" data-motion="wipe">TEM ALGUMA DÚVIDA\?<\/p>/);
+  assert.match(html, /<h2 id="faq-title" data-motion="lines"[^>]*>nós temos a resposta<\/h2>/);
   assert.match(html, /<path d="M12 4v16M7 9l5-5 5 5"/);
-  assert.match(faqCss, /\.faq-is-enhanced \.faq-carousel\s*\{[\s\S]*?clip-path:\s*inset\(0 100% 0 0\)/);
-  assert.match(faqCss, /\.faq-is-enhanced\.is-revealed \.faq-carousel\s*\{[\s\S]*?clip-path:\s*inset\(0 0 0 0\)/);
-  assert.match(faqCss, /\.faq-is-enhanced\.is-revealed \.faq-item\s*\{[\s\S]*?transition-delay:\s*calc\(150ms \+ var\(--faq-delay/);
-  assert.match(faqCss, /\.faq-is-enhanced \.faq-item::after\s*\{[\s\S]*?transform:\s*scaleX\(0\)/);
-  assert.match(faqCss, /\.faq-is-enhanced\.is-revealed \.faq-item::after\s*\{[\s\S]*?transform:\s*scaleX\(1\)/);
+  // A foto abre da esquerda para a direita; cada pergunta desenha o próprio filete e aparece.
+  assert.match(html, /<div class="faq-carousel" data-motion="image-x"/);
+  assert.match(motionCss, /\[data-motion="image-x"\]:not\(\[data-motion-state\]\) > \* \{ clip-path: inset\(0 100% 0 0\)/);
+  assert.equal((html.match(/<article class="faq-item" data-faq-item data-motion="rule"/g) || []).length, 7);
+  assert.match(motionCss, /\.faq-item\[data-motion="rule"\]:not\(\[data-motion-state\]\)::after \{ transform: scaleX\(0\)/);
   assert.match(read('faq.js'), /threshold:\s*\.2/);
-  assert.match(read('faq.js'), /function resetReveal\(\)[\s\S]*?section\.classList\.remove\('is-revealed'\)/);
-  assert.match(read('faq.js'), /if \(isInView\) reveal\(\);[\s\S]*?else resetReveal\(\);/);
+  // A entrada não se repete: sair da seção só pausa a troca automática de fotos.
+  assert.doesNotMatch(read('faq.js'), /resetReveal|is-revealed|faq-is-enhanced/);
+  assert.doesNotMatch(faqCss, /faq-is-enhanced|faq-title-reveal/);
 });
 
 test('a FAQ conclui a entrada e a troca de fotos sem alongar a espera', () => {
@@ -80,11 +83,12 @@ test('a FAQ conclui a entrada e a troca de fotos sem alongar a espera', () => {
   const js = read('faq.js');
   const html = read('index.html');
   assert.match(css, /\.faq-slide\s*\{[^}]*transition:\s*transform 650ms/s);
-  assert.match(css, /\.faq-is-enhanced\.is-revealed \.faq-carousel\s*\{[^}]*clip-path 650ms/s);
   assert.match(js, /}, 650\);/);
-  assert.match(js, /reduceMotion\.matches \? 0 : 700/);
-  assert.match(html, /--faq-delay: 240ms/);
-  assert.doesNotMatch(html, /--faq-delay: 600ms/);
+  // A primeira troca espera a cortina de entrada (1,0 s + atraso) e nunca mais.
+  assert.match(js, /reduceMotion\.matches \? 0 : 1600/);
+  const delays = [...html.matchAll(/data-faq-item data-motion="rule" data-motion-delay="(\d+)"/g)].map((match) => Number(match[1]));
+  assert.deepEqual(delays, [180, 240, 290, 330, 360, 380, 400]);
+  assert.ok(Math.max(...delays) <= 400, 'a última pergunta começa em até 400 ms');
 });
 
 test('a primeira pergunta começa alinhada à imagem e as divisórias têm presença', () => {

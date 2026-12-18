@@ -19,7 +19,7 @@ test('a seção de experiências fica após os chalés e o menu abre a página e
 });
 
 test('apresenta os três momentos com imagens otimizadas e carregamento adiado', () => {
-  assert.match(html, /<h2 id="experiences-title">\s*<span>Experiências que<\/span>\s*<span>fazem o tempo<\/span>\s*<span>desacelerar\.<\/span>\s*<\/h2>/);
+  assert.match(html, /<h2 id="experiences-title"[^>]*>\s*<span>Experiências que<\/span>\s*<span>fazem o tempo<\/span>\s*<span>desacelerar\.<\/span>\s*<\/h2>/);
   assert.match(html, /Banho entre o verde/);
   assert.match(html, /Sabores da Quinta/);
   assert.match(html, /Noites ao redor do fogo/);
@@ -46,7 +46,7 @@ test('o banner quadrado cria hierarquia tipográfica e ritmo editorial somente n
 });
 
 test('usa a nova imagem panorâmica otimizada como cenário principal', () => {
-  assert.match(html, /<img class="experiences-background" src="assets\/experiencias\/jardim-spa-principal\.webp" alt="" width="1916" height="821" loading="lazy" decoding="async" aria-hidden="true" \/>/);
+  assert.match(html, /<img class="experiences-background"(?: data-motion="settle")? src="assets\/experiencias\/jardim-spa-principal\.webp" alt="" width="1916" height="821" loading="lazy" decoding="async" aria-hidden="true" \/>/);
   assert.match(html, /<picture class="experiences-background experiences-background--mobile"[\s\S]*?<source type="image\/avif"[\s\S]*?<img src="assets\/performance\/experiencias-mobile-768\.webp"/);
 });
 
@@ -64,16 +64,18 @@ test('o painel de experiências e seus elementos usam cantos retos', () => {
   assert.match(css, /\.experience-card-image\s*\{[^}]*border-radius:\s*0/s);
 });
 
-test('a composição de experiências reanima como um conjunto sem atrasar cada card', () => {
+test('a composição de experiências entra uma vez, como um conjunto, sem animar cada card', () => {
   const experiencesMarkup = html.slice(
     html.indexOf('<section class="experiences"'),
     html.indexOf('</section>', html.indexOf('<section class="experiences"')) + '</section>'.length,
   );
-  assert.equal((experiencesMarkup.match(/data-reveal-repeat/g) || []).length, 2);
-  assert.equal((experiencesMarkup.match(/class="experience-card" data-reveal/g) || []).length, 0);
-  assert.match(script, /const repeatReveal = entry\.target\.hasAttribute\('data-reveal-repeat'\)/);
-  assert.match(script, /if \(!repeatReveal\) revealObserver\.unobserve\(entry\.target\)/);
-  assert.match(script, /else if \(repeatReveal\)\s*\{\s*entry\.target\.classList\.remove\('is-visible'\)/s);
+  assert.doesNotMatch(experiencesMarkup, /data-reveal/);
+  assert.match(experiencesMarkup, /<h2 id="experiences-title" data-motion="lines"/);
+  assert.match(experiencesMarkup, /<article class="experiences-panel"[^>]*data-motion="rise"/);
+  assert.match(experiencesMarkup, /<img class="experiences-background" data-motion="settle"/);
+  // Uma entrada por contêiner: o painel sobe e os cards vêm junto.
+  assert.doesNotMatch(experiencesMarkup, /class="experience-card"[^>]*data-motion/);
+  assert.doesNotMatch(script, /data-reveal-repeat|revealObserver/);
 });
 
 test('o layout é imersivo, responsivo e possui fallback para o vidro', () => {

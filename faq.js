@@ -16,14 +16,11 @@
   let activeSlide = 0;
   let timer = 0;
   let isInView = false;
-  let hasRevealed = false;
-  let carouselHasRevealed = false;
+  let carouselIsReady = false;
   let isHovering = false;
   let hasFocus = false;
   let isTransitioning = false;
-  let revealTimer = 0;
-
-  section.classList.add('faq-is-enhanced');
+  let readyTimer = 0;
 
   function setOpenItem(index) {
     const state = model.accordionState(items.length, index);
@@ -86,7 +83,7 @@
   }
 
   function mayAutoplay() {
-    return slides.length > 1 && carouselHasRevealed && isInView && !document.hidden && !isHovering && !hasFocus && !reduceMotion.matches;
+    return slides.length > 1 && carouselIsReady && isInView && !document.hidden && !isHovering && !hasFocus && !reduceMotion.matches;
   }
 
   function syncAutoplay() {
@@ -97,46 +94,27 @@
     }, interval);
   }
 
-  function reveal() {
-    if (hasRevealed) return;
-    hasRevealed = true;
-    section.classList.add('is-revealed');
-    revealTimer = window.setTimeout(() => {
-      carouselHasRevealed = true;
-      revealTimer = 0;
+  // A primeira troca de foto espera a cortina de entrada da seção (home-motion) terminar.
+  // A entrada acontece uma vez só: sair e voltar à seção apenas pausa e retoma a troca automática.
+  function prepareCarousel() {
+    if (carouselIsReady || readyTimer) return;
+    readyTimer = window.setTimeout(() => {
+      carouselIsReady = true;
+      readyTimer = 0;
       syncAutoplay();
-    }, reduceMotion.matches ? 0 : 700);
-  }
-
-  function resetReveal() {
-    if (!hasRevealed) return;
-    window.clearTimeout(revealTimer);
-    revealTimer = 0;
-    clearAutoplay();
-    hasRevealed = false;
-    carouselHasRevealed = false;
-    isTransitioning = false;
-    activeSlide = 0;
-    slides.forEach((slide, index) => {
-      slide.classList.toggle('is-active', index === 0);
-      slide.classList.remove('is-entering', 'is-leaving');
-    });
-    setIndicators(0);
-    section.classList.remove('is-revealed');
+    }, reduceMotion.matches ? 0 : 1600);
   }
 
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
-      const entry = entries[0];
-      isInView = entry.isIntersecting;
-      if (isInView) reveal();
-      else resetReveal();
+      isInView = entries[0].isIntersecting;
+      if (isInView) prepareCarousel();
       syncAutoplay();
     }, { threshold: .2 });
     observer.observe(section);
   } else {
     isInView = true;
-    reveal();
+    prepareCarousel();
   }
 
   carousel.addEventListener('mouseenter', () => { isHovering = true; syncAutoplay(); });
@@ -151,5 +129,5 @@
   document.addEventListener('visibilitychange', syncAutoplay);
   reduceMotion.addEventListener?.('change', syncAutoplay);
 
-  window.QuintaFAQ = { setOpenItem, setActiveSlide, syncAutoplay, resetReveal };
+  window.QuintaFAQ = { setOpenItem, setActiveSlide, syncAutoplay };
 })();

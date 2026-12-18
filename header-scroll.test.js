@@ -107,8 +107,8 @@ test('slogan, praça, contato e Reservar assinam o menu em todas as páginas', (
 });
 
 test('slogan assina a hero desktop sem substituir a mensagem específica do mobile', () => {
-  assert.match(home, /<p class="hero-description hero-description--desktop reveal">Para uma experiência incrível<\/p>/);
-  assert.match(home, /<p class="hero-description hero-description--mobile reveal">Chalés aconchegantes, silêncio, rede e contato com a natureza para uma experiência inesquecível\.<\/p>/);
+  assert.match(home, /<p class="hero-description hero-description--desktop"[^>]*>Para uma experiência incrível<\/p>/);
+  assert.match(home, /<p class="hero-description hero-description--mobile"[^>]*>Chalés aconchegantes, silêncio, rede e contato com a natureza para uma experiência inesquecível\.<\/p>/);
 });
 
 test('menu aberto preserva acessibilidade: página inerte, Tab contido, Escape e foco devolvido', () => {

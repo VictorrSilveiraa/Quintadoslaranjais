@@ -127,15 +127,15 @@ test('reenquadra somente quando o resumo encobre algum trecho da rota', () => {
 });
 
 test('mantém o conteúdo editorial e as ações de rota aprovados', () => {
-  const eyebrow = html.indexOf('<p class="loc-eyebrow">LOCALIZAÇÃO</p>');
-  const title = html.indexOf('id="loc-title">Onde você vai ficar');
+  const eyebrow = html.indexOf('>LOCALIZAÇÃO</p>');
+  const title = html.indexOf('>Onde você vai ficar</h2>');
   const description = html.indexOf('class="loc-description"');
   const address = html.indexOf('class="loc-address"');
   const facts = html.indexOf('class="loc-facts"');
 
   assert.ok(eyebrow >= 0 && eyebrow < title);
   assert.ok(title < description && description < address && address < facts);
-  assert.match(html, /id="loc-title">Onde você vai ficar</);
+  assert.match(html, /id="loc-title"[^>]*>Onde você vai ficar</);
   assert.match(html, /Na serra de Viçosa do Ceará, a Quinta é um refúgio tranquilo entre natureza, história, cultura e gastronomia\./);
   assert.match(html, /Sítio Tabatinga · a 4&nbsp;km do centro de Viçosa do Ceará/);
   assert.doesNotMatch(html, /Zona Rural|04km|a 4 km do centro, a Quinta/);
@@ -367,7 +367,7 @@ test('desktop compacto reorganiza os fatos antes que as colunas se sobreponham',
   assert.match(css, /@media\s*\(min-width:\s*1321px\)\s*and\s*\(max-width:\s*1500px\)[\s\S]*?\.loc-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s+minmax\(560px,\s*620px\)[^}]*gap:\s*clamp\(32px,\s*3vw,\s*48px\)/s);
   assert.match(css, /@media\s*\(min-width:\s*1321px\)\s*and\s*\(max-width:\s*1500px\)[\s\S]*?\.loc-facts\s*\{[^}]*grid-template-columns:\s*1fr[^}]*grid-template-areas:\s*"weather"\s*"center"\s*"park"\s*"car"/s);
   assert.match(css, /@media\s*\(min-width:\s*1321px\)\s*and\s*\(max-width:\s*1500px\)[\s\S]*?\.loc-fact\s*\{[^}]*white-space:\s*normal/s);
-  assert.match(read('index.html'), /location\.css\?v=20261022-home-motion/g);
+  assert.match(read('index.html'), /location\.css\?v=20261218-home-motion/g);
 });
 
 test('preserva a área renderizável do mapa quando o CSS do MapLibre chega depois', () => {

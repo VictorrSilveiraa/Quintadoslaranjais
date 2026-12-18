@@ -13,7 +13,7 @@ const experiencesHtml = fs.readFileSync(path.join(root, 'experiencias.html'), 'u
 const contactHtml = fs.readFileSync(path.join(root, 'contato.html'), 'utf8');
 
 test('páginas versionam os assets alterados dos refinamentos dos chalés intimistas', () => {
-  const stylesheetRelease = '20261218-site-menu';
+  const stylesheetRelease = '20261218-home-motion';
   const chaletDataRelease = '20261218-motor';
   const chaletGalleryRelease = '20261014-intimate-chalets-mobile-amenities';
   const reservationRelease = '20261014-reservation-choice';
@@ -148,8 +148,13 @@ test('trilho desktop dissolve as sombras nas duas extremidades sem alterar a lar
 });
 
 test('animação desktop não desloca cards para dentro ou para fora do recorte da faixa', () => {
-  assert.match(homeCss, /@media \(min-width: 1051px\)[\s\S]*?\.chalet-motion \.chalets-grid \.chalet-card\s*\{[^}]*transform:\s*none/s);
-  assert.match(homeCss, /@media \(min-width: 1051px\)[\s\S]*?\.chalet-motion \.chalets-grid \.chalet-card\.is-arriving\s*\{[^}]*animation-name:\s*chalet-rail-fade/s);
+  const motionCss = fs.readFileSync(path.join(root, 'home-motion.css'), 'utf8');
+  const motionJs = fs.readFileSync(path.join(root, 'home-motion.js'), 'utf8');
+  // Os cards sobem na vertical (nunca na horizontal) e, no trilho, entram juntos como um grupo.
+  assert.match(motionCss, /\[data-motion="rise"\]:not\(\[data-motion-state\]\)\s*\{[^}]*transform:\s*translateY\(/);
+  assert.doesNotMatch(motionCss, /\[data-motion="rise"\][^{]*\{[^}]*translateX/);
+  assert.match(homeHtml, /<div class="chalets-grid" data-chalet-rail data-motion-group>/);
+  assert.match(motionJs, /group\.scrollWidth > group\.clientWidth \+ 1/);
 });
 
 test('galerias dos novos chalés incluem ambientes próprios e compartilhados sem placeholders', () => {
