@@ -19,7 +19,8 @@ test('a landing page termina com um rodapé editorial completo e acessível', ()
   assert.match(html, /aria-label="Redes sociais"/);
   assert.match(html, /data-loc-directions-open/);
   assert.match(html, /data-footer-year/);
-  assert.match(html, /data-footer-placeholder="email"/);
+  assert.doesNotMatch(html, /data-footer-placeholder="email"/);
+  assert.doesNotMatch(html, /SEU_EMAIL@DOMINIO\.COM/);
   assert.match(html, /href="https:\/\/www\.instagram\.com\/quintadoslaranjaischales"/);
   assert.doesNotMatch(html, /data-footer-placeholder="instagram"/);
   assert.match(html, /data-footer-placeholder="airbnb"/);

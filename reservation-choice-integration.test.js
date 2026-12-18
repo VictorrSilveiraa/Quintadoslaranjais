@@ -64,7 +64,7 @@ test('páginas de reserva invalidam o cache dos controladores alterados', () => 
     assert.match(html, /booking-controller\.js\?v=20261218-calendario/);
     assert.match(html, /reservation-choice\.js\?v=20261218-escolha/);
   }
-  assert.match(read('index.html'), /booking-mobile-experience\.js\?v=20261020-ical/);
+  assert.match(read('index.html'), /booking-mobile-experience\.js\?v=20261218-footer-hide/);
   assert.match(read('busca.html'), /busca\.js\?v=20261218-hero/);
 });
 

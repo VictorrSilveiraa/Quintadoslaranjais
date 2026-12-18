@@ -34,9 +34,13 @@
     floatingButton.tabIndex = visible ? 0 : -1;
   }
 
+  // Some quando o rodapé (check-in/redes sociais) entra na tela, para não cobrir os botões finais.
+  const footerMeta = document.querySelector('.site-footer-meta');
+  const reachedFooter = () => Boolean(footerMeta) && footerMeta.getBoundingClientRect().top < window.innerHeight;
+
   function updateFloatingButton() {
     frame = 0;
-    const visible = mobileQuery.matches && !isOpen && window.scrollY >= floatingThreshold();
+    const visible = mobileQuery.matches && !isOpen && window.scrollY >= floatingThreshold() && !reachedFooter();
     setFloatingVisible(visible);
   }
 
