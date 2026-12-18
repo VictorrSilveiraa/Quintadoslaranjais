@@ -10,8 +10,11 @@
   const DRAG_THRESHOLD = 6;
   const FRICTION = 0.94;
   const RESUME_DELAY = 1500;
-  const HOVER_RESUME_DELAY = 400;
   const SLIDE_DURATION = 450;
+  // A esteira não liga/desliga de uma vez: a velocidade corre atrás do alvo.
+  // Frear é rápido (o card para sob o cursor quase na hora); acelerar é suave.
+  const BRAKE_TIME = 90;
+  const ACCELERATE_TIME = 320;
 
   const stage = section.querySelector('[data-rv-stage]');
   const thumb = section.querySelector('[data-rv-progress]');
@@ -44,6 +47,17 @@
   let modalTrigger = null;
   let inertState = [];
   let keyboardFocus = false;
+  let autoSpeed = 0;
+  let cardTop = 0;
+  let cardHeight = 0;
+  let builtWidth = 0;
+  let pointerInside = false;
+  let pointerX = 0;
+  let pointerY = 0;
+  let stageRect = null;
+  // pauseReasons param os quadros; holds só freiam a esteira (com rampa) e
+  // deixam os quadros rodando até ela assentar.
+  const holds = new Set();
   const pauseReasons = new Set(['offscreen']);
   if (document.hidden) pauseReasons.add('hidden');
 
@@ -139,32 +153,76 @@
   }
 
   function build() {
-    geometry = model.layout(stage.clientWidth);
+    builtWidth = stage.clientWidth;
+    geometry = model.layout(builtWidth);
     const reviews = model.fillLoop(data.reviews, geometry.step, geometry.width);
     total = reviews.length * geometry.step;
     offset = model.mod(offset, total);
     cards = reviews.map(createCard);
     stage.replaceChildren(...cards);
+    cardTop = cards[0] ? cards[0].offsetTop : 0;
+    cardHeight = cards[0] ? cards[0].offsetHeight : 0;
     render();
     requestAnimationFrame(checkClamp);
   }
 
+  // Só escreve no DOM o que mudou: com a esteira parada (hover, toque, foco)
+  // um quadro não toca em nenhum estilo.
   function render() {
-    cards.forEach((card, index) => {
+    for (let index = 0; index < cards.length; index += 1) {
+      const card = cards[index];
       const position = model.cardPosition(index, offset, geometry, total, reducedMotion.matches);
       const visible = model.isCardInViewport(position, geometry);
-      if (card.style.visibility !== (visible ? 'visible' : 'hidden')) card.style.visibility = visible ? 'visible' : 'hidden';
-      if (!visible) return;
-      card.classList.toggle('rv-is-pinned', position.natural <= 0);
-      card.style.zIndex = String(position.zIndex);
-      card.style.transform = `translate3d(${position.x}px, ${position.y}px, 0) rotate(${position.rotation}deg)`;
-    });
-    const progress = model.mod(offset, total) / total;
-    thumb.style.transform = `translateX(calc((92px - 34px) * ${progress}))`;
+      card._x = position.x;
+      if (card._visible !== visible) {
+        card._visible = visible;
+        card.style.visibility = visible ? 'visible' : 'hidden';
+      }
+      if (!visible) continue;
+      const pinned = position.natural <= 0;
+      if (card._pinned !== pinned) {
+        card._pinned = pinned;
+        card.classList.toggle('rv-is-pinned', position.natural <= 0);
+        card.style.zIndex = String(position.zIndex);
+      }
+      const transform = `translate3d(${position.x.toFixed(2)}px, ${position.y.toFixed(2)}px, 0) rotate(${position.rotation.toFixed(3)}deg)`;
+      if (card._transform !== transform) {
+        card._transform = transform;
+        card.style.transform = transform;
+      }
+    }
+    const progress = (model.mod(offset, total) / total).toFixed(4);
+    if (thumb._progress !== progress) {
+      thumb._progress = progress;
+      thumb.style.transform = `translateX(calc((92px - 34px) * ${progress}))`;
+    }
+  }
+
+  // O cursor só segura a esteira em cima de um card, não no palco inteiro
+  // (vãos, sombra e as bordas laterais deixam a fila correr). O teste é
+  // geométrico para valer também quando o card desliza sob um cursor parado.
+  function pointerOverCard() {
+    if (!pointerInside) return false;
+    if (!stageRect) stageRect = stage.getBoundingClientRect();
+    const y = pointerY - stageRect.top;
+    if (y < cardTop - 4 || y > cardTop + cardHeight + 12) return false;
+    const x = pointerX - stageRect.left;
+    return cards.some((card) => card._visible && x >= card._x && x <= card._x + geometry.cardWidth);
+  }
+
+  function updateHover() {
+    const over = pointerOverCard();
+    if (over === holds.has('hover')) return;
+    if (over) hold('hover');
+    else release('hover');
+  }
+
+  function settled() {
+    return holds.size > 0 && !dragging && !slideAnimation && autoSpeed === 0 && velocity === 0;
   }
 
   function framesAllowed() {
-    return model.shouldRunFrames(pauseReasons, reducedMotion.matches, slideAnimation);
+    return model.shouldRunFrames(pauseReasons, reducedMotion.matches, slideAnimation) && !settled();
   }
 
   function stopFrames() {
@@ -186,8 +244,10 @@
 
   function tick(time) {
     frameId = 0;
-    const delta = lastFrame ? Math.min(32, time - lastFrame) / 16.67 : 1;
+    const elapsed = lastFrame ? Math.min(32, time - lastFrame) : 16.67;
+    const delta = elapsed / 16.67;
     lastFrame = time;
+    if (pointerInside) updateHover();
 
     if (slideAnimation) {
       const fraction = Math.min(1, (time - slideAnimation.started) / SLIDE_DURATION);
@@ -198,11 +258,16 @@
         pauseReasons.delete('arrow');
         resumeAt = performance.now() + RESUME_DELAY;
       }
-    } else if (!dragging && pauseReasons.size === 0) {
+    } else if (!dragging) {
       offset += velocity * delta;
       velocity *= Math.pow(FRICTION, delta);
       if (Math.abs(velocity) < .02) velocity = 0;
-      if (performance.now() > resumeAt) offset += (mobileViewport.matches ? MOBILE_SPEED : SPEED) * delta;
+      const cruise = mobileViewport.matches ? MOBILE_SPEED : SPEED;
+      const target = holds.size || performance.now() < resumeAt ? 0 : cruise;
+      const easing = target < autoSpeed ? BRAKE_TIME : ACCELERATE_TIME;
+      autoSpeed += (target - autoSpeed) * (1 - Math.exp(-elapsed / easing));
+      if (Math.abs(target - autoSpeed) < .004) autoSpeed = target;
+      offset += autoSpeed * delta;
     }
 
     render();
@@ -220,8 +285,20 @@
     syncFrames();
   }
 
+  function hold(reason) {
+    holds.add(reason);
+    syncFrames();
+  }
+
+  function release(reason, delay = 0) {
+    holds.delete(reason);
+    if (delay) resumeAt = Math.max(resumeAt, performance.now() + delay);
+    syncFrames();
+  }
+
   function go(direction) {
     velocity = 0;
+    autoSpeed = 0;
     const target = Math.round(offset / geometry.step) * geometry.step + direction * geometry.step;
     if (reducedMotion.matches) {
       offset = target;
@@ -237,13 +314,16 @@
   function releasePointer(event) {
     if (!pressed) return;
     pressed = false;
+    // No toque a esteira espera um pouco antes de voltar; no mouse, o hover decide.
+    const delay = event.pointerType === 'mouse' ? 0 : RESUME_DELAY;
     if (dragging) {
       dragging = false;
       suppressClick = true;
       stage.classList.remove('rv-is-dragging');
-      resume('drag', event.pointerType === 'mouse' ? 0 : RESUME_DELAY);
       if (performance.now() - lastMove > 80) velocity = 0;
+      release('drag', delay);
     }
+    release('press', delay);
   }
 
   stage.addEventListener('pointerdown', (event) => {
@@ -252,27 +332,41 @@
     dragging = false;
     suppressClick = false;
     velocity = 0;
+    // O dedo encosta e a fila congela na hora, sem escorregar sob ele.
+    if (event.pointerType !== 'mouse') autoSpeed = 0;
+    hold('press');
     startX = lastX = event.clientX;
     lastMove = performance.now();
   });
 
   stage.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'mouse') {
+      pointerInside = true;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (!pressed) updateHover();
+    }
     if (!pressed) return;
     if (!dragging) {
       if (Math.abs(event.clientX - startX) < DRAG_THRESHOLD) return;
       dragging = true;
       lastX = event.clientX;
-      pause('drag');
+      lastMove = performance.now();
+      hold('drag');
       stage.classList.add('rv-is-dragging');
-      stage.setPointerCapture(event.pointerId);
+      try { stage.setPointerCapture(event.pointerId); } catch { /* ponteiro já solto */ }
       return;
     }
+    // O arraste só move o offset; quem pinta é o quadro seguinte, então
+    // telas que mandam 120–240 eventos por segundo não multiplicam o trabalho.
+    const now = performance.now();
     const movement = lastX - event.clientX;
+    const perFrame = movement / Math.max(4, now - lastMove) * 16.67;
     lastX = event.clientX;
     offset += movement;
-    velocity = reducedMotion.matches ? 0 : movement;
-    lastMove = performance.now();
-    render();
+    velocity = reducedMotion.matches ? 0 : velocity * .35 + perFrame * .65;
+    lastMove = now;
+    if (!frameId) render();
   });
 
   stage.addEventListener('pointerup', releasePointer);
@@ -286,10 +380,17 @@
   }, true);
 
   stage.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse') pause('hover');
+    if (event.pointerType !== 'mouse') return;
+    pointerInside = true;
+    stageRect = null;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    updateHover();
   });
   stage.addEventListener('pointerleave', (event) => {
-    if (event.pointerType === 'mouse') resume('hover', HOVER_RESUME_DELAY);
+    if (event.pointerType !== 'mouse') return;
+    pointerInside = false;
+    updateHover();
   });
 
   document.addEventListener('keydown', (event) => {
@@ -468,16 +569,23 @@
 
   reducedMotion.addEventListener?.('change', () => {
     velocity = 0;
+    autoSpeed = 0;
     slideAnimation = null;
     pauseReasons.delete('arrow');
     render();
     syncFrames();
   });
 
+  // No celular a barra de endereço some/aparece ao rolar e dispara resize só
+  // de altura: refazer os 12+ cards ali travava a rolagem. Só a largura importa.
   addEventListener('resize', () => {
+    stageRect = null;
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(build, 120);
+    resizeTimer = setTimeout(() => {
+      if (stage.clientWidth !== builtWidth) build();
+    }, 120);
   });
+  addEventListener('scroll', () => { stageRect = null; }, { passive: true });
 
   const countElement = section.querySelector('[data-rv-count-value]');
   countElement.textContent = data.summary.countLabel.match(/\d+/)?.[0] || data.summary.countLabel;
