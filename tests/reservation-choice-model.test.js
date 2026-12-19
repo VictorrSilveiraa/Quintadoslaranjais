@@ -7,6 +7,8 @@ const {
   formatChoiceDetails,
   formatSummary,
   buildWhatsAppMessage,
+  buildComboHelpMessage,
+  buildSearchHelpMessage,
   onlineHint,
   buildWhatsAppUrl,
   choiceCovers
@@ -22,19 +24,49 @@ const state = {
   pets: 1
 };
 
-test('compõe a mensagem de orçamento com todos os dados selecionados', () => {
+test('compõe a mensagem de reserva direta com todos os dados selecionados', () => {
   assert.equal(buildWhatsAppMessage(chalet, state), [
-    'Olá! Gostaria de solicitar um orçamento para o Chalé Laranja da Terra.',
+    'Olá! Gostaria de reservar o Chalé Laranja da Terra pela reserva direta, com a condição especial do site.',
     '',
     'Check-in: 15/10/2026',
-    'Check-out: 16/10/2026',
+    'Check-out: 16/10/2026 (1 noite)',
     'Adultos: 3',
     'Crianças: 0',
     'Bebês: 1',
     'Animais de estimação: 1',
     '',
-    'Vi no site a condição especial para reserva direta pelo WhatsApp.'
+    'Vocês podem confirmar a disponibilidade e o valor para essas datas?'
   ].join('\n'));
+});
+
+test('nomes sem "Chalé" ganham o artigo certo e as noites aparecem no plural', () => {
+  const message = buildWhatsAppMessage({ name: 'Laranja Lima' }, { checkin: '2026-12-28', checkout: '2027-01-02', adults: 2 });
+  assert.match(message, /^Olá! Gostaria de reservar o chalé Laranja Lima pela reserva direta/);
+  assert.match(message, /Check-in: 28\/12\/2026\nCheck-out: 02\/01\/2027 \(5 noites\)/);
+});
+
+test('a ajuda de combinação traz datas formatadas e a divisão por chalé', () => {
+  const slots = [
+    { nome: 'Chalé Beija-flor', adults: 2, children: 1, babies: 0, pets: 0 },
+    { nome: 'Chalé Bromélia', adults: 2, children: 0, babies: 1, pets: 1 }
+  ];
+  const stay = { checkin: '2026-10-15', checkout: '2026-10-17', adults: 4, children: 1, babies: 1, pets: 1 };
+  const message = buildComboHelpMessage(slots, stay);
+  assert.match(message, /^Olá! Gostaria de reservar os chalés Beija-flor e Bromélia juntos para o meu grupo\./);
+  assert.match(message, /Check-out: 17\/10\/2026 \(2 noites\)/);
+  assert.match(message, /• Chalé Beija-flor: 2 adultos e 1 criança/);
+  assert.match(message, /• Chalé Bromélia: 2 adultos, 1 bebê e 1 animal de estimação/);
+  assert.doesNotMatch(message, /\d{4}-\d{2}-\d{2}/);
+  assert.match(buildComboHelpMessage(slots, stay, { requiresAssistance: true }), /^Olá! Gostaria de ajuda para organizar a hospedagem do meu grupo/);
+});
+
+test('a ajuda da busca muda a abertura conforme o motivo', () => {
+  const stay = { checkin: '2026-10-15', checkout: '2026-10-16', adults: 1 };
+  assert.match(buildSearchHelpMessage(stay, 'no_availability'), /não encontrei chalés livres/);
+  assert.match(buildSearchHelpMessage(stay, 'insufficient_capacity'), /não acomodam todo o meu grupo/);
+  assert.match(buildSearchHelpMessage(stay, 'capacity'), /grupo grande/);
+  assert.match(buildSearchHelpMessage(stay, 'availability_unknown'), /confirmar a disponibilidade/);
+  assert.match(buildSearchHelpMessage(stay), /Check-in: 15\/10\/2026\nCheck-out: 16\/10\/2026 \(1 noite\)\nAdultos: 1/);
 });
 
 test('gera a URL oficial do WhatsApp sem perder acentos ou quebras de linha', () => {
@@ -86,7 +118,7 @@ test('separa o resumo compacto nas três colunas do diálogo', () => {
 
 test('a mensagem de uma combinação cita todos os chalés', () => {
   const message = buildWhatsAppMessage({ name: 'Beija-flor + Bromélia', combo: true, names: ['Beija-flor', 'Bromélia'] }, { adults: 6 });
-  assert.match(message, /^Olá! Gostaria de solicitar um orçamento para os chalés Beija-flor e Bromélia\./);
+  assert.match(message, /^Olá! Gostaria de reservar os chalés Beija-flor e Bromélia pela reserva direta/);
 });
 
 test('o texto da reserva online diz qual chalé escolher no motor', () => {

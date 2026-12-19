@@ -97,31 +97,101 @@
     return `Confira os valores e conclua no sistema de reservas da Quinta. Na próxima tela, escolha ${choice}.`;
   }
 
-  function buildWhatsAppMessage(chalet = {}, state = {}) {
+  function countNights(checkin, checkout) {
+    const start = parseISODate(checkin);
+    const end = parseISODate(checkout);
+    if (!start || !end) return 0;
+    const nights = Math.round((Date.UTC(end.year, end.month - 1, end.day) - Date.UTC(start.year, start.month - 1, start.day)) / 86400000);
+    return nights > 0 ? nights : 0;
+  }
+
+  // "Laranja Lima" vira "o chalé Laranja Lima"; "Chalé Tangerina" fica como está.
+  function chaletSubject(chalet = {}) {
+    if (chalet.combo && Array.isArray(chalet.names)) return `os chalés ${joinNames(chalet.names)}`;
+    const name = String(chalet.name || '').trim();
+    if (!name) return 'um chalé';
+    return /^chalé\s/i.test(name) ? `o ${name}` : `o chalé ${name}`;
+  }
+
+  // Bloco de dados da estadia, igual em todas as mensagens que levam datas e hóspedes.
+  function stayLines(state = {}) {
     const current = normalizeState(state);
-    const subject = chalet.combo && Array.isArray(chalet.names) ? `os chalés ${joinNames(chalet.names)}` : `o ${chalet.name || 'chalé'}`;
+    const nights = countNights(current.checkin, current.checkout);
+    const checkout = formatDate(current.checkout);
     return [
-      `Olá! Gostaria de solicitar um orçamento para ${subject}.`,
-      '',
       `Check-in: ${formatDate(current.checkin)}`,
-      `Check-out: ${formatDate(current.checkout)}`,
+      `Check-out: ${nights ? `${checkout} (${quantity(nights, 'noite', 'noites')})` : checkout}`,
       `Adultos: ${current.adults}`,
       `Crianças: ${current.children}`,
       `Bebês: ${current.babies}`,
-      `Animais de estimação: ${current.pets}`,
+      `Animais de estimação: ${current.pets}`
+    ];
+  }
+
+  // Botão "Reservar pelo WhatsApp" do pop-up de reserva (chalé único ou combinação).
+  function buildWhatsAppMessage(chalet = {}, state = {}) {
+    return [
+      `Olá! Gostaria de reservar ${chaletSubject(chalet)} pela reserva direta, com a condição especial do site.`,
       '',
-      'Vi no site a condição especial para reserva direta pelo WhatsApp.'
+      ...stayLines(state),
+      '',
+      'Vocês podem confirmar a disponibilidade e o valor para essas datas?'
     ].join('\n');
   }
 
-  function buildWhatsAppUrl(phone, chalet, state) {
+  function formatAllocation(slot = {}) {
+    const parts = [quantity(safeCount(slot.adults, 0), 'adulto', 'adultos')];
+    if (safeCount(slot.children, 0)) parts.push(quantity(slot.children, 'criança', 'crianças'));
+    if (safeCount(slot.babies, 0)) parts.push(quantity(slot.babies, 'bebê', 'bebês'));
+    if (safeCount(slot.pets, 0)) parts.push(quantity(slot.pets, 'animal de estimação', 'animais de estimação'));
+    return `• ${slot.nome || slot.name || 'Chalé'}: ${joinNames(parts)}`;
+  }
+
+  // Botão "Pedir ajuda pelo WhatsApp" de uma combinação de chalés na busca.
+  function buildComboHelpMessage(slots = [], state = {}, options = {}) {
+    const names = slots.map((slot) => String(slot.nome || slot.name || '').replace(/^Chalé\s+/i, '')).filter(Boolean);
+    const opening = options.requiresAssistance
+      ? `Olá! Gostaria de ajuda para organizar a hospedagem do meu grupo nos chalés ${joinNames(names)}.`
+      : `Olá! Gostaria de reservar os chalés ${joinNames(names)} juntos para o meu grupo.`;
+    return [
+      opening,
+      '',
+      ...stayLines(state),
+      '',
+      'Divisão sugerida pelo site:',
+      ...slots.map(formatAllocation),
+      '',
+      'Vocês podem confirmar a disponibilidade e o valor?'
+    ].join('\n');
+  }
+
+  // Link de ajuda da busca quando não há resultado ou o calendário não respondeu.
+  const SEARCH_HELP_OPENINGS = {
+    no_availability: 'Olá! Fiz uma busca no site e não encontrei chalés livres para essas datas. Vocês têm alguma alternativa?',
+    insufficient_capacity: 'Olá! Fiz uma busca no site e os chalés livres não acomodam todo o meu grupo nessas datas. Vocês têm alguma alternativa?',
+    capacity: 'Olá! Tenho um grupo grande e gostaria de saber se é possível nos hospedar na Quinta.'
+  };
+
+  function buildSearchHelpMessage(state = {}, reason = '') {
+    return [
+      SEARCH_HELP_OPENINGS[reason] || 'Olá! Fiz uma busca no site e gostaria de confirmar a disponibilidade dos chalés para essas datas.',
+      '',
+      ...stayLines(state)
+    ].join('\n');
+  }
+
+  function whatsAppUrl(phone, text) {
     const digits = String(phone || '').replace(/\D/g, '');
     const url = new URL(`https://wa.me/${digits}`);
-    url.searchParams.set('text', buildWhatsAppMessage(chalet, state));
+    url.searchParams.set('text', text);
     return url.toString();
   }
 
-  const api = { normalizeState, formatDate, formatChoiceDetails, formatSummary, choiceCovers, buildWhatsAppMessage, onlineHint, buildWhatsAppUrl };
+  function buildWhatsAppUrl(phone, chalet, state) {
+    return whatsAppUrl(phone, buildWhatsAppMessage(chalet, state));
+  }
+
+  const api = { normalizeState, formatDate, formatChoiceDetails, formatSummary, choiceCovers, buildWhatsAppMessage, buildComboHelpMessage, buildSearchHelpMessage, whatsAppUrl, onlineHint, buildWhatsAppUrl };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (globalScope) globalScope.ReservationChoiceModel = api;
 })(typeof window !== 'undefined' ? window : globalThis);

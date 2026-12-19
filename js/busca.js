@@ -1,4 +1,5 @@
 (() => {
+  const WHATSAPP_PHONE = '5588999279960';
   const title = document.querySelector('#search-title');
   const summary = document.querySelector('#search-summary');
   const matches = document.querySelector('#search-matches');
@@ -305,22 +306,16 @@
       }));
       actions.append(reserve);
     }
-    const message = [
-      'Olá! Gostaria de consultar uma combinação de chalés na Quinta dos Laranjais.',
-      `Check-in: ${results.current.checkin}`, `Check-out: ${results.current.checkout}`,
-      `Adultos: ${results.current.adults}; crianças: ${results.current.children}; bebês: ${results.current.babies}; animais: ${results.current.pets}.`,
-      ...result.chalets.map(item => `${item.nome}: ${item.adults} adultos, ${item.children} crianças, ${item.babies} bebês e ${item.pets} animais.`)
-    ].join('\n');
+    const message = ReservationChoiceModel.buildComboHelpMessage(result.chalets, results.current, { requiresAssistance: result.requiresAssistance });
     const whatsapp = make('a', 'search-combo-whatsapp', 'Pedir ajuda pelo WhatsApp');
-    whatsapp.href = `https://wa.me/5588999279960?text=${encodeURIComponent(message)}`;
+    whatsapp.href = ReservationChoiceModel.whatsAppUrl(WHATSAPP_PHONE, message);
     whatsapp.target = '_blank'; whatsapp.rel = 'noopener noreferrer'; actions.append(whatsapp);
     content.append(actions); article.append(visual, content); return article;
   }
-  function helpLink(text = 'Consultar pelo WhatsApp') {
+  // `reason` escolhe a abertura da mensagem (sem vagas, grupo grande, calendário fora do ar).
+  function helpLink(reason = '', text = 'Consultar pelo WhatsApp') {
     const link = make('a', 'search-help-link', text);
-    const state = results.current || {};
-    const message = `Olá! Gostaria de consultar a disponibilidade da Quinta dos Laranjais de ${state.checkin || 'data a combinar'} a ${state.checkout || 'data a combinar'} para ${state.adults || 1} adultos, ${state.children || 0} crianças, ${state.babies || 0} bebês e ${state.pets || 0} animais.`;
-    link.href = `https://wa.me/5588999279960?text=${encodeURIComponent(message)}`;
+    link.href = ReservationChoiceModel.whatsAppUrl(WHATSAPP_PHONE, ReservationChoiceModel.buildSearchHelpMessage(results.current || {}, reason));
     link.target = '_blank'; link.rel = 'noopener noreferrer'; return link;
   }
   async function render(state, error) {
@@ -344,7 +339,7 @@
     catch (failure) {
       if (version !== requestVersion || failure.name === 'AbortError') return;
       matches.replaceChildren(make('p', 'search-empty', failure.message || 'Não foi possível consultar os calendários agora.'));
-      matches.append(helpLink()); title.textContent = 'Disponibilidade a confirmar'; return;
+      matches.append(helpLink('availability_unknown')); title.textContent = 'Disponibilidade a confirmar'; return;
     }
     if (version !== requestVersion) return;
     matches.replaceChildren();
@@ -359,7 +354,7 @@
     if (data.results.length && data.dataFreshness === 'unknown') matches.append(make('p', 'search-freshness', 'Não foi possível confirmar a disponibilidade de todos os chalés. As opções abaixo usam apenas calendários consultados; fale com a Quinta para conferir as demais.'));
     if (!data.results.length) {
       const reasons = { availability_unknown: 'A disponibilidade não pôde ser confirmada agora.', capacity: 'O grupo excede a capacidade total dos chalés.', insufficient_capacity: 'Os chalés livres não acomodam todo o grupo nessas datas.', no_availability: 'Não há chalés livres durante todo esse período.' };
-      matches.append(make('p', 'search-empty', `${reasons[data.reason] || 'Nenhuma opção encontrada.'} Tente outras datas ou fale com a Quinta.`), helpLink());
+      matches.append(make('p', 'search-empty', `${reasons[data.reason] || 'Nenhuma opção encontrada.'} Tente outras datas ou fale com a Quinta.`), helpLink(data.reason));
     }
     // A opção de menor valor vem primeiro, seja chalé único ou combinação.
     const comboFirst = data.results[0]?.type === 'combo';
