@@ -71,7 +71,7 @@ test('as páginas existentes usam os banners com marca da versão atual', () => 
 
 test('a Vercel responde exatamente os endereços curtos do catálogo', () => {
   const config = JSON.parse(read('vercel.json'));
-  assert.deepEqual(config.rewrites, Share.routes.map((route) => ({ source: route.path, destination: `/${route.file}` })));
+  assert.deepEqual(config.rewrites, Share.routes.map((route) => ({ source: route.path, destination: `/${route.file.replace(/\.html$/, '')}` })));
   const ignored = read('.vercelignore');
   assert.doesNotMatch(ignored, /^compartilhar/m);
 });

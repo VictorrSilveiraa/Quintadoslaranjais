@@ -138,7 +138,8 @@ function writeSharePages() {
 function writeRewrites() {
   const file = path.join(root, 'vercel.json');
   const config = JSON.parse(fs.readFileSync(file, 'utf8'));
-  config.rewrites = Share.routes.map((route) => ({ source: route.path, destination: `/${route.file}` }));
+  // cleanUrls (vercel.json) tira o .html: o destino do rewrite também vai sem extensão, senão dá 404.
+  config.rewrites = Share.routes.map((route) => ({ source: route.path, destination: `/${route.file.replace(/\.html$/, '')}` }));
   fs.writeFileSync(file, `${JSON.stringify(config, null, 2)}\n`);
 }
 
