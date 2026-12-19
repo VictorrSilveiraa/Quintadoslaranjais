@@ -330,3 +330,11 @@ A pedido do Victor (prompt "SEO Quinta dos Laranjais"). Nome oficial: **Quinta d
 - **IndexNow:** chave em `SiteConfig.indexNowKey` e arquivo `<chave>.txt` na raiz; `node scripts/indexnow.cjs` avisa Bing e Yandex das páginas alteradas.
 
 Consequência: página nova indexável entra pelo gerador (ou ganha canônica, OG, cartão do X, manifesto e entrada no sitemap à mão); `tests/seo-pages.test.js` confere título/descrição únicos e no tamanho, canônica, um `<h1>`, JSON-LD válido, NAP no rodapé, links internos e sitemap.
+
+## D039 — GEO: robôs de IA liberados, fatos em tabela e caminho de reserva estável (2026-12-19)
+
+- `robots.txt` libera nominalmente robôs de busca/consulta e de treinamento de IA (só `/api/` fica fora). Bloquear treinamento: ver `docs/GEO-RELATORIO.md`.
+- Páginas geradas novas: `/informacoes-e-politicas` e `/reservas` (`scripts/generate-pages.cjs`, textos em `page-content.cjs`). A data do "Atualizado em" é `updated` em `page-content.cjs`: mude junto com os fatos.
+- Home: bloco "Em resumo" à mão no `index.html` (não é gerado). Meta tags `geo.*`/`ICBM` em todas as páginas.
+- Sem `Organization` separado (o `LodgingBusiness` já é uma) e sem página `/sobre` própria (o endereço é o de compartilhamento, D037). `llms.txt` simples, sem `llms-full.txt`.
+- Pagamento, cancelamento e regras de crianças seguem como TODO_DONO; a página manda combinar pelo WhatsApp. Pendências em `docs/GEO-RELATORIO.md`, seção 3.

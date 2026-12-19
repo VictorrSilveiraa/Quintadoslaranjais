@@ -20,7 +20,7 @@ Atualizado em 19/12/2026.
 
 - **Removidos** `anthropic-ai` e `Claude-Web` (obsoletos; nunca estiveram no arquivo).
 - **Como bloquear só o treinamento**, se um dia preferir: no grupo "Robôs de treinamento", troque `Allow: /` por `Disallow: /`. Isso não afeta a busca nem as respostas com link.
-- **Teste com `curl`** em 19/12/2026 (site publicado, antes desta entrega): 200 para `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `Perplexity-User`, `GPTBot`, `ClaudeBot`, `Googlebot`, `bingbot` e `Google-Extended`, em ~0,3 s, 75 KB, sem CAPTCHA nem banner de cookies. Conferido de novo depois do deploy (item 4).
+- **Teste com `curl`** em 19/12/2026 (site publicado, antes desta entrega): 200 para `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `Perplexity-User`, `GPTBot`, `ClaudeBot`, `Googlebot`, `bingbot` e `Google-Extended`, em ~0,3 s, 75 KB, sem CAPTCHA nem banner de cookies. Depois do deploy, repita o `curl` com esses user-agents.
 - **Hospedagem:** Vercel, sem Cloudflare. Pelo `curl` nada bloqueia robôs de IA. Mas só o painel mostra regras de firewall: **confira em Vercel → projeto → Firewall → regras e "Bot Protection"/"AI Bots"** e deixe desligado qualquer bloqueio de robôs de IA. Não dá para ver isso de fora.
 - **Sitemap e IndexNow:** já existiam (SEO). O sitemap agora tem 15 páginas.
 
@@ -68,7 +68,7 @@ Criado em `/llms.txt` (Markdown, formato llmstxt.org): descrição, resumo e lin
 - Perguntas de teste e tabela: seção 4.
 
 ### Etapa 8: verificação
-- `npm test`: ver a seção 5.
+- `npm test`: 527 testes, 522 passando, 5 ignorados (precisam de navegador ou credenciais), 0 falhas.
 - Teste novo `tests/geo.test.js` confere: meta tags geográficas, resumo da home, FAQ de 15 a 25 perguntas com `FAQPage` igual à tela, "Atualizado em", páginas novas no sitemap, tabela comparativa, hierarquia e `ReserveAction` no JSON-LD, `llms.txt` só com links do sitemap.
 - Teste novo no `site-seo.test.js`: o `robots.txt` lista cada robô de IA e não tem entradas obsoletas.
 
