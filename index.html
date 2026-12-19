@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#ffffff" />
     <meta name="description" content="Chalés na Serra da Ibiapaba, a 4 km do centro de Viçosa do Ceará, com café da manhã incluso, fogueira e banheira natural. Reserve pelo WhatsApp ou online." />
+    <meta name="geo.region" content="BR-CE" />
+    <meta name="geo.placename" content="Viçosa do Ceará" />
+    <meta name="geo.position" content="-3.6013724855798226;-41.07232604232787" />
+    <meta name="ICBM" content="-3.6013724855798226, -41.07232604232787" />
     <meta name="google-site-verification" content="twO6mEzLp1DEjBbMYH9Rm04ZfslcEtnRNti_vAx61us" />
     <meta name="msvalidate.01" content="E9DC422AF857FC6AC245D6736AB27AB7" />
     <link rel="canonical" href="https://quintadoslaranjaischales.com.br/" />
@@ -35,7 +39,7 @@
     <link rel="preload" href="assets/fonts/cormorant-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/fonts.css?v=20261218-pastas" />
-    <link rel="stylesheet" href="css/styles.css?v=20261219-seo" />
+    <link rel="stylesheet" href="css/styles.css?v=20261219-geo" />
     <link rel="stylesheet" href="css/home-motion.css?v=20261218-about-static" />
     <link rel="stylesheet" href="css/site-menu.css?v=20261218-menu-foto" />
     <link rel="stylesheet" href="css/reservation-choice.css?v=20261218-escolha" />
@@ -183,8 +187,29 @@
         "@type": "City",
         "name": "Viçosa do Ceará",
         "containedInPlace": {
-          "@type": "AdministrativeArea",
-          "name": "Ceará, Brasil"
+          "@type": "Place",
+          "name": "Serra da Ibiapaba",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Ceará, Brasil"
+          }
+        }
+      },
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "name": "Reservar um chalé",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://quintadoslaranjaischales.com.br/reservas",
+          "inLanguage": "pt-BR",
+          "actionPlatform": [
+            "https://schema.org/DesktopWebPlatform",
+            "https://schema.org/MobileWebPlatform"
+          ]
+        },
+        "result": {
+          "@type": "LodgingReservation",
+          "name": "Reserva de chalé na Quinta dos Laranjais"
         }
       },
       "areaServed": [
@@ -326,6 +351,15 @@
             <div><h3>Fogueira cortesia</h3><p>Noites ainda mais especiais</p></div>
           </li>
         </ul>
+      </section>
+
+      <section class="home-summary" aria-labelledby="home-summary-title" data-motion-scope>
+        <div class="home-summary-inner">
+          <p class="home-summary-eyebrow" data-motion="wipe">EM RESUMO</p>
+          <h2 id="home-summary-title" class="sr-only">A Quinta dos Laranjais em resumo</h2>
+          <p class="home-summary-text" data-motion="fade" data-motion-delay="120">A <strong>Quinta dos Laranjais Chalés</strong> é uma pousada rural com cinco chalés no Sítio Tabatinga, a 4 km do centro de Viçosa do Ceará, na Serra da Ibiapaba (Ceará). O Laranja da Terra, o Beija-flor e o Bromélia recebem até 3 pessoas e são os mais indicados para casais; o Laranja Lima e o Tangerina recebem até 5, com área gourmet, para famílias e grupos de amigos. O café da manhã é incluso, e há Wi-Fi, ar-condicionado, estacionamento gratuito, fogueira à noite e jacuzzi rústica externa em três chalés. Pets são aceitos (até 2 por chalé). O check-in é das 14h às 17h e o check-out, até as 11h. Reserve pela busca de datas do site ou pelo WhatsApp, com condição especial.</p>
+          <p class="home-summary-links" data-motion="fade" data-motion-delay="200"><a href="/chales">Chalés</a> · <a href="/informacoes-e-politicas">Informações e políticas</a> · <a href="/como-chegar">Como chegar</a> · <a href="/reservas">Como reservar</a></p>
+        </div>
       </section>
 
       <section class="about-quinta" id="sobre" aria-labelledby="sobre-title" data-motion-scope>

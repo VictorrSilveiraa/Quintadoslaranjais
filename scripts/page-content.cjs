@@ -11,7 +11,8 @@ const chalets = {
     audience: 'Família ou amigos',
     lead: 'Espaço para a família ou para os amigos: área gourmet integrada, varanda com vista para as montanhas e jacuzzi rústica ao ar livre.',
     beds: [['King', 1], ['Solteiro', 1]],
-    bedNote: 'Cama king, cama de solteiro, colchão no chão e rede'
+    bedNote: 'Cama king, cama de solteiro, colchão no chão e rede',
+    bedShort: 'King e solteiro (colchão e rede)'
   },
   terra: {
     title: 'Chalé Laranja da Terra em Viçosa do Ceará | Quinta dos Laranjais',
@@ -19,7 +20,8 @@ const chalets = {
     audience: 'Casal ou pequena família',
     lead: 'O preferido dos hóspedes: um chalé acolhedor entre o jardim e as montanhas, com varanda, jacuzzi rústica e fogueira à noite.',
     beds: [['Queen', 1], ['Solteiro', 1]],
-    bedNote: 'Cama queen, cama de solteiro e colchonete extra se necessário'
+    bedNote: 'Cama queen, cama de solteiro e colchonete extra se necessário',
+    bedShort: 'Queen e solteiro (colchonete extra)'
   },
   tangerina: {
     title: 'Chalé Tangerina em Viçosa do Ceará | Quinta dos Laranjais',
@@ -27,7 +29,8 @@ const chalets = {
     audience: 'Família ou amigos',
     lead: 'O chalé mais novo para grupos: área gourmet, varanda com vista para as montanhas e jacuzzi rústica para o fim de tarde.',
     beds: [['King', 1], ['Solteiro', 1]],
-    bedNote: 'Cama king, cama de solteiro, colchão no chão e rede'
+    bedNote: 'Cama king, cama de solteiro, colchão no chão e rede',
+    bedShort: 'King e solteiro (colchão e rede)'
   },
   'beija-flor': {
     title: 'Chalé Beija-flor em Viçosa do Ceará | Quinta dos Laranjais',
@@ -35,7 +38,8 @@ const chalets = {
     audience: 'Casal',
     lead: 'Pensado para dois: intimista, com varanda e rede voltadas para o jardim e o silêncio do sítio.',
     beds: [['Queen', 1], ['Solteiro', 1]],
-    bedNote: 'Cama queen e cama de solteiro'
+    bedNote: 'Cama queen e cama de solteiro',
+    bedShort: 'Queen e solteiro'
   },
   bromelia: {
     title: 'Chalé Bromélia em Viçosa do Ceará | Quinta dos Laranjais',
@@ -43,7 +47,8 @@ const chalets = {
     audience: 'Casal',
     lead: 'Bom gosto e sossego para uma viagem a dois, com varanda e rede de frente para o jardim da Quinta.',
     beds: [['Queen', 1], ['Solteiro', 1]],
-    bedNote: 'Cama queen e cama de solteiro'
+    bedNote: 'Cama queen e cama de solteiro',
+    bedShort: 'Queen e solteiro'
   }
 };
 
@@ -184,6 +189,9 @@ const faq = {
         ['Como faço para reservar um chalé?', 'Escolha as datas e a quantidade de hóspedes na busca do site. Depois, você pode solicitar a reserva direta pelo WhatsApp, com condição especial, ou concluir online no sistema oficial de reservas da Quinta.'],
         ['Quais são os horários de check-in e check-out?', 'O check-in acontece das 14h às 17h, e o check-out deve ser feito até as 11h. Se for chegar fora dessa janela, avise com antecedência pelo WhatsApp que a gente combina a melhor forma de receber você.'],
         ['Onde fica a Quinta dos Laranjais?', 'No Sítio Tabatinga, zona rural de Viçosa do Ceará, a 4 km do centro da cidade, na Serra da Ibiapaba. O acesso é asfaltado, com apenas os últimos 500 metros em estrada de terra. A página Como chegar tem as rotas a partir de Fortaleza, Sobral, Teresina e outras cidades.'],
+        ['Qual a distância da Quinta até o centro de Viçosa do Ceará?', 'Cerca de 4 km. A Quinta fica no Sítio Tabatinga, na zona rural, e o acesso é asfaltado, com apenas os últimos 500 metros em estrada de terra. De carro, o centro da cidade fica a poucos minutos.'],
+        ['Precisa de carro para chegar à pousada?', 'É o mais prático. A Quinta fica na zona rural, a 4 km do centro de Viçosa do Ceará, e o estacionamento no local é gratuito. Se for chegar sem carro, fale com a gente pelo WhatsApp antes de reservar para combinar a chegada.'],
+        ['Qual a diferença entre reservar pelo WhatsApp e pelo site?', 'Pelo WhatsApp você fala com a equipe e tem condição especial na reserva direta. Pelo site, depois de escolher as datas, você conclui online no sistema oficial de reservas da Quinta. Nos dois casos, o valor final e a disponibilidade são confirmados na reserva.'],
         ['Tem estacionamento?', 'Sim. O estacionamento fica no local, é gratuito e de uso exclusivo dos hóspedes. Como a Quinta está a cerca de 4 km do centro, ter o carro à mão facilita os passeios e a ida a restaurantes e atrações da região.'],
         ['Como tiro outras dúvidas antes de reservar?', 'Fale com a gente pelo WhatsApp, todos os dias, das 8h às 22h. Ajudamos com datas, escolha do chalé e roteiros pela serra.']
       ]
@@ -192,6 +200,8 @@ const faq = {
       title: 'Os chalés',
       items: [
         ['Quantas pessoas cabem em cada chalé?', 'O Laranja Lima e o Tangerina recebem até 5 pessoas e têm área gourmet. O Laranja da Terra, o Beija-flor e o Bromélia recebem até 3 pessoas. Para grupos maiores, a busca do site sugere combinações de dois ou três chalés.'],
+        ['A Quinta é boa para casal? E para família com crianças?', 'Sim, para os dois. Casais costumam preferir o Beija-flor, o Bromélia e o Laranja da Terra, mais intimistas e para até 3 pessoas. Famílias e grupos de amigos ficam bem no Laranja Lima e no Tangerina, que recebem até 5 pessoas e têm área gourmet. Informe quantos adultos e crianças vão na reserva; para dúvidas sobre crianças, fale pelo WhatsApp.'],
+        ['Qual chalé é melhor para uma família grande ou grupo de amigos?', 'O Laranja Lima e o Tangerina, com capacidade para até 5 pessoas cada e área gourmet equipada. Para mais de 5 pessoas, a busca do site sugere combinações de dois ou três chalés.'],
         ['Qual chalé é melhor para casal?', 'O Beija-flor e o Bromélia foram pensados para casais, com uma proposta mais intimista. O Laranja da Terra, o preferido dos hóspedes, também é ótimo para dois.'],
         ['Os chalés têm Wi-Fi e ar-condicionado?', 'Sim. Todos os chalés têm Wi-Fi, ar-condicionado e Smart TV.'],
         ['Quais chalés têm jacuzzi?', 'O Laranja Lima, o Laranja da Terra e o Tangerina têm jacuzzi rústica externa, no quintal do chalé.'],
@@ -204,10 +214,59 @@ const faq = {
         ['O café da manhã está incluso?', 'Sim. O café da manhã faz parte da experiência: é preparado com carinho, com frutas, pães e sabores da terra, para começar o dia sem pressa e cercado de natureza.'],
         ['Tem fogueira?', 'Sim. Na frente de cada chalé há uma lareira externa, e a fogueira à noite é cortesia da casa.'],
         ['A Quinta tem restaurante?', 'Sim, o Flor de Laranjeira: um restaurante intimista, com lareira, vinhos e gastronomia artesanal. Funciona de terça a domingo, no almoço (12h às 15h) e no jantar (18h às 22h).'],
-        ['Como é o clima em Viçosa do Ceará?', 'É clima de serra: dias agradáveis e noites mais frescas que no litoral. Vale levar um agasalho leve, principalmente para a fogueira.'],
         ['A equipe ajuda com passeios?', 'Ajuda, sim. Indicamos roteiros por Viçosa do Ceará, trilhas e cachoeiras, e passeios pela Serra da Ibiapaba, como o Parque Nacional de Ubajara. Quando necessário, indicamos guia local.']
       ]
+    },
+    {
+      title: 'Viçosa do Ceará e a serra',
+      items: [
+        // TODO_DONO: confirmar meses de frio e de chuva em Viçosa do Ceará e incluir na resposta sobre o clima.
+        ['Faz frio em Viçosa do Ceará? Qual a melhor época para ir?', 'Viçosa do Ceará tem clima de serra: dias agradáveis e noites mais frescas que no litoral, então vale levar um agasalho leve, principalmente para a fogueira. A melhor época depende do que você procura: as cachoeiras ficam mais bonitas depois das chuvas, e fora de feriados a cidade e a Quinta ficam ainda mais tranquilas.'],
+        ['Em que cidade e estado fica a Quinta dos Laranjais?', 'Em Viçosa do Ceará, no noroeste do Ceará, no alto da Serra da Ibiapaba e perto da divisa com o Piauí. O endereço é Sítio Tabatinga, S/N, Zona Rural, Viçosa do Ceará – CE, CEP 62300-000.'],
+        ['Viçosa do Ceará fica perto de Ubajara e Tianguá?', 'Sim. Da Quinta, Tianguá fica a cerca de 35 km (30 minutos) e Ubajara a cerca de 50 km (45 minutos), pela CE-187. O Parque Nacional de Ubajara fica a cerca de 1 hora. As três cidades fazem parte da Rota da Ibiapaba.'],
+        ['O que fazer em Viçosa do Ceará em um fim de semana?', 'Em dois dias dá para combinar o centro histórico, a Igreja Matriz e o pôr do sol na Igreja do Céu em um dia, e um bate-volta a Ubajara ou às cachoeiras no outro, deixando a tarde livre para a varanda e a fogueira do chalé. O guia da Quinta traz o roteiro completo.']
+      ]
     }
+  ]
+};
+
+// Data da última revisão dos textos de fatos (FAQ, políticas, reservas, como chegar, guia). Atualize ao mudar o conteúdo.
+const updated = { iso: '2026-12-19', label: '19 de dezembro de 2026' };
+
+// Página "Informações e políticas". Só o que o site já publica; pagamento, sinal, cancelamento e regras para crianças
+// dependem do anfitrião (TODO_DONO): enquanto isso a página manda combinar pelo WhatsApp, sem inventar regra.
+const policiesPage = {
+  title: 'Informações e políticas | Quinta dos Laranjais Chalés',
+  description: 'Check-in, check-out, café da manhã, pets, estacionamento, Wi-Fi, restaurante e como reservar: as regras e informações da Quinta dos Laranjais.',
+  intro: 'Reunimos em um só lugar o que costuma ser perguntado antes de reservar um chalé na Quinta dos Laranjais, em Viçosa do Ceará. Se faltar algo, fale com a gente pelo WhatsApp.',
+  // TODO_DONO: política de cancelamento, sinal, formas de pagamento (Pix, cartão, parcelamento), idade e regras para crianças,
+  // berço, acessibilidade e regras de silêncio. Quando confirmados, entram aqui e em paymentAccepted no JSON-LD.
+  rows: [
+    ['Check-in', 'Das 14h às 17h. Para chegar fora desse horário, avise pelo WhatsApp.'],
+    ['Check-out', 'Até as 11h.'],
+    ['Café da manhã', 'Incluso na diária, com frutas, pães e sabores da terra.'],
+    ['Animais de estimação', 'Aceitos, até 2 por chalé. Informe na reserva quantos vão com você.'],
+    ['Crianças', 'Informe quantos adultos e crianças vão ao fazer a busca ou a reserva. Para dúvidas sobre idade e condições, fale pelo WhatsApp.'],
+    ['Capacidade', 'Laranja da Terra, Beija-flor e Bromélia: até 3 pessoas. Laranja Lima e Tangerina: até 5 pessoas. Para grupos maiores, a busca combina dois ou três chalés.'],
+    ['Estacionamento', 'Gratuito, no local, de uso exclusivo dos hóspedes.'],
+    ['Wi-Fi, ar-condicionado e Smart TV', 'Em todos os chalés.'],
+    ['Fogueira', 'Cortesia da casa à noite. Cada chalé tem lareira externa.'],
+    ['Restaurante Flor de Laranjeira', 'De terça a domingo, no almoço (12h às 15h) e no jantar (18h às 22h).'],
+    ['Atendimento', 'Pelo WhatsApp, todos os dias, das 8h às 22h.'],
+    ['Pagamento, sinal e cancelamento', 'As condições são combinadas no momento da reserva, pelo WhatsApp ou no sistema oficial de reservas. Pergunte antes de confirmar.'],
+    ['Valores', 'O valor final e a disponibilidade são confirmados na reserva e variam conforme as datas e o chalé.']
+  ]
+};
+
+// Página "Reservas": o caminho estável para pessoas e para assistentes de IA que iniciam reservas.
+const reservationsPage = {
+  title: 'Reservas | Quinta dos Laranjais Chalés',
+  description: 'Como reservar um chalé na Quinta dos Laranjais, em Viçosa do Ceará: busca de datas no site, WhatsApp com condição especial ou reserva online.',
+  intro: 'Há três caminhos para reservar um chalé na Quinta dos Laranjais. Escolha o que for mais prático: o valor final e a disponibilidade são sempre confirmados na reserva.',
+  steps: [
+    ['Escolha datas e hóspedes', 'Na busca do site, informe check-in, check-out, adultos, crianças e pets. Mostramos os chalés compatíveis, do menor valor de referência ao maior.'],
+    ['Confirme a disponibilidade', 'A busca consulta a disponibilidade no sistema de reservas da Quinta; a confirmação final acontece na hora de reservar.'],
+    ['Finalize a reserva', 'Peça a reserva direta pelo WhatsApp, com condição especial, ou conclua online no sistema oficial de reservas.']
   ]
 };
 
@@ -240,4 +299,4 @@ const posts = [
   }
 ];
 
-module.exports = { chalets, chaletOrder, chaletsPage, howToGet, guide, faq, posts };
+module.exports = { updated, policiesPage, reservationsPage, chalets, chaletOrder, chaletsPage, howToGet, guide, faq, posts };

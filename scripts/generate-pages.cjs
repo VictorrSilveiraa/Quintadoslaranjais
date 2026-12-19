@@ -13,7 +13,8 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const SiteConfig = require('../js/site-config.js');
 const Share = require('../js/share-pages.js');
-const { chaletData } = require('../js/chalet-data.js');
+const ChaletData = require('../js/chalet-data.js');
+const { chaletData } = ChaletData;
 const Gallery = require('../js/chalet-gallery-data.js');
 const Content = require('./page-content.cjs');
 
@@ -81,6 +82,19 @@ function footerHtml(message) {
   return absolutize(footer).replace(/https:\/\/wa\.me\/\d+\?text=[^"]+/g, esc(whatsapp(message)));
 }
 
+/** Meta tags geográficas (sinal leve de localização). A home tem as mesmas linhas, escritas à mão. */
+function geoMeta() {
+  return [
+    `    <meta name="geo.region" content="BR-CE" />`,
+    `    <meta name="geo.placename" content="${esc(B.locality)}" />`,
+    `    <meta name="geo.position" content="${B.latitude};${B.longitude}" />`,
+    `    <meta name="ICBM" content="${B.latitude}, ${B.longitude}" />`
+  ].join('\n');
+}
+
+/** "Atualizado em" visível, com <time> legível por máquinas. */
+const updatedLine = () => `<p class="cp-note cp-updated">Atualizado em <time datetime="${Content.updated.iso}">${Content.updated.label}</time></p>`;
+
 // ------------------------------------------------------------------------------------------------------- JSON-LD
 
 const businessId = `${origin}/#pousada`;
@@ -135,10 +149,21 @@ function lodgingBusiness() {
       availableLanguage: 'Portuguese',
       hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '08:00', closes: '22:00' }
     },
+    // Viçosa do Ceará → Serra da Ibiapaba → Ceará
     containedInPlace: {
       '@type': 'City',
       name: 'Viçosa do Ceará',
-      containedInPlace: { '@type': 'AdministrativeArea', name: 'Ceará, Brasil' }
+      containedInPlace: {
+        '@type': 'Place',
+        name: 'Serra da Ibiapaba',
+        containedInPlace: { '@type': 'AdministrativeArea', name: 'Ceará, Brasil' }
+      }
+    },
+    potentialAction: {
+      '@type': 'ReserveAction',
+      name: 'Reservar um chalé',
+      target: { '@type': 'EntryPoint', urlTemplate: `${origin}/reservas`, inLanguage: 'pt-BR', actionPlatform: ['https://schema.org/DesktopWebPlatform', 'https://schema.org/MobileWebPlatform'] },
+      result: { '@type': 'LodgingReservation', name: 'Reserva de chalé na Quinta dos Laranjais' }
     },
     areaServed: [
       { '@type': 'City', name: 'Viçosa do Ceará' },
@@ -282,6 +307,7 @@ function page({ file, url, title, description, ogImage, ogAlt, noindex = false, 
     <meta name="theme-color" content="#4d3528" />
     <!-- Gerado por scripts/generate-pages.cjs: edite os textos em scripts/page-content.cjs e rode o gerador. -->
     <meta name="description" content="${esc(description)}" />
+${geoMeta()}
 ${noindex ? '    <meta name="robots" content="noindex, follow" />\n' : `    <link rel="canonical" href="${canonical}" />\n`}    <meta property="og:type" content="website" />
     <meta property="og:site_name" content="${esc(B.name)}" />
     <meta property="og:locale" content="pt_BR" />
@@ -487,13 +513,34 @@ for (const key of Content.chaletOrder) {
         </div>
       </section>
 
+      <section class="cp-section" aria-labelledby="cp-compare-title" data-motion-scope>
+        <div class="cp-wrap">
+          <h2 id="cp-compare-title" class="cp-section-title" data-motion="lines">Compare os chalés</h2>
+          <div class="cp-table-wrap" data-motion="fade">
+            <table class="cp-table cp-table--wrap">
+              <caption class="sr-only">Comparação dos cinco chalés da Quinta dos Laranjais: capacidade, camas e comodidades</caption>
+              <thead><tr><th scope="col">Chalé</th><th scope="col">Pessoas</th><th scope="col">Camas</th><th scope="col">Indicado para</th><th scope="col">Jacuzzi rústica</th><th scope="col">Área gourmet</th><th scope="col">Frigobar</th><th scope="col">Pets</th></tr></thead>
+              <tbody>
+                ${Content.chaletOrder.map((key) => {
+    const chalet = chaletData[key];
+    const labels = chalet.amenities.map(([, label]) => label);
+    const has = (label) => (labels.includes(label) ? 'Sim' : 'Não');
+    return `<tr><th scope="row"><a href="${chaletUrl(key)}">${esc(chaletName(key))}</a></th><td>até ${chalet.capacity}</td><td>${esc(Content.chalets[key].bedShort)}</td><td>${esc(Content.chalets[key].audience)}</td><td>${has('Jacuzzi rústica externa')}</td><td>${has('Área gourmet equipada')}</td><td>${has('Frigobar')}</td><td>até ${chalet.petCapacity}</td></tr>`;
+  }).join('\n                ')}
+              </tbody>
+            </table>
+          </div>
+          <p class="cp-note">Todos os chalés têm café da manhã incluso, Wi-Fi, ar-condicionado, Smart TV, lareira externa e estacionamento gratuito.</p>
+        </div>
+      </section>
+
       <section class="cp-section" aria-labelledby="cp-included-title" data-motion-scope>
         <div class="cp-wrap">
           <h2 id="cp-included-title" class="cp-section-title" data-motion="lines">Incluso em todas as estadias</h2>
           <ul class="cp-included">
             ${P.included.map(([label, detail]) => `<li data-motion="fade">${icon('check')}<span><strong>${esc(label)}</strong>${esc(detail)}</span></li>`).join('\n            ')}
           </ul>
-          <p class="cp-center"><a class="cp-text-link" href="/perguntas-frequentes">Ver perguntas frequentes${icon('arrow')}</a> <span class="cp-sep" aria-hidden="true">·</span> <a class="cp-text-link" href="/o-que-fazer-em-vicosa-do-ceara">O que fazer em Viçosa do Ceará${icon('arrow')}</a></p>
+          <p class="cp-center"><a class="cp-text-link" href="/perguntas-frequentes">Ver perguntas frequentes${icon('arrow')}</a> <span class="cp-sep" aria-hidden="true">·</span> <a class="cp-text-link" href="/informacoes-e-politicas">Informações e políticas${icon('arrow')}</a> <span class="cp-sep" aria-hidden="true">·</span> <a class="cp-text-link" href="/o-que-fazer-em-vicosa-do-ceara">O que fazer em Viçosa do Ceará${icon('arrow')}</a></p>
         </div>
       </section>
 
@@ -581,6 +628,7 @@ for (const key of Content.chaletOrder) {
               <a class="cp-button cp-button--outline" href="${esc(mapsRoute)}" target="_blank" rel="noopener noreferrer">Google Maps<span class="sr-only"> (abre em nova aba)</span></a>
             </div>
             <p class="cp-note"><a class="cp-text-link" href="/o-que-fazer-em-vicosa-do-ceara">Veja o que fazer em Viçosa do Ceará${icon('arrow')}</a></p>
+            ${updatedLine()}
           </div>
         </div>
       </section>
@@ -661,6 +709,7 @@ for (const key of Content.chaletOrder) {
             <ol class="cp-steps">${P.itinerary.map(([title, text]) => `<li><strong>${esc(title)}</strong><span>${esc(text)}</span></li>`).join('')}</ol>
             <p>Entre um passeio e outro, a Quinta é o lugar para desacelerar: <a href="/experiencias">conheça as experiências da Quinta</a>, como o café da manhã entre laranjeiras e a banheira natural, e <a href="/chales">escolha o seu chalé em Viçosa do Ceará</a>.</p>
             <p class="cp-note">${esc(P.note)}</p>
+            ${updatedLine()}
           </div>
         </div>
       </section>
@@ -716,7 +765,10 @@ for (const key of Content.chaletOrder) {
       <section class="cp-section" aria-labelledby="cp-faq-more" data-motion-scope>
         <div class="cp-wrap cp-links">
           <h2 id="cp-faq-more" class="cp-section-title" data-motion="lines">Continue planejando</h2>
+          ${updatedLine()}
           <ul data-motion="fade">
+            <li><a class="cp-text-link" href="/informacoes-e-politicas">Informações e políticas${icon('arrow')}</a></li>
+            <li><a class="cp-text-link" href="/reservas">Como reservar${icon('arrow')}</a></li>
             <li><a class="cp-text-link" href="/chales">Conheça os chalés em Viçosa do Ceará${icon('arrow')}</a></li>
             <li><a class="cp-text-link" href="/como-chegar">Como chegar à Quinta${icon('arrow')}</a></li>
             <li><a class="cp-text-link" href="/o-que-fazer-em-vicosa-do-ceara">O que fazer em Viçosa do Ceará${icon('arrow')}</a></li>
@@ -728,6 +780,10 @@ for (const key of Content.chaletOrder) {
       ${ctaBand({ title: 'Não encontrou a sua resposta?', text: 'Fale com a gente pelo WhatsApp, todos os dias, das 8h às 22h.', message })}`;
   const faqLd = {
     '@type': 'FAQPage',
+    url: `${origin}/perguntas-frequentes`,
+    inLanguage: 'pt-BR',
+    dateModified: Content.updated.iso,
+    about: { '@id': businessId },
     mainEntity: P.groups.flatMap((group) => group.items.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })))
   };
   const share = Share.pages.find((entry) => entry.id === 'quinta-dos-laranjais');
@@ -736,6 +792,114 @@ for (const key of Content.chaletOrder) {
     ogImage: share.image, ogAlt: share.alt, heroImage: { src: `/${heroSrc}`, srcset: heroSet },
     jsonld: [faqLd, businessRef(), breadcrumb([['Início', '/'], ['Perguntas frequentes', '/perguntas-frequentes']])], message, body
   }));
+}
+
+// /informacoes-e-politicas e /reservas: fatos da hospedagem e o caminho de reserva (leitura fácil para pessoas e assistentes de IA)
+{
+  const policyTable = (rows, caption) => `<div class="cp-table-wrap" data-motion="fade">
+            <table class="cp-table cp-table--wrap">
+              <caption class="sr-only">${esc(caption)}</caption>
+              <thead><tr><th scope="col">Assunto</th><th scope="col">Como funciona</th></tr></thead>
+              <tbody>
+                ${rows.map(([label, value]) => `<tr><th scope="row">${esc(label)}</th><td>${esc(value)}</td></tr>`).join('\n                ')}
+              </tbody>
+            </table>
+          </div>`;
+  const share = Share.pages.find((entry) => entry.id === 'quinta-dos-laranjais');
+  const heroOf = (name, alt) => {
+    const src = `assets/performance/${name}-960.webp`;
+    const [width, height] = webpSize(src);
+    return { src: `/${src}`, srcset: `/assets/performance/${name}-480.webp 480w, /${src} ${width}w`, alt, width, height };
+  };
+
+  // /informacoes-e-politicas
+  {
+    const P = Content.policiesPage;
+    const url = '/informacoes-e-politicas';
+    const image = heroOf('faq-chale-02', 'Chalé da Quinta dos Laranjais com varanda, redes e jardim');
+    const message = 'Olá! Li as informações e políticas no site da Quinta dos Laranjais e gostaria de combinar uma reserva.';
+    const body = `${hero({
+      image, crumbs: [['Início', '/'], ['Informações e políticas', url]], eyebrow: 'Antes de reservar',
+      title: 'Informações e políticas', lead: 'Horários, café da manhã, pets, estacionamento e como reservar.'
+    })}
+
+      <section class="cp-section" aria-labelledby="cp-policies-title" data-motion-scope>
+        <div class="cp-wrap">
+          <h2 id="cp-policies-title" class="cp-section-title" data-motion="lines">O que você precisa saber</h2>
+          <p class="cp-intro" data-motion="fade">${esc(P.intro)}</p>
+          ${policyTable(P.rows, 'Horários, regras e comodidades da Quinta dos Laranjais')}
+          ${updatedLine()}
+          <p class="cp-center"><a class="cp-text-link" href="/reservas">Como reservar${icon('arrow')}</a> <span class="cp-sep" aria-hidden="true">·</span> <a class="cp-text-link" href="/perguntas-frequentes">Perguntas frequentes${icon('arrow')}</a> <span class="cp-sep" aria-hidden="true">·</span> <a class="cp-text-link" href="/como-chegar">Como chegar${icon('arrow')}</a></p>
+        </div>
+      </section>
+
+      ${ctaBand({ title: 'Ficou com alguma dúvida?', text: 'Fale com a gente pelo WhatsApp, todos os dias, das 8h às 22h.', message })}`;
+    generated.push(page({
+      file: 'informacoes-e-politicas.html', url, title: P.title, description: P.description,
+      ogImage: share.image, ogAlt: share.alt, heroImage: { src: image.src, srcset: image.srcset },
+      jsonld: [
+        { '@type': 'WebPage', '@id': `${origin}${url}#pagina`, url: `${origin}${url}`, name: P.title, inLanguage: 'pt-BR', dateModified: Content.updated.iso, about: { '@id': businessId }, isPartOf: { '@id': websiteId } },
+        businessRef(), breadcrumb([['Início', '/'], ['Informações e políticas', url]])
+      ],
+      message, body
+    }));
+  }
+
+  // /reservas
+  {
+    const P = Content.reservationsPage;
+    const url = '/reservas';
+    const image = heroOf('faq-chale-03', 'Chalé da Quinta dos Laranjais com redes e jardim ensolarado');
+    const message = 'Olá! Gostaria de reservar um chalé na Quinta dos Laranjais. Datas: __ a __. Quantas pessoas: __.';
+    const engine = `${ChaletData.bookingEngine.url}?id=${ChaletData.bookingEngine.id}&lang=${ChaletData.bookingEngine.lang}`;
+    const summaryRows = Content.policiesPage.rows.filter(([label]) => ['Check-in', 'Check-out', 'Café da manhã', 'Animais de estimação', 'Pagamento, sinal e cancelamento', 'Valores'].includes(label));
+    const body = `${hero({
+      image, crumbs: [['Início', '/'], ['Reservas', url]], eyebrow: 'Reserve o seu chalé',
+      title: 'Reservas', lead: 'Escolha as datas no site, fale pelo WhatsApp ou reserve online.',
+      actions: `<a class="cp-button cp-button--light" href="/#reservas">Escolher datas no site</a>${waButton(message, 'Reservar pelo WhatsApp', ' cp-button--ghost')}`
+    })}
+
+      <section class="cp-section" aria-labelledby="cp-ways-title" data-motion-scope>
+        <div class="cp-wrap cp-split">
+          <div class="cp-split-head">
+            <p class="cp-kicker" data-motion="wipe">Três caminhos</p>
+            <h2 id="cp-ways-title" data-motion="lines">Como reservar um chalé</h2>
+          </div>
+          <div class="cp-prose" data-motion="fade" data-motion-delay="160">
+            <p>${esc(P.intro)}</p>
+            <ol class="cp-steps">${P.steps.map(([title, text]) => `<li><strong>${esc(title)}</strong><span>${esc(text)}</span></li>`).join('')}</ol>
+            <h3>Reserva online</h3>
+            <p><a href="/#reservas">Escolha as datas na busca do site</a> ou <a href="${esc(engine)}" target="_blank" rel="noopener noreferrer">acesse o sistema oficial de reservas<span class="sr-only"> (abre em nova aba)</span></a> da Quinta.</p>
+            <h3>WhatsApp e telefone</h3>
+            <p>Reserva direta, com condição especial: <a href="${esc(whatsapp(message))}" target="_blank" rel="noopener noreferrer">${esc(B.telephoneDisplay)}<span class="sr-only"> (abre o WhatsApp em nova aba)</span></a>. Atendimento todos os dias, das 8h às 22h. Telefone: <a href="tel:${esc(B.telephone.replace(/[^+\d]/g, ''))}">${esc(B.telephoneDisplay)}</a>.</p>
+            <!-- TODO_DONO: incluir o e-mail de contato da Quinta, se houver. -->
+          </div>
+        </div>
+      </section>
+
+      <section class="cp-section cp-section--white" aria-labelledby="cp-terms-title" data-motion-scope>
+        <div class="cp-wrap">
+          <h2 id="cp-terms-title" class="cp-section-title" data-motion="lines">Condições da reserva</h2>
+          ${policyTable(summaryRows, 'Principais condições da reserva na Quinta dos Laranjais')}
+          ${updatedLine()}
+          <p class="cp-center"><a class="cp-text-link" href="/informacoes-e-politicas">Ver todas as informações e políticas${icon('arrow')}</a> <span class="cp-sep" aria-hidden="true">·</span> <a class="cp-text-link" href="/chales">Conhecer os chalés${icon('arrow')}</a></p>
+        </div>
+      </section>
+
+      ${ctaBand({ title: 'Prefere falar com a gente?', text: 'Conte as datas e quantas pessoas vão: respondemos com a melhor opção de chalé.', message })}`;
+    generated.push(page({
+      file: 'reservas.html', url, title: P.title, description: P.description,
+      ogImage: share.image, ogAlt: share.alt, heroImage: { src: image.src, srcset: image.srcset },
+      jsonld: [
+        {
+          '@type': 'WebPage', '@id': `${origin}${url}#pagina`, url: `${origin}${url}`, name: P.title, inLanguage: 'pt-BR', dateModified: Content.updated.iso, about: { '@id': businessId }, isPartOf: { '@id': websiteId },
+          potentialAction: { '@type': 'ReserveAction', name: 'Reservar um chalé', target: { '@type': 'EntryPoint', urlTemplate: `${origin}${url}`, inLanguage: 'pt-BR' }, result: { '@type': 'LodgingReservation', name: 'Reserva de chalé na Quinta dos Laranjais' } }
+        },
+        businessRef(), breadcrumb([['Início', '/'], ['Reservas', url]])
+      ],
+      message, body
+    }));
+  }
 }
 
 // /guia e /guia/<slug>: estrutura do blog. Enquanto todos os posts forem rascunho, o índice também fica noindex.

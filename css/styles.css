@@ -394,6 +394,14 @@ body.has-service-modal { overflow: hidden; }
 .about-quinta-visual figcaption { position: absolute; z-index: 2; top: 20px; left: 20px; max-width: calc(100% - 40px); padding: 11px 15px; border: 1px solid rgba(255,255,255,.72); border-radius: 12px; background: rgba(249,248,246,.84); color: var(--color-ink); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-size: var(--type-caption); font-weight: 400; letter-spacing: .02em; }
 .about-quinta-visual .about-quinta-brand-seal { position: absolute; z-index: 2; top: 20px; right: 20px; width: clamp(88px, 10vw, 132px); height: auto; filter: drop-shadow(0 8px 18px rgba(77,53,40,.22)); pointer-events: none; }
 .about-quinta-content { min-width: 0; }
+.home-summary { padding: clamp(40px, 5vw, 72px) var(--space-page) 0; background: var(--color-paper); }
+.home-summary-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+.home-summary-eyebrow { margin: 0 0 14px; color: var(--color-earth-contrast); font-size: var(--type-label); font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+.home-summary-text { margin: 0; color: var(--color-muted); font-size: var(--type-body); line-height: 1.75; }
+.home-summary-text strong { color: var(--color-primary); font-weight: 500; }
+.home-summary-links { margin: 18px 0 0; color: var(--color-muted); font-size: var(--type-label); letter-spacing: .08em; }
+.home-summary-links a { color: var(--color-primary); text-decoration: underline; text-decoration-color: var(--color-line); text-underline-offset: 5px; }
+.home-summary-links a:hover, .home-summary-links a:focus-visible { text-decoration-color: currentColor; }
 .about-quinta-eyebrow { margin: 0 0 12px; color: var(--color-earth-contrast); font-size: var(--type-label); font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
 .about-quinta h2 { max-width: 650px; margin: 0; color: var(--color-forest); font: var(--font-weight-editorial) var(--type-section)/1.18 var(--font-display); letter-spacing: -.025em; }
 .about-quinta h2 em { font-weight: var(--font-weight-editorial); }

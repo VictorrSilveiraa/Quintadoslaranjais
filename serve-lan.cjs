@@ -19,12 +19,15 @@ const files = new Set([
   'como-chegar.html',
   'o-que-fazer-em-vicosa-do-ceara.html',
   'perguntas-frequentes.html',
+  'informacoes-e-politicas.html',
+  'reservas.html',
   'guia.html',
   '404.html',
   'site.webmanifest',
   `${SiteConfig.indexNowKey}.txt`, // chave do IndexNow (scripts/indexnow.cjs)
   'favicon.ico',
   'robots.txt',
+  'llms.txt',
   'sitemap.xml',
 ]);
 // chales/ e guia/ guardam páginas geradas (scripts/generate-pages.cjs): /chales/<slug> → chales/<slug>.html.

@@ -516,3 +516,11 @@
   .cp-button:hover,
   .cp-card:hover .cp-card-media img { transform: none; }
 }
+
+/* Tabelas de texto (comparação de chalés, políticas): as células quebram linha */
+.cp-table--wrap th,
+.cp-table--wrap td { padding: 16px 12px; }
+.cp-table--wrap td { white-space: normal; }
+.cp-table--wrap tbody th a { color: inherit; text-decoration-color: var(--color-line); text-underline-offset: 4px; }
+.cp-intro { max-width: 62ch; margin: 0 0 28px; color: var(--color-text-muted); font-size: var(--type-body); line-height: 1.7; }
+.cp-updated { margin-top: 22px; }

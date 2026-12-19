@@ -51,7 +51,9 @@
     chalets: 'chales.html',
     howToGet: 'como-chegar.html',
     guide: 'o-que-fazer-em-vicosa-do-ceara.html',
-    faq: 'perguntas-frequentes.html'
+    faq: 'perguntas-frequentes.html',
+    policies: 'informacoes-e-politicas.html',
+    reservations: 'reservas.html'
   });
 
   // Endereços que o visitante vê (sem .html): a Vercel usa cleanUrls e o servidor local imita.
@@ -64,7 +66,9 @@
     chalets: '/chales',
     howToGet: '/como-chegar',
     guide: '/o-que-fazer-em-vicosa-do-ceara',
-    faq: '/perguntas-frequentes'
+    faq: '/perguntas-frequentes',
+    policies: '/informacoes-e-politicas',
+    reservations: '/reservas'
   });
 
   const externalOrigins = Object.freeze({

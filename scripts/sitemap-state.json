@@ -1,54 +1,62 @@
 {
   "/": {
-    "hash": "228d62a8c57424e39d643db242a600e37f4cb6af",
+    "hash": "451e477ea46775f2c1c7a685cff22b61a1e6d2ba",
     "lastmod": "2026-12-19"
   },
   "/experiencias": {
-    "hash": "ef7638f04f0e6371f7f9e70e3c98867bdd78b7bc",
+    "hash": "07010c0a949c93e7249894009f3cdca472aa99e3",
     "lastmod": "2026-12-19"
   },
   "/gastronomia": {
-    "hash": "4cce19259de5a21beb9dcb9d703cf285fdda2256",
+    "hash": "35a419fb01be44a93011d6383726396792f0ed38",
     "lastmod": "2026-12-19"
   },
   "/contato": {
-    "hash": "9b2bca4c264eb9bb6dee5b2dfb490f8d52220159",
+    "hash": "d47c5b2704d143ac8277f09f7951061ae4468a38",
     "lastmod": "2026-12-19"
   },
   "/chales/laranja-da-terra": {
-    "hash": "f7eac473d31a968a6a13b0d55f770dfe42cd7fe8",
+    "hash": "0679bc00a402592a3ff53e391ab4d46f3c097a30",
     "lastmod": "2026-12-19"
   },
   "/chales/laranja-lima": {
-    "hash": "4fa8742e8d09bf6227fbe40dba4fc1b811cbbd86",
+    "hash": "79c0fd88788f655963ff491fc566355665a985b0",
     "lastmod": "2026-12-19"
   },
   "/chales/tangerina": {
-    "hash": "f88a8d4b3d8b7e8102f997291ec77564be365260",
+    "hash": "03d997e148455116ab9b29ea13818c6b8c3aab77",
     "lastmod": "2026-12-19"
   },
   "/chales/beija-flor": {
-    "hash": "d8d4ca496e1b5612db97901c91ee06071acf0a43",
+    "hash": "0539579f455c988cc6115f2575992075bcdf697e",
     "lastmod": "2026-12-19"
   },
   "/chales/bromelia": {
-    "hash": "04548ea9b94a9fc03b70466dbeedaedff24eeea9",
+    "hash": "0826b3789f01cccfa78248a25fefc303eb3bb7a8",
     "lastmod": "2026-12-19"
   },
   "/chales": {
-    "hash": "335dd41df81b754b53d997f5d67e8ab119adf66e",
+    "hash": "9542b37fa8f04939f6dd3166edc21181a34f85d6",
     "lastmod": "2026-12-19"
   },
   "/como-chegar": {
-    "hash": "6bb72b2a0e3b518cc81a04af64a737c944849d59",
+    "hash": "6ae8572bd4b05ef6cfa74ace61761c5842c15693",
     "lastmod": "2026-12-19"
   },
   "/o-que-fazer-em-vicosa-do-ceara": {
-    "hash": "3ac05bb067c4b64e0a280a25d2b1ff8983eca9dc",
+    "hash": "71be118aecce6ed2bc830ced04bd40dc8f812bdf",
     "lastmod": "2026-12-19"
   },
   "/perguntas-frequentes": {
-    "hash": "3697a36579bf985f204327f251ab7b2347bd6830",
+    "hash": "6d48a7064ce75c918837509d42c877c8e3dd474a",
+    "lastmod": "2026-12-19"
+  },
+  "/informacoes-e-politicas": {
+    "hash": "26ce869288530b78e027f7fa92ce01ec061c0445",
+    "lastmod": "2026-12-19"
+  },
+  "/reservas": {
+    "hash": "2df82aa52911666ae037dbc2b02857b228cd914d",
     "lastmod": "2026-12-19"
   }
 }
