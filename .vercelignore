@@ -6,3 +6,6 @@ scripts/
 *.md
 serve-lan.cjs
 .env.example
+
+# Motion de lançamento: só a página /motion e o vídeo vão para o site
+motion/producao/

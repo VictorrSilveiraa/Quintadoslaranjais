@@ -16,3 +16,8 @@ Pontos turisticos viçosa/
 pontos turisticos cidades vizinhas/
 
 .vercel
+
+# Motion: dependências e intermediários pesados
+motion/producao/node_modules/
+motion/producao/**/frames/
+motion/producao/out/
