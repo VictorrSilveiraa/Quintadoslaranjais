@@ -91,12 +91,13 @@ test('CTA flutuante aparece somente entre a hero e o encerramento, fora do menu'
 
 test('metadados identificam o Flor de Laranjeira como restaurante com reservas', () => {
   const html = read('gastronomia.html');
-  assert.match(html, /<title>Flor de Laranjeira — Restaurante da Quinta dos Laranjais<\/title>/);
+  assert.match(html, /<title>Restaurante em Viçosa do Ceará: Flor de Laranjeira<\/title>/);
   assert.match(html, /<meta name="description" content="[^"]*Flor de Laranjeira[^"]*"/);
   const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
   assert.ok(json, 'a página precisa declarar dados estruturados');
-  const data = JSON.parse(json);
-  assert.equal(data['@type'], 'Restaurant');
+  const data = JSON.parse(json)['@graph'].find((node) => node['@type'] === 'Restaurant');
+  assert.ok(data, 'o grafo precisa ter o Restaurant');
+  assert.equal(data.containedInPlace['@id'], 'https://quintadoslaranjaischales.com.br/#pousada');
   assert.equal(data.name, 'Flor de Laranjeira');
   assert.equal(data.acceptsReservations, true);
   assert.equal(data.openingHoursSpecification.length, 2);

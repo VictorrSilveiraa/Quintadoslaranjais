@@ -22,7 +22,7 @@
 
 ### Estrutura de pastas (desde 2026-12-18, D036)
 
-- Raiz: só as páginas (`index.html`, `busca.html`, `experiencias.html`, `gastronomia.html`, `contato.html`, `404.html`), `favicon.ico`, `robots.txt`, `sitemap.xml` e configuração (`vercel.json`, `.vercelignore`, `package.json`, `serve-lan.cjs`).
+- Raiz: só as páginas (`index.html`, `busca.html`, `experiencias.html`, `gastronomia.html`, `contato.html`, `404.html` e as geradas `chales.html`, `como-chegar.html`, `o-que-fazer-em-vicosa-do-ceara.html`, `perguntas-frequentes.html`, `guia.html`), as pastas geradas `chales/` e `guia/`, `favicon.ico`, `site.webmanifest`, a chave do IndexNow (`<chave>.txt`), `robots.txt`, `sitemap.xml` e configuração (`vercel.json`, `.vercelignore`, `package.json`, `serve-lan.cjs`).
 - `css/` — todas as folhas de estilo (inclusive `reviews.css`, `search-loading.css`, `footer.css`).
 - `js/` — todos os scripts do navegador.
 - `server/` — código só de servidor (Hospedin, disponibilidade). Vai no deploy porque as funções o importam, mas o `vercel.json` redireciona `/server/*` para a 404 e o servidor local não o entrega.
@@ -44,7 +44,7 @@ Depois de iniciar o servidor, abrir `http://localhost:8765/`.
 
 ## Estado dos testes
 
-Em 2026-12-18: 500 testes, 495 passando, 5 ignorados (dependem de navegador/credenciais), 0 falhando. Uma falha nova é regressão: investigue antes de ajustar o teste.
+Em 2026-12-19: 518 testes, 513 passando, 5 ignorados (dependem de navegador/credenciais), 0 falhando. Uma falha nova é regressão: investigue antes de ajustar o teste.
 
 ## Identidade visual — preservar
 
@@ -207,7 +207,7 @@ Toda alteração em modal, galeria, calendário, menu, carrossel ou mapa deve pr
 
 ## Cache busting
 
-Os HTMLs usam query strings como `?v=20261218-css-enxuto`. Ao alterar CSS/JS carregado diretamente, **sempre** atualize a versão: o `vercel.json` guarda CSS/JS com `?v=` por 7 dias no navegador, então sem trocar a versão o visitante continua com o arquivo antigo. Imagens ficam 7 dias em cache; se trocar o conteúdo de uma imagem mantendo o nome, gere um nome novo.
+Os HTMLs usam query strings como `?v=20261219-seo`. Ao alterar CSS/JS carregado diretamente, **sempre** atualize a versão: o `vercel.json` guarda CSS/JS com `?v=` por 7 dias no navegador, então sem trocar a versão o visitante continua com o arquivo antigo. Imagens ficam 7 dias em cache; se trocar o conteúdo de uma imagem mantendo o nome, gere um nome novo.
 
 ## SEO
 
@@ -217,6 +217,9 @@ Os HTMLs usam query strings como `?v=20261218-css-enxuto`. Ao alterar CSS/JS car
 - Página nova indexável: canônica + Open Graph (imagem 1200×630 em `assets/og/`) + entrada no `sitemap.xml`.
 - Prévias de compartilhamento (D037): `js/share-pages.js` é a fonte única dos banners, dos endereços curtos e dos textos. Depois de mudar algo ali (ou uma foto usada por um banner), suba `imageVersion` e rode `node scripts/generate-share.cjs` (precisa do sharp e de Chrome/Edge); `tests/share-pages.test.js` confere páginas, imagens, `vercel.json` e servidor local.
 - O modal do chalé tem o botão Compartilhar (link `/chales/<slug>`); `/?chale=<chave>` abre a home já com o chalé.
+- Páginas de conteúdo (D038): `/chales`, `/chales/<slug>`, `/como-chegar`, `/o-que-fazer-em-vicosa-do-ceara`, `/perguntas-frequentes` e `/guia` são **geradas**: textos em `scripts/page-content.cjs`, depois `node scripts/generate-pages.cjs` (reescreve também o JSON-LD das páginas antigas e o `sitemap.xml`). Não edite esses HTML à mão. Mudou o cabeçalho/rodapé de `contato.html` ou um `?v=`? Rode o gerador de novo.
+- `SiteConfig.business` é a fonte única de nome (Quinta dos Laranjais Chalés), endereço, telefone e coordenadas (NAP). Não use `aggregateRating`: as notas são do Airbnb.
+- Depois do deploy: `node scripts/indexnow.cjs` (ou `--all`). Passo a passo do Search Console e do Bing em `SEO-RELATORIO.md`.
 
 ## Regras de trabalho
 

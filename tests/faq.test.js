@@ -33,9 +33,12 @@ test('a FAQ inclui carrossel, assets com dimensões e dados estruturados', () =>
   assert.equal((html.match(/srcset="[^"]*faq-chale-0[1-3]-960\.webp 960w"/g) || []).length, 3);
   assert.doesNotMatch(html, /assets\/faq\/faq-chale-0[1-3]\.png/);
   assert.equal((html.match(/loading="lazy"/g) || []).length >= 3, true);
-  assert.match(html, /application\/ld\+json/);
-  assert.match(html, /"@type": "FAQPage"/);
-  assert.equal((html.match(/"@type": "Question"/g) || []).length, 7);
+  // Desde 2026-12-19 o FAQPage fica só em /perguntas-frequentes (sem marcação duplicada); a home leva até lá.
+  assert.doesNotMatch(html, /"@type": "FAQPage"/);
+  assert.match(html, /<p class="faq-more"[^>]*><a href="\/perguntas-frequentes">/);
+  const faqPage = read("perguntas-frequentes.html");
+  assert.match(faqPage, /"@type": "FAQPage"/);
+  assert.ok((faqPage.match(/"@type": "Question"/g) || []).length >= 7);
   assert.match(html, /css\/faq\.css\?v=/);
   assert.match(html, /js\/faq\.js\?v=/);
   assert.match(faqCss, /\.faq-section/);

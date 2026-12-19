@@ -67,7 +67,9 @@ test('mobile usa a fotografia vertical otimizada sem alterar a imagem do desktop
 });
 
 test('mobile exibe só o título sobre a foto e preserva a busca', () => {
-  assert.match(css, /@media \(max-width:\s*600px\)[\s\S]*?\.hero-content \.eyebrow,\s*\.hero-content \.hero-description,\s*\.hero-content \.hero-actions\s*\{ display: none; \}/);
+  assert.match(css, /@media \(max-width:\s*600px\)[\s\S]*?\.hero-content \.hero-description,\s*\.hero-content \.hero-actions\s*\{ display: none; \}/);
+  // A sobrelinha agora faz parte do <h1>: some da tela no celular, mas fica para leitores de tela e buscadores.
+  assert.match(css, /@media \(max-width:\s*600px\)[\s\S]*?\.hero-content \.hero-kicker\s*\{[^}]*clip: rect\(0, 0, 0, 0\)/);
   assert.match(css, /@media \(max-width:\s*600px\)[\s\S]*?\.hero h1\s*\{[^}]*text-shadow:/);
   assert.match(css, /@media \(max-width:\s*600px\)[\s\S]*?\.home-page \.hero \.booking-bar\s*\{[^}]*min-height: 136px/);
 });

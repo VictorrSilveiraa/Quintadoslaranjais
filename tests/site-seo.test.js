@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const SiteConfig = require('../js/site-config.js');
+const SeoPages = require('./helpers/seo-pages.js');
 
 const root = path.join(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
@@ -58,8 +59,12 @@ test('a busca continua fora do índice e sem canônica, pois depende das datas e
 test('sitemap.xml lista exatamente as páginas indexáveis na origem pública', () => {
   const sitemap = read('sitemap.xml');
   const locations = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1]);
-  assert.deepEqual(locations.sort(), Object.values(indexable).map((route) => `${origin}${route}`).sort());
+  const pages = [...Object.keys(indexable), ...SeoPages.generated()];
+  const expected = pages.map((file) => read(file).match(/<link rel="canonical" href="([^"]+)" \/>/)).filter(Boolean).map((match) => match[1]);
+  assert.deepEqual(locations.slice().sort(), expected.sort());
+  assert.equal(new Set(locations).size, locations.length, 'sem endereços repetidos');
   assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
+  for (const lastmod of sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) assert.match(lastmod[1], /^\d{4}-\d{2}-\d{2}$/);
 });
 
 test('robots.txt libera o site, protege a API e aponta o sitemap', () => {
@@ -72,7 +77,7 @@ test('robots.txt libera o site, protege a API e aponta o sitemap', () => {
 
 test('o JSON-LD do restaurante usa endereços absolutos', () => {
   const block = read('gastronomia.html').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
-  const data = JSON.parse(block);
+  const data = JSON.parse(block)['@graph'].find((node) => node['@type'] === 'Restaurant');
   assert.equal(data.image, `${origin}/assets/gastronomia/hero-desktop-1600.webp`);
   assert.equal(data.url, `${origin}/gastronomia`);
   assert.ok(fs.existsSync(path.join(root, 'assets/gastronomia/hero-desktop-1600.webp')));

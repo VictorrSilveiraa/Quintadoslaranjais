@@ -84,7 +84,10 @@ test('cada seção da home tem a própria coreografia e nenhum resquício do sis
     const open = html.slice(html.indexOf(selector), html.indexOf('>', html.indexOf(selector)));
     assert.match(open, /data-motion-scope/, `${selector} define o relógio da própria coreografia`);
   }
-  for (const id of ['hero-title', 'sobre-title', 'chalets-title', 'experiences-title', 'restaurant-home-title', 'rv-reviews-title', 'loc-title', 'faq-title', 'site-footer-title']) {
+  // O <h1> da hero reúne a sobrelinha (termo de busca) e a frase de abertura; a frase entra linha a linha.
+  assert.match(html, /<h1 id="hero-title" class="hero-heading">\s*<span class="eyebrow hero-kicker" data-motion="wipe"[^>]*>Pousada em Viçosa do Ceará/);
+  assert.match(html, /<span class="hero-display" data-motion="lines"/);
+  for (const id of ['sobre-title', 'chalets-title', 'experiences-title', 'restaurant-home-title', 'rv-reviews-title', 'loc-title', 'faq-title', 'site-footer-title']) {
     assert.match(html, new RegExp(`id="${id}"[^>]*data-motion="lines"`), `${id} entra linha a linha`);
   }
   assert.match(html, /<picture class="hero-media" aria-hidden="true" data-motion="photo">/);

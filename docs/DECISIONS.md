@@ -316,3 +316,17 @@ Como o site é estático e os robôs de prévia ignoram `#âncoras` e não rodam
 `js/share-pages.js` concentra fotos, textos e endereços; `scripts/generate-share.cjs` desenha os banners em HTML com as fontes do site (Chrome/Edge sem janela + sharp) e gera as páginas. Os nomes dos banners levam a versão (`-v2.jpg`) porque WhatsApp e Facebook guardam a imagem pelo endereço.
 
 Consequência: ao mudar foto ou texto de um banner, subir `imageVersion` e rodar o gerador; uma seção ou chalé novo entra no catálogo e ganha rewrite automaticamente pelo gerador e pelo teste.
+
+## D038 — SEO local: páginas reais de chalés e conteúdo, dados estruturados e domínio único (2026-12-19)
+
+A pedido do Victor (prompt "SEO Quinta dos Laranjais"). Nome oficial: **Quinta dos Laranjais Chalés**; faixa de preço "A partir de R$ 600"; sem e-mail nem Facebook; Perfil da Empresa no Google em `https://share.google/VbZxcWEL6etX6ldjn`.
+
+- **Páginas reais em vez de redirecionamentos (substitui D037 para chalés):** `/chales` e `/chales/<slug>` deixaram de ser páginas de compartilhamento `noindex` e viraram páginas indexáveis com texto completo, fotos, comodidades e reserva (`/?chale=<chave>#acomodacoes` + WhatsApp). Ganharam também `/como-chegar`, `/o-que-fazer-em-vicosa-do-ceara` e `/perguntas-frequentes` (FAQPage), e a estrutura de guia `/guia` + `/guia/<slug>` (dois rascunhos `noindex` até o Victor revisar). `/sobre`, `/avaliacoes` e `/localizacao` continuam como em D037.
+- **Gerador sem dependências:** `scripts/page-content.cjs` guarda os textos; `scripts/generate-pages.cjs` monta as páginas reaproveitando cabeçalho e rodapé de `contato.html`, preenche o JSON-LD entre `<!-- seo:jsonld -->` nas páginas antigas e escreve o `sitemap.xml` (o `lastmod` só muda quando o conteúdo da página muda; estado em `scripts/sitemap-state.json`). Não edite as páginas geradas à mão: edite os textos e rode o gerador.
+- **Dados estruturados:** a pousada (`LodgingBusiness`, `@id` `/#pousada`) é descrita uma vez, na home, junto do `WebSite`; as outras páginas apontam para ela por `@id`. Cada chalé é um `Accommodation` com `containedInPlace`. Todas as páginas internas têm `BreadcrumbList` e trilha visível. **Sem `aggregateRating`/`review`:** as notas vêm do Airbnb e não podem ser marcadas como do site.
+- **NAP único:** `SiteConfig.business` é a fonte de nome, endereço, telefone e coordenadas; o rodapé de todas as páginas mostra o endereço completo igual ao do JSON-LD.
+- **Domínio único:** `quintadoslaranjais.vercel.app` redireciona 308 para `https://quintadoslaranjaischales.com.br` (regra por host no `vercel.json`).
+- **Home:** o `<h1>` passou a conter "Pousada em Viçosa do Ceará" (a sobrelinha) e a frase de abertura; no celular a sobrelinha fica só para leitores de tela, preservando o visual aprovado. O nome de cada chalé nos cards leva à página do chalé; o resto do card continua abrindo o modal. O FAQPage saiu da home (não duplicar) e foi para `/perguntas-frequentes`.
+- **IndexNow:** chave em `SiteConfig.indexNowKey` e arquivo `<chave>.txt` na raiz; `node scripts/indexnow.cjs` avisa Bing e Yandex das páginas alteradas.
+
+Consequência: página nova indexável entra pelo gerador (ou ganha canônica, OG, cartão do X, manifesto e entrada no sitemap à mão); `tests/seo-pages.test.js` confere título/descrição únicos e no tamanho, canônica, um `<h1>`, JSON-LD válido, NAP no rodapé, links internos e sitemap.

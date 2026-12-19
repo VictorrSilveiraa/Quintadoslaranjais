@@ -138,7 +138,9 @@ test('mantém o conteúdo editorial e as ações de rota aprovados', () => {
   assert.match(html, /id="loc-title"[^>]*>Onde você vai ficar</);
   assert.match(html, /Na serra de Viçosa do Ceará, a Quinta é um refúgio tranquilo entre natureza, história, cultura e gastronomia\./);
   assert.match(html, /Sítio Tabatinga · a 4&nbsp;km do centro de Viçosa do Ceará/);
-  assert.doesNotMatch(html, /Zona Rural|04km|a 4 km do centro, a Quinta/);
+  // "Zona Rural" é permitido só no endereço completo do rodapé (NAP igual ao Perfil da Empresa no Google).
+  const locSection = html.slice(html.indexOf('class="loc-section"'), html.indexOf('data-faq-section'));
+  assert.doesNotMatch(locSection, /Zona Rural|04km|a 4 km do centro, a Quinta/);
   assert.match(html, /class="loc-address-icon"/);
   assert.match(html, /Parque Nacional de Ubajara[^<]*·[^<]*1&nbsp;h de carro/i);
   assert.doesNotMatch(html, /Parque Nacional de Ubajara[^<]*cerca de/i);

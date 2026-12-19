@@ -32,7 +32,7 @@ test('todas as páginas oficiais carregam a configuração e mantêm links inter
     assert.equal(fs.existsSync(fullPath), true, `${pagePath} precisa existir`);
 
     const html = fs.readFileSync(fullPath, 'utf8');
-    assert.match(html, /<script src="js\/site-config\.js(?:\?[^"#]*)?"><\/script>/, `${pagePath} precisa carregar site-config.js`);
+    assert.match(html, /<script src="\/?js\/site-config\.js(?:\?[^"#]*)?"><\/script>/, `${pagePath} precisa carregar site-config.js`);
     assert.doesNotMatch(
       html,
       /(?:href|src|action)=["'](?:https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?|file:\/\/)/i,
@@ -88,7 +88,7 @@ test('endereços limpos: sem .html nos links, na Vercel e no servidor local', as
   const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
   assert.equal(config.cleanUrls, true, 'a Vercel tira o .html e redireciona os endereços antigos');
   assert.equal(config.trailingSlash, false);
-  assert.deepEqual({ ...SiteConfig.routes }, { home: '/', search: '/busca', experiences: '/experiencias', gastronomy: '/gastronomia', contact: '/contato' });
+  assert.deepEqual({ ...SiteConfig.routes }, { home: '/', search: '/busca', experiences: '/experiencias', gastronomy: '/gastronomia', contact: '/contato', chalets: '/chales', howToGet: '/como-chegar', guide: '/o-que-fazer-em-vicosa-do-ceara', faq: '/perguntas-frequentes' });
 
   for (const file of Object.values(SiteConfig.pages).concat('404.html')) {
     const html = fs.readFileSync(path.join(root, file), 'utf8');
