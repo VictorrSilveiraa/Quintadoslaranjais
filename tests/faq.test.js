@@ -35,7 +35,7 @@ test('a FAQ inclui carrossel, assets com dimensões e dados estruturados', () =>
   assert.equal((html.match(/loading="lazy"/g) || []).length >= 3, true);
   // Desde 2026-12-19 o FAQPage fica só em /perguntas-frequentes (sem marcação duplicada); a home leva até lá.
   assert.doesNotMatch(html, /"@type": "FAQPage"/);
-  assert.match(html, /<p class="faq-more"[^>]*><a href="\/perguntas-frequentes">/);
+  assert.doesNotMatch(html, /class="faq-more"/, "a home não tem botão para a página de perguntas (ela existe só como conteúdo para buscadores e IAs)");
   const faqPage = read("perguntas-frequentes.html");
   assert.match(faqPage, /"@type": "FAQPage"/);
   assert.ok((faqPage.match(/"@type": "Question"/g) || []).length >= 7);
