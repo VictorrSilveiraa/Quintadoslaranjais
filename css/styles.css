@@ -107,6 +107,14 @@ a { color: inherit; text-decoration: none; }
 h1 { max-width: 650px; margin: 0; color: var(--color-forest); font: 300 var(--type-hero)/1.05 var(--font-display); letter-spacing: .005em; }
 h1 em { font-weight: 400; }
 .hero h1 { color: #fffaf1; text-shadow: 0 3px 22px rgba(46,22,15,.18); }
+/* O <h1> reúne o termo de busca (sobrelinha) e a frase de abertura; cada parte mantém o visual anterior. */
+.hero-heading { max-width: none; }
+.hero-heading .hero-kicker { display: block; font-family: var(--font-body); line-height: 1.4; text-shadow: none; }
+.hero-heading .hero-display { display: block; max-width: 650px; }
+/* Nome do chalé no card: leva à página do chalé; o resto do card continua abrindo a visão rápida. */
+.chalet-card-link { color: inherit; text-decoration: none; }
+.chalet-card-link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.chalet-card-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 .hero-description { max-width: 480px; margin: 24px 0 0; color: rgba(255,250,241,.84); font-size: var(--type-body-large); line-height: 1.7; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 32px; }
 .button-hero { min-height: 50px; padding: 0 28px; border: 1px solid rgba(255,250,241,.75); border-radius: 0; background: rgba(8,29,20,.28); color: #fffaf1; box-shadow: none; font-size: var(--type-control-small); font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
@@ -592,6 +600,7 @@ body.has-service-modal { overflow: hidden; }
   .hero-content { width: min(710px, calc(50vw - 10px)); padding-top: 0; padding-bottom: 56px; }
   .hero .eyebrow { margin-bottom: 18px; color: #f4d7c0; }
   .hero h1 { max-width: none; font-size: clamp(3.35rem, 5vw, 5.5rem); line-height: 1; }
+  .hero-heading .hero-display { max-width: none; }
   .hero-title-line { display: block; white-space: nowrap; }
   .hero-description { max-width: 410px; margin-top: 25px; color: rgba(255,250,241,.94); line-height: 1.65; }
   .hero-actions { margin-top: 30px; }
@@ -745,9 +754,10 @@ body.has-service-modal { overflow: hidden; }
     margin: clamp(138px, 19svh, 172px) 24px 0;
     padding: 0;
   }
-  .hero-content .eyebrow,
   .hero-content .hero-description,
   .hero-content .hero-actions { display: none; }
+  /* No celular aparece só a frase de abertura (design aprovado); a sobrelinha do <h1> continua para leitores de tela e buscadores. */
+  .hero-content .hero-kicker { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
   .hero h1 { max-width: 100%; font-size: clamp(2.75rem, 11vw, 3.25rem); text-shadow: 0 2px 16px rgba(24,31,27,.28); }
   .hero-title-line { white-space: normal; }
   .booking-bar { right: 0; bottom: 24px; left: 0; width: calc(100% - 32px); grid-template-columns: 1fr 1fr; gap: 10px 0; padding: 14px; border-radius: 0; }
