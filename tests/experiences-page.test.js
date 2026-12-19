@@ -34,14 +34,14 @@ test('a página de experiências não duplica o convite do restaurante independe
 test('a navegação mantém Experiências ativa e retorna às seções da página inicial', () => {
   const html = read(pagePath);
 
-  assert.match(html, /class="nav-link is-active" href="experiencias\.html" aria-current="page">Experiências<\/a>/);
-  assert.match(html, /href="index\.html#inicio"/);
-  assert.match(html, /href="index\.html#acomodacoes"/);
-  assert.match(html, /href="index\.html#reservas"[^>]*>Reservar<\/a>/);
-  assert.match(html, /href="index\.html#reservas"[^>]*>\s*Planejar minha estadia/s);
-  assert.match(html, /href="gastronomia\.html">Gastronomia<\/a>/);
+  assert.match(html, /class="nav-link is-active" href="\/experiencias" aria-current="page">Experiências<\/a>/);
+  assert.match(html, /href="\/"/);
+  assert.match(html, /href="\/#acomodacoes"/);
+  assert.match(html, /href="\/#reservas"[^>]*>Reservar<\/a>/);
+  assert.match(html, /href="\/#reservas"[^>]*>\s*Planejar minha estadia/s);
+  assert.match(html, /href="\/gastronomia">Gastronomia<\/a>/);
   assert.doesNotMatch(html, />Galeria<\//);
-  assert.match(html, /<a class="nav-link" href="contato\.html">Contato<\/a>/);
+  assert.match(html, /<a class="nav-link" href="\/contato">Contato<\/a>/);
   assert.doesNotMatch(html, /index\.html#(?:gastronomia|galeria|contato)/);
 });
 
@@ -105,9 +105,9 @@ test('o menu da página inicial liga Gastronomia ao conteúdo real e omite a aba
   const home = read(path.join(root, 'index.html'));
   const homeScript = read(path.join(root, 'js/site-nav.js'));
 
-  assert.match(home, /href="gastronomia\.html">Gastronomia<\/a>/);
+  assert.match(home, /href="\/gastronomia">Gastronomia<\/a>/);
   assert.doesNotMatch(home, />Galeria<\//);
-  assert.match(home, /<a class="nav-link" href="contato\.html">Contato<\/a>/);
+  assert.match(home, /<a class="nav-link" href="\/contato">Contato<\/a>/);
   assert.match(homeScript, /siteNav\.querySelectorAll\('a\.nav-link'\)/);
 });
 

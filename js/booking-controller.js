@@ -585,7 +585,7 @@ form.addEventListener('submit', (event) => {
   }
   if (document.body.classList.contains('search-page')) document.dispatchEvent(new CustomEvent('booking:submit', { detail: state }));
   else {
-    const searchPage = window.QuintaSiteConfig?.pages?.search || 'busca.html';
+    const searchPage = window.QuintaSiteConfig?.routes?.search || '/busca';
     const url = `${searchPage}?${BookingSearch.serialize(state)}`;
     window.SearchLoading ? SearchLoading.navigate(url) : location.assign(url);
   }

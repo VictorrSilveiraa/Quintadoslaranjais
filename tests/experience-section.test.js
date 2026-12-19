@@ -15,15 +15,15 @@ test('a seção de experiências fica após os chalés e o menu abre a página e
   const chaletsStart = html.indexOf('<section class="chalets"');
   assert.ok(chaletsStart >= 0, 'a seção de chalés precisa existir');
   assert.ok(start > chaletsStart, 'experiências deve vir depois dos chalés');
-  assert.match(html, /<a class="nav-link" href="experiencias\.html">Experiências<\/a>/);
+  assert.match(html, /<a class="nav-link" href="\/experiencias">Experiências<\/a>/);
   assert.match(html, /aria-labelledby="experiences-title"/);
 });
 
 test('apresenta quatro experiências como painéis de foto que levam à página de cada uma', () => {
   assert.match(markup, /<h2 id="experiences-title"[^>]*>\s*<span>Experiências que<\/span>\s*<span>fazem o tempo<\/span>\s*<span>desacelerar\.<\/span>\s*<\/h2>/);
   for (const name of ['Café da manhã', 'Banheira natural', 'Fogueira ao ar livre', 'Serra da Ibiapaba']) assert.match(markup, new RegExp(name));
-  const links = [...markup.matchAll(/<a class="experience-link" href="(experiencias\.html#[a-z-]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(links, ['experiencias.html#cafe-da-manha', 'experiencias.html#jacuzzi-rustica', 'experiencias.html#fogueira', 'experiencias.html#serra-da-ibiapaba']);
+  const links = [...markup.matchAll(/<a class="experience-link" href="(\/experiencias#[a-z-]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(links, ['/experiencias#cafe-da-manha', '/experiencias#jacuzzi-rustica', '/experiencias#fogueira', '/experiencias#serra-da-ibiapaba']);
   const images = [...markup.matchAll(/<img class="experience-card-image"[^>]+>/g)].map(([tag]) => tag);
   assert.equal(images.length, 4);
   for (const tag of images) {
@@ -38,7 +38,7 @@ test('apresenta quatro experiências como painéis de foto que levam à página 
 });
 
 test('o CTA geral abre a página completa de experiências', () => {
-  assert.match(markup, /<a class="experiences-button" href="experiencias\.html"[^>]*>Ver todas as experiências<\/a>/);
+  assert.match(markup, /<a class="experiences-button" href="\/experiencias"[^>]*>Ver todas as experiências<\/a>/);
 });
 
 test('o título é centralizado: balanceado no desktop e em duas linhas no mobile', () => {

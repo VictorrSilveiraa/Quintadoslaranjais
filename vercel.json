@@ -1,29 +1,31 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/server/:path*",
-      "destination": "/404.html",
+      "destination": "/404",
       "permanent": false
     },
     {
       "source": "/package.json",
-      "destination": "/404.html",
+      "destination": "/404",
       "permanent": false
     },
     {
       "source": "/package-lock.json",
-      "destination": "/404.html",
+      "destination": "/404",
       "permanent": false
     },
     {
       "source": "/vercel.json",
-      "destination": "/404.html",
+      "destination": "/404",
       "permanent": false
     },
     {
       "source": "/.vercelignore",
-      "destination": "/404.html",
+      "destination": "/404",
       "permanent": false
     }
   ],

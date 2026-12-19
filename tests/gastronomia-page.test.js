@@ -12,7 +12,7 @@ test('Gastronomia possui página oficial e todos os acessos deixam a antiga ânc
 
   for (const page of ['index.html', 'experiencias.html', 'busca.html', 'contato.html']) {
     const html = read(page);
-    assert.match(html, /href="gastronomia\.html"/, `${page} precisa acessar a página do restaurante`);
+    assert.match(html, /href="\/gastronomia"/, `${page} precisa acessar a página do restaurante`);
     assert.doesNotMatch(html, /experiencias\.html#gastronomia|href="#gastronomia"/);
   }
 

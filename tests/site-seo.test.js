@@ -7,7 +7,7 @@ const SiteConfig = require('../js/site-config.js');
 const root = path.join(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const origin = SiteConfig.publicOrigin;
-const indexable = { 'index.html': '/', 'experiencias.html': '/experiencias.html', 'gastronomia.html': '/gastronomia.html', 'contato.html': '/contato.html' };
+const indexable = { 'index.html': '/', 'experiencias.html': '/experiencias', 'gastronomia.html': '/gastronomia', 'contato.html': '/contato' };
 const meta = (html, attribute, name) => {
   const match = html.match(new RegExp(`<meta ${attribute}="${name}" content="([^"]*)"`));
   return match && match[1];
@@ -74,7 +74,7 @@ test('o JSON-LD do restaurante usa endereços absolutos', () => {
   const block = read('gastronomia.html').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
   const data = JSON.parse(block);
   assert.equal(data.image, `${origin}/assets/gastronomia/hero-desktop-1600.webp`);
-  assert.equal(data.url, `${origin}/gastronomia.html`);
+  assert.equal(data.url, `${origin}/gastronomia`);
   assert.ok(fs.existsSync(path.join(root, 'assets/gastronomia/hero-desktop-1600.webp')));
 });
 
@@ -87,7 +87,7 @@ test('a página 404 é própria, fora do índice e funciona em qualquer profundi
   for (const reference of references) {
     assert.ok(reference.startsWith('/'), `${reference} precisa ser absoluto para funcionar em /qualquer/caminho`);
     const file = reference.split('?')[0];
-    if (file !== '/') assert.ok(fs.existsSync(path.join(root, file)), `${file} precisa existir`);
+    if (file !== '/') assert.ok(fs.existsSync(path.join(root, file)) || fs.existsSync(path.join(root, `${file}.html`)), `${file} precisa existir`);
   }
   assert.match(html, /prefers-reduced-motion: reduce/);
   assert.match(html, /:focus-visible/);
@@ -114,7 +114,7 @@ test('o servidor local responde endereços inexistentes com a página 404', asyn
 
 test('na Vercel, código de servidor e arquivos de projeto não ficam públicos', () => {
   const config = JSON.parse(read('vercel.json'));
-  const hidden = new Set((config.redirects || []).filter((rule) => rule.destination === '/404.html').map((rule) => rule.source));
+  const hidden = new Set((config.redirects || []).filter((rule) => rule.destination === '/404').map((rule) => rule.source));
   assert.ok(hidden.has('/server/:path*'), 'server/ é necessário às funções, então fica no deploy e precisa ser escondido');
   for (const file of ['/package.json', '/package-lock.json', '/vercel.json']) assert.ok(hidden.has(file), file);
   const ignored = read('.vercelignore').split(/\r?\n/).map((line) => line.trim()).filter((line) => line && !line.startsWith('#'));

@@ -28,7 +28,7 @@ test('páginas versionam os assets alterados dos refinamentos dos chalés intimi
   }
 
   assert.match(searchHtml, /css\/busca\.css\?v=20261218-site-menu/);
-  assert.match(searchHtml, /js\/busca\.js\?v=20261218-whatsapp/);
+  assert.match(searchHtml, /js\/busca\.js\?v=20261219-urls-limpas/);
 });
 
 test('assets dos novos chalés usam caminhos normalizados e capas válidas', () => {

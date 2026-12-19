@@ -395,7 +395,7 @@
   }
   document.addEventListener('booking:submit', ({ detail }) => {
     SearchLoading.transition(() => {
-      history.pushState(null, '', `busca.html?${BookingSearch.serialize(detail)}`);
+      history.pushState(null, '', `/busca?${BookingSearch.serialize(detail)}`);
       renderedQuery = location.search;
       render(detail, '');
       title.focus({ preventScroll: true });

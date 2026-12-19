@@ -21,7 +21,7 @@ test('todas as páginas usam a mesma barra: MENU, logo central e Reservar, com o
     const header = page.match(/<header class="site-header[^>]*>[\s\S]*?<\/header>/)?.[0] || '';
     assert.ok(header, `${file} precisa do cabeçalho`);
     assert.match(page, /<link rel="stylesheet" href="css\/site-menu\.css\?v=[^"]+" \/>/, `${file} carrega site-menu.css`);
-    assert.match(page, /<script src="js\/site-nav\.js\?v=20261218-site-menu"><\/script>/, `${file} carrega site-nav.js`);
+    assert.match(page, /<script src="js\/site-nav\.js\?v=20261219-urls-limpas"><\/script>/, `${file} carrega site-nav.js`);
     assert.match(page, /data-site-hero/, `${file} marca a hero`);
     const inner = header.slice(header.indexOf('class="header-inner"'));
     assert.ok(inner.indexOf('menu-toggle') < inner.indexOf('class="brand"'), `${file}: MENU antes da logo`);
@@ -50,7 +50,7 @@ test('na página inicial o cabeçalho só fica sólido quando a folha cobre a he
   assert.match(nav, /const curtainSection = document\.body\.classList\.contains\('home-page'\)\s*\?\s*document\.querySelector\('\.highlights'\)/);
   assert.match(nav, /curtainSection\.getBoundingClientRect\(\)\.top <= siteHeader\.offsetHeight/);
   assert.match(nav, /curtainSection\s*\?\s*[^:]+\s*:\s*window\.scrollY > 24/);
-  assert.match(home, /<script src="js\/site-nav\.js\?v=20261218-site-menu"><\/script>/);
+  assert.match(home, /<script src="js\/site-nav\.js\?v=20261219-urls-limpas"><\/script>/);
 });
 
 test('o cabeçalho some ao descer depois da hero e volta ao subir, com foco de teclado ou na hero', () => {

@@ -11,7 +11,7 @@ const reviewsData = fs.readFileSync(path.join(root, 'js', 'reviews-data.js'), 'u
 test('o cartão antigo do anfitrião saiu da home e do CSS compartilhado', () => {
   assert.doesNotMatch(home, /class="host-contact|id="contato"/);
   assert.doesNotMatch(css, /\.host-contact/);
-  assert.match(home, /<a class="nav-link" href="contato\.html">Contato<\/a>/);
+  assert.match(home, /<a class="nav-link" href="\/contato">Contato<\/a>/);
 });
 
 test('mantém o total geral de avaliações em 35 em todas as fontes', () => {

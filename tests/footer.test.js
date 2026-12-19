@@ -52,28 +52,28 @@ test('links do rodapé reutilizam os destinos e os diálogos existentes', () => 
   const footerEnd = html.indexOf('</footer>', footerStart);
   const footer = html.slice(footerStart, footerEnd);
 
-  for (const anchor of ['#inicio', '#acomodacoes', '#avaliacoes', '#localizacao', '#faq', 'contato.html']) {
+  for (const anchor of ['#inicio', '#acomodacoes', '#avaliacoes', '#localizacao', '#faq', '/contato']) {
     assert.match(footer, new RegExp(`href="${anchor.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
   }
   for (const chalet of ['lima', 'tangerina', 'terra', 'beija-flor', 'bromelia']) {
     assert.match(footer, new RegExp(`class="[^"]*chalet-details-button[^"]*"[^>]*data-chalet="${chalet}"`));
   }
   for (const experience of ['cafe-da-manha', 'fogueira', 'jacuzzi-rustica', 'parque-ubajara']) {
-    assert.match(footer, new RegExp(`experiencias\\.html#${experience}`));
+    assert.match(footer, new RegExp(`/experiencias#${experience}`));
   }
-  assert.match(footer, /href="gastronomia\.html">Restaurante Flor de Laranjeira<\/a>/);
+  assert.match(footer, /href="\/gastronomia">Restaurante Flor de Laranjeira<\/a>/);
   assert.match(footer, /https:\/\/wa\.me\/5588999279960/);
 });
 
 test('todos os rodapés apresentam a jornada completa de experiências', () => {
   const experienceLinks = [
-    ['experiencias.html#cafe-da-manha', 'Café da manhã'],
-    ['experiencias.html#fogueira', 'Fogueira ao ar livre'],
-    ['experiencias.html#jacuzzi-rustica', 'Banheira natural de imersão'],
-    ['gastronomia.html', 'Restaurante Flor de Laranjeira'],
-    ['experiencias.html#vicosa-do-ceara', 'Roteiro em Viçosa'],
-    ['experiencias.html#serra-da-ibiapaba', 'Serra da Ibiapaba'],
-    ['experiencias.html#parque-ubajara', 'Parque Nacional de Ubajara'],
+    ['/experiencias#cafe-da-manha', 'Café da manhã'],
+    ['/experiencias#fogueira', 'Fogueira ao ar livre'],
+    ['/experiencias#jacuzzi-rustica', 'Banheira natural de imersão'],
+    ['/gastronomia', 'Restaurante Flor de Laranjeira'],
+    ['/experiencias#vicosa-do-ceara', 'Roteiro em Viçosa'],
+    ['/experiencias#serra-da-ibiapaba', 'Serra da Ibiapaba'],
+    ['/experiencias#parque-ubajara', 'Parque Nacional de Ubajara'],
   ];
 
   for (const page of ['index.html', 'busca.html', 'experiencias.html', 'contato.html', 'gastronomia.html']) {

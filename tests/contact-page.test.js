@@ -14,10 +14,10 @@ const contactMain = contact.match(/<main[^>]*>[\s\S]*?<\/main>/)?.[0] || '';
 
 test('Contato abre uma página própria e sai da home', () => {
   assert.ok(contact, 'contato.html deve existir');
-  assert.match(home, /<a class="nav-link" href="contato\.html">Contato<\/a>/);
+  assert.match(home, /<a class="nav-link" href="\/contato">Contato<\/a>/);
   assert.doesNotMatch(home, /<section class="host-contact"/);
   for (const page of ['experiencias.html', 'busca.html']) {
-    assert.match(read(page), /<a class="nav-link" href="contato\.html">Contato<\/a>/);
+    assert.match(read(page), /<a class="nav-link" href="\/contato">Contato<\/a>/);
   }
 });
 

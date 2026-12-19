@@ -220,7 +220,12 @@ function scrollToStableAnchor(target, { behavior = 'auto', hash = null } = {}) {
       : 0;
   const top = calculateStableAnchorTop({ targetDocumentTop, scrollMarginTop, collapsingHeight });
 
-  if (hash && window.location.hash !== hash) history.pushState(null, '', hash);
+  // #inicio é o topo da página: o endereço fica limpo (só o domínio), sem âncora.
+  const address = hash === '#inicio' ? `${window.location.pathname}${window.location.search}` : hash;
+  const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (hash && current !== (hash === '#inicio' ? address : `${window.location.pathname}${window.location.search}${hash}`)) {
+    history.pushState(null, '', address);
+  }
   window.scrollTo({ top, behavior });
 }
 

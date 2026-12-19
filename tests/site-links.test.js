@@ -83,3 +83,32 @@ test('todo domínio externo usado pelo site pertence ao inventário central', ()
     'adicione cada novo domínio externo ao inventário de site-config.js'
   );
 });
+
+test('endereços limpos: sem .html nos links, na Vercel e no servidor local', async t => {
+  const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+  assert.equal(config.cleanUrls, true, 'a Vercel tira o .html e redireciona os endereços antigos');
+  assert.equal(config.trailingSlash, false);
+  assert.deepEqual({ ...SiteConfig.routes }, { home: '/', search: '/busca', experiences: '/experiencias', gastronomy: '/gastronomia', contact: '/contato' });
+
+  for (const file of Object.values(SiteConfig.pages).concat('404.html')) {
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    assert.doesNotMatch(html, /href="[^"]*(?:index|busca|experiencias|gastronomia|contato)\.html/, `${file} não deve linkar páginas com .html`);
+    assert.doesNotMatch(html, /href="\/#inicio"/, `${file}: a logo e o Início levam só ao domínio`);
+  }
+
+  const { createSiteServer } = require('../serve-lan.cjs');
+  const server = createSiteServer();
+  const address = await listen(server);
+  t.after(() => close(server));
+  const base = `http://127.0.0.1:${address.port}`;
+  for (const route of Object.values(SiteConfig.routes)) {
+    const response = await fetch(`${base}${route}`, { redirect: 'manual' });
+    assert.equal(response.status, 200, route);
+    await response.arrayBuffer();
+  }
+  for (const [old, clean] of [['/index.html', '/'], ['/experiencias.html', '/experiencias'], ['/busca.html?adults=2', '/busca?adults=2']]) {
+    const response = await fetch(`${base}${old}`, { redirect: 'manual' });
+    assert.equal(response.status, 308, old);
+    assert.equal(response.headers.get('location'), clean);
+  }
+});

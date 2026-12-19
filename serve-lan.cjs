@@ -46,6 +46,13 @@ const types = {
   '.xml': 'application/xml; charset=utf-8',
 };
 
+/** Endereço limpo de uma página pedida com .html (ex.: '/contato.html' → '/contato'), ou null. */
+function cleanPagePath(pathname) {
+  const match = /^\/([a-z0-9-]+)\.html$/i.exec(pathname);
+  if (!match || !files.has(`${match[1]}.html`) || match[1] === '404') return null;
+  return match[1] === 'index' ? '/' : `/${match[1]}`;
+}
+
 // Como na Vercel: endereço inexistente recebe a página 404.html, com status 404.
 function sendNotFound(request, response) {
   fs.readFile(path.join(root, '404.html'), (error, body) => {
@@ -71,9 +78,19 @@ function handleRequest(request, response) {
 
   let requested;
   try {
-    const pathname = decodeURIComponent(new URL(request.url, SiteConfig.local.origin).pathname);
+    const url = new URL(request.url, SiteConfig.local.origin);
+    const pathname = decodeURIComponent(url.pathname);
+    // Endereços limpos, como o cleanUrls do vercel.json: /experiencias.html → /experiencias e /index.html → /.
+    const clean = cleanPagePath(pathname);
+    if (clean) {
+      response.writeHead(308, { Location: `${clean}${url.search}` }).end();
+      return;
+    }
     // Endereços curtos de compartilhamento (/chales/laranja-lima, /localizacao), como os rewrites do vercel.json.
-    requested = SharePages.fileForPath(pathname) || pathname.replace(/^\/+/, '') || SiteConfig.pages.home;
+    const relative = pathname.replace(/^\/+/, '');
+    requested = SharePages.fileForPath(pathname)
+      || (files.has(`${relative}.html`) ? `${relative}.html` : relative)
+      || SiteConfig.pages.home;
   } catch {
     response.writeHead(400).end();
     return;

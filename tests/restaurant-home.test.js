@@ -16,7 +16,7 @@ test('a chamada do Flor de Laranjeira integra experiências e avaliações na ho
   assert.ok(restaurantStart < reviewsStart, 'a seção deve vir antes das avaliações');
   assert.match(html, /aria-labelledby="restaurant-home-title"/);
   assert.match(html, /<h2 id="restaurant-home-title"[^>]*>Flor de Laranjeira<\/h2>/);
-  assert.match(html, /<a class="restaurant-home-link" href="gastronomia\.html"[^>]*>Conhecer o restaurante<\/a>/);
+  assert.match(html, /<a class="restaurant-home-link" href="\/gastronomia"[^>]*>Conhecer o restaurante<\/a>/);
 });
 
 test('a seção usa o ambiente principal e dois pratos em versões responsivas otimizadas', () => {

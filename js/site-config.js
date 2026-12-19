@@ -22,6 +22,15 @@
     contact: 'contato.html'
   });
 
+  // Endereços que o visitante vê (sem .html): a Vercel usa cleanUrls e o servidor local imita.
+  const routes = Object.freeze({
+    home: '/',
+    search: '/busca',
+    experiences: '/experiencias',
+    gastronomy: '/gastronomia',
+    contact: '/contato'
+  });
+
   const externalOrigins = Object.freeze({
     airbnb: 'https://www.airbnb.com.br',
     bookingEngine: 'https://book.securebookings.net',
@@ -84,6 +93,7 @@
     local,
     publicOrigin,
     pages,
+    routes,
     externalOrigins,
     services,
     resolvePage,
