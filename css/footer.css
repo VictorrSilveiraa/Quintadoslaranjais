@@ -99,8 +99,7 @@
 }
 
 .site-footer-cta svg,
-.site-footer-route svg,
-.site-footer-top svg {
+.site-footer-route svg {
   width: 19px;
   height: 19px;
   fill: none;
@@ -332,27 +331,23 @@
   font-size: 11px;
 }
 
-.site-footer-top {
+/* Crédito de quem fez o site: "Desenvolvido por" + logo da Køben, à direita. */
+.site-footer-credit {
   display: inline-flex;
   align-items: center;
   justify-self: end;
   gap: 10px;
-  color: rgba(255,250,241,.72);
-  font: 500 11px/1.2 var(--font-body);
-  letter-spacing: .15em;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: color 220ms ease;
+  margin: 0;
+  color: rgba(255,250,241,.58);
+  font: 400 11px/1.5 var(--font-body);
+  white-space: nowrap;
 }
 
-.site-footer-top:hover,
-.site-footer-top:focus-visible {
-  color: #fffaf1;
-}
-
-.site-footer-top:hover svg,
-.site-footer-top:focus-visible svg {
-  transform: translateY(-4px);
+.site-footer-credit img {
+  display: block;
+  width: auto;
+  height: 15px;
+  opacity: .78;
 }
 
 .site-footer a:focus-visible,
@@ -400,7 +395,7 @@
     justify-self: end;
   }
 
-  .site-footer-top {
+  .site-footer-credit {
     grid-column: 1 / -1;
     justify-self: start;
   }
@@ -547,29 +542,46 @@
     gap: 18px;
   }
 
+  /* Faixa final no celular: tudo centralizado, um item por linha, com respiro (antes ficava amontoado). */
   .site-footer-bottom {
-    grid-template-columns: 1fr auto;
-    gap: 14px 18px;
-  }
-
-  .site-footer-bottom p {
-    grid-column: 1;
-    grid-row: 1;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0;
+    padding-top: 22px;
+    text-align: center;
   }
 
   .site-footer-bottom nav {
-    display: grid;
-    grid-column: 1;
-    grid-row: 2;
-    justify-self: start;
-    gap: 10px;
+    grid-row: 1;
+    justify-content: center;
+    gap: 0;
   }
 
-  .site-footer-top {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: end;
-    justify-self: end;
+  .site-footer-bottom nav .site-footer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+  }
+
+  .site-footer-bottom nav .site-footer-link + .site-footer-link {
+    border-left: 1px solid rgba(255,250,241,.2);
+  }
+
+  .site-footer-bottom > p:first-child {
+    grid-row: 2;
+    margin-top: 6px;
+  }
+
+  .site-footer-bottom .site-footer-credit {
+    grid-row: 3;
+    grid-column: 1;
+    justify-self: center;
+    width: 100%;
+    justify-content: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,250,241,.12);
   }
 }
 
