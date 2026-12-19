@@ -3,6 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { isPublicPath } = require('../serve-lan.cjs');
+const SiteConfig = require('../js/site-config.js');
+const SeoPages = require('./helpers/seo-pages.js');
 
 const root = path.join(__dirname, '..');
 const pages = ['index.html', 'experiencias.html', 'gastronomia.html', 'busca.html', 'contato.html'];
@@ -26,7 +28,9 @@ test('código de servidor, testes, documentação e segredos nunca são entregue
 });
 
 test('a raiz do projeto guarda só as páginas e arquivos de configuração', () => {
-  const allowed = new Set([...pages, '404.html', 'AGENTS.md', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'package.json', 'package-lock.json', 'serve-lan.cjs', 'vercel.json', '.vercelignore', '.gitignore', '.env.example']);
+  const allowed = new Set([...pages, '404.html', 'AGENTS.md', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'package.json', 'package-lock.json', 'serve-lan.cjs', 'vercel.json', '.vercelignore', '.gitignore', '.env.example',
+    // Páginas geradas (D038), manifesto e chave do IndexNow (o arquivo precisa ficar na raiz do site).
+    ...SeoPages.generated().filter((file) => !file.includes('/')), 'site.webmanifest', `${SiteConfig.indexNowKey}.txt`]);
   const tracked = require('node:child_process').execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).trim().split('\n');
   const rootFiles = tracked.filter((file) => !file.includes('/'));
   assert.deepEqual(rootFiles.filter((file) => !allowed.has(file)), []);
