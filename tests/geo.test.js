@@ -23,14 +23,14 @@ test('toda página pública (menos a 404) traz as meta tags geográficas com as 
   }
 });
 
-test('a home abre com um resumo factual que já responde onde, para quem, o que inclui e como reservar', () => {
+test('a home traz, só para leitores de tela e robôs (invisível na tela), um resumo factual que já responde onde, para quem, o que inclui e como reservar', () => {
   const html = read('index.html');
-  const summary = html.match(/<section class="home-summary"[\s\S]*?<\/section>/)[0];
+  const summary = html.match(/<section class="home-summary sr-only"[\s\S]*?<\/section>/)[0];
   const body = text(summary);
   for (const fact of ['Viçosa do Ceará', 'Serra da Ibiapaba', '4 km', 'cinco chalés', 'até 3 pessoas', 'até 5', 'café da manhã', 'check-in', 'check-out', 'WhatsApp']) {
     assert.ok(body.toLowerCase().includes(fact.toLowerCase()), `o resumo da home precisa citar "${fact}"`);
   }
-  assert.ok(html.indexOf('class="home-summary"') < html.indexOf('class="about-quinta"'), 'o resumo vem antes das demais seções');
+  assert.ok(html.indexOf('class="home-summary sr-only"') < html.indexOf('class="about-quinta"'), 'o resumo vem antes das demais seções');
   assert.doesNotMatch(summary, /TODO_DONO|PREENCHER/);
 });
 
