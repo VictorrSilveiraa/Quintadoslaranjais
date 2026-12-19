@@ -540,7 +540,7 @@ for (const key of Content.chaletOrder) {
           <ul class="cp-included">
             ${P.included.map(([label, detail]) => `<li data-motion="fade">${icon('check')}<span><strong>${esc(label)}</strong>${esc(detail)}</span></li>`).join('\n            ')}
           </ul>
-          <p class="cp-center"><a class="cp-text-link" href="/perguntas-frequentes">Ver perguntas frequentes${icon('arrow')}</a> <span class="cp-sep" aria-hidden="true">·</span> <a class="cp-text-link" href="/informacoes-e-politicas">Informações e políticas${icon('arrow')}</a> <span class="cp-sep" aria-hidden="true">·</span> <a class="cp-text-link" href="/o-que-fazer-em-vicosa-do-ceara">O que fazer em Viçosa do Ceará${icon('arrow')}</a></p>
+          <p class="cp-center"><a class="cp-text-link" href="/informacoes-e-politicas">Informações e políticas${icon('arrow')}</a> <span class="cp-sep" aria-hidden="true">·</span> <a class="cp-text-link" href="/o-que-fazer-em-vicosa-do-ceara">O que fazer em Viçosa do Ceará${icon('arrow')}</a></p>
         </div>
       </section>
 
@@ -829,7 +829,7 @@ for (const key of Content.chaletOrder) {
           <p class="cp-intro" data-motion="fade">${esc(P.intro)}</p>
           ${policyTable(P.rows, 'Horários, regras e comodidades da Quinta dos Laranjais')}
           ${updatedLine()}
-          <p class="cp-center"><a class="cp-text-link" href="/reservas">Como reservar${icon('arrow')}</a> <span class="cp-sep" aria-hidden="true">·</span> <a class="cp-text-link" href="/perguntas-frequentes">Perguntas frequentes${icon('arrow')}</a> <span class="cp-sep" aria-hidden="true">·</span> <a class="cp-text-link" href="/como-chegar">Como chegar${icon('arrow')}</a></p>
+          <p class="cp-center"><a class="cp-text-link" href="/reservas">Como reservar${icon('arrow')}</a> <span class="cp-sep" aria-hidden="true">·</span> <a class="cp-text-link" href="/como-chegar">Como chegar${icon('arrow')}</a></p>
         </div>
       </section>
 

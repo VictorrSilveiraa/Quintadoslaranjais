@@ -338,3 +338,6 @@ Consequência: página nova indexável entra pelo gerador (ou ganha canônica, O
 - Home: bloco "Em resumo" à mão no `index.html` (não é gerado). Meta tags `geo.*`/`ICBM` em todas as páginas.
 - Sem `Organization` separado (o `LodgingBusiness` já é uma) e sem página `/sobre` própria (o endereço é o de compartilhamento, D037). `llms.txt` simples, sem `llms-full.txt`.
 - Pagamento, cancelamento e regras de crianças seguem como TODO_DONO; a página manda combinar pelo WhatsApp. Pendências em `docs/GEO-RELATORIO.md`, seção 3.
+
+### D039 (revisão) — `/perguntas-frequentes` sem links internos
+Pedido do dono: a página existe só como conteúdo para SEO/GEO, os visitantes usam a FAQ da home. Menu e rodapé apontam para `/#faq`; nenhuma página linka para `/perguntas-frequentes` (teste em `tests/geo.test.js`). Ela segue no sitemap, no `llms.txt` e com `FAQPage`. Páginas novas: não linkar para ela.

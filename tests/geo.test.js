@@ -107,3 +107,10 @@ test('llms.txt é Markdown curto e só aponta para páginas que existem no sitem
   assert.doesNotMatch(llms, /TODO_DONO|PREENCHER/);
   assert.ok(!fs.existsSync(path.join(root, 'llms-full.txt')));
 });
+
+test('a página de perguntas frequentes existe só como conteúdo para buscadores: nenhuma página linka para ela', () => {
+  for (const file of SeoPages.all()) {
+    assert.doesNotMatch(read(file), /href="\/perguntas-frequentes"/, `${file} não deve linkar para /perguntas-frequentes (use /#faq)`);
+  }
+  assert.ok(read('sitemap.xml').includes(`<loc>${origin}/perguntas-frequentes</loc>`), 'continua no sitemap');
+});
