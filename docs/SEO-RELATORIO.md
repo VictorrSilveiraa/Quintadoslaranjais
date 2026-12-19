@@ -151,6 +151,8 @@ Medição com Lighthouse 13, perfil celular, no site publicado:
 5. Daqui a 1–2 semanas, confira **Páginas** (o que foi indexado) e **Desempenho** (buscas que trazem visitas).
 
 ### Bing Webmaster Tools
+**Feito em 2026-12-19:** site adicionado à mão (`https://quintadoslaranjaischales.com.br/`), verificado pela meta tag `msvalidate.01` no `<head>` do `index.html` (não remover a tag), e `sitemap.xml` enviado.
+
 1. Acesse bing.com/webmasters e entre com a conta Microsoft.
 2. Use **Importar do Google Search Console**: ele copia o site e o sitemap.
 3. O IndexNow já está ativo. Ao mudar páginas, rode `node scripts/indexnow.cjs`.
