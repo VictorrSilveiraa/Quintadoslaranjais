@@ -1,3 +1,41 @@
+# Quinta dos Laranjais Chalés — https://quintadoslaranjaischales.com.br
+# Política: o site inteiro pode ser lido por buscadores e assistentes de IA, para a pousada ser encontrada e citada.
+# Só a pasta /api/ (funções internas de disponibilidade) fica fora.
+# Para bloquear só o TREINAMENTO de modelos de IA, troque "Allow: /" por "Disallow: /" no grupo
+# "Robôs de treinamento" abaixo (não afeta a busca nem as respostas com link).
+
+# Buscadores clássicos (Google AI Overviews e AI Mode usam o índice do Google; Copilot usa o do Bing)
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /api/
+
+# Busca e consulta de assistentes de IA (mostram a Quinta com link nas respostas)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: meta-externalfetcher
+Allow: /
+Disallow: /api/
+
+# Robôs de treinamento (ajudam os modelos a conhecer a Quinta)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+Allow: /
+Disallow: /api/
+
+# Todos os demais
 User-agent: *
 Allow: /
 Disallow: /api/

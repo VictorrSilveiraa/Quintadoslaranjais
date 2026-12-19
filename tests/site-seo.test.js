@@ -75,6 +75,16 @@ test('robots.txt libera o site, protege a API e aponta o sitemap', () => {
   assert.match(robots, new RegExp(`^Sitemap: ${origin}/sitemap\\.xml$`, 'm'));
 });
 
+test('robots.txt libera nominalmente os robôs de busca e consulta das IAs e não traz entradas obsoletas', () => {
+  const robots = read('robots.txt');
+  const agents = Array.from(robots.matchAll(/^User-agent: (.+)$/gm), (match) => match[1].trim());
+  for (const bot of ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Googlebot', 'Bingbot', 'DuckAssistBot', 'Applebot', 'MistralAI-User', 'meta-externalfetcher', 'GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent']) {
+    assert.ok(agents.includes(bot), `${bot} precisa estar no robots.txt`);
+  }
+  for (const obsolete of ['anthropic-ai', 'Claude-Web']) assert.ok(!agents.includes(obsolete), `${obsolete} é obsoleto`);
+  assert.doesNotMatch(robots, /^Disallow: \/\s*$/m, 'nenhum robô pode ser bloqueado do site inteiro');
+});
+
 test('o JSON-LD do restaurante usa endereços absolutos', () => {
   const block = read('gastronomia.html').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
   const data = JSON.parse(block)['@graph'].find((node) => node['@type'] === 'Restaurant');
