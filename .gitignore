@@ -18,6 +18,8 @@ pontos turisticos cidades vizinhas/
 .vercel
 
 # Motion: dependências e intermediários pesados
-motion/producao/node_modules/
+motion/producao/**/node_modules/
 motion/producao/**/frames/
 motion/producao/out/
+motion/producao/video/media/
+motion/producao/**/*.wav

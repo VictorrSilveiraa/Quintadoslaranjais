@@ -1,0 +1,12 @@
+[
+  { "id": "01-gancho", "texto": "Sabe aquela pausa na serra que você vive adiando?" },
+  { "id": "02-gancho", "texto": "Ela acabou de ficar mais perto." },
+  { "id": "03-virada", "texto": "A Quinta dos Laranjais agora tem site próprio." },
+  { "id": "04-chales", "texto": "Quer saber onde vai ficar? Conheça cada chalé em detalhes." },
+  { "id": "05-fotos", "texto": "Fotos de cada ambiente e tudo o que ele oferece, num só lugar." },
+  { "id": "06-datas", "texto": "Escolha suas datas e veja, na hora, o que está livre." },
+  { "id": "07-reserva", "texto": "Depois, é só reservar online, ou falar com a gente pelo WhatsApp." },
+  { "id": "08-extras", "texto": "E ainda: o restaurante, as experiências e o caminho até aqui." },
+  { "id": "09-palma", "texto": "Tudo pra planejar sua estadia, agora na palma da sua mão." },
+  { "id": "10-cta", "texto": "Acesse o site. O link está aqui." }
+]

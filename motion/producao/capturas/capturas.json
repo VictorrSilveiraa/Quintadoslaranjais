@@ -1,0 +1,319 @@
+{
+  "homeMarks": {
+    "sobre": 1225,
+    "chales": 1998.125,
+    "experiencias": 2753.125,
+    "avaliacoes": 4531.609375,
+    "localizacao": 5303.921875,
+    "faq": 5956.71875,
+    "total": 8019
+  },
+  "cardButton": {
+    "x": 735.515625,
+    "y": 543.328125,
+    "w": 147.125,
+    "h": 48
+  },
+  "viewAll": {
+    "x": 672.046875,
+    "y": 411.125,
+    "w": 168.8125,
+    "h": 48
+  },
+  "checkin": {
+    "x": 255.5,
+    "y": 882.59375,
+    "w": 233.234375,
+    "h": 24
+  },
+  "days": [
+    {
+      "i": 0,
+      "t": "21",
+      "label": "segunda-feira, 21 de dezembro de 2026",
+      "x": 469.3515625,
+      "y": 649.1796875
+    },
+    {
+      "i": 1,
+      "t": "22",
+      "label": "terça-feira, 22 de dezembro de 2026",
+      "x": 511.921875,
+      "y": 649.171875
+    },
+    {
+      "i": 2,
+      "t": "23",
+      "label": "quarta-feira, 23 de dezembro de 2026",
+      "x": 554.4921875,
+      "y": 649.1796875
+    },
+    {
+      "i": 3,
+      "t": "24",
+      "label": "quinta-feira, 24 de dezembro de 2026",
+      "x": 597.0625,
+      "y": 649.171875
+    },
+    {
+      "i": 4,
+      "t": "27",
+      "label": "domingo, 27 de dezembro de 2026",
+      "x": 426.78125,
+      "y": 691.75
+    },
+    {
+      "i": 5,
+      "t": "28",
+      "label": "segunda-feira, 28 de dezembro de 2026",
+      "x": 469.3515625,
+      "y": 691.7578125
+    },
+    {
+      "i": 6,
+      "t": "2",
+      "label": "sábado, 2 de janeiro de 2027",
+      "x": 998.2109375,
+      "y": 521.4453125
+    },
+    {
+      "i": 7,
+      "t": "3",
+      "label": "domingo, 3 de janeiro de 2027",
+      "x": 742.78125,
+      "y": 564.015625
+    },
+    {
+      "i": 8,
+      "t": "4",
+      "label": "segunda-feira, 4 de janeiro de 2027",
+      "x": 785.3515625,
+      "y": 564.0234375
+    },
+    {
+      "i": 9,
+      "t": "5",
+      "label": "terça-feira, 5 de janeiro de 2027",
+      "x": 827.921875,
+      "y": 564.015625
+    },
+    {
+      "i": 10,
+      "t": "6",
+      "label": "quarta-feira, 6 de janeiro de 2027",
+      "x": 870.4921875,
+      "y": 564.0234375
+    },
+    {
+      "i": 11,
+      "t": "7",
+      "label": "quinta-feira, 7 de janeiro de 2027",
+      "x": 913.0625,
+      "y": 564.015625
+    },
+    {
+      "i": 12,
+      "t": "8",
+      "label": "sexta-feira, 8 de janeiro de 2027",
+      "x": 955.6328125,
+      "y": 564.0234375
+    },
+    {
+      "i": 13,
+      "t": "9",
+      "label": "sábado, 9 de janeiro de 2027",
+      "x": 998.2109375,
+      "y": 564.0234375
+    },
+    {
+      "i": 14,
+      "t": "10",
+      "label": "domingo, 10 de janeiro de 2027",
+      "x": 742.78125,
+      "y": 606.59375
+    },
+    {
+      "i": 15,
+      "t": "11",
+      "label": "segunda-feira, 11 de janeiro de 2027",
+      "x": 785.3515625,
+      "y": 606.6015625
+    },
+    {
+      "i": 16,
+      "t": "12",
+      "label": "terça-feira, 12 de janeiro de 2027",
+      "x": 827.921875,
+      "y": 606.59375
+    },
+    {
+      "i": 17,
+      "t": "13",
+      "label": "quarta-feira, 13 de janeiro de 2027",
+      "x": 870.4921875,
+      "y": 606.6015625
+    },
+    {
+      "i": 18,
+      "t": "14",
+      "label": "quinta-feira, 14 de janeiro de 2027",
+      "x": 913.0625,
+      "y": 606.59375
+    },
+    {
+      "i": 19,
+      "t": "15",
+      "label": "sexta-feira, 15 de janeiro de 2027",
+      "x": 955.6328125,
+      "y": 606.6015625
+    },
+    {
+      "i": 20,
+      "t": "16",
+      "label": "sábado, 16 de janeiro de 2027",
+      "x": 998.2109375,
+      "y": 606.6015625
+    },
+    {
+      "i": 21,
+      "t": "17",
+      "label": "domingo, 17 de janeiro de 2027",
+      "x": 742.78125,
+      "y": 649.171875
+    },
+    {
+      "i": 22,
+      "t": "18",
+      "label": "segunda-feira, 18 de janeiro de 2027",
+      "x": 785.3515625,
+      "y": 649.1796875
+    },
+    {
+      "i": 23,
+      "t": "19",
+      "label": "terça-feira, 19 de janeiro de 2027",
+      "x": 827.921875,
+      "y": 649.171875
+    },
+    {
+      "i": 24,
+      "t": "20",
+      "label": "quarta-feira, 20 de janeiro de 2027",
+      "x": 870.4921875,
+      "y": 649.1796875
+    },
+    {
+      "i": 25,
+      "t": "21",
+      "label": "quinta-feira, 21 de janeiro de 2027",
+      "x": 913.0625,
+      "y": 649.171875
+    },
+    {
+      "i": 26,
+      "t": "22",
+      "label": "sexta-feira, 22 de janeiro de 2027",
+      "x": 955.6328125,
+      "y": 649.1796875
+    },
+    {
+      "i": 27,
+      "t": "23",
+      "label": "sábado, 23 de janeiro de 2027",
+      "x": 998.2109375,
+      "y": 649.1796875
+    },
+    {
+      "i": 28,
+      "t": "24",
+      "label": "domingo, 24 de janeiro de 2027",
+      "x": 742.78125,
+      "y": 691.75
+    },
+    {
+      "i": 29,
+      "t": "25",
+      "label": "segunda-feira, 25 de janeiro de 2027",
+      "x": 785.3515625,
+      "y": 691.7578125
+    },
+    {
+      "i": 30,
+      "t": "26",
+      "label": "terça-feira, 26 de janeiro de 2027",
+      "x": 827.921875,
+      "y": 691.75
+    },
+    {
+      "i": 31,
+      "t": "27",
+      "label": "quarta-feira, 27 de janeiro de 2027",
+      "x": 870.4921875,
+      "y": 691.7578125
+    },
+    {
+      "i": 32,
+      "t": "28",
+      "label": "quinta-feira, 28 de janeiro de 2027",
+      "x": 913.0625,
+      "y": 691.75
+    },
+    {
+      "i": 33,
+      "t": "29",
+      "label": "sexta-feira, 29 de janeiro de 2027",
+      "x": 955.6328125,
+      "y": 691.7578125
+    },
+    {
+      "i": 34,
+      "t": "30",
+      "label": "sábado, 30 de janeiro de 2027",
+      "x": 998.2109375,
+      "y": 691.7578125
+    },
+    {
+      "i": 35,
+      "t": "31",
+      "label": "domingo, 31 de janeiro de 2027",
+      "x": 742.78125,
+      "y": 734.328125
+    }
+  ],
+  "pickA": {
+    "i": 19,
+    "t": "15",
+    "label": "sexta-feira, 15 de janeiro de 2027",
+    "x": 955.6328125,
+    "y": 606.6015625
+  },
+  "pickB": {
+    "i": 21,
+    "t": "17",
+    "label": "domingo, 17 de janeiro de 2027",
+    "x": 742.78125,
+    "y": 649.171875
+  },
+  "guests": {
+    "x": 803.984375,
+    "y": 882.59375,
+    "w": 211.234375,
+    "h": 24
+  },
+  "search": {
+    "x": 1015.21875,
+    "y": 835,
+    "w": 198.265625,
+    "h": 95
+  },
+  "buscaUrl": "https://quintadoslaranjaischales.com.br/busca?check_in=2027-01-15&check_out=2027-01-17&adults=2&children=0&infants=0&pets=0",
+  "reserve": {
+    "x": 1148.546875,
+    "y": 476.453125,
+    "w": 119.953125,
+    "h": 48
+  },
+  "firstCard": {
+    "y": 758.453125
+  }
+}

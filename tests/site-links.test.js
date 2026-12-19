@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..');
 
 function collectSiteSourceFiles(directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
-    if (entry.name === 'artifacts' || entry.name === 'vendor' || entry.name === 'node_modules' || entry.name === '.git' || entry.name === '.superpowers') return [];
+    if (entry.name === 'artifacts' || entry.name === 'vendor' || entry.name === 'node_modules' || entry.name === '.git' || entry.name === '.superpowers' || entry.name === 'producao') return [];
     const fullPath = path.join(directory, entry.name);
     if (entry.isDirectory()) return collectSiteSourceFiles(fullPath);
     if (!/\.(?:html|js)$/.test(entry.name) || entry.name.endsWith('.test.js') || entry.name === 'site-config.js') return [];

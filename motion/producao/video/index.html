@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800;900&display=swap" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="studio.js"></script>
+<script src="cena.js"></script>
+<style>
+  /* Paleta do site (docs/DESIGN.md). Destaque único: terracota. */
+  :root {
+    --deep: #2E160F; --brown: #4D3528; --terra: #A64C30; --paper: #F9F8F6; --line: #E5E2DC;
+    --bezel: #1d1a18; --edge: #0f0d0c;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--deep); }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--deep);
+    font-family: 'Urbanist', sans-serif; color: var(--paper); }
+  .abs { position: absolute; }
+
+  /* fundo: campo quente e uma foto desfocada da seção atual */
+  #bg { inset: 0; background: radial-gradient(120% 70% at 50% 52%, #553526 0%, #3a1d13 48%, var(--deep) 82%); }
+  .bgph { left: -140px; top: -140px; width: 1360px; height: 2200px; object-fit: cover; filter: blur(46px) saturate(.9); opacity: 0; }
+  #bgshade { inset: 0; background: linear-gradient(180deg, rgba(46,22,15,.78) 0%, rgba(46,22,15,.25) 30%, rgba(46,22,15,.25) 68%, rgba(46,22,15,.85) 100%); }
+
+  /* câmera: escala ao redor de um ponto da tela do tablet */
+  #cam { left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+  #shadow { left: 140px; width: 800px; height: 120px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(10,4,2,.55), rgba(10,4,2,0)); }
+  #stage { left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2300px; perspective-origin: 540px 1000px; }
+  #tablet { left: 40px; top: 653px; width: 1000px; height: 713px; transform-style: preserve-3d; }
+  .face { position: absolute; inset: 0; border-radius: 46px; backface-visibility: hidden; }
+  #back { background: linear-gradient(160deg, #5a3d2e, #3b241a); transform: rotateY(180deg) translateZ(14px);
+    display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 2px rgba(255,255,255,.06); }
+  #back img { width: 380px; opacity: .9; }
+  #edge1, #edge2, #edge3 { background: var(--edge); border-radius: 48px; backface-visibility: visible; }
+  #front { background: var(--bezel); box-shadow: inset 0 0 0 2px #3a3532, inset 0 0 0 5px #121010; }
+  #cam-dot { left: 12px; top: 349px; width: 10px; height: 10px; border-radius: 50%; background: #2c2a29; box-shadow: inset 0 0 0 2px #0b0a0a; }
+  #screen { left: 30px; top: 30px; width: 940px; height: 653px; border-radius: 16px; overflow: hidden; background: var(--paper); }
+  #screen img.shot { position: absolute; left: 0; top: 0; width: 940px; opacity: 0; will-change: transform, opacity; }
+  #glare { inset: 0; z-index: 2002; border-radius: 16px; background: linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.07) 45%, rgba(255,255,255,0) 60%); pointer-events: none; }
+
+  /* dedo */
+  .finger { width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; z-index: 2000; background: rgba(255,255,255,.55);
+    box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 6px 18px rgba(0,0,0,.28); opacity: 0; }
+  .ring { width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; border: 4px solid var(--terra); opacity: 0; z-index: 2001; }
+
+  /* abertura: foto em tela cheia */
+  #hook { inset: 0; overflow: hidden; }
+  #hook img { position: absolute; left: -180px; top: 0; width: 1440px; height: 1920px; object-fit: cover; }
+  #hookshade { inset: 0; background: linear-gradient(180deg, rgba(20,9,5,.82) 0%, rgba(20,9,5,.35) 34%, rgba(20,9,5,.05) 55%, rgba(20,9,5,.55) 100%); }
+
+  /* títulos */
+  .title { left: 84px; top: 268px; width: 920px; }
+  .kicker { font-size: 26px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: rgba(249,248,246,.7); margin-bottom: 22px; overflow: hidden; }
+  .kicker span { display: inline-block; }
+  .line { display: block; overflow: hidden; font-size: 112px; font-weight: 800; line-height: 1.0; letter-spacing: -0.025em; padding-bottom: 8px; }
+  .line .w { display: inline-block; margin-right: .22em; will-change: transform; }
+  .line .w.hl { color: var(--paper); position: relative; }
+  .mark { position: absolute; left: -6px; right: -6px; bottom: 4px; height: 18px; background: var(--terra); z-index: -1; transform-origin: 0 50%; }
+  .w.wrap { position: relative; z-index: 0; }
+
+  /* legenda */
+  #cap { left: 60px; width: 960px; top: 1452px; display: flex; justify-content: center; }
+  #capbox { background: rgba(22,10,6,.62); border-radius: 20px; padding: 14px 26px 16px; font-size: 40px; font-weight: 500; line-height: 1.25; text-align: center; max-width: 960px; }
+  #capbox span { transition: none; }
+
+  /* fechamento */
+  #end { left: 0; top: 0; width: 1080px; height: 1920px; }
+  #endlogo { left: 260px; top: 1040px; width: 560px; }
+  #url { left: 0; width: 1080px; top: 1222px; display: flex; justify-content: center; }
+  #url div { background: var(--paper); color: var(--deep); font-size: 38px; font-weight: 700; letter-spacing: -.005em; padding: 18px 34px; border-radius: 999px; }
+  #link { left: 0; width: 1080px; top: 1330px; display: flex; justify-content: center; align-items: center; gap: 14px; font-size: 32px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+  #link svg { width: 34px; height: 34px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="44" data-width="1080" data-height="1920">
+  <div id="bg" class="abs"></div>
+  <div id="bgphotos" class="abs" style="inset:0"></div>
+  <div id="bgshade" class="abs"></div>
+
+  <div id="cam" class="abs">
+    <div id="shadow" class="abs"></div>
+    <div id="stage" class="abs">
+      <div id="tablet" class="abs">
+        <div id="edge3" class="face" style="transform: translateZ(-12px)"></div>
+        <div id="edge2" class="face" style="transform: translateZ(-8px)"></div>
+        <div id="edge1" class="face" style="transform: translateZ(-4px)"></div>
+        <div id="back" class="face"><img src="media/logo-claro.webp" alt="" /></div>
+        <div id="front" class="face">
+          <div id="cam-dot" class="abs"></div>
+          <div id="screen" class="abs">
+            <div id="shots" class="abs" style="inset:0"></div>
+            <div id="finger" class="abs finger"></div>
+            <div id="ring" class="abs ring"></div>
+            <div id="glare" class="abs"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="hook" class="abs"><img src="media/gancho.webp" alt="" /><div id="hookshade" class="abs"></div></div>
+
+  <div id="titles" class="abs" style="inset:0"></div>
+
+  <div id="end" class="abs">
+    <img id="endlogo" class="abs" src="media/logo-claro.webp" alt="" />
+    <div id="url" class="abs"><div>quintadoslaranjaischales.com.br</div></div>
+    <div id="link" class="abs"><span>Link aqui</span><svg viewBox="0 0 24 24" fill="none" stroke="#F9F8F6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div>
+  </div>
+
+  <div id="cap" class="abs"><div id="capbox"></div></div>
+</div>
+<script>
+const S = STUDIO, C = window.CENA;
+const $ = (id) => document.getElementById(id);
+const seg = S.seg, mix = S.mix;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/* ---------- geometria ---------- */
+const K = 940 / 1440;               // px de captura (CSS desktop) -> px da tela do tablet
+const TC = { x: 540, y: 1009.5 };   // centro do tablet no quadro
+
+/* trilha de chaves: [[t, valor, ease]] com interpolação entre chaves */
+function track(t, keys) {
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) {
+    const [t1, v1, e] = keys[i];
+    if (t <= t1) { const [t0, v0] = keys[i - 1]; return mix(v0, v1, S.ease(e || 'power3.inOut')((t - t0) / (t1 - t0))); }
+  }
+  return keys[keys.length - 1][1];
+}
+
+/* ---------- tablet: chaves de movimento ---------- */
+const RY = [[0, 0], [6.15, 0], [7.5, -17], [9.35, -15], [10.4, 15, 'expo.inOut'], [13.5, 10], [14.3, 4], [18.25, 4],
+  [19.15, 364, 'expo.inOut'], [23.0, 362], [25.0, 360], [30.45, 360], [30.85, 345, 'expo.out'], [31.9, 346], [32.3, 373, 'expo.out'],
+  [33.3, 372], [33.7, 349, 'expo.out'], [35.2, 352], [36.5, 360], [39.1, 360], [40.3, 360]];
+const RX = [[0, 0], [6.15, 0], [7.5, 10], [9.35, 10], [10.4, 6], [18.25, 6], [19.15, 6], [25.0, 4], [30.45, 6], [35.2, 6],
+  [36.5, 28], [39.1, 26], [40.3, 9]];
+const RZ = [[0, 0], [6.15, 0], [7.5, -3], [9.35, -3], [10.4, 2], [18.25, 1], [19.15, -2], [25.0, 0], [30.45, 0], [30.85, -3, 'expo.out'],
+  [32.3, 3, 'expo.out'], [33.7, -2, 'expo.out'], [35.2, -1], [36.5, -5], [39.1, -4], [40.3, 0]];
+const SC = [[0, 1], [6.15, 1], [7.5, 0.95], [35.2, 0.95], [36.5, 0.86], [39.1, 0.86], [40.3, 0.6]];
+const TY = [[0, 0], [6.15, 0], [7.5, 10], [35.2, 10], [36.5, 50], [39.1, 40], [40.3, -262]];
+
+/* ---------- câmera: zoom em pontos da tela (coordenadas da captura) ---------- */
+const CAM_S = [[0, 1], [14.55, 1], [15.5, 1.2], [16.05, 1.2], [16.4, 1], [19.55, 1], [20.25, 1.22], [22.45, 1.22], [23.0, 1],
+  [25.45, 1], [26.3, 1.24], [29.9, 1.31], [30.5, 1]];
+const CAM_X = [[0, 720], [14.55, 720], [15.5, 430], [16.05, 470], [16.4, 720], [19.55, 720], [20.25, 720], [21.0, 760], [21.5, 920],
+  [22.45, 920], [23.0, 900], [25.45, 720], [26.3, 700], [29.9, 735], [30.5, 720]];
+const CAM_Y = [[0, 500], [14.55, 500], [15.5, 720], [16.05, 700], [16.4, 500], [19.55, 500], [20.25, 560], [21.0, 600], [21.5, 640],
+  [22.45, 660], [23.0, 760], [25.45, 500], [26.3, 520], [27.8, 540], [29.9, 555], [30.5, 500]];
+
+/* ---------- telas (capturas reais do site, layout desktop) ---------- */
+const SHOTS = {};
+['01-home-topo','02-home-faixa','07-chales-antes-do-toque','08-modal-chale','10-galeria-tour','11-barra-reserva','12-calendario',
+ '13-calendario-checkin','14-calendario-periodo','16-hospedes','17-pronto-para-buscar','18-resultados','18b-resultado-botao',
+ '19-reserva-opcoes','20-gastronomia','21-experiencias','22-como-chegar'].forEach((n) => {
+  const im = document.createElement('img'); im.className = 'shot'; im.src = 'media/' + n + '.jpg'; $('shots').appendChild(im); SHOTS[n] = im;
+});
+/* cada entrada: nome, início, fim, como entra (fade|slide|pop|up|cut), deslocamento de rolagem em px da captura */
+const SEQ = [
+  ['01-home-topo', 0, 9.62, 'cut'],
+  ['02-home-faixa', 9.6, 11.72, 'cut', (t) => 1988 * seg(t, 9.85, 1.8, 'power2.inOut')],
+  ['07-chales-antes-do-toque', 11.7, 13.75, 'cut'],
+  ['08-modal-chale', 13.45, 17.1, 'pop'],
+  ['10-galeria-tour', 16.7, 18.75, 'slide'],
+  ['11-barra-reserva', 18.7, 19.75, 'cut'],
+  ['12-calendario', 19.55, 20.75, 'fade'],
+  ['13-calendario-checkin', 20.58, 21.3, 'fade'],
+  ['14-calendario-periodo', 21.18, 22.0, 'fade'],
+  ['16-hospedes', 21.88, 22.5, 'fade'],
+  ['17-pronto-para-buscar', 22.38, 23.4, 'fade'],
+  ['18-resultados', 23.15, 24.75, 'up', (t) => 282 * seg(t, 23.95, 0.7, 'power2.inOut')],
+  ['18b-resultado-botao', 24.7, 25.7, 'cut'],
+  ['19-reserva-opcoes', 25.45, 30.9, 'fade'],
+  ['20-gastronomia', 30.62, 32.25, 'slide'],
+  ['21-experiencias', 31.98, 33.65, 'slide'],
+  ['22-como-chegar', 33.4, 35.7, 'slide'],
+  ['01-home-topo', 35.4, 44.1, 'fade'],
+];
+
+/* ---------- toques ---------- */
+const TAPS = [
+  { t: 13.3, x: 809, y: 567 },   // Ver detalhes (Laranja da Terra)
+  { t: 16.5, x: 756, y: 435 },   // Ver todas as fotos
+  { t: 19.4, x: 372, y: 895 },   // Check-in
+  { t: 20.5, x: 956, y: 607 },   // 15 jan
+  { t: 21.1, x: 743, y: 649 },   // 17 jan
+  { t: 21.8, x: 1030, y: 507 },  // + adulto
+  { t: 22.3, x: 997, y: 780 },   // Concluir
+  { t: 23.0, x: 1114, y: 882 },  // Buscar
+  { t: 25.3, x: 1208, y: 500 },  // Reservar
+  { t: 27.0, x: 710, y: 630 },   // Reservar online
+  { t: 29.1, x: 710, y: 518 },   // Reservar pelo WhatsApp
+];
+const SWIPES = [
+  { t0: 9.7, t1: 11.55, x: 1060, y0: 860, y1: 300 },
+  { t0: 23.85, t1: 24.65, x: 1240, y0: 800, y1: 560 },
+];
+window.__TAPS = TAPS; // o mixar.cjs usa os mesmos tempos
+
+/* ---------- títulos ---------- */
+const TITLES = [
+  { t0: 0.35, t1: 3.3, lines: [['Aquela', 'pausa'], ['na', 'serra']] },
+  { t0: 3.55, t1: 5.15, lines: [['Ficou', 'mais'], ['perto.']], hl: 'perto.' },
+  { t0: 6.2, t1: 9.3, kicker: 'Quinta dos Laranjais', lines: [['Agora', 'com'], ['site', 'próprio']], hl: 'próprio' },
+  { t0: 9.65, t1: 11.75, kicker: 'Chalés', lines: [['Onde', 'você'], ['vai', 'ficar?']] },
+  { t0: 11.95, t1: 14.25, kicker: 'Chalés', lines: [['Cada', 'chalé,'], ['em', 'detalhes']], hl: 'detalhes' },
+  { t0: 14.45, t1: 18.25, kicker: 'Fotos', lines: [['Fotos', 'e'], ['comodidades']], hl: 'comodidades' },
+  { t0: 18.75, t1: 22.95, kicker: 'Disponibilidade', lines: [['Escolha'], ['suas', 'datas']], hl: 'datas' },
+  { t0: 23.1, t1: 25.15, kicker: 'Disponibilidade', lines: [['Veja', 'o', 'que'], ['está', 'livre']], hl: 'livre' },
+  { t0: 25.4, t1: 30.3, kicker: 'Reserva', lines: [['Online', 'ou'], ['WhatsApp']], hl: 'WhatsApp', hlAt: 29.07 },
+  { t0: 30.55, t1: 31.4, kicker: 'E ainda', lines: [['E', 'ainda…']] },
+  { t0: 31.5, t1: 32.45, kicker: 'E ainda', lines: [['Restaurante']] },
+  { t0: 32.6, t1: 33.45, kicker: 'E ainda', lines: [['Experiências']] },
+  { t0: 33.6, t1: 34.95, kicker: 'E ainda', lines: [['Como', 'chegar']] },
+  { t0: 35.3, t1: 39.05, lines: [['Na', 'palma'], ['da', 'sua', 'mão']], hl: 'mão', hlAt: 38.5 },
+];
+TITLES.forEach((T) => {
+  const box = document.createElement('div'); box.className = 'abs title'; T.el = box; T.words = []; T.kel = null;
+  if (T.kicker) { const k = document.createElement('div'); k.className = 'kicker'; k.innerHTML = '<span>' + T.kicker + '</span>'; box.appendChild(k); T.kel = k.firstChild; }
+  T.lines.forEach((ws) => {
+    const ln = document.createElement('span'); ln.className = 'line';
+    ws.forEach((w) => {
+      const s = document.createElement('span'); s.className = 'w' + (w === T.hl ? ' wrap' : ''); s.textContent = w;
+      if (w === T.hl) { const m = document.createElement('span'); m.className = 'mark'; s.appendChild(m); T.mark = m; }
+      ln.appendChild(s); T.words.push(s);
+    });
+    box.appendChild(ln);
+  });
+  $('titles').appendChild(box);
+});
+
+/* ---------- fundo desfocado por trecho ---------- */
+const BGS = [['gancho.webp', -1, 5.6], ['01-home-topo.jpg', 5.0, 13.8], ['08-modal-chale.jpg', 13.4, 18.8], ['12-calendario.jpg', 18.5, 25.3],
+  ['19-reserva-opcoes.jpg', 25.2, 30.7], ['20-gastronomia.jpg', 30.5, 32.2], ['21-experiencias.jpg', 31.9, 33.6], ['22-como-chegar.jpg', 33.3, 35.6],
+  ['01-home-topo.jpg', 35.3, 45]];
+BGS.forEach((b) => { const im = document.createElement('img'); im.className = 'abs bgph'; im.src = 'media/' + b[0]; $('bgphotos').appendChild(im); b.push(im); });
+
+/* ---------- legendas: blocos de até ~7 palavras ---------- */
+const CHUNKS = [];
+C.linhas.forEach((l) => {
+  let cur = [];
+  l.palavras.forEach((p, i) => {
+    cur.push(p);
+    const brk = /[?,:]$/.test(p.w) || cur.length >= 7;
+    const last = i === l.palavras.length - 1;
+    if ((brk && l.palavras.length - i > 2) || last) { CHUNKS.push(cur); cur = []; }
+  });
+});
+// palavras da voz sem pontuação: recupera a pontuação do texto
+C.linhas.forEach((l) => {
+  const toks = l.texto.split(/\s+/); let k = 0;
+  l.palavras.forEach((p) => { while (k < toks.length && toks[k].replace(/[^\wÀ-ú]/g, '').toLowerCase() !== p.w.replace(/[^\wÀ-ú]/g, '').toLowerCase()) k++; if (k < toks.length) { p.w = toks[k]; k++; } });
+});
+const capbox = $('capbox');
+const capSpans = new Map();
+let capShown = null;
+
+/* ---------- render ---------- */
+function render(t) {
+  /* abertura */
+  const kb = 1.12 - 0.07 * seg(t, 0, 5.2, 'sine.inOut');
+  const shrink = seg(t, 4.95, 1.15, 'power3.inOut');
+  const hook = $('hook');
+  const insL = 70 * shrink, insT = 683.5 * shrink, insB = 583.5 * shrink, rad = 16 * shrink;
+  hook.style.clipPath = `inset(${insT}px ${insL}px ${insB}px ${insL}px round ${rad}px)`;
+  hook.querySelector('img').style.transform = `scale(${mix(kb, 0.62, shrink)})`;
+  $('hookshade').style.opacity = 1 - shrink;
+  hook.style.opacity = 1 - seg(t, 5.75, 0.4, 'power2.in');
+  hook.style.visibility = t > 6.2 ? 'hidden' : 'visible';
+
+  /* tablet */
+  const flo = seg(t, 6.15, 1.4, 'sine.inOut');
+  const fy = 9 * Math.sin(2 * Math.PI * t / 4.4) * flo;
+  const fry = 1.6 * Math.sin(2 * Math.PI * t / 5.6 + 1) * flo;
+  const frx = 1.1 * Math.sin(2 * Math.PI * t / 6.3 + 2) * flo;
+  const enter = seg(t, 5.3, 0.9, 'power3.out');
+  const sc = track(t, SC) * mix(1.04, 1, enter);
+  const ty = track(t, TY) + fy;
+  const ry = track(t, RY) + fry, rx = track(t, RX) + frx, rz = track(t, RZ);
+  const tab = $('tablet');
+  tab.style.transform = `translateY(${ty}px) scale(${sc}) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;
+  tab.style.opacity = t < 5.3 ? 0 : seg(t, 5.3, 0.6, 'power2.out');
+  const sh = $('shadow');
+  sh.style.top = (TC.y + 356 * sc + ty * 0.4 + 40) + 'px';
+  sh.style.transform = `scaleX(${sc * (1 - Math.abs(Math.sin(ry * Math.PI / 180)) * 0.3)}) scaleY(${1 - fy / 60})`;
+  sh.style.opacity = (t < 5.3 ? 0 : 0.85 * seg(t, 5.3, 0.8)) * (1 - 0.35 * seg(t, 35.2, 1.3));
+
+  /* câmera */
+  const s = track(t, CAM_S), px = track(t, CAM_X), py = track(t, CAM_Y);
+  const X = TC.x + (px - 720) * K * sc, Y = TC.y + ty + (py - 500) * K * sc;
+  const zf = clamp((s - 1) / 0.2, 0, 1);
+  const tx = (X + (540 - X) * zf) - X * s, tyc = (Y + (1075 - Y) * zf) - Y * s;
+  $('cam').style.transform = `translate(${tx}px, ${tyc}px) scale(${s})`;
+
+  /* telas */
+  for (const k in SHOTS) { SHOTS[k].style.opacity = 0; }
+  const seen = {};
+  for (const [n, a, b, how, scroll] of SEQ) {
+    if (t < a || t > b) continue;
+    const im = SHOTS[n];
+    const inp = how === 'cut' ? 1 : seg(t, a, how === 'slide' ? 0.5 : 0.3, how === 'slide' ? 'expo.out' : 'power2.out');
+    let x = 0, y = scroll ? -scroll(t) * K : 0, scl = 1;
+    if (how === 'slide') x = (1 - inp) * 940;
+    if (how === 'up') y += (1 - inp) * 60;
+    if (how === 'pop') scl = mix(0.965, 1, inp);
+    const op = (how === 'slide' || how === 'cut') ? 1 : inp;
+    // a mais recente fica por cima
+    im.style.zIndex = Math.round(a * 10);
+    if (seen[n] && +im.style.opacity >= op) continue;
+    seen[n] = 1;
+    im.style.opacity = op;
+    im.style.transform = `translate(${x}px, ${y}px) scale(${scl})`;
+    im.style.transformOrigin = '50% 40%';
+  }
+  // reflexo da tela acompanha o giro
+  $('glare').style.transform = `translateX(${(ry % 360) * 4}px)`;
+
+  /* dedo e toque */
+  const fing = $('finger'), ring = $('ring');
+  let fo = 0, fx = 0, fyy = 0, fs = 1, ro = 0, rs = 1;
+  for (const tp of TAPS) {
+    if (t > tp.t - 0.45 && t < tp.t + 0.6) {
+      fx = tp.x * K; fyy = tp.y * K;
+      fo = seg(t, tp.t - 0.45, 0.25, 'power2.out') * (1 - seg(t, tp.t + 0.2, 0.3, 'power2.in'));
+      fs = mix(1.25, 1, seg(t, tp.t - 0.45, 0.3, 'power3.out')) * (t < tp.t ? 1 : mix(0.8, 1, seg(t, tp.t, 0.25, 'power2.out')));
+      if (t >= tp.t) { const q = seg(t, tp.t, 0.55, 'expo.out'); ro = (1 - q) * 0.95; rs = mix(0.6, 2.4, q); }
+    }
+  }
+  for (const sw of SWIPES) {
+    if (t > sw.t0 - 0.3 && t < sw.t1 + 0.3) {
+      fx = sw.x * K; fyy = mix(sw.y0, sw.y1, seg(t, sw.t0, sw.t1 - sw.t0, 'power2.inOut')) * K;
+      fo = seg(t, sw.t0 - 0.3, 0.25) * (1 - seg(t, sw.t1, 0.3, 'power2.in')); fs = 1;
+    }
+  }
+  fing.style.left = fx + 'px'; fing.style.top = fyy + 'px'; fing.style.opacity = fo; fing.style.transform = `scale(${fs})`;
+  ring.style.left = fx + 'px'; ring.style.top = fyy + 'px'; ring.style.opacity = ro; ring.style.transform = `scale(${rs})`;
+
+  /* fundo */
+  for (const [, a, b, im] of BGS) {
+    const o = seg(t, a, 0.6, 'sine.inOut') * (1 - seg(t, b - 0.4, 0.6, 'sine.inOut'));
+    im.style.opacity = 0.34 * o;
+    im.style.transform = `translate(${-ry * 0.6 % 360}px, ${-ty * 0.25}px)`;
+  }
+
+  /* títulos: palavras sobem por trás da máscara da linha */
+  for (const T of TITLES) {
+    const vis = t > T.t0 - 0.05 && t < T.t1 + 0.4;
+    T.el.style.display = vis ? 'block' : 'none';
+    if (!vis) continue;
+    T.words.forEach((w, i) => {
+      const pin = seg(t, T.t0 + i * 0.07, 0.6, 'expo.out');
+      const pout = seg(t, T.t1 + i * 0.03, 0.32, 'power3.in');
+      w.style.transform = `translateY(${(1 - pin) * 115 - pout * 115}%)`;
+    });
+    if (T.kel) {
+      const pin = seg(t, T.t0 - 0.05, 0.5, 'expo.out'), pout = seg(t, T.t1, 0.3, 'power3.in');
+      T.kel.style.transform = `translateY(${(1 - pin) * 110 - pout * 110}%)`;
+    }
+    if (T.mark) {
+      const at = T.hlAt || T.t0 + 0.45;
+      T.mark.style.transform = `scaleX(${seg(t, at, 0.5, 'expo.out') * (1 - seg(t, T.t1, 0.3, 'power3.in'))})`;
+    }
+  }
+
+  /* fechamento */
+  const e1 = seg(t, 39.7, 0.8, 'expo.out'), e2 = seg(t, 40.1, 0.7, 'expo.out'), e3 = seg(t, 41.7, 0.6, 'expo.out');
+  $('end').style.display = t > 39.5 ? 'block' : 'none';
+  $('endlogo').style.opacity = e1; $('endlogo').style.transform = `translateY(${(1 - e1) * 40}px)`;
+  $('url').style.opacity = e2; $('url').style.transform = `translateY(${(1 - e2) * 40}px) scale(${mix(0.94, 1, e2)})`;
+  $('link').style.opacity = e3;
+  $('link').querySelector('svg').style.transform = `translateY(${6 * Math.sin(2 * Math.PI * (t - 41.7) / 1.1) * e3}px)`;
+
+  /* legenda */
+  let chunk = null;
+  for (const c of CHUNKS) { if (t >= c[0].t - 0.12 && t <= c[c.length - 1].e + 0.35) chunk = c; }
+  const cap = $('cap');
+  if (!chunk) { cap.style.opacity = 0; }
+  else {
+    if (capShown !== chunk) {
+      capbox.innerHTML = ''; capSpans.clear();
+      chunk.forEach((p, i) => { const sp = document.createElement('span'); sp.textContent = p.w + (i < chunk.length - 1 ? ' ' : ''); capbox.appendChild(sp); capSpans.set(p, sp); });
+      capShown = chunk;
+    }
+    const ci = seg(t, chunk[0].t - 0.12, 0.2, 'power2.out');
+    cap.style.opacity = ci;
+    cap.style.transform = `translateY(${(1 - ci) * 14}px)`;
+    chunk.forEach((p) => { capSpans.get(p).style.opacity = t >= p.t - 0.04 ? 1 : 0.42; });
+  }
+}
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = S.play(render, { loop: false });
+</script>
+</body>
+</html>
