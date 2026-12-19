@@ -904,7 +904,7 @@ for (const key of Content.chaletOrder) {
   }
 }
 
-// /politica-de-privacidade e /termos-de-uso: páginas legais enxutas, com sumário fixo ao lado do texto.
+// /politica-de-privacidade e /termos-de-uso: banner como o da Casa PraiaMar e texto numa coluna centralizada.
 {
   const share = Share.pages.find((entry) => entry.id === 'quinta-dos-laranjais');
   const message = 'Olá! Tenho uma dúvida sobre privacidade ou sobre os termos de uso do site da Quinta dos Laranjais.';
@@ -920,34 +920,48 @@ for (const key of Content.chaletOrder) {
     if (item && item.h) return `<h3>${esc(item.h)}</h3>`;
     return `<p>${inline(item)}</p>`;
   };
-  const number = (index) => String(index + 1).padStart(2, '0');
-  const legal = ({ P, file, url, name, eyebrow, imageName, imageAlt, other }) => {
-    const src = `assets/performance/${imageName}-960.webp`;
-    const [width, height] = webpSize(src);
-    const image = { src: `/${src}`, srcset: `/assets/performance/${imageName}-480.webp 480w, /${src} ${width}w`, alt: imageAlt, width, height };
-    const body = `${hero({ image, crumbs: [['Início', '/'], [name, url]], eyebrow, title: name, lead: P.lead, modifier: 'compact' })}
+  const legal = ({ P, file, url, name, imageName, imageAlt, other }) => {
+    const base = `assets/performance/${imageName}`;
+    const [width, height] = webpSize(`${base}-1600.webp`);
+    const image = { src: `/${base}-1600.webp`, srcset: `/${base}-480.webp 480w, /${base}-960.webp 960w, /${base}-1600.webp ${width}w`, alt: imageAlt, width, height };
+    // Banner como o das páginas internas da Casa PraiaMar: foto em largura total, título único em caixa alta,
+    // centralizado na parte de baixo, e o botão redondo de rolar.
+    const body = `<section class="cp-hero cp-hero--banner" data-site-hero aria-labelledby="cp-title" data-motion-scope>
+        ${heroPicture(image)}
+        <span class="cp-hero-shade" aria-hidden="true"></span>
+        <div class="cp-hero-inner">
+          <h1 id="cp-title" data-motion="lines" data-motion-delay="400">${esc(name)}</h1>
+        </div>
+        <a class="cp-hero-scroll" href="#texto" aria-label="Rolar para o texto" data-motion="fade" data-motion-delay="900">
+          <svg viewBox="0 0 16 24" width="14" height="21" aria-hidden="true"><rect x="1" y="1" width="14" height="22" rx="7" /><path class="cp-hero-wheel" d="M8 5.5v3.5" /></svg>
+        </a>
+      </section>
 
-      <div class="cp-section cp-legal" data-motion-scope>
-        <div class="cp-wrap cp-legal-grid">
-          <nav class="cp-legal-index" aria-labelledby="cp-legal-index-title" data-motion="fade">
-            <p id="cp-legal-index-title" class="cp-legal-label">Nesta página</p>
-            <ol>
-              ${P.sections.map((section, index) => `<li><a href="#${section.id}"><span aria-hidden="true">${number(index)}</span>${esc(section.title)}</a></li>`).join('\n              ')}
-            </ol>
-          </nav>
-          <div class="cp-legal-body">
-            <p class="cp-legal-intro" data-motion="fade">${esc(P.intro)}</p>
-            ${P.sections.map((section, index) => `<section class="cp-legal-section" id="${section.id}" aria-labelledby="${section.id}-titulo">
-              <h2 id="${section.id}-titulo"><span class="cp-legal-number" aria-hidden="true">${number(index)}</span>${esc(section.title)}</h2>
-              ${section.blocks.map(block).join('\n              ')}
-            </section>`).join('\n            ')}
-            <aside class="cp-legal-contact" aria-labelledby="cp-legal-contact-title">
-              <p id="cp-legal-contact-title" class="cp-legal-label">Fale com a gente</p>
-              <p>Dúvidas, pedidos sobre os seus dados ou qualquer outro assunto: WhatsApp <a href="${esc(waLink)}" target="_blank" rel="noopener noreferrer">${esc(B.telephoneDisplay)}<span class="sr-only"> (abre em nova aba)</span></a>, todos os dias, das 8h às 22h.</p>
-              <p>${esc(B.legalName)} · CNPJ ${esc(B.taxId)} · ${esc(B.streetAddress)}, ${esc(B.locality)} – ${esc(B.region)}, CEP ${esc(B.postalCode)}</p>
-            </aside>
-            <p class="cp-note cp-updated">Atualizado em <time datetime="${Content.legalUpdated.iso}">${Content.legalUpdated.label}</time></p>
-            <p class="cp-legal-other"><a class="cp-text-link" href="${other[1]}">${esc(other[0])}${icon('arrow')}</a></p>
+      <div class="cp-section cp-legal" id="texto" data-motion-scope>
+        <div class="cp-legal-body">
+          <p class="cp-legal-intro" data-motion="fade">${esc(P.intro)}</p>
+          ${P.sections.map((section) => `<section class="cp-legal-section" id="${section.id}" aria-labelledby="${section.id}-titulo">
+            <h2 id="${section.id}-titulo">${esc(section.title)}</h2>
+            ${section.blocks.map(block).join('\n            ')}
+          </section>`).join('\n          ')}
+          <aside class="cp-legal-contact" aria-labelledby="cp-legal-contact-title">
+            <div class="cp-legal-contact-main">
+              <div>
+                <h2 id="cp-legal-contact-title">Fale com a gente</h2>
+                <p>Dúvidas sobre estes textos ou pedidos sobre os seus dados: respondemos pelo WhatsApp, todos os dias, das 8h às 22h.</p>
+              </div>
+              ${waButton(message)}
+            </div>
+            <dl class="cp-legal-contact-facts">
+              <div><dt>Razão social</dt><dd>${esc(B.legalName)}</dd></div>
+              <div><dt>CNPJ</dt><dd>${esc(B.taxId)}</dd></div>
+              <div><dt>WhatsApp</dt><dd><a href="${esc(waLink)}" target="_blank" rel="noopener noreferrer">${esc(B.telephoneDisplay)}<span class="sr-only"> (abre em nova aba)</span></a></dd></div>
+              <div><dt>Endereço</dt><dd>${esc(B.streetAddress)}, ${esc(B.locality)} – ${esc(B.region)}, CEP ${esc(B.postalCode)}</dd></div>
+            </dl>
+          </aside>
+          <div class="cp-legal-end">
+            <p class="cp-note">Atualizado em <time datetime="${Content.legalUpdated.iso}">${Content.legalUpdated.label}</time></p>
+            <a class="cp-text-link" href="${other[1]}">${esc(other[0])}${icon('arrow')}</a>
           </div>
         </div>
       </div>`;
@@ -964,12 +978,12 @@ for (const key of Content.chaletOrder) {
 
   legal({
     P: Content.privacyPage, file: 'politica-de-privacidade.html', url: '/politica-de-privacidade', name: 'Política de privacidade',
-    eyebrow: 'Privacidade e LGPD', imageName: 'faq-chale-02', imageAlt: 'Varanda de chalé da Quinta dos Laranjais com redes e jardim',
+    imageName: 'faq-chale-02', imageAlt: 'Varanda de chalé da Quinta dos Laranjais com redes e jardim',
     other: ['Ler os Termos de uso', '/termos-de-uso']
   });
   legal({
     P: Content.termsPage, file: 'termos-de-uso.html', url: '/termos-de-uso', name: 'Termos de uso',
-    eyebrow: 'Regras do site', imageName: 'faq-chale-01', imageAlt: 'Chalé rústico da Quinta dos Laranjais com varanda, rede e jardim ao entardecer',
+    imageName: 'faq-chale-01', imageAlt: 'Chalé rústico da Quinta dos Laranjais com varanda, rede e jardim ao entardecer',
     other: ['Ler a Política de privacidade', '/politica-de-privacidade']
   });
 }

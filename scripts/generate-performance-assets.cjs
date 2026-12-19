@@ -27,8 +27,10 @@ const jobs = [
   ['assets/about/location-citrus-watercolor.png', 'location-citrus-768.webp', 768, 74],
   ['assets/faq/faq-chale-01.png', 'faq-chale-01-480.webp', 480, 72],
   ['assets/faq/faq-chale-01.png', 'faq-chale-01-960.webp', 960, 74],
+  ['assets/faq/faq-chale-01.png', 'faq-chale-01-1600.webp', 1600, 76], // banner dos termos de uso
   ['assets/faq/faq-chale-02.png', 'faq-chale-02-480.webp', 480, 72],
   ['assets/faq/faq-chale-02.png', 'faq-chale-02-960.webp', 960, 74],
+  ['assets/faq/faq-chale-02.png', 'faq-chale-02-1600.webp', 1600, 76], // banner da política de privacidade
   ['assets/faq/faq-chale-03.png', 'faq-chale-03-480.webp', 480, 72],
   ['assets/faq/faq-chale-03.png', 'faq-chale-03-960.webp', 960, 74],
   ['assets/footer/moldura-botanica-chale.png', 'footer-botanico-480.webp', 480, 72],

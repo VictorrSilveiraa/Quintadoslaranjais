@@ -308,7 +308,6 @@ const legalUpdated = { iso: '2026-12-19', label: '19 de dezembro de 2026' };
 const privacyPage = {
   title: 'Política de privacidade | Quinta dos Laranjais Chalés',
   description: 'Como a Quinta dos Laranjais Chalés trata seus dados no site, no WhatsApp e na reserva, conforme a LGPD: o que coletamos, para quê, com quem e seus direitos.',
-  lead: 'Como cuidamos dos seus dados no site, no WhatsApp e na sua reserva.',
   intro: 'Esta política explica, em linguagem simples, quais dados pessoais a Quinta dos Laranjais Chalés trata, por que, com quem compartilha e como você pode exercer os seus direitos, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).',
   sections: [
     {
@@ -442,7 +441,6 @@ const privacyPage = {
 const termsPage = {
   title: 'Termos de uso | Quinta dos Laranjais Chalés',
   description: 'Regras de uso do site da Quinta dos Laranjais Chalés: valores de referência, como funcionam as reservas, conteúdo, links externos e responsabilidades.',
-  lead: 'As regras para usar o site e reservar a sua estadia com tranquilidade.',
   intro: 'Estes termos explicam como funciona o site da Quinta dos Laranjais Chalés, em Viçosa do Ceará, e o que esperar ao usá-lo para conhecer os chalés e reservar. Ao navegar pelo site, você concorda com eles.',
   sections: [
     {
