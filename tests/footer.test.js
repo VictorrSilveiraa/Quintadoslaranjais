@@ -52,9 +52,10 @@ test('links do rodapé reutilizam os destinos e os diálogos existentes', () => 
   const footerEnd = html.indexOf('</footer>', footerStart);
   const footer = html.slice(footerStart, footerEnd);
 
-  for (const anchor of ['#inicio', '#acomodacoes', '#avaliacoes', '#localizacao', '#faq', '/como-chegar', '/chales', '/contato']) {
+  for (const anchor of ['#inicio', '#acomodacoes', '#avaliacoes', '#localizacao', '#faq', '/como-chegar', '/contato']) {
     assert.match(footer, new RegExp(`href="${anchor.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
   }
+  assert.doesNotMatch(footer, /Todos os chalés/);
   for (const chalet of ['lima', 'tangerina', 'terra', 'beija-flor', 'bromelia']) {
     assert.match(footer, new RegExp(`class="[^"]*chalet-details-button[^"]*"[^>]*data-chalet="${chalet}"`));
   }
