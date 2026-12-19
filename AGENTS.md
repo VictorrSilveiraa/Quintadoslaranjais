@@ -212,6 +212,7 @@ Os HTMLs usam query strings como `?v=20261218-css-enxuto`. Ao alterar CSS/JS car
 ## SEO
 
 - `js/site-config.js` → `publicOrigin` é o endereço público. Canônicas, `og:url`, `og:image`, `sitemap.xml` e `robots.txt` usam essa origem; `tests/site-seo.test.js` aponta o que precisa mudar junto se vier domínio próprio.
+- Endereços limpos (desde 2026-12-19): `vercel.json` tem `cleanUrls`, então o visitante vê `/experiencias`, `/busca?…` e `/` (nunca `.html` nem `index.html`). Links internos, canônicas e sitemap usam esses caminhos absolutos; `SiteConfig.routes` guarda os endereços e `SiteConfig.pages` continua com os nomes dos arquivos. `serve-lan.cjs` imita a Vercel (serve `/contato` e redireciona `/contato.html`). Destinos de rewrite vão sem `.html`, senão dão 404.
 - `busca.html` é `noindex` e sem canônica de propósito (resultado depende das datas).
 - Página nova indexável: canônica + Open Graph (imagem 1200×630 em `assets/og/`) + entrada no `sitemap.xml`.
 - Prévias de compartilhamento (D037): `js/share-pages.js` é a fonte única dos banners, dos endereços curtos e dos textos. Depois de mudar algo ali (ou uma foto usada por um banner), suba `imageVersion` e rode `node scripts/generate-share.cjs` (precisa do sharp e de Chrome/Edge); `tests/share-pages.test.js` confere páginas, imagens, `vercel.json` e servidor local.
