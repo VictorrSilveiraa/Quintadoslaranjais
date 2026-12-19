@@ -229,8 +229,8 @@ function heroPicture({ src, srcset, alt, width, height }) {
   return `<picture class="cp-hero-media" data-motion="photo"><img src="${src}"${srcset ? ` srcset="${srcset}" sizes="100vw"` : ''} alt="${esc(alt)}" width="${width}" height="${height}" fetchpriority="high" decoding="async" /></picture>`;
 }
 
-function hero({ image, crumbs, eyebrow, title, lead, actions = '' }) {
-  return `<section class="cp-hero" data-site-hero aria-labelledby="cp-title" data-motion-scope>
+function hero({ image, crumbs, eyebrow, title, lead, actions = '', modifier = '' }) {
+  return `<section class="cp-hero${modifier ? ` cp-hero--${modifier}` : ''}" data-site-hero aria-labelledby="cp-title" data-motion-scope>
         ${heroPicture(image)}
         <span class="cp-hero-shade" aria-hidden="true"></span>
         <div class="cp-hero-inner">
@@ -900,6 +900,76 @@ for (const key of Content.chaletOrder) {
       message, body
     }));
   }
+}
+
+// /politica-de-privacidade e /termos-de-uso: páginas legais enxutas, com sumário fixo ao lado do texto.
+{
+  const share = Share.pages.find((entry) => entry.id === 'quinta-dos-laranjais');
+  const message = 'Olá! Tenho uma dúvida sobre privacidade ou sobre os termos de uso do site da Quinta dos Laranjais.';
+  const waLink = whatsapp(message);
+  // Escapa o texto e troca [texto](endereço) por link; o endereço "whatsapp" vira o link do WhatsApp.
+  const inline = (text) => esc(text).replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, label, href) => {
+    const target = href === 'whatsapp' ? waLink : href;
+    const external = /^https?:/.test(target);
+    return `<a href="${esc(target)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${label}${external ? '<span class="sr-only"> (abre em nova aba)</span>' : ''}</a>`;
+  });
+  const block = (item) => {
+    if (Array.isArray(item)) return `<ul>${item.map((entry) => `<li>${inline(entry)}</li>`).join('')}</ul>`;
+    if (item && item.h) return `<h3>${esc(item.h)}</h3>`;
+    return `<p>${inline(item)}</p>`;
+  };
+  const number = (index) => String(index + 1).padStart(2, '0');
+  const legal = ({ P, file, url, name, eyebrow, imageName, imageAlt, other }) => {
+    const src = `assets/performance/${imageName}-960.webp`;
+    const [width, height] = webpSize(src);
+    const image = { src: `/${src}`, srcset: `/assets/performance/${imageName}-480.webp 480w, /${src} ${width}w`, alt: imageAlt, width, height };
+    const body = `${hero({ image, crumbs: [['Início', '/'], [name, url]], eyebrow, title: name, lead: P.lead, modifier: 'compact' })}
+
+      <div class="cp-section cp-legal" data-motion-scope>
+        <div class="cp-wrap cp-legal-grid">
+          <nav class="cp-legal-index" aria-labelledby="cp-legal-index-title" data-motion="fade">
+            <p id="cp-legal-index-title" class="cp-legal-label">Nesta página</p>
+            <ol>
+              ${P.sections.map((section, index) => `<li><a href="#${section.id}"><span aria-hidden="true">${number(index)}</span>${esc(section.title)}</a></li>`).join('\n              ')}
+            </ol>
+          </nav>
+          <div class="cp-legal-body">
+            <p class="cp-legal-intro" data-motion="fade">${esc(P.intro)}</p>
+            ${P.sections.map((section, index) => `<section class="cp-legal-section" id="${section.id}" aria-labelledby="${section.id}-titulo">
+              <h2 id="${section.id}-titulo"><span class="cp-legal-number" aria-hidden="true">${number(index)}</span>${esc(section.title)}</h2>
+              ${section.blocks.map(block).join('\n              ')}
+            </section>`).join('\n            ')}
+            <aside class="cp-legal-contact" aria-labelledby="cp-legal-contact-title">
+              <p id="cp-legal-contact-title" class="cp-legal-label">Fale com a gente</p>
+              <p>Dúvidas, pedidos sobre os seus dados ou qualquer outro assunto: WhatsApp <a href="${esc(waLink)}" target="_blank" rel="noopener noreferrer">${esc(B.telephoneDisplay)}<span class="sr-only"> (abre em nova aba)</span></a>, todos os dias, das 8h às 22h.</p>
+              <p>${esc(B.name)} · ${esc(B.streetAddress)}, ${esc(B.locality)} – ${esc(B.region)}, CEP ${esc(B.postalCode)}</p>
+            </aside>
+            <p class="cp-note cp-updated">Atualizado em <time datetime="${Content.legalUpdated.iso}">${Content.legalUpdated.label}</time></p>
+            <p class="cp-legal-other"><a class="cp-text-link" href="${other[1]}">${esc(other[0])}${icon('arrow')}</a></p>
+          </div>
+        </div>
+      </div>`;
+    generated.push(page({
+      file, url, title: P.title, description: P.description,
+      ogImage: share.image, ogAlt: share.alt, heroImage: { src: image.src, srcset: image.srcset },
+      jsonld: [
+        { '@type': 'WebPage', '@id': `${origin}${url}#pagina`, url: `${origin}${url}`, name: P.title, inLanguage: 'pt-BR', dateModified: Content.legalUpdated.iso, about: { '@id': businessId }, isPartOf: { '@id': websiteId } },
+        businessRef(), breadcrumb([['Início', '/'], [name, url]])
+      ],
+      message, body, bodyClass: 'legal-page'
+    }));
+  };
+
+  legal({
+    P: Content.privacyPage, file: 'politica-de-privacidade.html', url: '/politica-de-privacidade', name: 'Política de privacidade',
+    eyebrow: 'Privacidade e LGPD', imageName: 'faq-chale-02', imageAlt: 'Varanda de chalé da Quinta dos Laranjais com redes e jardim',
+    other: ['Ler os Termos de uso', '/termos-de-uso']
+  });
+  legal({
+    P: Content.termsPage, file: 'termos-de-uso.html', url: '/termos-de-uso', name: 'Termos de uso',
+    eyebrow: 'Regras do site', imageName: 'faq-chale-01', imageAlt: 'Chalé rústico da Quinta dos Laranjais com varanda, rede e jardim ao entardecer',
+    other: ['Ler a Política de privacidade', '/politica-de-privacidade']
+  });
 }
 
 // /guia e /guia/<slug>: estrutura do blog. Enquanto todos os posts forem rascunho, o índice também fica noindex.

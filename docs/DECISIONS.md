@@ -341,3 +341,9 @@ Consequência: página nova indexável entra pelo gerador (ou ganha canônica, O
 
 ### D039 (revisão) — `/perguntas-frequentes` sem links internos
 Pedido do dono: a página existe só como conteúdo para SEO/GEO, os visitantes usam a FAQ da home. Menu e rodapé apontam para `/#faq`; nenhuma página linka para `/perguntas-frequentes` (teste em `tests/geo.test.js`). Ela segue no sitemap, no `llms.txt` e com `FAQPage`. Páginas novas: não linkar para ela.
+
+## D040 — Política de privacidade e Termos de uso (2026-12-19)
+
+A pedido do Victor, os dois links do rodapé (antes `data-footer-placeholder`, sem destino) levam a páginas geradas: `/politica-de-privacidade` e `/termos-de-uso`. Textos em `scripts/page-content.cjs` (`privacyPage`, `termsPage`, data em `legalUpdated`), montagem em `scripts/generate-pages.cjs`, estilo `.cp-legal-*` em `css/conteudo.css`: foto de topo baixa (`cp-hero--compact`), sumário fixo ao lado do texto, seções numeradas e um bloco de contato no fim. Indexáveis e no sitemap.
+
+O conteúdo descreve só o que o site faz de fato (conferido no código): sem cookies nem analytics; `sessionStorage` só na transição da busca; dados que passam por Vercel, Hospedin/HotelLink, Geoapify (rota), OpenFreeMap/unpkg (mapa), Open-Meteo (temperatura, com as coordenadas da Quinta) e WhatsApp. Direitos da LGPD pelo WhatsApp, resposta em até 15 dias. Pendente com o dono (TODO_DONO em `page-content.cjs`): razão social/CNPJ e, se houver, o encarregado de dados. Mudou um serviço externo, a coleta de dados ou as condições de reserva? Atualize os textos, `legalUpdated` e rode o gerador.

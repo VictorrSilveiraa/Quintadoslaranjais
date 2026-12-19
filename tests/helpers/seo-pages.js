@@ -6,7 +6,7 @@ const root = path.join(__dirname, '..', '..');
 
 /** Páginas geradas por scripts/generate-pages.cjs (relativas à raiz). */
 function generated() {
-  const files = ['chales.html', 'como-chegar.html', 'o-que-fazer-em-vicosa-do-ceara.html', 'perguntas-frequentes.html', 'informacoes-e-politicas.html', 'reservas.html', 'guia.html'];
+  const files = ['chales.html', 'como-chegar.html', 'o-que-fazer-em-vicosa-do-ceara.html', 'perguntas-frequentes.html', 'informacoes-e-politicas.html', 'reservas.html', 'politica-de-privacidade.html', 'termos-de-uso.html', 'guia.html'];
   for (const folder of ['chales', 'guia']) {
     for (const name of fs.readdirSync(path.join(root, folder))) if (name.endsWith('.html')) files.push(`${folder}/${name}`);
   }

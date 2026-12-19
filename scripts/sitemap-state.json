@@ -1,62 +1,70 @@
 {
   "/": {
-    "hash": "f9f501bc70f05ee919161e0ed3b790e0493bd5c0",
+    "hash": "cf55b4574d936b2619f8854861d9ea07dc3fe5d3",
     "lastmod": "2026-12-19"
   },
   "/experiencias": {
-    "hash": "1bbc3703e86c6ccea4cace286cd55c1db4b20be6",
+    "hash": "f94d5b85ff46fb7a77c18b7ca0543e5ba5a36c68",
     "lastmod": "2026-12-19"
   },
   "/gastronomia": {
-    "hash": "3485969a34c741aa623e35ada5c51ec71b1bd643",
+    "hash": "a00f9c29a9c85a38326680ddfecc04a770d1ddc4",
     "lastmod": "2026-12-19"
   },
   "/contato": {
-    "hash": "82246d4f90fff0148de057443cb5858e0b54a0b0",
+    "hash": "ec269f4645a19f5877ce827583f3cc9baf6f4f2d",
     "lastmod": "2026-12-19"
   },
   "/chales/laranja-da-terra": {
-    "hash": "bf6870d3858aa562c7321232046cd5522e26fefb",
+    "hash": "7b883d8a5c92ec12f64a20f12bed11f1c82d2c7a",
     "lastmod": "2026-12-19"
   },
   "/chales/laranja-lima": {
-    "hash": "bd9d27d16365490234bdf8bdd3ccba57f76807eb",
+    "hash": "4bd74ed9e8a1ac1aabe147567a18da9b4e2b1858",
     "lastmod": "2026-12-19"
   },
   "/chales/tangerina": {
-    "hash": "ae6087ee8f573a0ed994f0a1af8387c0339252ce",
+    "hash": "18ad2e2164cdedaa874570110386ea338403bc0c",
     "lastmod": "2026-12-19"
   },
   "/chales/beija-flor": {
-    "hash": "746b6677b0f38d059ca7386ecdb9d8779ff6742d",
+    "hash": "1303d0e84138a7b8078c9cbb0485a0f00067c0a1",
     "lastmod": "2026-12-19"
   },
   "/chales/bromelia": {
-    "hash": "911eeebc24fbf690ae300fc42c94bd85a9e06b92",
+    "hash": "f0b8d459db12c8a7b9365e888cc5019b54c9ad5f",
     "lastmod": "2026-12-19"
   },
   "/chales": {
-    "hash": "8ef84b0d626bfad4a176e05daba3bde2eef0b41d",
+    "hash": "82696c63ca3dacff42e9f05d04c369610a3e3d70",
     "lastmod": "2026-12-19"
   },
   "/como-chegar": {
-    "hash": "2246726f7f629d6d7912e605db5c49e46ae3b0b3",
+    "hash": "6897a0582436d0892ab5e3e38d1a97316483ed78",
     "lastmod": "2026-12-19"
   },
   "/o-que-fazer-em-vicosa-do-ceara": {
-    "hash": "d0cead458109643decd8c0652396ce6cf268529b",
+    "hash": "c856f585c6d103aa6141b9ea5dd09b2a6b7613a6",
     "lastmod": "2026-12-19"
   },
   "/perguntas-frequentes": {
-    "hash": "6bace0443cb83b37845d55b539e7c60b85f3b57e",
+    "hash": "68c7e7dbbfc43cf40738ae9be81ee9cd709b1695",
     "lastmod": "2026-12-19"
   },
   "/informacoes-e-politicas": {
-    "hash": "3669c50bbcccc4d01f4ff54dcb09a26a0303c09b",
+    "hash": "168baae12e261a08152dc7d4e82d92af8230a788",
     "lastmod": "2026-12-19"
   },
   "/reservas": {
-    "hash": "4a691ade6c154f3b731c1c44e83aeb70c453246c",
+    "hash": "f68e1d67bdff383c6ec12092df33427e1b89df80",
+    "lastmod": "2026-12-19"
+  },
+  "/politica-de-privacidade": {
+    "hash": "ef2bbfd06978c9288044d1c6e0d2d99dd2185c0e",
+    "lastmod": "2026-12-19"
+  },
+  "/termos-de-uso": {
+    "hash": "459a17c3938b9a2ddc8c5b9173e5a5fad06b669a",
     "lastmod": "2026-12-19"
   }
 }

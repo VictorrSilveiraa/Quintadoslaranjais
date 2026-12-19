@@ -73,6 +73,7 @@
 
   const externalOrigins = Object.freeze({
     airbnb: 'https://www.airbnb.com.br',
+    anpd: 'https://www.gov.br',
     bookingEngine: 'https://book.securebookings.net',
     geoapifyApi: 'https://api.geoapify.com',
     geoapifyWebsite: 'https://www.geoapify.com',

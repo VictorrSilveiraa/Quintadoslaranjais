@@ -22,7 +22,7 @@
 
 ### Estrutura de pastas (desde 2026-12-18, D036)
 
-- Raiz: só as páginas (`index.html`, `busca.html`, `experiencias.html`, `gastronomia.html`, `contato.html`, `404.html` e as geradas `chales.html`, `como-chegar.html`, `o-que-fazer-em-vicosa-do-ceara.html`, `perguntas-frequentes.html`, `guia.html`), as pastas geradas `chales/` e `guia/`, `favicon.ico`, `site.webmanifest`, a chave do IndexNow (`<chave>.txt`), `robots.txt`, `sitemap.xml` e configuração (`vercel.json`, `.vercelignore`, `package.json`, `serve-lan.cjs`).
+- Raiz: só as páginas (`index.html`, `busca.html`, `experiencias.html`, `gastronomia.html`, `contato.html`, `404.html` e as geradas `chales.html`, `como-chegar.html`, `o-que-fazer-em-vicosa-do-ceara.html`, `perguntas-frequentes.html`, `guia.html`, `politica-de-privacidade.html`, `termos-de-uso.html`), as pastas geradas `chales/` e `guia/`, `favicon.ico`, `site.webmanifest`, a chave do IndexNow (`<chave>.txt`), `robots.txt`, `sitemap.xml` e configuração (`vercel.json`, `.vercelignore`, `package.json`, `serve-lan.cjs`).
 - `css/` — todas as folhas de estilo (inclusive `reviews.css`, `search-loading.css`, `footer.css`).
 - `js/` — todos os scripts do navegador.
 - `server/` — código só de servidor (Hospedin, disponibilidade). Vai no deploy porque as funções o importam, mas o `vercel.json` redireciona `/server/*` para a 404 e o servidor local não o entrega.
@@ -44,7 +44,7 @@ Depois de iniciar o servidor, abrir `http://localhost:8765/`.
 
 ## Estado dos testes
 
-Em 2026-12-19: 518 testes, 513 passando, 5 ignorados (dependem de navegador/credenciais), 0 falhando. Uma falha nova é regressão: investigue antes de ajustar o teste.
+Em 2026-12-19: 528 testes, 523 passando, 5 ignorados (dependem de navegador/credenciais), 0 falhando. Uma falha nova é regressão: investigue antes de ajustar o teste.
 
 ## Identidade visual — preservar
 

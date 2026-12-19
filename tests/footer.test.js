@@ -24,8 +24,8 @@ test('a landing page termina com um rodapé editorial completo e acessível', ()
   assert.match(html, /href="https:\/\/www\.instagram\.com\/quintadoslaranjaischales"/);
   assert.doesNotMatch(html, /data-footer-placeholder="instagram"/);
   assert.match(html, /data-footer-placeholder="airbnb"/);
-  assert.match(html, /data-footer-placeholder="privacy"/);
-  assert.match(html, /data-footer-placeholder="terms"/);
+  assert.match(html, /<a class="site-footer-link" href="\/politica-de-privacidade">Política de privacidade<\/a>/);
+  assert.match(html, /<a class="site-footer-link" href="\/termos-de-uso">Termos de uso<\/a>/);
 });
 
 test('todas as páginas usam o rodapé editorial como padrão', () => {

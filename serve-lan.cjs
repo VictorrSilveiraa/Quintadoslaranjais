@@ -21,6 +21,8 @@ const files = new Set([
   'perguntas-frequentes.html',
   'informacoes-e-politicas.html',
   'reservas.html',
+  'politica-de-privacidade.html',
+  'termos-de-uso.html',
   'guia.html',
   '404.html',
   'site.webmanifest',

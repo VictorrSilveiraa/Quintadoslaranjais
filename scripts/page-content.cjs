@@ -299,4 +299,247 @@ const posts = [
   }
 ];
 
-module.exports = { updated, policiesPage, reservationsPage, chalets, chaletOrder, chaletsPage, howToGet, guide, faq, posts };
+// Páginas legais (/politica-de-privacidade e /termos-de-uso). Descrevem só o que o site faz de fato (sem cookies,
+// sem analytics; serviços externos conferidos no código em 2026-12-19). Formato de cada seção:
+//   texto = parágrafo · array = lista · { h: '...' } = subtítulo · [texto](/endereço) = link.
+// TODO_DONO: razão social e CNPJ (se houver) e, se for o caso, o nome do encarregado de dados (LGPD, art. 41).
+const legalUpdated = { iso: '2026-12-19', label: '19 de dezembro de 2026' };
+
+const privacyPage = {
+  title: 'Política de privacidade | Quinta dos Laranjais Chalés',
+  description: 'Como a Quinta dos Laranjais Chalés trata seus dados no site, no WhatsApp e na reserva, conforme a LGPD: o que coletamos, para quê, com quem e seus direitos.',
+  lead: 'Como cuidamos dos seus dados no site, no WhatsApp e na sua reserva.',
+  intro: 'Esta política explica, em linguagem simples, quais dados pessoais a Quinta dos Laranjais Chalés trata, por que, com quem compartilha e como você pode exercer os seus direitos, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).',
+  sections: [
+    {
+      id: 'em-poucas-palavras', title: 'Em poucas palavras',
+      blocks: [[
+        'O site não tem cadastro, login nem formulário de dados pessoais.',
+        'Não usamos cookies de rastreamento, de publicidade nem ferramentas de análise de visitas.',
+        'Não vendemos nem alugamos dados pessoais.',
+        'Usamos os seus dados para responder você, cuidar da reserva e cumprir a lei.',
+        'Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento pelo WhatsApp.'
+      ]]
+    },
+    {
+      id: 'quem-cuida-dos-seus-dados', title: 'Quem cuida dos seus dados',
+      blocks: [
+        'A controladora dos dados é a Quinta dos Laranjais Chalés, Sítio Tabatinga, S/N, Zona Rural, Viçosa do Ceará – CE, CEP 62300-000. Para qualquer assunto sobre privacidade, fale com a gente pelo [WhatsApp +55 (88) 99927-9960](whatsapp), todos os dias, das 8h às 22h.'
+      ]
+    },
+    {
+      id: 'dados-que-tratamos', title: 'Quais dados tratamos',
+      blocks: [
+        { h: 'Ao navegar pelo site' },
+        'Como qualquer site, o nosso é entregue por um provedor de hospedagem, que registra dados técnicos de cada acesso: endereço IP, tipo de navegador e de aparelho, página visitada, data e hora. Esses registros servem para manter o site no ar e seguro, e não são usados para identificar você.',
+        { h: 'Ao buscar datas' },
+        'As datas de check-in e check-out e a quantidade de adultos, crianças e pets que você escolhe vão no endereço da página de resultados e são usadas apenas para consultar a disponibilidade dos chalés no nosso sistema de reservas. Essas informações não identificam você e não ficam guardadas por nós.',
+        { h: 'Ao calcular uma rota' },
+        'No mapa, se você digitar um ponto de partida, o texto é enviado à Geoapify, serviço que sugere endereços e traça o caminho até a Quinta. Não guardamos esse endereço. Se preferir, digite apenas a cidade ou um ponto de referência.',
+        { h: 'Ao falar com a gente pelo WhatsApp' },
+        'Recebemos o seu nome e número como aparecem no aplicativo, as mensagens e o que você decidir compartilhar: datas, quantidade de hóspedes, idade das crianças, pets e preferências para a estadia.',
+        { h: 'Ao reservar e se hospedar' },
+        'Para confirmar a reserva e registrar a hospedagem, pedimos os dados necessários do responsável e dos acompanhantes, como nome completo, documento de identificação, data de nascimento, telefone e endereço, além dos dados da reserva e do pagamento. Quando a reserva é feita online, você informa esses dados diretamente no sistema oficial de reservas.',
+        'Pagamentos são processados pelo sistema de reservas ou pela instituição de pagamento escolhida. Nunca envie senhas ou os dados completos de cartão por mensagem.',
+        { h: 'Informações sensíveis' },
+        'Só tratamos informações como restrições alimentares, condições de saúde ou necessidades de acessibilidade se você decidir nos contar, e apenas para cuidar melhor da sua estadia.'
+      ]
+    },
+    {
+      id: 'para-que-usamos', title: 'Para que usamos os seus dados',
+      blocks: [
+        'Cada uso tem uma base prevista na LGPD:',
+        [
+          'Responder dúvidas, fazer orçamentos e confirmar reservas — para executar o contrato de hospedagem e os passos que vêm antes dele.',
+          'Registrar os hóspedes e emitir documentos fiscais — para cumprir obrigações legais, como a ficha de registro de hóspedes prevista na legislação de turismo.',
+          'Manter o site funcionando e protegido, e melhorar o nosso atendimento — com base no nosso legítimo interesse, sempre respeitando os seus direitos.',
+          'Enviar novidades ou ofertas — somente se você pedir ou autorizar, e você pode cancelar quando quiser.'
+        ],
+        'Não usamos os seus dados para decisões automatizadas nem para criar perfis de publicidade.'
+      ]
+    },
+    {
+      id: 'com-quem-compartilhamos', title: 'Com quem compartilhamos',
+      blocks: [
+        'Compartilhamos o mínimo necessário, apenas com quem nos ajuda a prestar o serviço:',
+        [
+          'Hospedin e o motor de reservas online (HotelLink) — gestão de disponibilidade e das reservas.',
+          'Vercel — hospedagem do site.',
+          'Geoapify — sugestão de endereços e cálculo de rotas no mapa.',
+          'OpenFreeMap e unpkg — imagens do mapa e componentes que fazem o mapa funcionar; recebem dados técnicos do acesso, como o endereço IP.',
+          'Open-Meteo — temperatura atual da serra; a consulta usa as coordenadas da Quinta, não as suas.',
+          'WhatsApp (Meta) — a nossa conversa com você.',
+          'Instituições de pagamento e contabilidade — para receber os valores e cumprir obrigações fiscais.',
+          'Autoridades públicas — quando a lei ou uma ordem judicial exigir.'
+        ],
+        'O site também tem links para Airbnb, Instagram, Google Maps e Waze. Ao abri-los, você passa a usar serviços de terceiros, com políticas de privacidade próprias.'
+      ]
+    },
+    {
+      id: 'transferencia-internacional', title: 'Dados fora do Brasil',
+      blocks: [
+        'Alguns desses fornecedores mantêm servidores em outros países. Nesses casos, a transferência acontece nas hipóteses permitidas pela LGPD, e escolhemos serviços com padrões de segurança e proteção de dados reconhecidos.'
+      ]
+    },
+    {
+      id: 'cookies', title: 'Cookies e armazenamento no navegador',
+      blocks: [
+        'O site não usa cookies de rastreamento, de publicidade ou de estatísticas de visitas, por isso não exibimos aviso de cookies.',
+        'Usamos apenas o armazenamento de sessão do navegador para uma tarefa técnica: lembrar, por alguns segundos, que uma busca foi iniciada, e mostrar a transição até os resultados. Essa informação não identifica você e é apagada quando a aba é fechada.'
+      ]
+    },
+    {
+      id: 'por-quanto-tempo', title: 'Por quanto tempo guardamos',
+      blocks: [
+        [
+          'Datas buscadas e endereços digitados no mapa: não são guardados por nós.',
+          'Conversas e orçamentos que não viraram reserva: pelo tempo necessário para atender você.',
+          'Dados de reservas e registros de hóspedes: pelo prazo exigido pelas legislações fiscal, de turismo e de defesa do consumidor, e pelo tempo necessário para defender direitos.',
+          'Registros técnicos de acesso: pelo período definido pelo provedor de hospedagem e pela lei.'
+        ],
+        'Encerrados esses prazos, os dados são apagados ou anonimizados.'
+      ]
+    },
+    {
+      id: 'seguranca', title: 'Como protegemos os seus dados',
+      blocks: [
+        'O site funciona só com conexão segura (HTTPS) e cabeçalhos de segurança. As credenciais do sistema de reservas ficam no servidor, nunca no navegador, e o acesso aos dados de hóspedes é restrito a quem cuida das reservas.',
+        'Nenhum sistema é totalmente imune a falhas. Se acontecer um incidente de segurança que possa trazer risco ou dano relevante a você, vamos comunicar os afetados e a Autoridade Nacional de Proteção de Dados (ANPD), como determina a LGPD.'
+      ]
+    },
+    {
+      id: 'seus-direitos', title: 'Os seus direitos',
+      blocks: [
+        'A LGPD garante a você, a qualquer momento:',
+        [
+          'confirmar se tratamos dados seus e ter acesso a eles;',
+          'corrigir dados incompletos, inexatos ou desatualizados;',
+          'pedir a anonimização, o bloqueio ou a eliminação de dados desnecessários ou tratados em desconformidade com a lei;',
+          'pedir a portabilidade dos dados a outro fornecedor;',
+          'saber com quem compartilhamos os seus dados;',
+          'retirar o consentimento e pedir a eliminação dos dados tratados com base nele;',
+          'se opor a um tratamento que considere irregular.'
+        ],
+        'Para exercer qualquer um deles, chame a gente no [WhatsApp](whatsapp). Podemos pedir uma confirmação de identidade para proteger você, e respondemos em até 15 dias. Alguns dados precisam ser mantidos por obrigação legal mesmo após o pedido; quando for o caso, explicamos o motivo.',
+        'Você também pode apresentar reclamação à Autoridade Nacional de Proteção de Dados, pelo site [gov.br/anpd](https://www.gov.br/anpd).'
+      ]
+    },
+    {
+      id: 'criancas', title: 'Crianças e adolescentes',
+      blocks: [
+        'O site não é direcionado a crianças. Dados de crianças e adolescentes, como nome e idade dos pequenos hóspedes, só são tratados quando informados pelos pais ou responsáveis, para a reserva e o registro da hospedagem, sempre no melhor interesse deles.'
+      ]
+    },
+    {
+      id: 'mudancas', title: 'Mudanças nesta política',
+      blocks: [
+        'Podemos atualizar esta política quando o site ou os nossos serviços mudarem. A data da última revisão fica no fim da página; mudanças importantes também serão destacadas aqui.'
+      ]
+    }
+  ]
+};
+
+const termsPage = {
+  title: 'Termos de uso | Quinta dos Laranjais Chalés',
+  description: 'Regras de uso do site da Quinta dos Laranjais Chalés: valores de referência, como funcionam as reservas, conteúdo, links externos e responsabilidades.',
+  lead: 'As regras para usar o site e reservar a sua estadia com tranquilidade.',
+  intro: 'Estes termos explicam como funciona o site da Quinta dos Laranjais Chalés, em Viçosa do Ceará, e o que esperar ao usá-lo para conhecer os chalés e reservar. Ao navegar pelo site, você concorda com eles.',
+  sections: [
+    {
+      id: 'sobre-estes-termos', title: 'Sobre estes termos',
+      blocks: [
+        'O site é mantido pela Quinta dos Laranjais Chalés, Sítio Tabatinga, S/N, Zona Rural, Viçosa do Ceará – CE, CEP 62300-000. Leia estes termos junto com a [Política de privacidade](/politica-de-privacidade), que explica como tratamos os seus dados.',
+        'Nada aqui afasta os direitos garantidos pelo Código de Defesa do Consumidor.'
+      ]
+    },
+    {
+      id: 'o-que-o-site-oferece', title: 'O que o site oferece',
+      blocks: [
+        'O site apresenta a Quinta, os chalés, as experiências, o restaurante Flor de Laranjeira e a região, e ajuda você a encontrar datas e chalés compatíveis com o seu grupo. A partir dele, você pode falar com a nossa equipe pelo WhatsApp ou seguir para o sistema oficial de reservas.',
+        'O site, por si só, não conclui reservas e não recebe pagamentos.'
+      ]
+    },
+    {
+      id: 'disponibilidade-e-valores', title: 'Disponibilidade e valores',
+      blocks: [
+        'A busca consulta a disponibilidade no nosso sistema de reservas no momento em que você pesquisa. Mesmo assim, o resultado pode mudar até a confirmação: outra pessoa pode reservar as mesmas datas, e algumas datas têm regras próprias, como número mínimo de diárias.',
+        'Os valores “a partir de” são valores de referência, calculados para dois adultos, e servem para comparar os chalés. O valor final, com eventuais taxas, e a disponibilidade são sempre informados e confirmados no momento da reserva.'
+      ]
+    },
+    {
+      id: 'reservas', title: 'Reservas',
+      blocks: [
+        'Você pode reservar de duas formas:',
+        [
+          'pelo WhatsApp, falando direto com a nossa equipe, com condição especial para reserva direta;',
+          'online, no sistema oficial de reservas da Quinta, que tem termos e política de privacidade próprios.'
+        ],
+        'Antes de confirmar, informamos o valor total, as formas de pagamento, o sinal, se houver, e as condições de cancelamento e alteração. A reserva só vale depois de confirmada por nós ou pelo sistema de reservas.',
+        'Quem faz a reserva é responsável pela veracidade das informações dos hóspedes, como quantidade de adultos, crianças e pets. Os detalhes de horários e regras estão em [Informações e políticas](/informacoes-e-politicas), e o passo a passo em [Reservas](/reservas).'
+      ]
+    },
+    {
+      id: 'durante-a-estadia', title: 'Durante a estadia',
+      blocks: [
+        [
+          'O check-in acontece das 14h às 17h e o check-out até as 11h. Para chegar fora desse horário, combine antes pelo WhatsApp.',
+          'Cada chalé tem uma capacidade máxima de hóspedes, que precisa ser respeitada.',
+          'Pets são bem-vindos, até 2 por chalé, desde que informados na reserva.',
+          'A Quinta é uma propriedade rural privada: você poderá encontrar familiares da anfitriã e pessoas que trabalham no espaço.',
+          'Pedimos cuidado com os chalés, o jardim e a natureza ao redor. Danos causados à propriedade podem ser cobrados, na forma da lei.'
+        ]
+      ]
+    },
+    {
+      id: 'fotos-textos-e-marca', title: 'Fotos, textos e marca',
+      blocks: [
+        'Fotos, textos, ilustrações, logotipo e o nome Quinta dos Laranjais pertencem à Quinta ou são usados com autorização. Você pode compartilhar links e páginas do site, mas não pode copiar ou usar esse conteúdo para fins comerciais sem nossa autorização por escrito.',
+        'As fotos mostram os chalés e os espaços como eles são, mas detalhes de decoração, enxoval e paisagem podem variar com o tempo e as estações.',
+        'As avaliações exibidas foram publicadas por hóspedes no Airbnb, pertencem aos seus autores e são reproduzidas sem alteração do conteúdo.'
+      ]
+    },
+    {
+      id: 'uso-adequado', title: 'Uso adequado do site',
+      blocks: [
+        'Ao usar o site, você se compromete a não:',
+        [
+          'tentar acessar áreas restritas, sistemas ou dados que não sejam públicos;',
+          'sobrecarregar o site ou a busca com consultas automatizadas em excesso;',
+          'usar o site para qualquer fim ilegal ou que prejudique a Quinta, os hóspedes ou terceiros.'
+        ]
+      ]
+    },
+    {
+      id: 'servicos-de-terceiros', title: 'Links e serviços de terceiros',
+      blocks: [
+        'O site usa ou leva a serviços de outras empresas, como WhatsApp, o sistema de reservas, Airbnb, Instagram, Google Maps, Waze e os serviços de mapa, rota e temperatura. Cada um tem os próprios termos e funciona sob responsabilidade de quem o oferece.'
+      ]
+    },
+    {
+      id: 'informacoes-do-site', title: 'Informações do site',
+      blocks: [
+        'Trabalhamos para manter tudo correto e atualizado, mas algumas informações são aproximadas por natureza:',
+        [
+          'distâncias e tempos de viagem são estimativas de aplicativos de rota; confira o trajeto antes de sair;',
+          'a temperatura exibida é uma estimativa de serviço meteorológico;',
+          'horários, preços e acessos de passeios, parques e atrações da região dependem de terceiros e podem mudar.'
+        ],
+        'O site pode ficar fora do ar por manutenção ou por falhas de fornecedores. Se precisar de uma informação com urgência, fale com a gente pelo [WhatsApp](whatsapp).'
+      ]
+    },
+    {
+      id: 'mudancas', title: 'Mudanças nestes termos',
+      blocks: [
+        'Podemos atualizar estes termos quando o site ou os nossos serviços mudarem. A versão válida é sempre a publicada nesta página, com a data da última revisão no fim. Reservas já confirmadas seguem as condições aceitas no momento da confirmação.'
+      ]
+    },
+    {
+      id: 'lei-e-foro', title: 'Lei aplicável e foro',
+      blocks: [
+        'Estes termos seguem as leis brasileiras. Se surgir alguma divergência, vamos primeiro tentar resolver por conversa. Se não for possível, fica eleito o foro do domicílio do consumidor, como prevê o Código de Defesa do Consumidor.'
+      ]
+    }
+  ]
+};
+
+module.exports = { updated, policiesPage, reservationsPage, chalets, chaletOrder, chaletsPage, howToGet, guide, faq, posts, legalUpdated, privacyPage, termsPage };
