@@ -4,6 +4,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "quintadoslaranjais.vercel.app"
+        }
+      ],
+      "destination": "https://quintadoslaranjaischales.com.br/:path*",
+      "permanent": true
+    },
+    {
       "source": "/server/:path*",
       "destination": "/404",
       "permanent": false
@@ -35,36 +46,12 @@
       "destination": "/compartilhar/sobre"
     },
     {
-      "source": "/chales",
-      "destination": "/compartilhar/chales"
-    },
-    {
       "source": "/avaliacoes",
       "destination": "/compartilhar/avaliacoes"
     },
     {
       "source": "/localizacao",
       "destination": "/compartilhar/localizacao"
-    },
-    {
-      "source": "/chales/laranja-lima",
-      "destination": "/compartilhar/chale-laranja-lima"
-    },
-    {
-      "source": "/chales/laranja-da-terra",
-      "destination": "/compartilhar/chale-laranja-da-terra"
-    },
-    {
-      "source": "/chales/tangerina",
-      "destination": "/compartilhar/chale-tangerina"
-    },
-    {
-      "source": "/chales/beija-flor",
-      "destination": "/compartilhar/chale-beija-flor"
-    },
-    {
-      "source": "/chales/bromelia",
-      "destination": "/compartilhar/chale-bromelia"
     }
   ],
   "headers": [
@@ -119,6 +106,28 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/site.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/compartilhar/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
         }
       ]
     }

@@ -28,7 +28,8 @@
   const REDUCED = Object.freeze({ min: 400, max: 1200, exit: 320, cover: 200, stuck: 8000 });
   const DONE_EVENT = 'quinta:intro-done';
   const SEARCH_LOADING_KEY = 'quinta-search-loading-start';
-  const WORDMARK_SRC = 'assets/brand/loader-wordmark.webp?v=20261218-loader';
+  // Caminho a partir da raiz no servidor (vale para /chales/<slug> e /guia/<slug>); relativo em file://.
+  const WORDMARK_SRC = `${typeof location !== 'undefined' && location.protocol === 'file:' ? '' : '/'}assets/brand/loader-wordmark.webp?v=20261218-loader`;
   const COLORS = Object.freeze({ curtain: '#2E160F', ink: '#F9F8F6', blossom: '#E39A5B' });
 
   /** Pétalas medidas na logo original: [ângulo em graus, comprimento]. */

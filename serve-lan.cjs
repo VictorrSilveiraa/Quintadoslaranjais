@@ -15,12 +15,21 @@ const files = new Set([
   'experiencias.html',
   'gastronomia.html',
   'contato.html',
+  'chales.html',
+  'como-chegar.html',
+  'o-que-fazer-em-vicosa-do-ceara.html',
+  'perguntas-frequentes.html',
+  'guia.html',
   '404.html',
+  'site.webmanifest',
+  `${SiteConfig.indexNowKey}.txt`, // chave do IndexNow (scripts/indexnow.cjs)
   'favicon.ico',
   'robots.txt',
   'sitemap.xml',
 ]);
-const publicFolders = ['assets', 'css', 'js', 'compartilhar'];
+// chales/ e guia/ guardam páginas geradas (scripts/generate-pages.cjs): /chales/<slug> → chales/<slug>.html.
+const publicFolders = ['assets', 'css', 'js', 'compartilhar', 'chales', 'guia'];
+const pageFolders = ['chales', 'guia'];
 
 /** Caminho relativo com barras normais (ex.: 'js/busca.js'): pode ser entregue pelo servidor local? */
 function isPublicPath(relativePath) {
@@ -44,10 +53,13 @@ const types = {
   '.ico': 'image/x-icon',
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
 };
 
 /** Endereço limpo de uma página pedida com .html (ex.: '/contato.html' → '/contato'), ou null. */
 function cleanPagePath(pathname) {
+  const nested = /^\/([a-z]+)\/([a-z0-9-]+)\.html$/i.exec(pathname);
+  if (nested && pageFolders.includes(nested[1]) && fs.existsSync(path.join(root, nested[1], `${nested[2]}.html`))) return `/${nested[1]}/${nested[2]}`;
   const match = /^\/([a-z0-9-]+)\.html$/i.exec(pathname);
   if (!match || !files.has(`${match[1]}.html`) || match[1] === '404') return null;
   return match[1] === 'index' ? '/' : `/${match[1]}`;
@@ -89,7 +101,8 @@ function handleRequest(request, response) {
     // Endereços curtos de compartilhamento (/chales/laranja-lima, /localizacao), como os rewrites do vercel.json.
     const relative = pathname.replace(/^\/+/, '');
     requested = SharePages.fileForPath(pathname)
-      || (files.has(`${relative}.html`) ? `${relative}.html` : relative)
+      || (files.has(`${relative}.html`) ? `${relative}.html` : null)
+      || (pageFolders.includes(relative.split('/')[0]) && relative.includes('/') && !path.extname(relative) ? `${relative}.html` : relative)
       || SiteConfig.pages.home;
   } catch {
     response.writeHead(400).end();
