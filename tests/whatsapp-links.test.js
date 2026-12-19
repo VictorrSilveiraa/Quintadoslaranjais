@@ -21,10 +21,28 @@ test('nenhum botão de WhatsApp cita nome de pessoa da equipe', () => {
   }
 });
 
+// Único outro número permitido: o da Køben, no crédito do rodapé (pedido de orçamento de site).
+const KOBEN_WHATSAPP = '5588996093878';
+
+test('o crédito da Køben no rodapé leva ao WhatsApp dela com o pedido de orçamento', () => {
+  for (const file of PAGES) {
+    if (!fs.existsSync(file)) continue;
+    const html = fs.readFileSync(file, 'utf8');
+    if (!html.includes('site-footer-credit')) continue;
+    const credit = html.match(/<a class="site-footer-credit" href="https:\/\/wa\.me\/(\d+)\?text=([^"]+)"/);
+    assert.ok(credit, file);
+    assert.equal(credit[1], KOBEN_WHATSAPP, file);
+    assert.match(decodeURIComponent(credit[2]), /^Olá! Vim pelo site da Quinta dos Laranjais/, file);
+    const others = whatsappMessages(html).filter(({ number }) => number === KOBEN_WHATSAPP);
+    assert.equal(others.length, 1, `${file}: o número da Køben só aparece no crédito`);
+  }
+});
+
 test('todos os links de WhatsApp vão para o número da Quinta e levam mensagem', () => {
   for (const file of PAGES) {
     if (!fs.existsSync(file)) continue;
     for (const { number, text } of whatsappMessages(fs.readFileSync(file, 'utf8'))) {
+      if (number === KOBEN_WHATSAPP) continue; // crédito "Desenvolvido por" no rodapé
       assert.equal(number, '5588999279960', file);
       assert.match(text, /^Olá!/, file);
     }

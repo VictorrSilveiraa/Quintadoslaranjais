@@ -79,7 +79,8 @@ function headerHtml(active) {
 
 function footerHtml(message) {
   const footer = contactHtml.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)[0];
-  return absolutize(footer).replace(/https:\/\/wa\.me\/\d+\?text=[^"]+/g, esc(whatsapp(message)));
+  // Só os links do WhatsApp da Quinta ganham a mensagem da página; o crédito da Køben fica como está.
+  return absolutize(footer).replace(new RegExp(`https://wa\\.me/${B.whatsapp}\\?text=[^"]+`, 'g'), esc(whatsapp(message)));
 }
 
 /** Meta tags geográficas (sinal leve de localização). A home tem as mesmas linhas, escritas à mão. */
