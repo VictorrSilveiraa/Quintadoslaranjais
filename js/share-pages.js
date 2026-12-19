@@ -56,7 +56,7 @@
       line: 'Cinco chalés cercados de verde no Sítio Tabatinga'
     },
     {
-      id: 'chales', path: '/chales', target: '/#acomodacoes',
+      id: 'chales', path: '/chales', target: '/#acomodacoes', standalone: true,
       title: 'Nossos chalés — Quinta dos Laranjais',
       description: 'Cinco chalés em Viçosa do Ceará para casal, família ou amigos, com café da manhã incluso. Conheça o Laranja Lima, o Laranja da Terra, o Tangerina, o Beija-flor e o Bromélia.',
       photo: 'assets/laranja-da-terra/quintal/chale-fogueira-noite.webp', focus: '50% 60%',
@@ -84,7 +84,8 @@
     }
   ];
 
-  // Chalés: `key` é a chave de chalet-data.js; /chales/<slug> abre a home já com os detalhes do chalé.
+  // Chalés: `key` é a chave de chalet-data.js. Desde 2026-12-19 /chales/<slug> é uma página real e indexável,
+  // gerada por scripts/generate-pages.cjs; daqui ela usa só o banner (image) e o texto alternativo.
   const chalets = [
     {
       key: 'lima', slug: 'laranja-lima', name: 'Laranja Lima',
@@ -124,9 +125,11 @@
     heading: chalet.name
   }));
 
-  const routes = [...sections, ...chalets].map((entry) => Object.freeze(Object.assign(entry, {
-    file: `compartilhar/${entry.id}.html`,
-    image: imagePath(entry.id)
+  // Só as seções da home sem página própria ganham página de compartilhamento com redirecionamento.
+  // `standalone` (como /chales) e os chalés têm páginas reais: aqui guardam só o banner.
+  [...sections, ...chalets].forEach((entry) => Object.assign(entry, { image: imagePath(entry.id) }));
+  const routes = sections.filter((entry) => !entry.standalone).map((entry) => Object.freeze(Object.assign(entry, {
+    file: `compartilhar/${entry.id}.html`
   })));
   pages.forEach((page) => Object.assign(page, { image: imagePath(page.id) }));
 

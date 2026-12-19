@@ -129,6 +129,9 @@ async function renderBanners(entries) {
 
 function writeSharePages() {
   fs.mkdirSync(path.join(root, 'compartilhar'), { recursive: true });
+  // Remove páginas de compartilhamento que deixaram o catálogo (ex.: chalés, que viraram páginas reais).
+  const keep = new Set(Share.routes.map((entry) => path.basename(entry.file)));
+  for (const name of fs.readdirSync(path.join(root, 'compartilhar'))) if (name.endsWith('.html') && !keep.has(name)) fs.rmSync(path.join(root, 'compartilhar', name));
   for (const entry of Share.routes) {
     fs.writeFileSync(path.join(root, entry.file), sharePageHtml(entry));
     console.log(`${entry.file} → ${entry.path}`);
@@ -158,5 +161,6 @@ function pointPagesToBanners() {
   writeSharePages();
   writeRewrites();
   pointPagesToBanners();
-  if (!onlyPages) await renderBanners([...Share.pages, ...Share.routes]);
+  // Banners: páginas, todas as seções (inclusive /chales, que tem página real) e os chalés.
+  if (!onlyPages) await renderBanners([...Share.pages, ...Share.sections, ...Share.chalets]);
 })().catch((error) => { console.error(error); process.exit(1); });

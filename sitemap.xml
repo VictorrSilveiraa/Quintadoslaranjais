@@ -1,19 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por scripts/generate-pages.cjs: lastmod muda só quando o conteúdo da página muda. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://quintadoslaranjaischales.com.br/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
-    <loc>https://quintadoslaranjaischales.com.br/experiencias</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://quintadoslaranjaischales.com.br/chales</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
-    <loc>https://quintadoslaranjaischales.com.br/gastronomia</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://quintadoslaranjaischales.com.br/chales/beija-flor</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://quintadoslaranjaischales.com.br/chales/bromelia</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://quintadoslaranjaischales.com.br/chales/laranja-da-terra</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://quintadoslaranjaischales.com.br/chales/laranja-lima</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://quintadoslaranjaischales.com.br/chales/tangerina</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://quintadoslaranjaischales.com.br/como-chegar</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://quintadoslaranjaischales.com.br/contato</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://quintadoslaranjaischales.com.br/experiencias</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://quintadoslaranjaischales.com.br/gastronomia</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://quintadoslaranjaischales.com.br/o-que-fazer-em-vicosa-do-ceara</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://quintadoslaranjaischales.com.br/perguntas-frequentes</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
 </urlset>
