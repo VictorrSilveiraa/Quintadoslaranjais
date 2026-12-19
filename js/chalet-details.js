@@ -444,6 +444,7 @@
     document.querySelector('.site-footer')?.removeAttribute('inert');
     document.querySelector('.search-footer')?.removeAttribute('inert');
     closeGuestMenu(); closeCalendar(); active = null; activeKey = null; opener?.focus({ preventScroll: true });
+    const tip = $('.chalet-modal-share-tip'); if (tip) tip.hidden = true;
   }
   function syncMobileBooking(key, state) {
     if (key === activeKey && active) syncBooking(state);
@@ -460,6 +461,54 @@
     return { ok: true, reservation: { chalet, state, bookingUrl: url } };
   }
   window.ChaletDetails = { open, close, syncMobileBooking, reserveFromMobileBooking };
+
+  // Compartilhar: o link curto (/chales/laranja-lima) tem prévia própria (banner, título e descrição do chalé)
+  // e, aberto, volta para a home já com estes detalhes. No celular usa a folha de compartilhar do sistema;
+  // no computador copia o link e avisa.
+  const shareButton = $('.chalet-modal-share');
+  const shareTip = $('.chalet-modal-share-tip');
+  const shareStatus = $('.chalet-modal-share-status');
+  let shareTipTimer = 0;
+  function chaletShareUrl(key) {
+    const sharePath = window.QuintaSharePages?.chaletPath(key);
+    if (!sharePath) return null;
+    const base = /^https?:$/.test(location.protocol) ? location.origin : window.QuintaSiteConfig?.publicOrigin;
+    return base ? new URL(sharePath, base).href : null;
+  }
+  function showShareTip(message) {
+    clearTimeout(shareTipTimer);
+    shareTip.textContent = message; shareTip.hidden = false;
+    shareTip.classList.toggle('is-url', /^https?:/.test(message));
+    shareStatus.textContent = message;
+    shareTipTimer = setTimeout(() => { shareTip.hidden = true; shareStatus.textContent = ''; }, 2600);
+  }
+  if (shareButton) {
+    shareButton.hidden = !window.QuintaSharePages;
+    shareButton.addEventListener('click', async () => {
+      const chalet = active; const url = chaletShareUrl(activeKey);
+      if (!chalet || !url) return;
+      const shareData = { title: `${chalet.name} — Quinta dos Laranjais`, text: `${chalet.name}, na Quinta dos Laranjais`, url };
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+        try { await navigator.share(shareData); } catch { /* fechou a folha sem compartilhar */ }
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        showShareTip('Link copiado');
+      } catch {
+        showShareTip(url);
+      }
+    });
+  }
+
+  // Chegada por /chales/<slug>: a página de compartilhamento manda para /?chale=<chave>#acomodacoes.
+  const sharedChalet = new URLSearchParams(location.search).get('chale');
+  if (sharedChalet && data[sharedChalet]) {
+    history.replaceState(history.state, '', `${location.pathname}${location.hash}`);
+    const openShared = () => open(sharedChalet, document.querySelector(`.chalets .chalet-details-button[data-chalet="${sharedChalet}"]`) || document.querySelector(`.chalet-details-button[data-chalet="${sharedChalet}"]`));
+    if (window.ChaletGallery) openShared();
+    else window.addEventListener('DOMContentLoaded', openShared, { once: true });
+  }
   // Intenção de abrir (cursor sobre o card, foco ou toque): fotos começam a baixar antes do clique.
   const prefetchFrom = (event) => {
     const target = event.target instanceof Element ? event.target.closest('[data-chalet], .chalet-card') : null;

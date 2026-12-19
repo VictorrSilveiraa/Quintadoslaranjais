@@ -59,8 +59,8 @@ test('links editoriais das avaliações continuam apontando aos anúncios public
 test('páginas de reserva invalidam o cache dos controladores alterados', () => {
   for (const file of ['index.html', 'busca.html']) {
     const html = read(file);
-    assert.match(html, /js\/booking-shell\.js\?v=20261218-escolha/);
-    assert.match(html, /js\/chalet-details\.js\?v=20261218-modal-motion/);
+    assert.match(html, /js\/booking-shell\.js\?v=20261218-compartilhar/);
+    assert.match(html, /js\/chalet-details\.js\?v=20261218-compartilhar/);
     assert.match(html, /js\/booking-controller\.js\?v=20261218-calendario/);
     assert.match(html, /js\/reservation-choice\.js\?v=20261218-escolha/);
   }

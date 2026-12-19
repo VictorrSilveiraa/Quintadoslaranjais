@@ -27,9 +27,10 @@
 - `js/` — todos os scripts do navegador.
 - `server/` — código só de servidor (Hospedin, disponibilidade). Vai no deploy porque as funções o importam, mas o `vercel.json` redireciona `/server/*` para a 404 e o servidor local não o entrega.
 - `api/` — funções da Vercel; importam de `server/` e `js/`.
-- `assets/` — só mídia, fontes, `vendor/` e `og/` (imagens de compartilhamento 1200×630).
+- `assets/` — só mídia, fontes, `vendor/` e `og/` (banners de compartilhamento 1200×630, gerados).
+- `compartilhar/` — páginas geradas de compartilhamento (chalés e seções da home); a Vercel as entrega nos endereços curtos `/chales/<slug>`, `/sobre`, `/avaliacoes`… (D037). Não edite à mão.
 - `tests/`, `docs/`, `scripts/` — desenvolvimento; ficam fora do deploy (`.vercelignore`).
-- `serve-lan.cjs` entrega só as páginas da raiz e as pastas `css/`, `js/` e `assets/` (`isPublicPath`).
+- `serve-lan.cjs` entrega só as páginas da raiz e as pastas `css/`, `js/`, `assets/` e `compartilhar/` (`isPublicPath`), além dos endereços curtos de compartilhamento.
 
 ### Comandos úteis
 
@@ -43,7 +44,7 @@ Depois de iniciar o servidor, abrir `http://localhost:8765/`.
 
 ## Estado dos testes
 
-Em 2026-12-18: 493 testes, 488 passando, 5 ignorados (dependem de navegador/credenciais), 0 falhando. Uma falha nova é regressão: investigue antes de ajustar o teste.
+Em 2026-12-18: 500 testes, 495 passando, 5 ignorados (dependem de navegador/credenciais), 0 falhando. Uma falha nova é regressão: investigue antes de ajustar o teste.
 
 ## Identidade visual — preservar
 
@@ -213,6 +214,8 @@ Os HTMLs usam query strings como `?v=20261218-css-enxuto`. Ao alterar CSS/JS car
 - `js/site-config.js` → `publicOrigin` é o endereço público. Canônicas, `og:url`, `og:image`, `sitemap.xml` e `robots.txt` usam essa origem; `tests/site-seo.test.js` aponta o que precisa mudar junto se vier domínio próprio.
 - `busca.html` é `noindex` e sem canônica de propósito (resultado depende das datas).
 - Página nova indexável: canônica + Open Graph (imagem 1200×630 em `assets/og/`) + entrada no `sitemap.xml`.
+- Prévias de compartilhamento (D037): `js/share-pages.js` é a fonte única dos banners, dos endereços curtos e dos textos. Depois de mudar algo ali (ou uma foto usada por um banner), suba `imageVersion` e rode `node scripts/generate-share.cjs` (precisa do sharp e de Chrome/Edge); `tests/share-pages.test.js` confere páginas, imagens, `vercel.json` e servidor local.
+- O modal do chalé tem o botão Compartilhar (link `/chales/<slug>`); `/?chale=<chave>` abre a home já com o chalé.
 
 ## Regras de trabalho
 

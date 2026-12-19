@@ -306,3 +306,13 @@ A raiz passou a guardar só páginas e configuração: estilos em `css/`, script
 Na mesma auditoria: arquivos e imagens sem referência saíram; a busca deixou de baixar PNGs de 1–2 MB (aquarelas, arte da tela de carregamento, rodapé); o rodapé das páginas internas usa as mesmas imagens leves da home; a sonda de fotos do `home-motion.js` respeita `<picture>`; o carrossel de avaliações só é montado perto da tela; `vercel.json` ganhou cabeçalhos de segurança e cache; `.vercelignore` tira testes, docs e scripts do deploy; SEO ganhou canônicas, Open Graph, `robots.txt`, `sitemap.xml` e uma página 404 própria.
 
 Consequência: arquivo novo vai na pasta do seu tipo; trocar CSS/JS exige trocar o `?v=` (cache de 7 dias); `LOCAL.distancias` em `js/location.js` continua como dado editável à espera da terceira distância real.
+
+## D037 — Prévias de compartilhamento por página, seção e chalé (2026-12-18)
+
+A pedido do Victor, como na Casa PraiaMar: todo link do site enviado no WhatsApp, Instagram, Facebook, X, LinkedIn, Telegram ou iMessage mostra um banner 1200×630 com a fotografia, o degradê marrom profundo, a logo em marfim, um rótulo em Montserrat, o título em Cormorant e uma linha de apoio, além de título e descrição próprios nos metadados. A composição é centralizada para resistir ao recorte quadrado do WhatsApp.
+
+Como o site é estático e os robôs de prévia ignoram `#âncoras` e não rodam JavaScript, seções e chalés ganharam endereços curtos: `/sobre`, `/chales`, `/avaliacoes`, `/localizacao` e `/chales/<slug>` (laranja-lima, laranja-da-terra, tangerina, beija-flor, bromelia). Cada um é uma página gerada em `compartilhar/` (rewrites no `vercel.json`; o servidor local faz o mesmo) com os metadados e um redirecionamento por JavaScript para a seção (`/#localizacao`) ou para `/?chale=<chave>#acomodacoes`, que abre os detalhes do chalé. As páginas são `noindex`, sem canônica (o Facebook usaria a prévia da home) e sem `meta refresh` (o Facebook o seguiria). O modal do chalé ganhou o botão Compartilhar: no celular abre a folha de compartilhar do sistema; no computador copia o link e mostra "Link copiado".
+
+`js/share-pages.js` concentra fotos, textos e endereços; `scripts/generate-share.cjs` desenha os banners em HTML com as fontes do site (Chrome/Edge sem janela + sharp) e gera as páginas. Os nomes dos banners levam a versão (`-v2.jpg`) porque WhatsApp e Facebook guardam a imagem pelo endereço.
+
+Consequência: ao mudar foto ou texto de um banner, subir `imageVersion` e rodar o gerador; uma seção ou chalé novo entra no catálogo e ganha rewrite automaticamente pelo gerador e pelo teste.

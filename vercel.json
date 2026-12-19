@@ -27,6 +27,44 @@
       "permanent": false
     }
   ],
+  "rewrites": [
+    {
+      "source": "/sobre",
+      "destination": "/compartilhar/sobre.html"
+    },
+    {
+      "source": "/chales",
+      "destination": "/compartilhar/chales.html"
+    },
+    {
+      "source": "/avaliacoes",
+      "destination": "/compartilhar/avaliacoes.html"
+    },
+    {
+      "source": "/localizacao",
+      "destination": "/compartilhar/localizacao.html"
+    },
+    {
+      "source": "/chales/laranja-lima",
+      "destination": "/compartilhar/chale-laranja-lima.html"
+    },
+    {
+      "source": "/chales/laranja-da-terra",
+      "destination": "/compartilhar/chale-laranja-da-terra.html"
+    },
+    {
+      "source": "/chales/tangerina",
+      "destination": "/compartilhar/chale-tangerina.html"
+    },
+    {
+      "source": "/chales/beija-flor",
+      "destination": "/compartilhar/chale-beija-flor.html"
+    },
+    {
+      "source": "/chales/bromelia",
+      "destination": "/compartilhar/chale-bromelia.html"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

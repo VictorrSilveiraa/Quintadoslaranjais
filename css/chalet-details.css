@@ -3,7 +3,14 @@ body.has-chalet-modal { overflow: hidden; }
 .chalet-modal-backdrop[hidden], .chalet-modal [hidden] { display: none !important; }
 .chalet-modal { position: relative; width: min(1320px, 100%); max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain; border-radius: 18px; background: var(--color-modal-surface); box-shadow: 0 30px 90px rgba(46,22,15,.32); scrollbar-color: #b6bdb3 transparent; }
 .chalet-modal-close { position: sticky; z-index: 8; top: 16px; left: calc(100% - 58px); display: grid; place-items: center; width: 42px; height: 42px; margin: 16px 16px -58px auto; padding: 0; border: 1px solid rgba(77,53,40,.14); border-radius: 50%; background: var(--color-surface); color: var(--color-forest); cursor: pointer; }
-.chalet-modal-close:hover { background: white; }
+.chalet-modal-close:hover, .chalet-modal-share:hover { background: white; }
+.chalet-modal-share { position: sticky; z-index: 8; top: 16px; display: grid; place-items: center; width: 42px; height: 42px; margin: 16px 66px -58px auto; padding: 0; border: 1px solid rgba(77,53,40,.14); border-radius: 50%; background: var(--color-surface); color: var(--color-forest); cursor: pointer; }
+.chalet-modal-share svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.chalet-modal-share:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+/* Aviso "Link copiado" logo abaixo do botão; o leitor de tela recebe o mesmo texto pelo status escondido. */
+.chalet-modal-share-tip { position: absolute; top: calc(100% + 8px); right: 0; padding: 8px 12px; background: var(--color-primary-dark); color: white; font: 500 11px/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; max-width: 70vw; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 8px 24px rgba(46,22,15,.2); pointer-events: none; }
+.chalet-modal-share-tip[hidden] { display: none; }
+.chalet-modal-share-tip.is-url { letter-spacing: 0; text-transform: none; }
 .chalet-modal-close svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .chalet-modal-top { display: grid; grid-template-columns: minmax(0, 1.58fr) minmax(360px, 1fr); align-items: start; }
 .chalet-modal-left, .chalet-modal-right { min-width: 0; }
@@ -241,6 +248,7 @@ body.has-chalet-modal { overflow: hidden; }
   .chalet-modal-backdrop { padding: 0; }
   .chalet-modal { width: 100%; max-height: 100dvh; min-height: 100dvh; border-radius: 0; }
   .chalet-modal-close { top: 12px; margin: 12px 12px -54px auto; }
+  .chalet-modal-share { top: 12px; margin: 12px 62px -54px auto; }
   .chalet-gallery-stage { height: 350px; aspect-ratio: auto; }
   .chalet-gallery-prev { left: 12px; }
   .chalet-gallery-next { right: 12px; }
@@ -315,6 +323,7 @@ body.has-chalet-modal { overflow: hidden; }
 }
 @media (max-width: 600px) {
   .chalet-modal-close { position: absolute; top: 12px; right: 12px; left: auto; margin: 0; }
+  .chalet-modal-share { position: absolute; top: 14px; right: 62px; margin: 0; }
 }
 .chalet-modal-mobile-availability { display: none; }
 @media (max-width: 600px) {

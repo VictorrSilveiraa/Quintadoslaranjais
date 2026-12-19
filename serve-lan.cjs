@@ -2,6 +2,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const SiteConfig = require('./js/site-config.js');
+const SharePages = require('./js/share-pages.js');
 if (fs.existsSync(path.join(__dirname, '.env.local')) && typeof process.loadEnvFile === 'function') process.loadEnvFile(path.join(__dirname, '.env.local'));
 
 const root = __dirname;
@@ -19,7 +20,7 @@ const files = new Set([
   'robots.txt',
   'sitemap.xml',
 ]);
-const publicFolders = ['assets', 'css', 'js'];
+const publicFolders = ['assets', 'css', 'js', 'compartilhar'];
 
 /** Caminho relativo com barras normais (ex.: 'js/busca.js'): pode ser entregue pelo servidor local? */
 function isPublicPath(relativePath) {
@@ -70,7 +71,9 @@ function handleRequest(request, response) {
 
   let requested;
   try {
-    requested = decodeURIComponent(new URL(request.url, SiteConfig.local.origin).pathname).replace(/^\/+/, '') || SiteConfig.pages.home;
+    const pathname = decodeURIComponent(new URL(request.url, SiteConfig.local.origin).pathname);
+    // Endereços curtos de compartilhamento (/chales/laranja-lima, /localizacao), como os rewrites do vercel.json.
+    requested = SharePages.fileForPath(pathname) || pathname.replace(/^\/+/, '') || SiteConfig.pages.home;
   } catch {
     response.writeHead(400).end();
     return;
