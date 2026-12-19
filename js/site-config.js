@@ -11,8 +11,8 @@
   });
 
   // Endereço público do site: canônicas, Open Graph, sitemap.xml e robots.txt usam esta origem.
-  // Ao ligar um domínio próprio, troque aqui — o teste site-seo aponta o que precisa acompanhar.
-  const publicOrigin = 'https://quintadoslaranjais.vercel.app';
+  // Domínio próprio desde 2026-12-18 (Registro.br → Vercel). Se mudar, o teste site-seo aponta o que precisa acompanhar.
+  const publicOrigin = 'https://quintadoslaranjaischales.com.br';
 
   const pages = Object.freeze({
     home: 'index.html',

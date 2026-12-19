@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://quintadoslaranjais.vercel.app/sitemap.xml
+Sitemap: https://quintadoslaranjaischales.com.br/sitemap.xml
