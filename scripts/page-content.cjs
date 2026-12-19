@@ -302,7 +302,7 @@ const posts = [
 // Páginas legais (/politica-de-privacidade e /termos-de-uso). Descrevem só o que o site faz de fato (sem cookies,
 // sem analytics; serviços externos conferidos no código em 2026-12-19). Formato de cada seção:
 //   texto = parágrafo · array = lista · { h: '...' } = subtítulo · [texto](/endereço) = link.
-// TODO_DONO: razão social e CNPJ (se houver) e, se for o caso, o nome do encarregado de dados (LGPD, art. 41).
+// Razão social e CNPJ vêm de SiteConfig.business (legalName, taxId). TODO_DONO: nome do encarregado de dados, se houver (LGPD, art. 41).
 const legalUpdated = { iso: '2026-12-19', label: '19 de dezembro de 2026' };
 
 const privacyPage = {
@@ -324,7 +324,7 @@ const privacyPage = {
     {
       id: 'quem-cuida-dos-seus-dados', title: 'Quem cuida dos seus dados',
       blocks: [
-        'A controladora dos dados é a Quinta dos Laranjais Chalés, Sítio Tabatinga, S/N, Zona Rural, Viçosa do Ceará – CE, CEP 62300-000. Para qualquer assunto sobre privacidade, fale com a gente pelo [WhatsApp +55 (88) 99927-9960](whatsapp), todos os dias, das 8h às 22h.'
+        'A controladora dos dados é a Quinta dos Laranjais Chales LTDA, CNPJ 53.028.850/0001-64, que opera a Quinta dos Laranjais Chalés no Sítio Tabatinga, S/N, Zona Rural, Viçosa do Ceará – CE, CEP 62300-000. Para qualquer assunto sobre privacidade, fale com a gente pelo [WhatsApp +55 (88) 99927-9960](whatsapp), todos os dias, das 8h às 22h.'
       ]
     },
     {
@@ -448,7 +448,7 @@ const termsPage = {
     {
       id: 'sobre-estes-termos', title: 'Sobre estes termos',
       blocks: [
-        'O site é mantido pela Quinta dos Laranjais Chalés, Sítio Tabatinga, S/N, Zona Rural, Viçosa do Ceará – CE, CEP 62300-000. Leia estes termos junto com a [Política de privacidade](/politica-de-privacidade), que explica como tratamos os seus dados.',
+        'O site é mantido pela Quinta dos Laranjais Chales LTDA, CNPJ 53.028.850/0001-64, com sede no Sítio Tabatinga, S/N, Zona Rural, Viçosa do Ceará – CE, CEP 62300-000. Leia estes termos junto com a [Política de privacidade](/politica-de-privacidade), que explica como tratamos os seus dados.',
         'Nada aqui afasta os direitos garantidos pelo Código de Defesa do Consumidor.'
       ]
     },

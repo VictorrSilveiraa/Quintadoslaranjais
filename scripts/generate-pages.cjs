@@ -120,6 +120,8 @@ function lodgingBusiness() {
     url: `${origin}/`,
     logo: abs('assets/brand/icon-512.png'),
     image: photos.map(abs),
+    legalName: B.legalName,
+    taxID: B.taxId,
     telephone: B.telephone,
     address: {
       '@type': 'PostalAddress',
@@ -942,7 +944,7 @@ for (const key of Content.chaletOrder) {
             <aside class="cp-legal-contact" aria-labelledby="cp-legal-contact-title">
               <p id="cp-legal-contact-title" class="cp-legal-label">Fale com a gente</p>
               <p>Dúvidas, pedidos sobre os seus dados ou qualquer outro assunto: WhatsApp <a href="${esc(waLink)}" target="_blank" rel="noopener noreferrer">${esc(B.telephoneDisplay)}<span class="sr-only"> (abre em nova aba)</span></a>, todos os dias, das 8h às 22h.</p>
-              <p>${esc(B.name)} · ${esc(B.streetAddress)}, ${esc(B.locality)} – ${esc(B.region)}, CEP ${esc(B.postalCode)}</p>
+              <p>${esc(B.legalName)} · CNPJ ${esc(B.taxId)} · ${esc(B.streetAddress)}, ${esc(B.locality)} – ${esc(B.region)}, CEP ${esc(B.postalCode)}</p>
             </aside>
             <p class="cp-note cp-updated">Atualizado em <time datetime="${Content.legalUpdated.iso}">${Content.legalUpdated.label}</time></p>
             <p class="cp-legal-other"><a class="cp-text-link" href="${other[1]}">${esc(other[0])}${icon('arrow')}</a></p>

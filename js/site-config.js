@@ -18,6 +18,8 @@
   // Fonte: Victor, 2026-12-19. O e-mail e o Facebook não existem; não invente.
   const business = Object.freeze({
     name: 'Quinta dos Laranjais Chalés',
+    legalName: 'Quinta dos Laranjais Chales LTDA',
+    taxId: '53.028.850/0001-64',
     shortName: 'Quinta dos Laranjais',
     streetAddress: 'Sítio Tabatinga, S/N, Zona Rural',
     locality: 'Viçosa do Ceará',
