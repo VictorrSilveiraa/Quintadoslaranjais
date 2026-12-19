@@ -219,7 +219,7 @@ Os HTMLs usam query strings como `?v=20261219-seo`. Ao alterar CSS/JS carregado 
 - O modal do chalé tem o botão Compartilhar (link `/chales/<slug>`); `/?chale=<chave>` abre a home já com o chalé.
 - Páginas de conteúdo (D038): `/chales`, `/chales/<slug>`, `/como-chegar`, `/o-que-fazer-em-vicosa-do-ceara`, `/perguntas-frequentes` e `/guia` são **geradas**: textos em `scripts/page-content.cjs`, depois `node scripts/generate-pages.cjs` (reescreve também o JSON-LD das páginas antigas e o `sitemap.xml`). Não edite esses HTML à mão. Mudou o cabeçalho/rodapé de `contato.html` ou um `?v=`? Rode o gerador de novo.
 - `SiteConfig.business` é a fonte única de nome (Quinta dos Laranjais Chalés), endereço, telefone e coordenadas (NAP). Não use `aggregateRating`: as notas são do Airbnb.
-- Depois do deploy: `node scripts/indexnow.cjs` (ou `--all`). Passo a passo do Search Console e do Bing em `SEO-RELATORIO.md`.
+- Depois do deploy: `node scripts/indexnow.cjs` (ou `--all`). Passo a passo do Search Console e do Bing em `docs/SEO-RELATORIO.md`. O Search Console já está ligado (prefixo do URL, verificado pela meta tag `google-site-verification` do `index.html`: não remova).
 
 ## Regras de trabalho
 

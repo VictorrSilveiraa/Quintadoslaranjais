@@ -142,6 +142,8 @@ Medição com Lighthouse 13, perfil celular, no site publicado:
 ## 4. Depois do deploy: passo a passo
 
 ### Google Search Console
+**Feito em 2026-12-19:** propriedade **Prefixo do URL** `https://quintadoslaranjaischales.com.br/`, verificada pela meta tag `google-site-verification` no `<head>` do `index.html` (não remover a tag), e `sitemap.xml` enviado (13 páginas). Os passos abaixo continuam valendo se um dia quiser a propriedade **Domínio** (cobre www e http também). Falta só o passo 4.
+
 1. Acesse search.google.com/search-console, clique em **Adicionar propriedade** e escolha **Domínio**: `quintadoslaranjaischales.com.br`.
 2. Copie o registro TXT que o Google mostrar e adicione no DNS do domínio (no Registro.br ou no painel da Vercel, onde o DNS estiver). Clique em **Verificar**.
 3. Em **Sitemaps**, envie `https://quintadoslaranjaischales.com.br/sitemap.xml`.
