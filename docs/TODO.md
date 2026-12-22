@@ -55,7 +55,8 @@ Substitui o plano iCal abaixo (histórico). Ver D026 em `DECISIONS.md` e `AVAILA
 - [ ] Preencher `hospedin-places.js` com a UH de cada chalé, depois de comparar com o painel.
 - [ ] Configurar as mesmas variáveis na Vercel e apagar `ICAL_URL_*`.
 - [ ] Pedir ao suporte do Hospedin a liberação dos webhooks de reserva (melhoria futura). Só avisam reservas: não trazem venda fechada nem mínimo de diárias.
-- [ ] **Aguardando o proprietário ativar o “Tarifário novo” no Hospedin** (decidido em 2026-12-19: esperar, sem ponte com o Airbnb). Depois, ler `GET /api/v3/prices` (`stop_sell`, `restrictions.min_nights`, chegada/saída fechadas) e aplicar no calendário e na busca. Divergências conferidas em 2026-12-19, todas regras do tarifário que `/availabilities` não traz:
+- [ ] **2026-12-22: Tarifário novo e webhooks liberados pelo Hospedin.** `/api/v3/prices` responde 200, mas as 5 categorias só têm a “Tarifa Padrão” com preço 0 e nenhuma regra; o motor continua com as tarifas antigas (“Tarifa Chalé …”, R$ 600–750). Falta o proprietário cadastrar preços e regras no Tarifário novo antes de o site ler dali.
+- [ ] (histórico) **Aguardando o proprietário ativar o “Tarifário novo” no Hospedin** (decidido em 2026-12-19: esperar, sem ponte com o Airbnb). Depois, ler `GET /api/v3/prices` (`stop_sell`, `restrictions.min_nights`, chegada/saída fechadas) e aplicar no calendário e na busca. Divergências conferidas em 2026-12-19, todas regras do tarifário que `/availabilities` não traz:
   - venda fechada de 01/02/2027 em diante (Airbnb e motor recusam; site mostra livre);
   - mínimo de diárias por data (fins de semana 2, Carnaval 05–09/02 com 4, 26/12 no Beija-flor com 3), que deixa noites soltas inúteis: Lima 27/12, Bromélia 09/01, Beija-flor 10/01.
 
