@@ -141,7 +141,7 @@ test('o código antigo de entrada da home saiu do script e do CSS principal', ()
   assert.doesNotMatch(script, /revealObserver|chaletArrival|factsObserver|scroll-reveal/);
   assert.doesNotMatch(styles, /chalet-motion|about-facts-reveal|@keyframes rise-in|chalet-settle/);
   assert.ok(!fs.existsSync('./chalet-arrival.js') && !fs.existsSync('js/chalet-arrival.js'));
-  assert.match(html, /<link rel="stylesheet" href="css\/home-motion\.css\?v=20261218-about-static" \/>/);
-  assert.match(html, /<script src="js\/home-motion\.js\?v=20261218-probe-picture"><\/script>\s*<script src="js\/script\.js/);
+  assert.match(html, /<link rel="stylesheet" href="css\/home-motion\.css\?v=20261223-folhas" \/>/);
+  assert.match(html, /<script src="js\/home-motion\.js\?v=20261223-folhas"><\/script>\s*<script src="js\/script\.js/);
   for (const file of ['css/home-motion.css', 'js/home-motion.js']) assert.equal(require('../serve-lan.cjs').isPublicPath(file), true);
 });

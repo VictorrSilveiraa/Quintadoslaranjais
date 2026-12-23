@@ -227,6 +227,7 @@ Em todas as páginas (home, Experiências, Gastronomia e Contato), o movimento s
 
 - **Uma vez só.** Cada elemento entra na primeira vez que aparece na tela e nunca mais: não some ao sair, não reanima ao voltar o scroll. O que ficou para trás sem ser visto (salto para âncora, página recarregada no meio) aparece pronto.
 - **Junto com a cortina.** A entrada da hero e do que estiver na tela acontece enquanto a cortina da abertura sobe.
+- **Banner em folhas (páginas internas, D041).** Duas folhas marrons cobrem a foto parada; a esquerda sai por cima e a direita por baixo (1,4 s) e só então o título nasce, palavra por palavra. A abertura se dissolve no mesmo marrom, sem pausa. A home não usa: lá a foto assenta e clareia.
 - **Um protagonista por seção.** Títulos sobem linha a linha de dentro de máscaras; textos de apoio e ações esmaecem subindo 14px (10px no celular); cards e painéis sobem 28px (20px) e a foto do card assenta junto; fotos em moldura abrem como cortina ou janela; sobrelinhas se escrevem da esquerda para a direita; selos e logos só esmaecem.
 - **Uma entrada por contêiner.** Se o painel ou o card entra, o conteúdo dele vem junto, sem animação própria.
 - **Atrasos curtos e decrescentes**, nunca iguais, e só para o que entra junto: o que chega depois, sozinho, entra na hora. No trilho dos chalés do computador os cinco cards entram como grupo; em grade ou coluna, cada card entra ao aparecer.

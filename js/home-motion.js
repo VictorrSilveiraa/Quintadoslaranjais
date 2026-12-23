@@ -33,10 +33,19 @@
   /** Gaps decrescentes entre linhas de um título (onda, não metrônomo). */
   const LINE_STEPS = Object.freeze([0, 110, 200, 270, 330]);
   /** Quanto tempo depois do início um elemento passa a "done" (maior duração do CSS + folga). */
-  const SETTLE = Object.freeze({ photo: 2700, lines: 1900, default: 1700 });
+  const SETTLE = Object.freeze({ photo: 2700, leaves: 1900, lines: 1900, default: 1700 });
+  /**
+   * Banner das páginas internas (D041): as folhas abrem primeiro e o conteúdo da hero espera LEAVES_LEAD além do
+   * próprio atraso (título declarado em 400 → 1150 ms, 900 ms depois de as folhas começarem a se mover).
+   * O título entra palavra por palavra; as folhas esperam a foto por até LEAVES_WAIT.
+   */
+  const LEAVES_LEAD = 750;
+  const LEAVES_WORD_STEP = 60;
+  const LEAVES_WORD_MAX = 600;
+  const LEAVES_WAIT = 2000;
   const OBSERVER_OPTIONS = Object.freeze({ rootMargin: '0px 0px -10% 0px', threshold: 0 });
   /** Primitivas de foto: a entrada só começa com a foto baixada e decodificada. */
-  const PHOTO_KINDS = Object.freeze(['image', 'image-x', 'window', 'photo']);
+  const PHOTO_KINDS = Object.freeze(['image', 'image-x', 'window', 'photo', 'leaves']);
   /**
    * Quanto a seção inteira (título, texto e fotos) espera junto pela foto: a coreografia acontece toda de uma vez.
    * Passado esse tempo, o texto entra e a foto segue esperando sozinha (no máximo PHOTO_GIVE_UP ms):
@@ -53,6 +62,11 @@
   function lineDelay(index) {
     if (index < LINE_STEPS.length) return LINE_STEPS[index];
     return LINE_STEPS[LINE_STEPS.length - 1] + (index - LINE_STEPS.length + 1) * 50;
+  }
+
+  /** Atraso de cada palavra do título do banner. */
+  function wordDelay(index) {
+    return Math.min(LEAVES_WORD_MAX, index * LEAVES_WORD_STEP);
   }
 
   /** Índice de linha de cada palavra, a partir do topo medido de cada uma. */
@@ -93,7 +107,7 @@
     return SETTLE[kind] || SETTLE.default;
   }
 
-  const api = { MAX_DELAY, LINE_STEPS, SETTLE, OBSERVER_OPTIONS, PHOTO_KINDS, PHOTO_WAIT, PHOTO_GIVE_UP, WARM_MARGIN, lineDelay, groupLines, revealDelay, initialState, settleFor };
+  const api = { MAX_DELAY, LINE_STEPS, SETTLE, OBSERVER_OPTIONS, PHOTO_KINDS, PHOTO_WAIT, PHOTO_GIVE_UP, LEAVES_LEAD, LEAVES_WAIT, WARM_MARGIN, lineDelay, wordDelay, groupLines, revealDelay, initialState, settleFor };
 
   if (!root || !root.document) return api;
 
@@ -142,6 +156,10 @@
     return element.closest('[data-motion-scope]') || doc.body;
   }
 
+  function isLeaves(element) {
+    return element.dataset.motion === 'leaves';
+  }
+
   function declaredDelay(element) {
     return Number(element.dataset.motionDelay) || 0;
   }
@@ -167,18 +185,21 @@
       const declared = declaredDelay(element);
       batchMin.set(scope, Math.min(batchMin.has(scope) ? batchMin.get(scope) : Infinity, declared));
     });
+    // Quem entra junto com as folhas do banner espera que elas abram; quem chega depois entra na hora.
+    const opening = new Set(elements.filter(isLeaves).map(scopeOf));
     batchMin.forEach((min, scope) => { if (!scopes.has(scope)) scopes.set(scope, now - min); });
 
     elements.forEach((element, index) => {
       const scope = scopeOf(element);
-      const delay = revealDelay({
+      const lead = opening.has(scope) && !isLeaves(element) ? LEAVES_LEAD : 0;
+      const delay = lead + revealDelay({
         declared: declaredDelay(element),
         now,
         scopeOrigin: scopes.get(scope),
         batchMin: batchMin.get(scope),
       });
       const lines = lineIndices[index];
-      if (lines) lines.words.forEach((word, wordIndex) => word.style.setProperty('--m-line', `${lineDelay(lines.indices[wordIndex])}ms`));
+      if (lines) lines.words.forEach((word, wordIndex) => word.style.setProperty('--m-line', `${lead ? wordDelay(wordIndex) : lineDelay(lines.indices[wordIndex])}ms`));
       element.style.setProperty('--motion-delay', `${delay}ms`);
       element.dataset.motionState = 'in';
       root.setTimeout(() => finish(element), delay + settleFor(element.dataset.motion));
@@ -205,7 +226,8 @@
   /** Foto principal da moldura (a primeira, visível): slides escondidos de um carrossel não seguram a cortina. */
   function framePhoto(element) {
     if (!PHOTO_KINDS.includes(element.dataset.motion)) return null;
-    const img = element.querySelector('img');
+    // As folhas ficam ao lado da foto, não em volta dela: a foto é a da hero.
+    const img = (isLeaves(element) ? scopeOf(element) : element).querySelector('img');
     return img && img.offsetWidth ? img : null;
   }
 
@@ -269,10 +291,11 @@
   function holdScope(scope, elements, pending) {
     const hold = { elements, pending };
     holds.set(scope, hold);
-    Promise.race([Promise.all(pending), delay(PHOTO_WAIT)]).then(() => {
+    // No banner as folhas e o texto nunca se separam: a hero inteira espera a foto um pouco mais e abre junta.
+    Promise.race([Promise.all(pending), delay(elements.some(isLeaves) ? LEAVES_WAIT : PHOTO_WAIT)]).then(() => {
       holds.delete(scope);
       // Quem ainda não tem a foto pronta (inclusive quem se juntou à espera depois) segue esperando sozinho.
-      const late = hold.elements.filter((element) => photoPending(element));
+      const late = hold.elements.filter((element) => !isLeaves(element) && photoPending(element));
       reveal(hold.elements.filter((element) => !late.includes(element) && !element.dataset.motionState));
       late.forEach((element) => {
         Promise.race([photoPending(element) || Promise.resolve(), delay(PHOTO_GIVE_UP)]).then(() => enter(element));

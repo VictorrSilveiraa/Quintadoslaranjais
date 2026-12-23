@@ -227,9 +227,12 @@ function breadcrumbNav(items) {
     : `<li><a href="${url}">${esc(name)}</a></li>`)).join('')}</ol></nav>`;
 }
 
+/** Folhas da entrada do banner (D041): cobrem a foto parada e se abrem, esquerda para cima e direita para baixo. */
+const heroLeaves = '<span class="m-leaves" data-motion="leaves" aria-hidden="true"></span>';
+
 /** Foto de topo: WebP responsivo; `sizes` 100vw e prioridade alta (é o LCP). */
 function heroPicture({ src, srcset, alt, width, height }) {
-  return `<picture class="cp-hero-media" data-motion="photo"><img src="${src}"${srcset ? ` srcset="${srcset}" sizes="100vw"` : ''} alt="${esc(alt)}" width="${width}" height="${height}" fetchpriority="high" decoding="async" /></picture>`;
+  return `<picture class="cp-hero-media"><img src="${src}"${srcset ? ` srcset="${srcset}" sizes="100vw"` : ''} alt="${esc(alt)}" width="${width}" height="${height}" fetchpriority="high" decoding="async" /></picture>`;
 }
 
 function hero({ image, crumbs, eyebrow, title, lead, actions = '', modifier = '' }) {
@@ -240,9 +243,10 @@ function hero({ image, crumbs, eyebrow, title, lead, actions = '', modifier = ''
           ${breadcrumbNav(crumbs)}
           <p class="cp-eyebrow" data-motion="wipe" data-motion-delay="280">${esc(eyebrow)}</p>
           <h1 id="cp-title" data-motion="lines" data-motion-delay="400">${esc(title)}</h1>
-          ${lead ? `<p class="cp-lead" data-motion="fade" data-motion-delay="760">${esc(lead)}</p>` : ''}
-          ${actions ? `<div class="cp-actions" data-motion="fade" data-motion-delay="880">${actions}</div>` : ''}
+          ${lead ? `<p class="cp-lead" data-motion="fade" data-motion-delay="640">${esc(lead)}</p>` : ''}
+          ${actions ? `<div class="cp-actions" data-motion="fade" data-motion-delay="740">${actions}</div>` : ''}
         </div>
+        ${heroLeaves}
       </section>`;
 }
 
@@ -933,9 +937,10 @@ for (const key of Content.chaletOrder) {
         <div class="cp-hero-inner">
           <h1 id="cp-title" data-motion="lines" data-motion-delay="400">${esc(name)}</h1>
         </div>
-        <a class="cp-hero-scroll" href="#texto" aria-label="Rolar para o texto" data-motion="fade" data-motion-delay="900">
+        <a class="cp-hero-scroll" href="#texto" aria-label="Rolar para o texto" data-motion="fade" data-motion-delay="740">
           <svg viewBox="0 0 16 24" width="14" height="21" aria-hidden="true"><rect x="1" y="1" width="14" height="22" rx="7" /><path class="cp-hero-wheel" d="M8 5.5v3.5" /></svg>
         </a>
+        ${heroLeaves}
       </section>
 
       <div class="cp-section cp-legal" id="texto" data-motion-scope>

@@ -40,8 +40,8 @@ function openTag(html, selector) {
 
 test('as três páginas carregam o movimento do site e nada do sistema antigo', () => {
   for (const [file, html] of Object.entries(pages)) {
-    assert.match(html, /<link rel="stylesheet" href="css\/home-motion\.css\?v=20261218-about-static" \/>/, `${file} carrega o CSS`);
-    assert.match(html, /<script src="js\/home-motion\.js\?v=20261218-probe-picture"><\/script>/, `${file} carrega o JS`);
+    assert.match(html, /<link rel="stylesheet" href="css\/home-motion\.css\?v=20261223-folhas" \/>/, `${file} carrega o CSS`);
+    assert.match(html, /<script src="js\/home-motion\.js\?v=20261223-folhas"><\/script>/, `${file} carrega o JS`);
     assert.doesNotMatch(html, /data-reveal|--reveal-delay|is-visible/, `${file} sem reveal antigo`);
   }
   assert.ok(!fs.existsSync('js/experiencias-page.js'), 'o reveal com repetição de Experiências saiu');
@@ -54,25 +54,43 @@ test('as três páginas carregam o movimento do site e nada do sistema antigo', 
   assert.doesNotMatch(read('js/page-loader.js'), /data-reveal/);
 });
 
-test('cada hero entra com a cortina: a foto assenta e o título nasce das máscaras', () => {
+test('cada banner se abre em duas folhas sobre a foto parada e o título nasce das máscaras', () => {
   const heroes = {
     'experiencias.html': ['experience-page-hero-media', 'experience-page-title'],
     'gastronomia.html': ['restaurant-hero-media', 'restaurant-title'],
   };
   for (const [file, html] of Object.entries(pages)) {
     assert.match(openTag(html, 'data-site-hero'), /data-motion-scope/, `${file}: a hero define o relógio`);
-    assert.equal((html.match(/data-motion="photo"/g) || []).length, 1, `${file}: uma foto de hero`);
+    assert.equal((html.match(/data-motion="photo"/g) || []).length, 0, `${file}: a foto do banner fica parada`);
+    assert.equal((html.match(/<span class="m-leaves" data-motion="leaves" aria-hidden="true"><\/span>/g) || []).length, 1, `${file}: um par de folhas`);
   }
   for (const [file, [media, title]] of Object.entries(heroes)) {
-    assert.match(pages[file], new RegExp(`<picture class="${media}" data-motion="photo">`));
+    assert.match(pages[file], new RegExp(`<picture class="${media}">`));
     assert.match(pages[file], new RegExp(`id="${title}" data-motion="lines" data-motion-delay="\\d+"`));
   }
-  // Contato: a foto assenta e o painel sobe inteiro, com o conteúdo em onda dentro dele.
-  assert.match(pages['contato.html'], /<picture class="contact-hero-media" data-motion="photo">/);
+  // Contato: as folhas se abrem e o painel sobe inteiro, com o conteúdo em onda dentro dele.
+  assert.match(pages['contato.html'], /<picture class="contact-hero-media">/);
   assert.match(pages['contato.html'], /<article class="contact-panel" data-motion="rise" data-motion-delay="\d+">/);
   const css = read('css/home-motion.css');
   assert.match(css, /html\.home-motion \.contact-panel\[data-motion="rise"\]:not\(\[data-motion-state\]\)/);
   assert.match(css, /html\.home-motion \[data-site-hero\] \[data-motion="lines"\]/);
+});
+
+test('folhas do banner: tempos da referência, páginas geradas, abertura que se dissolve e movimento reduzido', () => {
+  const css = read('css/home-motion.css');
+  assert.match(css, /\.m-leaves\[data-motion-state="in"\]::before \{ transform: translateY\(-100%\); \}/);
+  assert.match(css, /\.m-leaves\[data-motion-state="in"\]::after \{ transform: translateY\(100%\); \}/);
+  assert.match(css, /transition: transform 1400ms var\(--m-ease-in-out\) 250ms/);
+  assert.match(css, /prefers-reduced-motion: reduce\) \{\s*html\.home-motion \.m-leaves[^{]*\{ display: none; \}/);
+  const motion = require('../js/home-motion.js');
+  // O título (declarado em 400 ms) nasce 900 ms depois de as folhas começarem a se mover (250 ms).
+  assert.equal(400 + motion.LEAVES_LEAD - 250, 900);
+  assert.deepEqual([0, 1, 2, 30].map(motion.wordDelay), [0, 60, 120, 600]);
+  assert.match(read('js/page-loader.js'), /\[data-intro="exiting"\]:has\(\.m-leaves\) \.page-loader\{transform:none;opacity:0/);
+  for (const file of ['chales.html', 'chales/laranja-lima.html', 'como-chegar.html', 'reservas.html', 'guia.html', 'politica-de-privacidade.html', 'termos-de-uso.html']) {
+    assert.match(read(file), /data-motion="leaves"/, file);
+  }
+  assert.doesNotMatch(read('index.html'), /m-leaves/, 'a home mantém a própria entrada');
 });
 
 test('coreografia por seção: cada seção tem o próprio relógio e o título entra linha a linha', () => {
@@ -148,6 +166,6 @@ test('títulos, textos e fotos animados não brigam com o layout da página', ()
   // A moldura não mostra o fundo cinza de espera enquanto a foto está escondida, e a cortina espera a foto.
   assert.match(read('css/home-motion.css'), /:not\(\[data-motion-state="done"\]\) \{ background-color: transparent; \}/);
   const motion = require('../js/home-motion.js');
-  assert.deepEqual([...motion.PHOTO_KINDS], ['image', 'image-x', 'window', 'photo']);
+  assert.deepEqual([...motion.PHOTO_KINDS], ['image', 'image-x', 'window', 'photo', 'leaves']);
   assert.ok(motion.PHOTO_WAIT <= 1200);
 });

@@ -19,7 +19,8 @@
  *   image-x foto em moldura: cortina da esquerda para a direita
  *   window  foto que se abre como uma janela (mapa)
  *   settle  fundo fotográfico: só assenta a escala
- *   photo   foto da hero de cada página: assenta e clareia enquanto a cortina da abertura sobe
+ *   photo   foto da hero da home: assenta e clareia enquanto a cortina da abertura sobe
+ *   leaves  banner das páginas internas: duas folhas se abrem sobre a foto parada (D041)
  *   rule    pergunta do FAQ: o filete se desenha e a pergunta aparece
  */
 
@@ -102,6 +103,23 @@ html.home-motion [data-motion="photo"][data-motion-state="in"]::after { transiti
 html.home-motion [data-site-hero] [data-motion="lines"][data-motion-state="in"] .m-word-inner { transition-duration: 1300ms; }
 html.home-motion [data-site-hero] [data-motion="wipe"][data-motion-state="in"] { transition-duration: 1400ms; }
 
+/* ---------- Banner das páginas internas (D041): duas folhas cobrem a foto, que fica parada; a esquerda sai por cima e a
+   direita por baixo, juntas, e o título nasce depois. Tempos e curvas medidos em ankrahebergement.ca/pavillon_daccueil.
+   As folhas têm o marrom da abertura, que se dissolve no lugar enquanto elas já começam a abrir (page-loader.js). ---------- */
+.m-leaves { display: none; }
+html.home-motion .m-leaves:not([data-motion-state="done"]) { position: absolute; z-index: 3; inset: 0; display: block; overflow: hidden; pointer-events: none; }
+.m-leaves::before, .m-leaves::after { content: ""; position: absolute; top: 0; bottom: 0; background: #2E160F; }
+/* A folha da esquerda passa 1px do meio: sem fio de foto entre as duas em larguras ímpares. */
+.m-leaves::before { left: 0; right: calc(50% - 1px); }
+.m-leaves::after { left: 50%; right: 0; }
+html.home-motion .m-leaves[data-motion-state="in"]::before { transform: translateY(-100%); }
+html.home-motion .m-leaves[data-motion-state="in"]::after { transform: translateY(100%); }
+html.home-motion .m-leaves[data-motion-state="in"]::before,
+html.home-motion .m-leaves[data-motion-state="in"]::after { transition: transform 1400ms var(--m-ease-in-out) 250ms; }
+/* Título do banner: palavra por palavra (--m-line vem do home-motion.js), mais curto que o da home. */
+html.home-motion [data-site-hero]:has(> .m-leaves) [data-motion="lines"]:not([data-motion-state]) .m-word-inner { transform: translateY(120%); }
+html.home-motion [data-site-hero]:has(> .m-leaves) [data-motion="lines"][data-motion-state="in"] .m-word-inner { transition-duration: 800ms; transition-timing-function: ease; }
+
 /* ---------- Contato: o painel sobe e o conteúdo assenta dentro dele, em onda (uma entrada só) ---------- */
 .contact-panel > .contact-eyebrow { --m-step: 140ms; }
 .contact-panel > h1 { --m-step: 210ms; }
@@ -131,6 +149,7 @@ html.home-motion .faq-item[data-motion="rule"][data-motion-state="in"] .faq-trig
 
 /* ---------- movimento reduzido: sem deslocamento, escala ou cortina; só esmaecimento curto ---------- */
 @media (prefers-reduced-motion: reduce) {
+  html.home-motion .m-leaves:not([data-motion-state="done"]) { display: none; }
   html.home-motion [data-motion],
   html.home-motion [data-motion] > *,
   html.home-motion [data-motion] img,

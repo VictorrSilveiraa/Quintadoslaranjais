@@ -121,6 +121,11 @@ html:not([data-intro="done"]) .page-loader{display:grid}
 .pl-rule::after{content:"";position:absolute;inset:0;background:${COLORS.ink};transform-origin:left center;animation:pl-progress 1820ms linear 80ms both}
 html[data-intro="exiting"] .page-loader{pointer-events:none;transform:translateY(-100%);transition:transform 900ms ${EASE_IN_OUT}}
 html[data-intro="exiting"] .pl-mark{opacity:0;transform:translateY(-6vh);transition:opacity 450ms ${EASE_OUT},transform 900ms ${EASE_IN_OUT}}
+/* Páginas com banner em folhas (D041): a cortina não sobe; dissolve no lugar enquanto as folhas, do mesmo marrom, já abrem. */
+@media (prefers-reduced-motion:no-preference){
+html[data-intro="exiting"]:has(.m-leaves) .page-loader{transform:none;opacity:0;transition:opacity 700ms cubic-bezier(.45,0,.55,1) 200ms}
+html[data-intro="exiting"]:has(.m-leaves) .pl-mark{transform:none;transition:opacity 500ms cubic-bezier(.45,0,.55,1)}
+}
 html[data-intro="leaving"] .page-loader{animation:pl-cover 560ms ${EASE_IN_OUT} both}
 html[data-intro="leaving"] .pl-mark{display:none}
 html:not([data-intro]) body *{animation-play-state:paused!important}

@@ -347,3 +347,15 @@ Pedido do dono: a página existe só como conteúdo para SEO/GEO, os visitantes 
 A pedido do Victor, os dois links do rodapé (antes `data-footer-placeholder`, sem destino) levam a páginas geradas: `/politica-de-privacidade` e `/termos-de-uso`. Textos em `scripts/page-content.cjs` (`privacyPage`, `termsPage`, data em `legalUpdated`), montagem em `scripts/generate-pages.cjs`, estilo `.cp-legal-*` em `css/conteudo.css`: banner igual ao das páginas internas da Casa PraiaMar (`cp-hero--banner`: altura `clamp(30rem, 76svh, 54rem)`, só o título em caixa alta, centralizado embaixo, e o botão redondo de rolar), texto numa coluna centralizada de 720px, sem numeração, e o card "Fale com a gente" (título, convite e botão do WhatsApp; razão social, CNPJ, WhatsApp e endereço numa grade). Fotos 1600px geradas a partir de `assets/faq/`. Indexáveis e no sitemap.
 
 O conteúdo descreve só o que o site faz de fato (conferido no código): sem cookies nem analytics; `sessionStorage` só na transição da busca; dados que passam por Vercel, Hospedin/HotelLink, Geoapify (rota), OpenFreeMap/unpkg (mapa), Open-Meteo (temperatura, com as coordenadas da Quinta) e WhatsApp. Direitos da LGPD pelo WhatsApp, resposta em até 15 dias. Razão social e CNPJ em `SiteConfig.business` (`legalName`, `taxId`), também no JSON-LD da home. Pendente com o dono (TODO_DONO): o encarregado de dados, se houver. Mudou um serviço externo, a coleta de dados ou as condições de reserva? Atualize os textos, `legalUpdated` e rode o gerador.
+
+## D041 — Banners das páginas internas abrem em duas folhas (2026-12-23)
+
+A pedido do Victor, com a mesma animação já usada na Casa PraiaMar. Referência: `ankrahebergement.ca/pavillon_daccueil`, medida no navegador (animações declaradas e tempos reais).
+
+- **O que acontece:** duas folhas, cada uma com metade da largura, cobrem uma foto que fica parada; a esquerda sai por cima e a direita por baixo, juntas, em 1,4 s com `cubic-bezier(.77, 0, .175, 1)`. O título nasce depois, palavra por palavra: 0,8 s, `ease`, 60 ms entre palavras (teto de 600 ms), a partir de 120% da altura.
+- **Relógio:** as folhas começam 250 ms depois de a abertura começar a sair; o título, 900 ms depois delas (na referência esse intervalo depende do carregamento do script: 576 ms com cache; a Casa usa 900 ms). O resto do conteúdo segue `data-motion-delay` + `LEAVES_LEAD`.
+- **Abertura:** nessas páginas a cortina não sobe; dissolve no lugar enquanto as folhas, do mesmo marrom (`#2E160F`), já se abrem. Um movimento só, sem pausa.
+- **Onde:** Experiências, Gastronomia, Contato e todas as páginas geradas com `cp-hero`. A home mantém a própria hero (`data-motion="photo"`, barra de reserva) e a busca, a própria transição.
+- **Substitui**, nessas páginas, a foto que assentava e clareava (D033).
+
+Como usar: `<span class="m-leaves" data-motion="leaves" aria-hidden="true"></span>` como filho direto da `[data-site-hero]` com `data-motion-scope`; a foto fica sem `data-motion`. As folhas esperam a foto por até 2 s. Movimento reduzido, sem JavaScript e voltar/avançar: sem folhas.
