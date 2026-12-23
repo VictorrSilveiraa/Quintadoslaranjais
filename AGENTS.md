@@ -44,7 +44,7 @@ Depois de iniciar o servidor, abrir `http://localhost:8765/`.
 
 ## Estado dos testes
 
-Em 2026-12-23: 530 testes, 525 passando, 5 ignorados (dependem de navegador/credenciais), 0 falhando. Uma falha nova é regressão: investigue antes de ajustar o teste.
+Em 2026-12-23: 534 testes, 529 passando, 5 ignorados (dependem de navegador/credenciais), 0 falhando. Uma falha nova é regressão: investigue antes de ajustar o teste.
 
 ## Identidade visual — preservar
 
@@ -115,6 +115,7 @@ No mobile, preservar interações por toque, foco e retorno correto entre camada
 - `home-motion.js` + `home-motion.css` — entradas de todas as páginas: home, Experiências, Gastronomia e Contato (uma vez só, coreografia por seção; ver D032, D033 e DESIGN.md > Motion). Marcação: `data-motion`, `data-motion-delay`, `data-motion-scope`, `data-motion-group`.
 - Banner de página interna: `<span class="m-leaves" data-motion="leaves" aria-hidden="true"></span>` como último filho da `[data-site-hero]`, com a foto sem `data-motion` (D041). A home e a busca não usam.
 - Respeitar `prefers-reduced-motion` onde já implementado.
+- `js/smooth-scroll.js` — rolagem suave (Lenis) só com mouse/trackpad; janela nova deve travar o `body` (`overflow: hidden`) para a roda não rolar a página (D042).
 
 ### Avaliações
 

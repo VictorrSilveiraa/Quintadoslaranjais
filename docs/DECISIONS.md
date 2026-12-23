@@ -359,3 +359,11 @@ A pedido do Victor, com a mesma animação já usada na Casa PraiaMar. Referênc
 - **Substitui**, nessas páginas, a foto que assentava e clareava (D033).
 
 Como usar: `<span class="m-leaves" data-motion="leaves" aria-hidden="true"></span>` como filho direto da `[data-site-hero]` com `data-motion-scope`; a foto fica sem `data-motion`. As folhas esperam a foto por até 2 s. Movimento reduzido, sem JavaScript e voltar/avançar: sem folhas.
+
+## D042 — Rolagem suave com mouse e trackpad (2026-12-23)
+
+A pedido do Victor, igual à do site de referência (`ankrahebergement.ca`, Lenis com os ajustes padrão, `lerp` 0.1) e à da Casa PraiaMar. `js/smooth-scroll.js` carrega `assets/vendor/lenis-1.3.32.min.js` (MIT, cópia local) só quando há mouse/trackpad e o visitante não pediu movimento reduzido; celular e tablet ficam com a inércia do sistema e não baixam a biblioteca.
+
+- A página rola de verdade por baixo: sticky, entradas, barra de reserva, teclado e âncoras não mudam.
+- Com algo na frente (abertura, menu, modal, galeria, mapa ampliado), a roda volta ao comportamento nativo. Regra em `pageLocked`: `body` com `overflow: hidden` ou `position: fixed`, `main[inert]`, `dialog[open]`, tela cheia ou `data-intro` diferente de `done`. Janela nova precisa travar o `body` de um desses jeitos.
+- O deslize para no `pointerdown`, não só no clique: o calendário fecha com qualquer evento de rolagem, e o último precisa passar antes de ele abrir.

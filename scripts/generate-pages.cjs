@@ -362,6 +362,7 @@ ${noindex ? '    <meta name="robots" content="noindex, follow" />\n' : `    <lin
     <script src="${versionOf('js/site-nav.js')}"></script>
     <script src="${versionOf('js/home-motion.js')}"></script>
     <script src="${versionOf('js/footer.js')}"></script>
+    <script src="${versionOf('js/smooth-scroll.js')}"></script>
   </body>
 </html>
 `;
